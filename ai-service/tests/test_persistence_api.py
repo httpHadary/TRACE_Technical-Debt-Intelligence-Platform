@@ -9,8 +9,8 @@ from threading import Thread
 import pytest
 
 from contracts import read_json, write_json
-from forecasting_mvp.api import create_server
-from forecasting_mvp.persistence_flow import build
+from prediction.forecasting_mvp.api import create_server
+from prediction.forecasting_mvp.persistence_flow import build
 from test_persistence_flow import EXAMPLES
 
 
@@ -123,6 +123,6 @@ def test_symlink_registry_entries_rejected(local_api,tmp_path):
 def test_dashboard_javascript_parses():
     node=shutil.which('node')
     if not node: pytest.skip('Node unavailable; HTTP/static checks still apply')
-    js=Path(__file__).resolve().parents[1]/'forecasting_mvp/static/app.js'
+    js=Path(__file__).resolve().parents[1]/'prediction/forecasting_mvp/static/app.js'
     result=subprocess.run([node,'--check',str(js)],capture_output=True,text=True)
     assert result.returncode==0,result.stderr

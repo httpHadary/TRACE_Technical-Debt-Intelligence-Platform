@@ -34,7 +34,7 @@ def audit(path):
         files+=1
     repository=Path(__file__).resolve().parents[1]
     for name,expected in reg['source_sha256'].items():
-        if Path(name).name!=name or sha(repository/'forecasting_research/phase6_5'/name)!=expected:raise ValueError('Code changed')
+        if Path(name).name!=name or sha(repository/'prediction/forecasting_research/phase6_5'/name)!=expected:raise ValueError('Code changed')
     for key,name in [('protocol_sha256','PHASE_6_5_PREREGISTRATION.md'),('audit_tool_sha256','tools/verify_phase6_5.py'),('tests_sha256','tests/test_phase6_5_information.py')]:
         if sha(repository/name)!=reg[key]:raise ValueError('Protocol/test/auditor changed')
     metrics=load(root/'metrics.json');events=load(root/'events.json')

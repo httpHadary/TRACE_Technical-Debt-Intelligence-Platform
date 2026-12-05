@@ -66,19 +66,19 @@
       "sha256": "734fba89a429772f436e426f1702831086027087d6dbd05f0f82ad42301330a6"
     },
     {
-      "path": "forecasting_multilanguage/contracts.py",
+      "path": "prediction/forecasting_multilanguage/contracts.py",
       "sha256": "0d3b652f3261c88444e8dfa362d1b33a2dcf76cbffb65ce55092a635db6f5511"
     },
     {
-      "path": "forecasting_multilanguage/cohorts.py",
+      "path": "prediction/forecasting_multilanguage/cohorts.py",
       "sha256": "3c5eaf745d97b683c5ad58cc8bfacb6493e38fcd911b02806137d3fccd714abb"
     },
     {
-      "path": "forecasting_multilanguage/features.py",
+      "path": "prediction/forecasting_multilanguage/features.py",
       "sha256": "cd8a73f59b8c0052b17b71a55548457a0e85f6fd7098855078084f5c94200d8d"
     },
     {
-      "path": "forecasting_multilanguage/admission.py",
+      "path": "prediction/forecasting_multilanguage/admission.py",
       "sha256": "095fc714825e373f3348594ba15a8bcd5d9bf9b9231acddd1d5ee3b75a1f05d2"
     }
   ]

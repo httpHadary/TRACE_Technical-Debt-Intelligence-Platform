@@ -7,18 +7,18 @@ import json
 import math
 import numpy as np
 import pytest
-from forecasting_research.phase6_0.contracts import Request, utc, iso, digest
-from forecasting_research.phase6_0.artifacts import write, sha
-from forecasting_research.phase6_0.predictors import reconstruct, gate, blend
-from forecasting_research.phase6_2 import HORIZONS, STATUS
-from forecasting_research.phase6_2.features import extract, baseline, NAMES
-from forecasting_research.phase6_2.population import specs, generate, population, FAMILIES, OOD
-from forecasting_research.phase6_2.models import (fit, predict, configs, probability, logistic, transform_fit,
+from prediction.forecasting_research.phase6_0.contracts import Request, utc, iso, digest
+from prediction.forecasting_research.phase6_0.artifacts import write, sha
+from prediction.forecasting_research.phase6_0.predictors import reconstruct, gate, blend
+from prediction.forecasting_research.phase6_2 import HORIZONS, STATUS
+from prediction.forecasting_research.phase6_2.features import extract, baseline, NAMES
+from prediction.forecasting_research.phase6_2.population import specs, generate, population, FAMILIES, OOD
+from prediction.forecasting_research.phase6_2.models import (fit, predict, configs, probability, logistic, transform_fit,
     transform, weighted_quantile, mixture, METHODS)
-from forecasting_research.phase6_2.study import POLICY, LIMITS, prepare, verify, safe, Labels, prediction_seal, verify_prediction_seal
-from forecasting_research.phase6_2.worker import select, calibrate, validate_predictions
-from forecasting_research.phase6_2.evaluation import forecast_metrics, classification_metrics, interval_metrics, paired
-from forecasting_research.phase6_2.run import limit_failure
+from prediction.forecasting_research.phase6_2.study import POLICY, LIMITS, prepare, verify, safe, Labels, prediction_seal, verify_prediction_seal
+from prediction.forecasting_research.phase6_2.worker import select, calibrate, validate_predictions
+from prediction.forecasting_research.phase6_2.evaluation import forecast_metrics, classification_metrics, interval_metrics, paired
+from prediction.forecasting_research.phase6_2.run import limit_failure
 
 
 def request(values=(1.,2.,3.,4.)):
@@ -236,7 +236,7 @@ def test_resource_limit_reasons():
 
 
 def test_paths_registration_and_label_seals(tmp_path,monkeypatch):
-    from forecasting_research.phase6_2 import study
+    from prediction.forecasting_research.phase6_2 import study
     monkeypatch.setattr(study,'ROOT',tmp_path)
     root=tmp_path/'study'
     prepare(root)
@@ -268,7 +268,7 @@ def test_paths_registration_and_label_seals(tmp_path,monkeypatch):
 
 def test_policy_preserves_unknowns_and_prohibited_modules():
     assert POLICY['pretrained']['chronos']=='NOT_EXECUTED_NO_SEPARATE_APPROVAL'
-    root=Path(__file__).parents[1]/'forecasting_research/phase6_2'
+    root=Path(__file__).parents[1]/'prediction/forecasting_research/phase6_2'
     for path in root.glob('*.py'):
         tree=ast.parse(path.read_text())
         modules=[n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]
@@ -281,7 +281,7 @@ def test_policy_preserves_unknowns_and_prohibited_modules():
 
 
 def test_worker_finally_resource_capture_exists():
-    from forecasting_research.phase6_2 import worker
+    from prediction.forecasting_research.phase6_2 import worker
     tree=ast.parse(Path(worker.__file__).read_text())
     fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
     trap=next(n for n in fn.body if isinstance(n,ast.Try))
@@ -290,7 +290,7 @@ def test_worker_finally_resource_capture_exists():
 
 
 def test_worker_exception_retains_resources(tmp_path,monkeypatch):
-    from forecasting_research.phase6_2 import worker
+    from prediction.forecasting_research.phase6_2 import worker
     monkeypatch.setattr(worker,'safe',lambda p: tmp_path)
     def fail(root):
         raise ValueError('DELIBERATE_UNIT_TEST_FAILURE')
@@ -337,7 +337,7 @@ def test_unobserved_gap_transition_is_censored():
 
 
 def test_existing_numpy_runtime_integrity():
-    from forecasting_research.phase6_2.runtime import identity
+    from prediction.forecasting_research.phase6_2.runtime import identity
     a=identity();b=identity()
     assert a==b and a['numpy_version']=='2.4.4'
     assert a['recorded_files']>900

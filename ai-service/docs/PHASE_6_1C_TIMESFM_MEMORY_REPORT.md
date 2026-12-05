@@ -51,7 +51,7 @@ assignment of state tensors. The version-specific documentation explains the
 The installed implementation and docstrings were inspected and hashed rather
 than assuming the latest online tutorial matches the local runtime.
 
-New `forecasting_research/phase6_1c/loader.py` proposes:
+New `prediction/forecasting_research/phase6_1c/loader.py` proposes:
 
 1. Construct the original 2.5 architecture under `torch.device('meta')`.
 2. Map the exact existing checkpoint using CPU float32 safetensors mmap.

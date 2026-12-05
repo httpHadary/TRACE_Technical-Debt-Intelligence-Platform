@@ -7,13 +7,13 @@ import csv
 import pytest
 
 from contracts import digest, write_json, read_json
-from forecasting_mvp.contracts import utc_iso, utc_timestamp, TargetContract
-from forecasting_mvp.targets import RepositoryStates, next_monday, context_features
-from forecasting_mvp.splits import build_splits
-from forecasting_mvp.dataset import DatasetConfig, construct_dataset
-from forecasting_mvp.v2_import import HistoryConfig, ingest_history
-from forecasting_mvp.io import file_sha256, verify_bundle
-from forecasting_mvp.cli import main
+from prediction.forecasting_mvp.contracts import utc_iso, utc_timestamp, TargetContract
+from prediction.forecasting_mvp.targets import RepositoryStates, next_monday, context_features
+from prediction.forecasting_mvp.splits import build_splits
+from prediction.forecasting_mvp.dataset import DatasetConfig, construct_dataset
+from prediction.forecasting_mvp.v2_import import HistoryConfig, ingest_history
+from prediction.forecasting_mvp.io import file_sha256, verify_bundle
+from prediction.forecasting_mvp.cli import main
 
 
 def history(n=720, missing=(), profile_changes=None):

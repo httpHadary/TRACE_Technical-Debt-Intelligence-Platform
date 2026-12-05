@@ -19,9 +19,9 @@ service and unavailable authenticated scan environment; no scans ran.
 From the repository root:
 
 ```bash
-python3 -m forecasting_mvp persistence-verify \
+python3 -m prediction.forecasting_mvp persistence-verify \
   --bundle examples/offline_multilanguage_e2e/registry/python-sqale
-python3 -m forecasting_mvp persistence-serve \
+python3 -m prediction.forecasting_mvp persistence-serve \
   --registry examples/offline_multilanguage_e2e/registry
 ```
 

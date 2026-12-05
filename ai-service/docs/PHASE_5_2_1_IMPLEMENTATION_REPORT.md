@@ -17,7 +17,7 @@ All previous reports/contracts/results remain byte-identical.
 ## Implemented scope, registration and admission
 
 New isolated package:
-[`forecasting_multilanguage/production_scope/`](../forecasting_multilanguage/production_scope/README.md).
+[`prediction/forecasting_multilanguage/production_scope/`](../prediction/forecasting_multilanguage/production_scope/README.md).
 Version: `production-root-study-v1`, retaining schema2 serialization with new
 scope, feature and target contract identities. The frozen schema2 CLI and
 validators continue to enforce their original scope; no automatic migration.
@@ -160,7 +160,7 @@ self-referential commit hash in this report.
 
 New files only:
 
-- `forecasting_multilanguage/production_scope/`: `scope.py`, `registry.py`,
+- `prediction/forecasting_multilanguage/production_scope/`: `scope.py`, `registry.py`,
   `archive.py`, `admission.py`, `interfaces.py`, `readiness.py`, `__init__.py`, README.
 - `tests/test_production_scope_readiness.py`.
 - `tools/inspect_phase5_2_1_artifacts.py` and `inspect_phase5_2_1_dependencies.py`.
@@ -176,7 +176,7 @@ not Maven settings or secrets.
 ```bash
 cd /home/hp/tst/td_pipeline_module_level/td_pipeline
 TD521_PY="$PWD/.venv-forecast/bin/python"
-PYTHONDONTWRITEBYTECODE=1 "$TD521_PY" -m forecasting_multilanguage.production_scope.readiness \
+PYTHONDONTWRITEBYTECODE=1 "$TD521_PY" -m prediction.forecasting_multilanguage.production_scope.readiness \
   --config examples/phase5_2/replay_sources.example.json \
   --pinned-readiness examples/phase5_2/readiness_manifest.json \
   --output /path/outside/git/to/new-scope-evidence

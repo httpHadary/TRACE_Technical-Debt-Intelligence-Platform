@@ -87,7 +87,7 @@ Date: 2026-10-13. Reviewed all six requested MVP documents plus README and sourc
 
 ## Other seams checked without findings
 
-Current maintainability finding rank stays separate from forecasting/research watchlists and classifier annotations. Estimated minutes are never converted to developer labor. Imported native project stock is separate from production-Java aggregates and current analyzer domain. Unknown endpoints do not become zero; unmeasured changed states cannot use earlier measured stock. Source-end censorship and 90-versus-91 distinctions are explicit. Nonempty purged phases and held-repository blocks are execution gates; small cluster intervals remain exploratory. Negative pretrained results can complete the research comparison but absent pretrained predictions cannot complete its AI feature.
+Current maintainability finding rank stays separate from prediction/forecasting/research watchlists and classifier annotations. Estimated minutes are never converted to developer labor. Imported native project stock is separate from production-Java aggregates and current analyzer domain. Unknown endpoints do not become zero; unmeasured changed states cannot use earlier measured stock. Source-end censorship and 90-versus-91 distinctions are explicit. Nonempty purged phases and held-repository blocks are execution gates; small cluster intervals remain exploratory. Negative pretrained results can complete the research comparison but absent pretrained predictions cannot complete its AI feature.
 
 ## Final bounded data-feasibility clarification
 

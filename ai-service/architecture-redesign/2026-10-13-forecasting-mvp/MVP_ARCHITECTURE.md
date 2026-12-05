@@ -2,9 +2,9 @@
 
 Implementation update — 2026-10-30: the persistence input/evidence pipeline,
 sealed bundles, evaluator and read-only API/dashboard are implemented in
-`forecasting_mvp/persistence_flow.py`, `api.py` and `static/`. See the
+`prediction/forecasting_mvp/persistence_flow.py`, `api.py` and `static/`. See the
 [implementation report](../../PERSISTENCE_IMPLEMENTATION_REPORT.md) and
-[exact operator commands/schemas](../../forecasting_mvp/PERSISTENCE.md).
+[exact operator commands/schemas](../../prediction/forecasting_mvp/PERSISTENCE.md).
 A new real current-repository scan/demo and calendar data/evaluation admission
 remain separate gates. Earlier future-tense statements below record the approved plan.
 
@@ -36,9 +36,9 @@ flowchart LR
 
 ## Reuse and planned additions
 
-Reuse existing `forecasting_mvp/baselines.py`, contracts/IO, request-admission and exact-state/evaluation patterns where they fit the registered target. Extract only the persistence view from authorized completed principal artifacts. Do not invoke a historical runner that also loads or predicts with neural models. Historical cohorts, method populations, IDs and seals stay unchanged; presentation filtering creates no new study or superiority claim.
+Reuse existing `prediction/forecasting_mvp/baselines.py`, contracts/IO, request-admission and exact-state/evaluation patterns where they fit the registered target. Extract only the persistence view from authorized completed principal artifacts. Do not invoke a historical runner that also loads or predicts with neural models. Historical cohorts, method populations, IDs and seals stay unchanged; presentation filtering creates no new study or superiority claim.
 
-Planned files relative to `TechDebt360-MVP/`: `forecasting_mvp/persistence_flow.py` as the persistence-only evidence bridge, `forecasting_mvp/api.py` and `forecasting_mvp/static/`. The implementation consolidates the originally proposed bridge into `persistence_flow.py`; its active payload has one forecast method. No `hybrid.py`, weight-policy module or selector is required.
+Planned files relative to `TechDebt360-MVP/`: `prediction/forecasting_mvp/persistence_flow.py` as the persistence-only evidence bridge, `prediction/forecasting_mvp/api.py` and `prediction/forecasting_mvp/static/`. The implementation consolidates the originally proposed bridge into `persistence_flow.py`; its active payload has one forecast method. No `hybrid.py`, weight-policy module or selector is required.
 
 Use a distinct `persistence.presentation.v1` presentation namespace with manifest/source/target/clock/policy and artifact hashes. Records include forecast ID, repository/domain/target, origin/revision, horizon value/unit, `model=persistence`, current/predicted minutes, predicted delta zero, null interval, actual/error or null and explicit availability. Measured-change records bind both compatible observation IDs or carry a comparability/missingness reason. Preserve original forecast IDs, namespacing presentation IDs by source study and target/clock.
 

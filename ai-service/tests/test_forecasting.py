@@ -8,13 +8,13 @@ import sys
 import pytest
 
 from contracts import read_csv, read_json, write_json
-from forecasting.dataset import build_dataset, transform, verify_dataset
-from forecasting.evaluation import EvaluationConfig, evaluate_dataset, feature_matrix, load_rows, make_folds, metrics
-from forecasting.git import GitRepository, java_package
-from forecasting.graphs import extract_graph
-from forecasting.identity import IdentityTracker, ModuleDefinition
-from forecasting.interfaces import ForecastDataset, aggregate_file_predictions, align_external_predictions
-from forecasting.schema import ForecastConfig, Snapshot, assert_available, iso, timestamp
+from prediction.forecasting.dataset import build_dataset, transform, verify_dataset
+from prediction.forecasting.evaluation import EvaluationConfig, evaluate_dataset, feature_matrix, load_rows, make_folds, metrics
+from prediction.forecasting.git import GitRepository, java_package
+from prediction.forecasting.graphs import extract_graph
+from prediction.forecasting.identity import IdentityTracker, ModuleDefinition
+from prediction.forecasting.interfaces import ForecastDataset, aggregate_file_predictions, align_external_predictions
+from prediction.forecasting.schema import ForecastConfig, Snapshot, assert_available, iso, timestamp
 
 META = dict(sonarqube_version="10", java_analyzer_version="7", quality_profile_hash="profile1",
             compatible_rule_domain_version="rules1", scanner_image="image@sha256:" + "a" * 64,
@@ -333,7 +333,7 @@ def test_repo_holdout_excludes_repository_and_future_labels():
 
 def test_verified_collector_bridge_integration(sandbox, monkeypatch, tmp_path):
     import scan_weekly_snapshots
-    from forecasting.__main__ import read_workspace, endpoint_requests
+    from prediction.forecasting.__main__ import read_workspace, endpoint_requests
     sandbox["collect"]()
     for week in range(2, 16):
         scan_weekly_snapshots.fill_week_from("week_01", f"week_{week:02d}")
@@ -354,10 +354,10 @@ def test_verified_collector_bridge_integration(sandbox, monkeypatch, tmp_path):
     # Exercise the documented public CLI, including honest insufficient-data exit.
     source_root = Path(__file__).resolve().parents[1]
     cli_output = tmp_path / "cli-dataset"
-    generated = subprocess.run([sys.executable, "-m", "forecasting", "build", "--workspace", str(sandbox["work"]),
+    generated = subprocess.run([sys.executable, "-m", "prediction.forecasting", "build", "--workspace", str(sandbox["work"]),
                                 "--output", str(cli_output)], cwd=source_root, capture_output=True, text=True)
     assert generated.returncode == 0, generated.stderr
-    evaluated = subprocess.run([sys.executable, "-m", "forecasting", "evaluate", "--dataset", str(cli_output),
+    evaluated = subprocess.run([sys.executable, "-m", "prediction.forecasting", "evaluate", "--dataset", str(cli_output),
                                 "--output", str(tmp_path / "cli-evaluation"),
                                 "--first-validation-cutoff", "2020-02-01T00:00:00Z"],
                                cwd=source_root, capture_output=True, text=True)
@@ -366,8 +366,8 @@ def test_verified_collector_bridge_integration(sandbox, monkeypatch, tmp_path):
 
 
 def test_endpoint_collection_reuses_verified_scan_and_binds_exact_cutoff(sandbox, tmp_path, monkeypatch):
-    from forecasting.collector_bridge import collect_endpoints, load_verified
-    from forecasting.__main__ import endpoint_requests
+    from prediction.forecasting.collector_bridge import collect_endpoints, load_verified
+    from prediction.forecasting.__main__ import endpoint_requests
     import scan_snapshot
     import sonar_evidence
     import scan_weekly_snapshots
@@ -505,7 +505,7 @@ def test_auto_strategy_does_not_count_orphan_as_descriptor_module(fixture):
 
 
 def test_invalid_endpoint_request_does_not_scan_or_change_namespace(sandbox, tmp_path):
-    from forecasting.collector_bridge import collect_endpoints
+    from prediction.forecasting.collector_bridge import collect_endpoints
     import sonar_evidence
     import scan_snapshot
     sandbox["collect"]()
@@ -521,8 +521,8 @@ def test_invalid_endpoint_request_does_not_scan_or_change_namespace(sandbox, tmp
 
 
 def test_namespace_restored_after_endpoint_scan_failure(sandbox, tmp_path, monkeypatch):
-    from forecasting.collector_bridge import collect_endpoints, load_verified
-    from forecasting.__main__ import endpoint_requests
+    from prediction.forecasting.collector_bridge import collect_endpoints, load_verified
+    from prediction.forecasting.__main__ import endpoint_requests
     import sonar_evidence
     import scan_snapshot
     sandbox["collect"]()

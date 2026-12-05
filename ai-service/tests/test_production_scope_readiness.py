@@ -7,17 +7,17 @@ import os
 from pathlib import Path
 import pytest
 from test_multilanguage_foundation import command, write
-from forecasting_multilanguage.contracts import analyzer_domain, digest, utc, iso
-from forecasting_multilanguage.git_events import GitArchive
-from forecasting_multilanguage.registry import SCOPE_ID, validate_registration as old_registry
-from forecasting_multilanguage.features import FEATURE_CONTRACT
-from forecasting_multilanguage.targets import TARGET_CONTRACT
-from forecasting_multilanguage.production_scope.scope import *
-from forecasting_multilanguage.production_scope.registry import contract_ids, validate_registration
-from forecasting_multilanguage.production_scope.archive import read_archive, verify_coverage
-from forecasting_multilanguage.production_scope.admission import PastStore
-from forecasting_multilanguage.production_scope.interfaces import build_features, prediction_input, origin_identity, target_status
-from forecasting_multilanguage.production_scope.readiness import inspect_sources
+from prediction.forecasting_multilanguage.contracts import analyzer_domain, digest, utc, iso
+from prediction.forecasting_multilanguage.git_events import GitArchive
+from prediction.forecasting_multilanguage.registry import SCOPE_ID, validate_registration as old_registry
+from prediction.forecasting_multilanguage.features import FEATURE_CONTRACT
+from prediction.forecasting_multilanguage.targets import TARGET_CONTRACT
+from prediction.forecasting_multilanguage.production_scope.scope import *
+from prediction.forecasting_multilanguage.production_scope.registry import contract_ids, validate_registration
+from prediction.forecasting_multilanguage.production_scope.archive import read_archive, verify_coverage
+from prediction.forecasting_multilanguage.production_scope.admission import PastStore
+from prediction.forecasting_multilanguage.production_scope.interfaces import build_features, prediction_input, origin_identity, target_status
+from prediction.forecasting_multilanguage.production_scope.readiness import inspect_sources
 
 REPO = "adamchainz/django-browser-reload"
 ROOT = "src/django_browser_reload/"

@@ -10,10 +10,10 @@ and the hybrid are archived research and are not active forecast stages or requi
 live series. The persistence bridge/API/dashboard are implemented; see the report below.
 
 - [Persistence implementation and checks](PERSISTENCE_IMPLEMENTATION_REPORT.md)
-- [Operator schemas and commands](../forecasting_mvp/PERSISTENCE.md)
+- [Operator schemas and commands](../prediction/forecasting_mvp/PERSISTENCE.md)
 - [Active direction](RESEARCH_DIRECTION_STATUS.md)
 - [MVP plan package](architecture-redesign/2026-10-13-forecasting-mvp/README.md)
-- [Existing forecasting implementation and historical boundaries](../forecasting_mvp/README.md)
+- [Existing forecasting implementation and historical boundaries](../prediction/forecasting_mvp/README.md)
 - [Original persistence aggregate evidence](../examples/chronos2_total_principal/returned_summary.csv)
 - [Source experiment audit](../examples/chronos2_total_principal/returned_verification.json)
 - [Archived Chronos principal results](CHRONOS2_TOTAL_PRINCIPAL_KAGGLE_RESULTS_REPORT.md)

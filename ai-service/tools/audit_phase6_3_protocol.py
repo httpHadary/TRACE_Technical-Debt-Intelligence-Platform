@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import sys
-from forecasting_research.phase6_3.study import verify,verify_prediction_seal
+from prediction.forecasting_research.phase6_3.study import verify,verify_prediction_seal
 
 
 def assess(selection,metrics):

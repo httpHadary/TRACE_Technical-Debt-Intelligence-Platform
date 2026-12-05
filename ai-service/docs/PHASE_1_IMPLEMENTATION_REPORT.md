@@ -7,7 +7,7 @@ Date: 2026-10-14, Africa/Cairo. Working project:
 
 ## Implemented path and changed files
 
-`python3 -m forecasting_mvp ingest-history --config ... --out NEW_DIRECTORY`
+`python3 -m prediction.forecasting_mvp ingest-history --config ... --out NEW_DIRECTORY`
 opens the source with SQLite `mode=ro`, `query_only=ON`, verifies full integrity
 and required schema, then extracts unique Git/analysis/measure joins. It hashes
 the source before/after and rejects publication on a change. Artifacts use strict
@@ -15,10 +15,10 @@ legacy IO, streaming hashes and an immutable COMPLETE manifest.
 
 | File | Phase 1 change |
 |---|---|
-| `forecasting_mvp/v2_import.py` | New read-only import/configuration, profile normalization, exact timestamp linkage, graph/first-parent/chronology audit, deterministic CSV/audit/exclusion publication |
-| `forecasting_mvp/cli.py` | Add `ingest-history`; keep Phase 0 verification commands and reject all model/later-phase commands |
-| `forecasting_mvp/__init__.py`, `forecasting_mvp/README.md` | Correct supported phase scope and reproduction instructions |
-| `forecasting_mvp/study.phase1.example.json` | New source/hash/license/output template; Phase 0 config remains unchanged |
+| `prediction/forecasting_mvp/v2_import.py` | New read-only import/configuration, profile normalization, exact timestamp linkage, graph/first-parent/chronology audit, deterministic CSV/audit/exclusion publication |
+| `prediction/forecasting_mvp/cli.py` | Add `ingest-history`; keep Phase 0 verification commands and reject all model/later-phase commands |
+| `prediction/forecasting_mvp/__init__.py`, `prediction/forecasting_mvp/README.md` | Correct supported phase scope and reproduction instructions |
+| `prediction/forecasting_mvp/study.phase1.example.json` | New source/hash/license/output template; Phase 0 config remains unchanged |
 | `tests/test_forecasting_mvp_phase1.py` |22 offline integrity/provenance/ancestry/determinism and failure-boundary tests |
 | `.gitignore` | Append database/checkpoint/history/private-config/credential patterns while retaining pre-existing entries |
 | `README.md` | Add phase-status links without replacing pre-existing text |
@@ -126,11 +126,11 @@ From the working project, using the existing `.venv-forecast`; no dependencies
 or model weights were installed:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp ingest-history \
-  --config forecasting_mvp/study.phase1.example.json \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp ingest-history \
+  --config prediction/forecasting_mvp/study.phase1.example.json \
   --out /home/hp/tst/research/forecasting_mvp/phase1/2026-10-14/run-002
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle \
   --bundle /home/hp/tst/research/forecasting_mvp/phase1/2026-10-14/run-002
 
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider tests/test_forecasting_mvp_phase1.py

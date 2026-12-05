@@ -2,9 +2,9 @@
 
 Implementation update — 2026-10-30: the persistence input/evidence pipeline,
 sealed bundles, evaluator and read-only API/dashboard are implemented in
-`forecasting_mvp/persistence_flow.py`, `api.py` and `static/`. See the
+`prediction/forecasting_mvp/persistence_flow.py`, `api.py` and `static/`. See the
 [implementation report](../../PERSISTENCE_IMPLEMENTATION_REPORT.md) and
-[exact operator commands/schemas](../../forecasting_mvp/PERSISTENCE.md).
+[exact operator commands/schemas](../../prediction/forecasting_mvp/PERSISTENCE.md).
 A new real current-repository scan/demo and calendar data/evaluation admission
 remain separate gates. Earlier future-tense statements below record the approved plan.
 

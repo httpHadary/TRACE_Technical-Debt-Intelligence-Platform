@@ -26,7 +26,7 @@ outcome access occurred.
   dispatch gates. It is a future plan, not an executed runner.
 - [Machine-readable evidence](../examples/phase5_2/README.md): source, capability,
   scope, contract, inventory, build-provenance, readiness and verification records.
-- `forecasting_multilanguage/preflight.py`: source-only plan generation using the
+- `prediction/forecasting_multilanguage/preflight.py`: source-only plan generation using the
   existing Git, UTC, hashing, manifest and lineage contracts. No build, scanner,
   HTTP collector, model or admission-bypass path was added.
 - `tests/test_multilanguage_preflight.py`: 34 deterministic software cases.
@@ -235,7 +235,7 @@ immutable local sources, preserving the pinned tips/cutoffs:
 ```bash
 cd /home/hp/tst/td_pipeline_module_level/td_pipeline
 TD52_PY="$PWD/.venv-forecast/bin/python"
-PYTHONDONTWRITEBYTECODE=1 "$TD52_PY" -m forecasting_multilanguage.preflight \
+PYTHONDONTWRITEBYTECODE=1 "$TD52_PY" -m prediction.forecasting_multilanguage.preflight \
   --config examples/phase5_2/replay_sources.example.json \
   --output /path/outside/git/to/new-preflight-bundle
 PYTHONDONTWRITEBYTECODE=1 "$TD52_PY" -m pytest -q -p no:cacheprovider \

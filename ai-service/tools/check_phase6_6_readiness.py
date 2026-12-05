@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from forecasting_research.phase6_6.readiness import inspect_plan
+from prediction.forecasting_research.phase6_6.readiness import inspect_plan
 from tools.check_rights_dossier import validate as validate_rights, bounded
 
 FOLDER='examples/phase6_6'
@@ -15,8 +15,8 @@ REFERENCES=(
  'examples/phase5_2_2_c/runtime_prerequisites.json','examples/phase5_2_2_c/dossier_readiness.json',
  'examples/phase5_2_2_e_5_1/six_revision_compile_gate.json','examples/phase6_5/decision.json',
  'examples/phase6_5/verification.json','examples/phase6_5/preservation.json',
- 'forecasting_multilanguage/contracts.py','forecasting_multilanguage/cohorts.py',
- 'forecasting_multilanguage/features.py','forecasting_multilanguage/admission.py')
+ 'prediction/forecasting_multilanguage/contracts.py','prediction/forecasting_multilanguage/cohorts.py',
+ 'prediction/forecasting_multilanguage/features.py','prediction/forecasting_multilanguage/admission.py')
 
 
 def reference(base,row):

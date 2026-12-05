@@ -6,13 +6,13 @@ import math
 import pytest
 
 from contracts import digest, write_csv, write_json
-from forecasting_mvp.baselines import CANDIDATES, MODELS, baseline_predict
-from forecasting_mvp.baseline_evaluation import evaluate_baselines, select_parameters, cluster_intervals
-from forecasting_mvp.baseline_run import (LABEL_FIELDS, run_baselines, check_final_seal, label_view,
+from prediction.forecasting_mvp.baselines import CANDIDATES, MODELS, baseline_predict
+from prediction.forecasting_mvp.baseline_evaluation import evaluate_baselines, select_parameters, cluster_intervals
+from prediction.forecasting_mvp.baseline_run import (LABEL_FIELDS, run_baselines, check_final_seal, label_view,
                                          plan_requests, generate_candidates)
-from forecasting_mvp.io import file_sha256, publish_manifest, verify_bundle
-from forecasting_mvp.prediction_input import admit_prediction_input
-from forecasting_mvp.contracts import TargetContract
+from prediction.forecasting_mvp.io import file_sha256, publish_manifest, verify_bundle
+from prediction.forecasting_mvp.prediction_input import admit_prediction_input
+from prediction.forecasting_mvp.contracts import TargetContract
 from test_forecasting_mvp_phase2_1 import frozen_fixture, make_context, resign
 
 
@@ -144,7 +144,7 @@ def replay_fixture(tmp_path):
 
 
 def test_end_to_end_seal_order_frozen_ids_and_determinism(tmp_path,monkeypatch):
-    import forecasting_mvp.baseline_run as runner
+    import prediction.forecasting_mvp.baseline_run as runner
     bundle,history,hardening,splits=replay_fixture(tmp_path)
     initial=verify_bundle(bundle)
     original=runner.label_view
@@ -186,7 +186,7 @@ def test_end_to_end_seal_order_frozen_ids_and_determinism(tmp_path,monkeypatch):
 def test_candidate_generation_does_not_open_labels_or_combined_dataset(tmp_path,monkeypatch):
     from pathlib import Path
     bundle,history,hardening,splits=replay_fixture(tmp_path)
-    from forecasting_mvp.baseline_run import historical_measurement_times
+    from prediction.forecasting_mvp.baseline_run import historical_measurement_times
     times=historical_measurement_times(history/'historical_debt.csv')
     requests=plan_requests(bundle/'forecasting_features.csv',splits)
     original=Path.open

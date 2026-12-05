@@ -8,15 +8,15 @@ import sqlite3
 import pytest
 
 from contracts import digest, write_csv, write_json
-from forecasting_mvp.contracts import TargetContract, utc_iso, utc_timestamp
-from forecasting_mvp.dataset import FIELDS, FEATURE_FIELDS
-from forecasting_mvp.hardening import (RawSQLHistory, audit_dataset,
+from prediction.forecasting_mvp.contracts import TargetContract, utc_iso, utc_timestamp
+from prediction.forecasting_mvp.dataset import FIELDS, FEATURE_FIELDS
+from prediction.forecasting_mvp.hardening import (RawSQLHistory, audit_dataset,
                                       raw_profile, stratified_sample, validate_frozen)
-from forecasting_mvp.io import file_sha256, publish_manifest, verify_bundle
-from forecasting_mvp.prediction_input import admit_prediction_input
-from forecasting_mvp.splits import build_splits
-from forecasting_mvp.targets import context_features
-from forecasting_mvp.cli import main
+from prediction.forecasting_mvp.io import file_sha256, publish_manifest, verify_bundle
+from prediction.forecasting_mvp.prediction_input import admit_prediction_input
+from prediction.forecasting_mvp.splits import build_splits
+from prediction.forecasting_mvp.targets import context_features
+from prediction.forecasting_mvp.cli import main
 
 
 def make_context(repo="repo", origin="2010-01-04T00:00:00Z", ref="past", track="core90"):

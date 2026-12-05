@@ -8,12 +8,12 @@ import pandas as pd
 import pytest
 
 from contracts import digest, write_json
-from forecasting_mvp.chronos_adapter import ChronosSmallAdapter, verify_checkpoint, MODEL_ID, REVISION
-from forecasting_mvp.chronos_smoke import supervise, prepare_smoke
-from forecasting_mvp.chronos_smoke_worker import validate_records,validate_runtime_versions,PINNED_RUNTIME
-from forecasting_mvp.contracts import TargetContract, utc_iso, utc_timestamp
-from forecasting_mvp.io import verify_bundle, publish_manifest
-from forecasting_mvp.prediction_input import admit_prediction_input
+from prediction.forecasting_mvp.chronos_adapter import ChronosSmallAdapter, verify_checkpoint, MODEL_ID, REVISION
+from prediction.forecasting_mvp.chronos_smoke import supervise, prepare_smoke
+from prediction.forecasting_mvp.chronos_smoke_worker import validate_records,validate_runtime_versions,PINNED_RUNTIME
+from prediction.forecasting_mvp.contracts import TargetContract, utc_iso, utc_timestamp
+from prediction.forecasting_mvp.io import verify_bundle, publish_manifest
+from prediction.forecasting_mvp.prediction_input import admit_prediction_input
 from test_forecasting_mvp_phase2_1 import make_context
 from test_forecasting_mvp_phase3 import replay_fixture
 
@@ -130,7 +130,7 @@ def test_unavailable_pattern_cells_block_without_reselection(tmp_path):
     write_json(baselines/'study.json',{'frozen_split_id':splits['split_id'],'frozen_input_hashes':frozen['artifacts']})
     publish_manifest(baselines,['study.json'],{'phase':3,'source_sha256':frozen['metadata']['source_sha256']})
     with pytest.raises(ValueError,match='pattern cells'):
-        prepare_smoke(bundle,history,baselines,Path(__file__).resolve().parents[1]/'forecasting_mvp/study.phase0.json',tmp_path/'requests')
+        prepare_smoke(bundle,history,baselines,Path(__file__).resolve().parents[1]/'prediction/forecasting_mvp/study.phase0.json',tmp_path/'requests')
     assert not (tmp_path/'requests').exists()
 
 

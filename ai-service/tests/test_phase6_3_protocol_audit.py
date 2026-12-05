@@ -1,7 +1,7 @@
 """Documentary checks detect, rather than repair/relabel, a frozen run deviation."""
 from copy import deepcopy
 from tools.audit_phase6_3_protocol import assess
-from forecasting_research.phase6_3.selection import choose
+from prediction.forecasting_research.phase6_3.selection import choose
 
 
 def fixtures():

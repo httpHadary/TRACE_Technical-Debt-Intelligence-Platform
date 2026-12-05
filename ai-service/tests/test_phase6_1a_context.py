@@ -5,13 +5,13 @@ from datetime import timedelta
 import json,copy,sys
 import pytest
 import pandas as pd
-from forecasting_research.phase6_0.contracts import Request,response,utc,iso
-from forecasting_research.phase6_0.predictors import baseline
-from forecasting_research.phase6_1a.population import Spec,history,short,future,population,specs,SCENARIOS
-from forecasting_research.phase6_1a.adapter import ContextAdapter,NativePathCrossing
-from forecasting_research.phase6_1a import study
-from forecasting_research.phase6_1a.evaluate import endpoint_rows,summarize,denominator,validate_crossing,read_endpoints
-from forecasting_research.phase6_1a.run import supervise
+from prediction.forecasting_research.phase6_0.contracts import Request,response,utc,iso
+from prediction.forecasting_research.phase6_0.predictors import baseline
+from prediction.forecasting_research.phase6_1a.population import Spec,history,short,future,population,specs,SCENARIOS
+from prediction.forecasting_research.phase6_1a.adapter import ContextAdapter,NativePathCrossing
+from prediction.forecasting_research.phase6_1a import study
+from prediction.forecasting_research.phase6_1a.evaluate import endpoint_rows,summarize,denominator,validate_crossing,read_endpoints
+from prediction.forecasting_research.phase6_1a.run import supervise
 
 @pytest.mark.parametrize('scenario',SCENARIOS)
 def test_generated_long_short_shared_origin_independent_future(scenario):
@@ -111,7 +111,7 @@ def test_missing_api_or_capacity():
 
 
 def synthetic_predictions(reg,requests):
-    from forecasting_research.phase6_1a.study import MODELS
+    from prediction.forecasting_research.phase6_1a.study import MODELS
     result={m:{} for m in MODELS}
     for cid,pair in requests.items():
         a,b=(Request.from_dict(pair[k]) for k in ('90','512'))
@@ -183,8 +183,8 @@ def test_timeout_and_fatal_exit(tmp_path):
 
 
 def test_seal_before_truth_and_fresh_exclusive_attempt(prepared,monkeypatch):
-    from forecasting_research.phase6_1a import evaluate as module
-    from forecasting_research.phase6_0.artifacts import write,sha
+    from prediction.forecasting_research.phase6_1a import evaluate as module
+    from prediction.forecasting_research.phase6_0.artifacts import write,sha
     path,reg,requests=prepared
     with pytest.raises(FileNotFoundError):module.evaluate(path,reg,requests)
     pred=synthetic_predictions(reg,requests);h=write(path/'predictions.json',pred)
@@ -196,7 +196,7 @@ def test_seal_before_truth_and_fresh_exclusive_attempt(prepared,monkeypatch):
 
 
 def test_resource_admission_claim_is_consumed_without_worker(prepared,monkeypatch):
-    from forecasting_research.phase6_1a import run as runner
+    from prediction.forecasting_research.phase6_1a import run as runner
     path,reg,requests=prepared
     monkeypatch.setattr(runner,'admission',lambda path:dict(eligible=False,available_host_ram_bytes=1))
     def forbidden(*args,**kwargs):raise AssertionError('Worker must not start')

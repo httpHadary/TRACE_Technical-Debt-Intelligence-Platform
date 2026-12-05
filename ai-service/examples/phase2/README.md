@@ -30,9 +30,9 @@ bundle. No download is performed. Copy the Phase 2 config to an ignored local
 file and set its absolute input/output paths, then:
 
 ```bash
-python3 -m forecasting_mvp build-forecasting-dataset \
-  --config forecasting_mvp/study.phase2.local.json --out /absolute/registered-root/new-run
-python3 -m forecasting_mvp verify-bundle --bundle /absolute/registered-root/new-run
+python3 -m prediction.forecasting_mvp build-forecasting-dataset \
+  --config prediction/forecasting_mvp/study.phase2.local.json --out /absolute/registered-root/new-run
+python3 -m prediction.forecasting_mvp verify-bundle --bundle /absolute/registered-root/new-run
 ```
 
 The output must be new. Full dataset, per-example splits, separate labels/features

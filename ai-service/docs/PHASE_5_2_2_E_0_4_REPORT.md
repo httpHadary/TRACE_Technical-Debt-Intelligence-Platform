@@ -311,6 +311,6 @@ original lifecycle/security/resource limits. Do not skip checks, change versions
 add Git metadata or automatically fix-and-retry.
 
 **STOP after E.0.4 verification and GitHub publication. No dependency acquisition,
-second attempt, other revision, Sonar/server/scan, forecasting/model, debt labels,
+second attempt, other revision, Sonar/server/scan, prediction/forecasting/model, debt labels,
 data admission/rebuild or Phase5.3 was started. SonarSource licensing and derived-
 dataset rights gates remain unresolved and unchanged.**

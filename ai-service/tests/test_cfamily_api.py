@@ -3,14 +3,14 @@ import http.client
 import json
 from threading import Thread
 
-from forecasting_mvp.api import create_server
-from forecasting_mvp.persistence_flow import build
+from prediction.forecasting_mvp.api import create_server
+from prediction.forecasting_mvp.persistence_flow import build
 from test_cfamily_native import cfamily_fixture
 
 
 def test_cfamily_file_risk_api_is_get_only_verified_and_separate(tmp_path):
     fixture = cfamily_fixture(tmp_path)
-    from forecasting_multilanguage.native_cfamily import ingest
+    from prediction.forecasting_multilanguage.native_cfamily import ingest
     source = ingest(fixture[0], fixture[1], fixture[2], 'native_sqale_index_minutes')
     registry = tmp_path/'registry'; registry.mkdir()
     manifest = build(source, registry/'cfamily')
@@ -45,7 +45,7 @@ def test_cfamily_file_risk_api_is_get_only_verified_and_separate(tmp_path):
 
 def test_file_risk_api_reverifies_artifacts_on_every_request(tmp_path):
     fixture = cfamily_fixture(tmp_path)
-    from forecasting_multilanguage.native_cfamily import ingest
+    from prediction.forecasting_multilanguage.native_cfamily import ingest
     source = ingest(fixture[0], fixture[1], fixture[2], 'native_sqale_index_minutes')
     registry = tmp_path/'registry'; registry.mkdir()
     manifest = build(source, registry/'cfamily')
@@ -63,8 +63,8 @@ def test_file_risk_api_reverifies_artifacts_on_every_request(tmp_path):
 
 
 def test_preliminary_standalone_analysis_is_published_and_served_separately(tmp_path):
-    from forecasting_multilanguage.cfamily_analysis.evidence import publish_artifact
-    from forecasting_multilanguage.cfamily_analysis.syntax import standalone_analysis
+    from prediction.forecasting_multilanguage.cfamily_analysis.evidence import publish_artifact
+    from prediction.forecasting_multilanguage.cfamily_analysis.syntax import standalone_analysis
 
     registry = tmp_path/'registry'; registry.mkdir()
     analysis = standalone_analysis({'upload/main.cpp': b'int main() { return 0; }\n'})

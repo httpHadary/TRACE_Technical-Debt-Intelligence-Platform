@@ -7,9 +7,9 @@ import sqlite3
 import pytest
 
 from contracts import read_json
-from forecasting_mvp.cli import main
-from forecasting_mvp.io import file_sha256, verify_bundle
-from forecasting_mvp.v2_import import HistoryConfig, ingest_history, mainline_audit, parse_parents, profile_record
+from prediction.forecasting_mvp.cli import main
+from prediction.forecasting_mvp.io import file_sha256, verify_bundle
+from prediction.forecasting_mvp.v2_import import HistoryConfig, ingest_history, mainline_audit, parse_parents, profile_record
 
 
 S1, S2, S3 = "a" * 40, "b" * 40, "c" * 40
@@ -210,7 +210,7 @@ def test_phase1_cli(database, tmp_path, capsys):
 
 
 def test_source_change_prevents_publication(database, tmp_path, monkeypatch):
-    import forecasting_mvp.v2_import as importer
+    import prediction.forecasting_mvp.v2_import as importer
     config = config_for(database, tmp_path)
     original = file_sha256(database)
     checks = iter([original, "0" * 64])

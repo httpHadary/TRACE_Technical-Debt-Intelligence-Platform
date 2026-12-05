@@ -6,10 +6,10 @@ import json
 import math
 import statistics as st
 import sys
-from forecasting_research.phase6_0.artifacts import sha
-from forecasting_research.phase6_0.contracts import Request,digest,canonical
-from forecasting_research.phase6_3.study import verify,verify_prediction_seal,TRANSFER_HASHES,LIMITS
-from forecasting_research.phase6_3.models import METHODS,configs
+from prediction.forecasting_research.phase6_0.artifacts import sha
+from prediction.forecasting_research.phase6_0.contracts import Request,digest,canonical
+from prediction.forecasting_research.phase6_3.study import verify,verify_prediction_seal,TRANSFER_HASHES,LIMITS
+from prediction.forecasting_research.phase6_3.models import METHODS,configs
 
 
 def close(a,b):

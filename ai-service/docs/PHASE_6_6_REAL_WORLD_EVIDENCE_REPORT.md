@@ -76,7 +76,7 @@ reconciliation gate passes; the earlier small path sample is insufficient.
 
 ## Safe implementation delivered
 
-The isolated `forecasting_research/phase6_6/readiness.py` accepts descriptors and
+The isolated `prediction/forecasting_research/phase6_6/readiness.py` accepts descriptors and
 schedule metadata only. Actual values, future direction and outcome fields are
 rejected. It reuses schema-v2 UTC/exact-horizon/purge helpers and leaves all old
 forecasting interfaces and studies unchanged.

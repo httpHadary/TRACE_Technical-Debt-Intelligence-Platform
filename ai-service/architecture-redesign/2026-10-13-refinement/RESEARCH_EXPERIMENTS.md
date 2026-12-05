@@ -154,11 +154,11 @@ The existing CLI was source-inspected and supports only `exact90`/`approx91` mod
 
 ```bash
 cd /home/hp/tst/td_pipeline_module_level/td_pipeline
-.venv-forecast/bin/python -m forecasting build \
+.venv-forecast/bin/python -m prediction.forecasting build \
   --workspace /absolute/verified/workspace \
   --output /absolute/new-study/module-exact90 \
   --horizon exact90 --strategy auto --growth-threshold-minutes 30
-.venv-forecast/bin/python -m forecasting evaluate \
+.venv-forecast/bin/python -m prediction.forecasting evaluate \
   --dataset /absolute/new-study/module-exact90 \
   --output /absolute/new-study/m0-m2 \
   --first-validation-cutoff 2022-01-06T00:00:00Z \

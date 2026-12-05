@@ -12,10 +12,10 @@ from threading import Thread
 import pytest
 
 from contracts import read_json, write_json, digest
-from forecasting_multilanguage.contracts import DOMAIN_FIELDS
-from forecasting_multilanguage.native_project import (ARCHIVE_VERSION, METRICS, UNIT, ingest, language, scoped)
-from forecasting_mvp.persistence_flow import build, derive, evaluate, load_presentation, verify_presentation
-from forecasting_mvp.api import create_server
+from prediction.forecasting_multilanguage.contracts import DOMAIN_FIELDS
+from prediction.forecasting_multilanguage.native_project import (ARCHIVE_VERSION, METRICS, UNIT, ingest, language, scoped)
+from prediction.forecasting_mvp.persistence_flow import build, derive, evaluate, load_presentation, verify_presentation
+from prediction.forecasting_mvp.api import create_server
 
 
 def run_git(root, *args, day=None):
@@ -176,7 +176,7 @@ def test_native_actuals_target_isolation_chronology_and_seal(tmp_path,monkeypatc
         bad=deepcopy(actuals);bad['actuals'][0][field]=value
         with pytest.raises(ValueError):evaluate(forecasts,bad)
     actualpath=tmp_path/'actuals.json';write_json(actualpath,actuals)
-    import forecasting_mvp.persistence_flow as flow
+    import prediction.forecasting_mvp.persistence_flow as flow
     original=flow.read_json
     def checked(path):
         if Path(path)==actualpath: assert (tmp_path/'with-actuals/prediction_seal.json').exists()
@@ -211,7 +211,7 @@ def test_evidence_tamper_and_source_target_ids(tmp_path):
 
 def test_v2_api_and_clis(tmp_path):
     fixture=fixture_archive(tmp_path,('py','js','ts','xml'));source=source_from(fixture,'native_sqale_index_minutes')
-    from forecasting_mvp.cli import main
+    from prediction.forecasting_mvp.cli import main
     registry=tmp_path/'registry';registry.mkdir()
     assert main(['persistence-ingest-native','--index',str(fixture[0]),'--archive',str(fixture[1]),'--git',str(fixture[2]),'--target','native_sqale_index_minutes','--out',str(registry/'v2')])==0
     manifest=verify_presentation(registry/'v2')
@@ -225,7 +225,7 @@ def test_v2_api_and_clis(tmp_path):
             assert rows[0]['native']['languages']==dict(py=7,js=7,ts=7,xml=7)
         conn.close()
     finally:server.shutdown();server.server_close();thread.join()
-    from forecasting_multilanguage.cli import main as mlmain
+    from prediction.forecasting_multilanguage.cli import main as mlmain
     path=tmp_path/'source.json'
     assert mlmain(['ingest-native-project','--index',str(fixture[0]),'--archive',str(fixture[1]),'--git',str(fixture[2]),'--target','native_sqale_index_minutes','--output',str(path)])==0
     assert read_json(path)==source
@@ -253,7 +253,7 @@ def test_changed_actual_native_values_cannot_escape_archive_binding(tmp_path):
 
 
 def test_actuals_cannot_switch_native_project_on_same_git_lineage(tmp_path):
-    from forecasting_multilanguage.native_project import validate_admission
+    from prediction.forecasting_multilanguage.native_project import validate_admission
     source,future,forecasts,actuals=actuals_fixture(tmp_path)
     admission=actuals['admission']
     for entry,proof in zip(admission['entries'],admission['evidence']):

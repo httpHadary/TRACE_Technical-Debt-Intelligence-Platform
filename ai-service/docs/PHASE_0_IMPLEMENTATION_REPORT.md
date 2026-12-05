@@ -12,14 +12,14 @@ All changes are additive. No existing tracked or untracked source was edited. Th
 
 | New file | Implemented Phase 0 responsibility |
 |---|---|
-| `forecasting_mvp/__init__.py` | Separate MVP schema namespace, version 1 |
-| `forecasting_mvp/contracts.py` | Exact elapsed UTC 30/60/90-day native-project SQALE target contracts; observation identity, null/zero distinction, finite signed deltas; no scan-certification shortcut |
-| `forecasting_mvp/config.py` | Validated Phase 0-only study/model configuration, immutable checkpoint revisions, source/license/path/resource contracts and config hash |
-| `forecasting_mvp/io.py` | Reused strict legacy JSON/atomic publication/path checks; streaming SHA-256; COMPLETE bundle validation; tampering, traversal, symlink/schema/serializer rejection |
-| `forecasting_mvp/verification.py` | Read-only SQLite integrity/schema/repository/measurement verification; installed package and hardware-resource metadata; no model imports or dataset construction |
-| `forecasting_mvp/cli.py`, `forecasting_mvp/__main__.py` | Verification-only CLI: `validate-config`, `audit-v2`, `environment`, `verify-bundle`; later workflow commands are absent |
-| `forecasting_mvp/study.phase0.json` | Actual source/output locations, research-use license, exact forecast horizons and pinned Chronos/TTM candidates; future 900-second smoke and 28,800-second pilot budgets |
-| `forecasting_mvp/README.md` | Usage and Phase 0 boundary |
+| `prediction/forecasting_mvp/__init__.py` | Separate MVP schema namespace, version 1 |
+| `prediction/forecasting_mvp/contracts.py` | Exact elapsed UTC 30/60/90-day native-project SQALE target contracts; observation identity, null/zero distinction, finite signed deltas; no scan-certification shortcut |
+| `prediction/forecasting_mvp/config.py` | Validated Phase 0-only study/model configuration, immutable checkpoint revisions, source/license/path/resource contracts and config hash |
+| `prediction/forecasting_mvp/io.py` | Reused strict legacy JSON/atomic publication/path checks; streaming SHA-256; COMPLETE bundle validation; tampering, traversal, symlink/schema/serializer rejection |
+| `prediction/forecasting_mvp/verification.py` | Read-only SQLite integrity/schema/repository/measurement verification; installed package and hardware-resource metadata; no model imports or dataset construction |
+| `prediction/forecasting_mvp/cli.py`, `prediction/forecasting_mvp/__main__.py` | Verification-only CLI: `validate-config`, `audit-v2`, `environment`, `verify-bundle`; later workflow commands are absent |
+| `prediction/forecasting_mvp/study.phase0.json` | Actual source/output locations, research-use license, exact forecast horizons and pinned Chronos/TTM candidates; future 900-second smoke and 28,800-second pilot budgets |
+| `prediction/forecasting_mvp/README.md` | Usage and Phase 0 boundary |
 | `tests/test_forecasting_mvp_phase0.py` |35 offline foundation tests without training/inference/scans |
 | `PHASE_0_IMPLEMENTATION_REPORT.md` | This report |
 
@@ -29,17 +29,17 @@ The Phase 0 CLI adds small setup-verification commands; the architecture's futur
 
 ## Existing-code audit and reuse decisions
 
-The MVP architecture/roadmap, forecasting/experiment plans and source-backed reuse digest were consulted, then the relevant source/functions were re-inspected.
+The MVP architecture/roadmap, prediction/forecasting/experiment plans and source-backed reuse digest were consulted, then the relevant source/functions were re-inspected.
 
 | Existing source | Decision and caveat |
 |---|---|
 | [contracts.py](contracts.py:13) | **Reused directly:** numeric validation, strict duplicate-key JSON, stable digest, safe IDs/relative paths, atomic JSON/CSV writes. Large dataset hashes use a new streaming wrapper rather than reading 1.5GB into RAM. |
-| [forecasting/git.py](../forecasting/git.py:10), [compute_project_git_features.py](compute_project_git_features.py:52) | Preserve/reuse later: immutable Git reads and ancestral activity concepts; no new Git miner implemented in Phase 0. |
+| [prediction/forecasting/git.py](../prediction/forecasting/git.py:10), [compute_project_git_features.py](compute_project_git_features.py:52) | Preserve/reuse later: immutable Git reads and ancestral activity concepts; no new Git miner implemented in Phase 0. |
 | [scan_snapshot.py](scan_snapshot.py:112), [sonar_evidence.py](sonar_evidence.py:151) | Preserve collector locks, exact CE/analysis/revision proofs, paginated export and completion markers. No real server call or scanner execution occurred. |
 | [compute_project_sonar_features.py](compute_project_sonar_features.py:98) | Replace matching in the future MVP track: absolute-nearest timestamps, missing-to-zero conversion and mixed SQALE/reliability/security effort are unsuitable exact-calendar ground truth. |
 | [build_project_dataset.py](build_project_dataset.py:19) | Preserve legacy behavior; future MVP labels must replace row shifts with exact calendar state cutoffs. |
-| [forecasting/schema.py](../forecasting/schema.py:54), module dataset/identity/graphs | Preserve existing module exact 90/approx 91,26-week context and source/population contracts; do not relabel them repository 30/60/90. |
-| [forecasting/evaluation.py](../forecasting/evaluation.py:88) | Reuse purging/cohort/baseline/metric concepts later; unchanged now. Existing CatBoost model-fitting test excluded under the user's no-training restriction. |
+| [prediction/forecasting/schema.py](../prediction/forecasting/schema.py:54), module dataset/identity/graphs | Preserve existing module exact 90/approx 91,26-week context and source/population contracts; do not relabel them repository 30/60/90. |
+| [prediction/forecasting/evaluation.py](../prediction/forecasting/evaluation.py:88) | Reuse purging/cohort/baseline/metric concepts later; unchanged now. Existing CatBoost model-fitting test excluded under the user's no-training restriction. |
 | CMR90 SQLite/experiments and local NPF/file marts | Retain as prior research. Corrective-event classification, all-issue effort, file proxies and native maintainability stock are different targets. |
 
 The broader [component disposition inventory](/home/hp/tst/architecture-redesign/2026-10-13-forecasting-mvp/digests/code-reuse.md) remains applicable. No collector behavior, legacy horizon, existing configuration or dataset was modified.
@@ -127,13 +127,13 @@ PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprov
 
 .venv-forecast/bin/python -m pip check
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp validate-config \
-  --config forecasting_mvp/study.phase0.json
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp validate-config \
+  --config prediction/forecasting_mvp/study.phase0.json
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp environment --disk-path /home/hp/tst
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp environment --disk-path /home/hp/tst
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp audit-v2 \
-  --config forecasting_mvp/study.phase0.json \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp audit-v2 \
+  --config prediction/forecasting_mvp/study.phase0.json \
   --output /home/hp/tst/research/forecasting_mvp/phase0/2026-10-13/v2_audit-recheck.json
 ```
 

@@ -24,4 +24,4 @@ No raw emails, credentials, model weights, environments or full datasets appear.
 
 Full reproduction instructions and scope limits:
 [implementation report](../../PHASE_5_1_IMPLEMENTATION_REPORT.md) and
-[package contract](../../forecasting_multilanguage/README.md).
+[package contract](../../prediction/forecasting_multilanguage/README.md).

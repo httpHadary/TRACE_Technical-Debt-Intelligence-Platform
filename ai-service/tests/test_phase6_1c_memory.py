@@ -3,10 +3,10 @@ from pathlib import Path
 from types import SimpleNamespace
 import hashlib,json,struct
 import pytest
-from forecasting_research.phase6_1c.integrity import entry,literal_config,expected_parameters,inspect_checkpoint,unique_json
-from forecasting_research.phase6_1c.loader import require_approval
-from forecasting_research.phase6_1c.study import LIMITS,CONFIG,safe
-from forecasting_research.phase6_1c.run import limit_failure
+from prediction.forecasting_research.phase6_1c.integrity import entry,literal_config,expected_parameters,inspect_checkpoint,unique_json
+from prediction.forecasting_research.phase6_1c.loader import require_approval
+from prediction.forecasting_research.phase6_1c.study import LIMITS,CONFIG,safe
+from prediction.forecasting_research.phase6_1c.run import limit_failure
 
 
 def test_exact_model_code_and_weight_identities():
@@ -75,7 +75,7 @@ def test_approval_rejects_missing_scope_changed_identity_or_relaxed_limits(field
 
 
 def test_no_native_action_without_approval(tmp_path,monkeypatch):
-    import forecasting_research.phase6_1c.run as control
+    import prediction.forecasting_research.phase6_1c.run as control
     marker=[]
     monkeypatch.setattr(control,'safe',lambda x:tmp_path)
     monkeypatch.setattr(control,'verify',lambda x:({},{}))
@@ -99,7 +99,7 @@ def test_output_ownership(path):
 
 
 def test_static_inspector_has_no_timesfm_or_torch_import():
-    import ast,forecasting_research.phase6_1c.integrity as module
+    import ast,prediction.forecasting_research.phase6_1c.integrity as module
     tree=ast.parse(Path(module.__file__).read_text())
     imports=[n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]
     imports += [a.name for n in ast.walk(tree) if isinstance(n,ast.Import) for a in n.names]
@@ -108,7 +108,7 @@ def test_static_inspector_has_no_timesfm_or_torch_import():
 
 def test_supervisor_retains_immediate_nonzero_exit_and_stderr(tmp_path):
     import sys
-    from forecasting_research.phase6_1c.run import supervise
+    from prediction.forecasting_research.phase6_1c.run import supervise
     result=supervise([sys.executable,'-c','import sys;print("fixture-stderr",file=sys.stderr);sys.exit(23)'],tmp_path)
     assert result['exit_code']==23 and result['status']=='BLOCKED_RUNTIME'
     assert 'fixture-stderr' in (tmp_path/'worker.log').read_text()
@@ -116,15 +116,15 @@ def test_supervisor_retains_immediate_nonzero_exit_and_stderr(tmp_path):
 
 def test_supervisor_limit_stops_owned_child_without_retry(tmp_path,monkeypatch):
     import sys
-    import forecasting_research.phase6_1c.run as control
+    import prediction.forecasting_research.phase6_1c.run as control
     monkeypatch.setattr(control,'limit_failure',lambda *args:'TIMEOUT')
     result=control.supervise([sys.executable,'-c','import time;time.sleep(2)'],tmp_path)
     assert result['failure']=='TIMEOUT' and result['exit_code']!=0
 
 
 def test_resource_admission_failure_never_starts_native_worker(tmp_path,monkeypatch):
-    import forecasting_research.phase6_1c.run as control
-    from forecasting_research.phase6_1c.integrity import entry
+    import prediction.forecasting_research.phase6_1c.run as control
+    from prediction.forecasting_research.phase6_1c.integrity import entry
     monkeypatch.setattr(control,'safe',lambda x:tmp_path)
     monkeypatch.setattr(control,'verify',lambda x:({},{}))
     monkeypatch.setattr(control,'sha',lambda x:'a'*64)

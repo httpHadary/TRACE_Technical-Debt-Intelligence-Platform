@@ -49,10 +49,10 @@ td360_workspace=/absolute/verified/collector-workspace
 td360_dataset=/absolute/new-study/dataset-exact90
 td360_evaluation=/absolute/new-study/evaluation-001
 td360_validation_cutoff=2022-01-06T00:00:00Z
-.venv-forecast/bin/python -m forecasting build \
+.venv-forecast/bin/python -m prediction.forecasting build \
   --workspace "$td360_workspace" --output "$td360_dataset" \
   --horizon exact90 --strategy auto --growth-threshold-minutes 30
-.venv-forecast/bin/python -m forecasting evaluate \
+.venv-forecast/bin/python -m prediction.forecasting evaluate \
   --dataset "$td360_dataset" --output "$td360_evaluation" \
   --first-validation-cutoff "$td360_validation_cutoff" \
   --validation-weeks 8 --test-weeks 8 --folds 2 --step-weeks 32 \

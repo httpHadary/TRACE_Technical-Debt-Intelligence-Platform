@@ -1,13 +1,13 @@
-"""Read-only independent arithmetic, selection and population audit; no forecasting."""
+"""Read-only independent arithmetic, selection and population audit; no prediction.forecasting."""
 from pathlib import Path
 from collections import defaultdict
 import json
 import math
 import statistics as st
 import sys
-from forecasting_research.phase6_0.artifacts import sha
-from forecasting_research.phase6_0.contracts import Request,digest
-from forecasting_research.phase6_4.study import verify,open_targets,LIMITS
+from prediction.forecasting_research.phase6_0.artifacts import sha
+from prediction.forecasting_research.phase6_0.contracts import Request,digest
+from prediction.forecasting_research.phase6_4.study import verify,open_targets,LIMITS
 
 
 def close(a,b):

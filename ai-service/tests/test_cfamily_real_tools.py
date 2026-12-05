@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
-from forecasting_multilanguage.cfamily_analysis.compile_db import read_compile_database
-from forecasting_multilanguage.cfamily_analysis.syntax import parse_sources, standalone_analysis
+from prediction.forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
+from prediction.forecasting_multilanguage.cfamily_analysis.compile_db import read_compile_database
+from prediction.forecasting_multilanguage.cfamily_analysis.syntax import parse_sources, standalone_analysis
 
 
 CPPcheck = os.environ.get('CFAMILY_CPPCHECK_EXECUTABLE')

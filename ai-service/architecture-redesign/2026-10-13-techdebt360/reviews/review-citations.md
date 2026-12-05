@@ -38,7 +38,7 @@ The Tesoro TOSEM publication correction is supported: publisher-deposited [Cross
 
 ## Cross-document consistency beyond H1
 
-Exact90 versus approx91, origin/endpoint IDs, immutable TargetContract hashes, abstention and absence of interpolated ground truth are consistent across the architecture and forecasting/evaluation plans. Common 0.1/0.5/0.9 comparisons give an 80% interval; calibrated 90% intervals remain a distinct fitted layer. Architecture's live grant/expiry/revocation checks add operational specificity to the evaluation plan's invalidation rules without contradicting them. Partial human acceptance is separate from scientific verified outcomes.
+Exact90 versus approx91, origin/endpoint IDs, immutable TargetContract hashes, abstention and absence of interpolated ground truth are consistent across the architecture and prediction/forecasting/evaluation plans. Common 0.1/0.5/0.9 comparisons give an 80% interval; calibrated 90% intervals remain a distinct fitted layer. Architecture's live grant/expiry/revocation checks add operational specificity to the evaluation plan's invalidation rules without contradicting them. Partial human acceptance is separate from scientific verified outcomes.
 
 Scope limitation: primary claims and load-bearing model/summary assertions were checked against this run's retrieved evidence, with targeted live rereads. This is not an exhaustive re-fetch of every linked README or an independent model/dataset experiment. No model was loaded and no scientific outcome was measured. H1 is the only substantive blocker found in this final pass.
 

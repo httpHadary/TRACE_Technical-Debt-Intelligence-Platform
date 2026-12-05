@@ -5,12 +5,12 @@ import json
 import math
 import statistics as st
 import sys
-from forecasting_research.phase6_0.artifacts import sha
-from forecasting_research.phase6_0.contracts import Request, digest
-from forecasting_research.phase6_2.study import verify, verify_prediction_seal, LIMITS
-from forecasting_research.phase6_2.features import extract
-from forecasting_research.phase6_2.models import METHODS
-from forecasting_research.phase6_2 import HORIZONS, STATUS, VERSION
+from prediction.forecasting_research.phase6_0.artifacts import sha
+from prediction.forecasting_research.phase6_0.contracts import Request, digest
+from prediction.forecasting_research.phase6_2.study import verify, verify_prediction_seal, LIMITS
+from prediction.forecasting_research.phase6_2.features import extract
+from prediction.forecasting_research.phase6_2.models import METHODS
+from prediction.forecasting_research.phase6_2 import HORIZONS, STATUS, VERSION
 
 
 def close(a, b):

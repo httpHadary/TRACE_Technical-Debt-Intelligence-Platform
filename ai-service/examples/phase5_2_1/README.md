@@ -21,5 +21,5 @@ full experimental datasets or model weights are included. Synthetic tests are
 software fixtures only. No synthetic fixture is published as real pilot data.
 
 See [implementation report](../../PHASE_5_2_1_IMPLEMENTATION_REPORT.md),
-[interface contract](../../forecasting_multilanguage/production_scope/README.md)
+[interface contract](../../prediction/forecasting_multilanguage/production_scope/README.md)
 and [future isolated inspection](../../FUTURE_ISOLATED_SERVER_INSPECTION.md).

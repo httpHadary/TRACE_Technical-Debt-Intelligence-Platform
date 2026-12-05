@@ -7,11 +7,11 @@ import sqlite3
 import pytest
 
 from contracts import read_json, write_csv, write_json
-from forecasting_mvp.cli import main
-from forecasting_mvp.config import ModelCandidate, StudyConfig
-from forecasting_mvp.contracts import Observation, TargetContract, finite_delta, utc_iso
-from forecasting_mvp.io import artifact_path, file_sha256, publish_manifest, verify_bundle
-from forecasting_mvp.verification import audit_v2, environment_record
+from prediction.forecasting_mvp.cli import main
+from prediction.forecasting_mvp.config import ModelCandidate, StudyConfig
+from prediction.forecasting_mvp.contracts import Observation, TargetContract, finite_delta, utc_iso
+from prediction.forecasting_mvp.io import artifact_path, file_sha256, publish_manifest, verify_bundle
+from prediction.forecasting_mvp.verification import audit_v2, environment_record
 
 
 @pytest.fixture

@@ -39,7 +39,7 @@ exposed and cannot become a new confirmatory holdout.
 
 ## Implementation
 
-`forecasting_research/phase6_0/` contains strict immutable request/response contracts,
+`prediction/forecasting_research/phase6_0/` contains strict immutable request/response contracts,
 an evidence-backed registry,14-scenario generator, original statistical baseline
 bridges, a read-only original-Chronos adapter wrapper, mathematical change-aware
 interfaces, evaluator-only truth access, prediction sealing, checksummed artifact

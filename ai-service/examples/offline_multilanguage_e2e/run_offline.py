@@ -21,8 +21,8 @@ if ROOT.is_relative_to(Path(__file__).resolve().parent):
 ROOT.mkdir(parents=True,exist_ok=False)
 sys.path.insert(0,str(REPO))
 from contracts import read_json,write_json
-from forecasting_mvp.persistence_flow import load_presentation
-from forecasting_mvp.api import create_server
+from prediction.forecasting_mvp.persistence_flow import load_presentation
+from prediction.forecasting_mvp.api import create_server
 
 tracked=subprocess.run(['git','ls-files','-z'],cwd=REPO,capture_output=True,check=True).stdout.decode().split('\0')
 before={name:hashlib.sha256((REPO/name).read_bytes()).hexdigest() for name in tracked if name and (REPO/name).is_file()}
@@ -39,7 +39,7 @@ for name,languages,missing in [('python',('py',),False),('jsts',('js','ts'),Fals
     for target in ('native_sqale_index_minutes','native_total_principal_minutes'):
         target_short='sqale' if target=='native_sqale_index_minutes' else 'principal'
         destination=registry/(name+'-'+target_short)
-        cmd=[sys.executable,'-m','forecasting_mvp','persistence-ingest-native','--index',str(index),'--archive',str(archive),'--git',str(git),'--target',target,'--out',str(destination)]
+        cmd=[sys.executable,'-m','prediction.forecasting_mvp','persistence-ingest-native','--index',str(index),'--archive',str(archive),'--git',str(git),'--target',target,'--out',str(destination)]
         proc=subprocess.run(cmd,cwd=REPO,capture_output=True,text=True,timeout=30,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'))
         (case/(target_short+'-cli.stdout.json')).write_text(proc.stdout)
         (case/(target_short+'-cli.stderr.txt')).write_text(proc.stderr)

@@ -8,7 +8,7 @@ A **single-node batch pipeline with ports/adapters and immutable artifact bundle
 
 | Decision | Binds | Prevents / rule |
 | --- | --- | --- |
-| ML-AD1: additive study/schema v2 | Every new adapter, feature/target/split builder | Existing `forecasting_mvp` schema1 IDs, frozen Java data/splits/baselines/Chronos results/reports stay unchanged. New namespace `forecasting_multilanguage/` and output root/study ID; do not bump old global constants. |
+| ML-AD1: additive study/schema v2 | Every new adapter, feature/target/split builder | Existing `forecasting_mvp` schema1 IDs, frozen Java data/splits/baselines/Chronos results/reports stay unchanged. New namespace `prediction/forecasting_multilanguage/` and output root/study ID; do not bump old global constants. |
 | ML-AD2: state-first measurements | Every source adapter | A timestamp alone is not a code state. Require repository family, immutable revision, analysis identity, scope and analyzer-domain provenance. |
 | ML-AD3: native maintainability target | Importers, targets, evaluators | Use documented native maintainability stock in estimated minutes under one compatible metric-mode family. Never add bug/security efforts, allocate project debt to languages by size, or turn classifier probability into effort. |
 | ML-AD4: separate event/computation/knowledge clocks | Feature builder and dataset admission | Past source state, later retrospective analysis and historical online availability are different claims; mode must be explicit. |

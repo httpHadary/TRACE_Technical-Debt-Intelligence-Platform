@@ -202,7 +202,7 @@ of previous files, frozen bundles, the source SQLite and checkpoint, without
 loading large binaries into memory.
 
 Only new Task A documentation, audit/test code and small metadata are committed.
-The unfinished `forecasting_multilanguage/remediation/` files from the interrupted
+The unfinished `prediction/forecasting_multilanguage/remediation/` files from the interrupted
 broader phase remain unchanged and uncommitted. Existing downloaded dependencies
 remain outside Git and were not accessed or extended by Task A.
 

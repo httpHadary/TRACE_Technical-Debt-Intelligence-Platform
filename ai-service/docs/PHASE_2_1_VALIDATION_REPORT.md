@@ -9,12 +9,12 @@ remain unresolved. No model was loaded, trained or run; no predictions were made
 
 ## Scope and changes
 
-- `forecasting_mvp/hardening.py`: read-only raw-SQL state oracle, deterministic
+- `prediction/forecasting_mvp/hardening.py`: read-only raw-SQL state oracle, deterministic
   stratified sampling, exhaustive artifact/split checks, per-split/repository
   measurement reuse and overlap diagnostics, checksummed evidence publication.
-- `forecasting_mvp/prediction_input.py`: strict allowlisted past-context admission,
+- `prediction/forecasting_mvp/prediction_input.py`: strict allowlisted past-context admission,
   external cutoff binding, measurement-time checks, immutable model-facing payload.
-- `forecasting_mvp/cli.py`: additive `validate-frozen-dataset` command only.
+- `prediction/forecasting_mvp/cli.py`: additive `validate-frozen-dataset` command only.
 - `tests/test_forecasting_mvp_phase2_1.py`: 29 new checks, including adversarial
   future/target/label inputs, frozen-cohort tampering and deterministic publication.
 - Root/package README, `GITHUB_SYNC.md`, this report, attributed small evidence
@@ -215,12 +215,12 @@ to their registered pre-audit hashes.
 From the project root, with the existing environment (use a **new** output path):
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp validate-frozen-dataset \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp validate-frozen-dataset \
   --bundle /home/hp/tst/research/forecasting_mvp/phase2/2026-10-14/run-003 \
   --source-db /home/hp/TECH_DEBT/td_V2.db \
   --out /home/hp/tst/research/forecasting_mvp/phase2_1/2026-10-14/new-run
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle \
   --bundle /home/hp/tst/research/forecasting_mvp/phase2_1/2026-10-14/new-run
 
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider tests \

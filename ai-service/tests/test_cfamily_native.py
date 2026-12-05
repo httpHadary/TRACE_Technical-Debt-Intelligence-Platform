@@ -11,15 +11,15 @@ import http.client
 import pytest
 
 from contracts import write_json, read_json
-from forecasting_multilanguage.contracts import DOMAIN_FIELDS, canonical, digest
-from forecasting_multilanguage.cfamily_analysis.inventory import build_inventory, reconcile_scope
-from forecasting_multilanguage.cfamily_analysis.compile_db import read_compile_database
-from forecasting_multilanguage.cfamily_analysis.graph import dependency_graph
-from forecasting_multilanguage.native_cfamily import (
+from prediction.forecasting_multilanguage.contracts import DOMAIN_FIELDS, canonical, digest
+from prediction.forecasting_multilanguage.cfamily_analysis.inventory import build_inventory, reconcile_scope
+from prediction.forecasting_multilanguage.cfamily_analysis.compile_db import read_compile_database
+from prediction.forecasting_multilanguage.cfamily_analysis.graph import dependency_graph
+from prediction.forecasting_multilanguage.native_cfamily import (
     ARCHIVE_VERSION, FILE_METRICS, ROLES, SOURCE_VERSION, file_measure_digest,
     ingest, validate_admission)
-from forecasting_mvp.api import create_server
-from forecasting_mvp.persistence_flow import build, verify_presentation
+from prediction.forecasting_mvp.api import create_server
+from prediction.forecasting_mvp.persistence_flow import build, verify_presentation
 
 
 def git(root, *args, day=None):
@@ -143,7 +143,7 @@ def test_synthetic_cfamily_archive_enters_additive_persistence_and_file_risk(tmp
     fixture = cfamily_fixture(tmp_path)
     source = ingest(fixture[0], fixture[1], fixture[2], 'native_total_principal_minutes')
     assert source['version'] == SOURCE_VERSION
-    history, forecasts = __import__('forecasting_mvp.persistence_flow', fromlist=['derive']).derive(source)
+    history, forecasts = __import__('prediction.forecasting_mvp.persistence_flow', fromlist=['derive']).derive(source)
     assert history[0]['stock_minutes'] == 18
     assert forecasts[0]['native']['file_measures'][0]['provenance']['analysis_id'] == 'synthetic-analysis'
     assert forecasts[0]['native']['file_measure_semantics'] == 'AUTHORITATIVE_SNAPSHOT_NOT_SUMMED'
@@ -194,7 +194,7 @@ def test_c_and_cpp_standalone_and_mixed_native_archives(tmp_path, sources):
 
 
 def test_git_inventory_cli_emits_v2_without_changing_frozen_scope(tmp_path):
-    from forecasting_multilanguage.cli import main as mlmain
+    from prediction.forecasting_multilanguage.cli import main as mlmain
     fixture = cfamily_fixture(tmp_path)
     output = tmp_path/'inventory-v2.json'
     assert mlmain(['cfamily-inventory', '--git', str(fixture[2]), '--revision',
@@ -236,7 +236,7 @@ def test_invalid_or_partial_cfamily_archive_fails_closed(tmp_path, mutation, mat
 
 
 def test_cfamily_mode_and_entitlement_cannot_fall_back_to_native_v1(tmp_path):
-    from forecasting_multilanguage.native_project import registration as v1_registration
+    from prediction.forecasting_multilanguage.native_project import registration as v1_registration
     fixture = cfamily_fixture(tmp_path)
     reg = deepcopy(fixture[3]['registration'])
     with pytest.raises(ValueError, match='CFamily'):

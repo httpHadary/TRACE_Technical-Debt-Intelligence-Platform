@@ -3,8 +3,8 @@ from types import SimpleNamespace as NS
 import numpy as np
 import torch
 import pytest
-from forecasting_research.phase6_1b.adapters import TTM512, TimesFM512
-from forecasting_research.phase6_1b.population import history, Spec
+from prediction.forecasting_research.phase6_1b.adapters import TTM512, TimesFM512
+from prediction.forecasting_research.phase6_1b.population import history, Spec
 
 
 class FakeTTM(torch.nn.Module):

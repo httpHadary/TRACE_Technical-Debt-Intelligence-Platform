@@ -6,13 +6,13 @@ import json
 import pytest
 
 from contracts import digest,write_csv,write_json
-from forecasting_mvp.chronos_eval_worker import admitted_records,infer_records,FIELDS
-from forecasting_mvp.chronos_evaluation import interval_metrics,compare_points,select_validation_policy,MODELS
-from forecasting_mvp.chronos_run import seal,check_seal
-from forecasting_mvp.baseline_run import label_view
-from forecasting_mvp.io import publish_manifest
+from prediction.forecasting_mvp.chronos_eval_worker import admitted_records,infer_records,FIELDS
+from prediction.forecasting_mvp.chronos_evaluation import interval_metrics,compare_points,select_validation_policy,MODELS
+from prediction.forecasting_mvp.chronos_run import seal,check_seal
+from prediction.forecasting_mvp.baseline_run import label_view
+from prediction.forecasting_mvp.io import publish_manifest
 from test_forecasting_mvp_phase4_1 import sample_records,FakeEngine
-from forecasting_mvp.chronos_adapter import ChronosSmallAdapter
+from prediction.forecasting_mvp.chronos_adapter import ChronosSmallAdapter
 
 
 def prepared(stage='validation'):
@@ -143,9 +143,9 @@ def test_labels_cannot_open_before_verified_seal_and_frozen_selection(tmp_path,m
 
 def test_end_to_end_validation_freeze_test_seals_and_original_baselines(tmp_path,monkeypatch):
     import sys
-    import forecasting_mvp.chronos_run as runner
-    import forecasting_mvp.baseline_run as baseline_runner
-    from forecasting_mvp.io import verify_bundle
+    import prediction.forecasting_mvp.chronos_run as runner
+    import prediction.forecasting_mvp.baseline_run as baseline_runner
+    from prediction.forecasting_mvp.io import verify_bundle
     from test_forecasting_mvp_phase3 import replay_fixture
     bundle,history,hardening,splits=replay_fixture(tmp_path)
     baseline=tmp_path/'baselines'

@@ -34,9 +34,9 @@ flowchart TB
 | --- | --- | --- | --- |
 | Repository service | Registration, source policy and branch manifests | URL/allowlisted path → Repository/Snapshot | Git immutable reads |
 | Analysis service | Job request and verified publication rules | Snapshot + Domain → Analysis/Measurement/Finding | `sonar_evidence.py`, V3 recovery/export |
-| Identity service | Source-unit, file and module IDs; membership histories | Past-only trees and matches → Entity/LineageEdge/SourceUnit | `forecasting/identity.py`, matcher policies |
+| Identity service | Source-unit, file and module IDs; membership histories | Past-only trees and matches → Entity/LineageEdge/SourceUnit | `prediction/forecasting/identity.py`, matcher policies |
 | Evidence service | Typed assertions and provenance relationships | Measurements/classifications/graphs → evidence view | Existing raw exports and contracts |
-| History service | Immutable target and dataset manifests | Eligible observations → feature/label partitions | `forecasting/dataset.py`, schema/masks |
+| History service | Immutable target and dataset manifests | Eligible observations → feature/label partitions | `prediction/forecasting/dataset.py`, schema/masks |
 | Model service | Runtime dispatch and task contracts | Versioned typed requests → annotations/predictions/text | Small new adapters; existing CatBoost research |
 | Retrieval service | Snapshot index and chunk definitions | Query + Snapshot + access scope → chunks/scores | Lexical baseline; CodeRank optional |
 | Ranking service | Factor policies and queues | Verified evidence → ranked backlog | New deterministic logic |

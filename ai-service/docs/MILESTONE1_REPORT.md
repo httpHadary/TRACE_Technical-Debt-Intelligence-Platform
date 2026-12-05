@@ -20,15 +20,15 @@ are separate from the old 3/4/12-week marts and fixed-root mapping.
 
 | File | Responsibility |
 |---|---|
-| `forecasting/schema.py` | UTC observation identities, exact90/approx91 contracts, growth threshold, feature allowlists and cutoff checks |
-| `forecasting/collector_bridge.py` | Isolated read-only collector ingestion; explicit supplemental endpoint planning/collection bindings and recovery |
-| `forecasting/git.py` | Immutable Git reads, source lexical helpers, exact rename evidence and ancestry/time-bounded history |
-| `forecasting/identity.py` | Separate build/package configurations, causal roots, stable IDs, first presence, lineage, ambiguous splits/merges and deletion events |
-| `forecasting/graphs.py` | Source/build dependencies, co-change, contributor overlap, cycles/coupling/PageRank and extraction diagnostics |
-| `forecasting/dataset.py` | Weekly state, identity/membership, graphs, labels, 26-week masked sequences, audits and immutable checksummed publication |
-| `forecasting/evaluation.py` | Identical M0–M2 cohorts, timestamp purging, rolling and repository-held-out folds, actual CatBoost regression/classification, metrics/models/predictions/reports |
-| `forecasting/interfaces.py` | M3/M4 sequence/graph windows with analyzer masks; F2 origin-membership aggregation and strict external cohort matching |
-| `forecasting/__main__.py` | Public build, endpoint-plan and evaluate commands |
+| `prediction/forecasting/schema.py` | UTC observation identities, exact90/approx91 contracts, growth threshold, feature allowlists and cutoff checks |
+| `prediction/forecasting/collector_bridge.py` | Isolated read-only collector ingestion; explicit supplemental endpoint planning/collection bindings and recovery |
+| `prediction/forecasting/git.py` | Immutable Git reads, source lexical helpers, exact rename evidence and ancestry/time-bounded history |
+| `prediction/forecasting/identity.py` | Separate build/package configurations, causal roots, stable IDs, first presence, lineage, ambiguous splits/merges and deletion events |
+| `prediction/forecasting/graphs.py` | Source/build dependencies, co-change, contributor overlap, cycles/coupling/PageRank and extraction diagnostics |
+| `prediction/forecasting/dataset.py` | Weekly state, identity/membership, graphs, labels, 26-week masked sequences, audits and immutable checksummed publication |
+| `prediction/forecasting/evaluation.py` | Identical M0–M2 cohorts, timestamp purging, rolling and repository-held-out folds, actual CatBoost regression/classification, metrics/models/predictions/reports |
+| `prediction/forecasting/interfaces.py` | M3/M4 sequence/graph windows with analyzer masks; F2 origin-membership aggregation and strict external cohort matching |
+| `prediction/forecasting/__main__.py` | Public build, endpoint-plan and evaluate commands |
 | `tests/test_forecasting.py` | Synthetic Git, collector and actual CatBoost software verification |
 | `requirements-forecast.txt`, `requirements-forecast-lock.txt` | Separate pinned forecasting dependencies and the complete tested environment |
 | `FORECASTING.md` | Commands, schemas, major feature definitions, model/evaluation policy and limitations |

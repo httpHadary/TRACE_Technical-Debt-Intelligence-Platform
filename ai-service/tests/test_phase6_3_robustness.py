@@ -7,16 +7,16 @@ import json
 import math
 import numpy as np
 import pytest
-from forecasting_research.phase6_0.contracts import Request,digest,iso,utc
-from forecasting_research.phase6_0.artifacts import write,sha
-from forecasting_research.phase6_3 import STATUS,VERSION,HORIZONS
-from forecasting_research.phase6_3.population import specs,population,generate,trajectory,FAMILIES,OOD,pulse
-from forecasting_research.phase6_3.models import METHODS,features,fit,predict,configs,direction_probabilities,weighted_logistic
-from forecasting_research.phase6_3.selection import risk,choose,select
-from forecasting_research.phase6_3.calibration import build,apply,choose as choose_interval
-from forecasting_research.phase6_3.evaluation import direction_metrics
-from forecasting_research.phase6_3.study import POLICY,LIMITS,prepare,verify,Labels,prediction_seal,verify_prediction_seal,safe
-from forecasting_research.phase6_3.run import limit_failure
+from prediction.forecasting_research.phase6_0.contracts import Request,digest,iso,utc
+from prediction.forecasting_research.phase6_0.artifacts import write,sha
+from prediction.forecasting_research.phase6_3 import STATUS,VERSION,HORIZONS
+from prediction.forecasting_research.phase6_3.population import specs,population,generate,trajectory,FAMILIES,OOD,pulse
+from prediction.forecasting_research.phase6_3.models import METHODS,features,fit,predict,configs,direction_probabilities,weighted_logistic
+from prediction.forecasting_research.phase6_3.selection import risk,choose,select
+from prediction.forecasting_research.phase6_3.calibration import build,apply,choose as choose_interval
+from prediction.forecasting_research.phase6_3.evaluation import direction_metrics
+from prediction.forecasting_research.phase6_3.study import POLICY,LIMITS,prepare,verify,Labels,prediction_seal,verify_prediction_seal,safe
+from prediction.forecasting_research.phase6_3.run import limit_failure
 
 
 def request(values=(10.,10.,10.)):
@@ -225,7 +225,7 @@ def test_interval_selection_and_direction_diagnostics():
 
 
 def test_registration_labels_seals_and_symlinks(tmp_path,monkeypatch,transfer_fixture):
-    from forecasting_research.phase6_3 import study
+    from prediction.forecasting_research.phase6_3 import study
     root=tmp_path/'studies';old=tmp_path/'prior';root.mkdir();old.mkdir()
     write(old/'population.json',[])
     write(old/'registration.json',dict(inputs={'population.json':sha(old/'population.json')}))
@@ -252,7 +252,7 @@ def test_resource_failures_and_finally_receipt(tmp_path,monkeypatch):
     assert limit_failure(0,2*1024**3+1,0,0)=='RSS_LIMIT'
     assert limit_failure(0,0,8*1024**2+1,0)=='LOG_LIMIT'
     assert limit_failure(0,0,0,64*1024**2+1)=='OUTPUT_LIMIT'
-    from forecasting_research.phase6_3 import worker
+    from prediction.forecasting_research.phase6_3 import worker
     monkeypatch.setattr(worker,'safe',lambda p:tmp_path)
     def fail(path): raise ValueError('DELIBERATE_UNIT_FAILURE')
     monkeypatch.setattr(worker,'execute',fail)
@@ -266,7 +266,7 @@ def test_resource_failures_and_finally_receipt(tmp_path,monkeypatch):
 
 
 def test_pure_predict_interface_and_no_native_model_imports():
-    root=Path(__file__).parents[1]/'forecasting_research/phase6_3'
+    root=Path(__file__).parents[1]/'prediction/forecasting_research/phase6_3'
     for file in root.glob('*.py'):
         tree=ast.parse(file.read_text())
         modules=[n.module for n in ast.walk(tree) if isinstance(n,ast.ImportFrom)]

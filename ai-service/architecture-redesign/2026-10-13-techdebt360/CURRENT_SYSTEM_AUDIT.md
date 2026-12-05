@@ -12,17 +12,17 @@ The workspace supplies meaningful Python collection, lineage, dataset and evalua
 
 | Component | Observed implementation and limits | Decision |
 |---|---|---|
-| Git/source inventory | `modules.py:54`, `forecasting/git.py`; immutable-tree reads, source scopes and trailing activity | **Reuse**, add explicit branch-observation/availability time and separate snapshot clocks |
+| Git/source inventory | `modules.py:54`, `prediction/forecasting/git.py`; immutable-tree reads, source scopes and trailing activity | **Reuse**, add explicit branch-observation/availability time and separate snapshot clocks |
 | Legacy file pipeline | `build_td_mart.py`, Git-window scripts, issue persistence and legacy labels | **Modify** through an adapter; retain evidence/missingness rules; keep legacy 3/4/12-week targets separate |
 | Module mart | `build_module_mart.py`, `modules.py`; build/package strategy frozen from first observation | **Reuse** mapping concepts; do not interpret lexical package boundaries as validated architecture |
-| Historical module identity | `forecasting/identity.py:62`; births, conservative membership matching, ambiguity/deletion events | **Reuse** causal identity; censor ambiguous splits/merges; preserve origin-membership target semantics |
+| Historical module identity | `prediction/forecasting/identity.py:62`; births, conservative membership matching, ambiguity/deletion events | **Reuse** causal identity; censor ambiguous splits/merges; preserve origin-membership target semantics |
 | Sonar collector | `sonar_evidence.py:51,77,151`; complete pagination, exact CE task, current analysis revision, profile checks, source coverage, final completion proof | **Reuse** verification and raw archive; modify workspace-global configuration and locking for per-job isolation |
 | Scan orchestration | `scan_snapshot.py`, weekly/all-repo runners, V3 compiled/source execution | **Modify** one runtime adapter; compiled Java is primary candidate; source-only is a separate domain |
 | V3 recovery | `scan_recovery.py:207,336`; binds original source/build/invocation to existing CE tasks and isolated export | **Reuse** mechanism after real operator recovery gate; do not copy v0.15.2 as a second general pipeline |
 | Finding identity | `matching.py`, NPF identity review pack; independent match policy and ambiguity strata | **Reuse/modify** with human adjudication; issue-key resets must never become new-debt labels |
-| Forecast dataset | `forecasting/schema.py:54`, `dataset.py:65,236`; explicit exact90/approx91, 26-week masked tensors, checksummed publication | **Reuse** contracts conditionally; zero verified real module datasets currently discovered |
-| Tabular predictors | `forecasting/evaluation.py:180`; real CatBoost classes and constant fallback, purged folds | **Retain for research**; software execution on synthetic data does not establish predictive value |
-| Graph extraction | `forecasting/graphs.py:15`; imports/build literals, co-change, contributor overlap, SCC and PageRank | **Retain as optional evidence**; compiler-resolved dependencies, reflection and full Gradle semantics are missing |
+| Forecast dataset | `prediction/forecasting/schema.py:54`, `dataset.py:65,236`; explicit exact90/approx91, 26-week masked tensors, checksummed publication | **Reuse** contracts conditionally; zero verified real module datasets currently discovered |
+| Tabular predictors | `prediction/forecasting/evaluation.py:180`; real CatBoost classes and constant fallback, purged folds | **Retain for research**; software execution on synthetic data does not establish predictive value |
+| Graph extraction | `prediction/forecasting/graphs.py:15`; imports/build literals, co-change, contributor overlap, SCC and PageRank | **Retain as optional evidence**; compiler-resolved dependencies, reflection and full Gradle semantics are missing |
 | GraphSAGE/TCN | `M3_M4_DESIGN.md`, `interfaces.py`; input boundaries and design exist | **Defer** neural fitting and integration; no evidence justifies the complexity |
 | Target-selection experiment | raw Sonar snapshots, same-data mart, baseline predictions and metrics | **Preserve** as prior experimental evidence; repair horizon naming and report staleness/inconsistencies |
 | CMR-90 experiment | read-only source DB path, 5-repository history/mart, linked corrective-event labels, baseline results | **Preserve** as a maintenance-risk comparator; human validation absent; do not relabel as technical debt |

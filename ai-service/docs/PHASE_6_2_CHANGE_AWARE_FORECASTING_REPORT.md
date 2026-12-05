@@ -57,7 +57,7 @@ an author deliberately bypassing the interface.
 
 ## Implementation and selection
 
-New package [forecasting_research/phase6_2](../forecasting_research/phase6_2/README.md)
+New package [prediction/forecasting_research/phase6_2](../prediction/forecasting_research/phase6_2/README.md)
 reuses immutable synthetic requests, UTC/finite/hash utilities and signed-stock
 reconstruction/gate/blend arithmetic. Existing experiments and adapters are unchanged.
 Pure predictors receive only request/state/config/horizon, never split, scenario,

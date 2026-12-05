@@ -4,12 +4,12 @@ from datetime import timedelta
 import copy,json,math,subprocess,sys
 from pathlib import Path
 import pytest
-from forecasting_research.phase6_0 import STATUS,UNIT
-from forecasting_research.phase6_0.contracts import Request,iso,utc,response,validate_response
-from forecasting_research.phase6_0.synthetic import generate,population,SCENARIOS,CHRONOS_CASES
-from forecasting_research.phase6_0.predictors import baseline,bridge,reconstruct,blend,gate,change_features
-from forecasting_research.phase6_0.evaluation import metrics,score
-from forecasting_research.phase6_0 import artifacts,runtime
+from prediction.forecasting_research.phase6_0 import STATUS,UNIT
+from prediction.forecasting_research.phase6_0.contracts import Request,iso,utc,response,validate_response
+from prediction.forecasting_research.phase6_0.synthetic import generate,population,SCENARIOS,CHRONOS_CASES
+from prediction.forecasting_research.phase6_0.predictors import baseline,bridge,reconstruct,blend,gate,change_features
+from prediction.forecasting_research.phase6_0.evaluation import metrics,score
+from prediction.forecasting_research.phase6_0 import artifacts,runtime
 
 @pytest.mark.parametrize('scenario',SCENARIOS)
 def test_generator_deterministic_and_exact_targets(scenario):
@@ -157,13 +157,13 @@ def test_resource_ceilings_and_real_timeout(tmp_path):
 
 
 def test_kernel_network_denial_child_no_model():
-    p=subprocess.run([sys.executable,'-c','from forecasting_research.phase6_0.runtime import deny_network;print(deny_network())'],capture_output=True,text=True,timeout=10)
+    p=subprocess.run([sys.executable,'-c','from prediction.forecasting_research.phase6_0.runtime import deny_network;print(deny_network())'],capture_output=True,text=True,timeout=10)
     assert p.returncode==0 and 'SECCOMP_SOCKET_DENIED' in p.stdout,p.stderr
 
 
 def test_chronos_recoverable_vs_unexpected(monkeypatch):
-    from forecasting_mvp.chronos_adapter import ChronosSmallAdapter,NativeQuantileCrossingError
-    from forecasting_research.phase6_0.chronos import predict
+    from prediction.forecasting_mvp.chronos_adapter import ChronosSmallAdapter,NativeQuantileCrossingError
+    from prediction.forecasting_research.phase6_0.chronos import predict
     q=generate('constant').request
     class A: pipeline=object()
     def crossing(self,req):
@@ -177,7 +177,7 @@ def test_chronos_recoverable_vs_unexpected(monkeypatch):
 
 
 def test_registry_no_implicit_fallback_or_new_runtime():
-    from forecasting_research.phase6_0.registry import compatible,registry
+    from prediction.forecasting_research.phase6_0.registry import compatible,registry
     q=generate('constant').request
     assert compatible('chronos_small',q,execute=True)['runtime_verified']
     assert compatible('timesfm_2_5',q)['api_compatible']
@@ -197,7 +197,7 @@ def test_failure_identity_and_response_bool_rejected():
 
 
 def test_seal_precedes_label_scoring(tmp_path,monkeypatch):
-    from forecasting_research.phase6_0 import benchmark
+    from prediction.forecasting_research.phase6_0 import benchmark
     monkeypatch.setattr(artifacts,'TASK_ROOT',tmp_path)
     monkeypatch.setattr(benchmark,'population',lambda:[generate('constant'),generate('slow_increase')])
     score_function=benchmark.score
@@ -212,7 +212,7 @@ def test_seal_precedes_label_scoring(tmp_path,monkeypatch):
 
 
 def test_published_summary_arithmetic_only(tmp_path):
-    from forecasting_research.phase6_0.summary_audit import audit
+    from prediction.forecasting_research.phase6_0.summary_audit import audit
     result=audit(tmp_path/'audit.json')
     assert result['checks']==216 and result['raw_label_files_opened']==0
     rows=[r for r in result['point_summaries'] if r['horizon_days']=='90' and r['subset']=='all' and r['evaluation_phase']=='test_temporal']

@@ -10,15 +10,15 @@ From the repository root, using the existing Python requirements:
 
 ```bash
 registry=$(mktemp -d)
-python3 -m forecasting_mvp persistence-build \
+python3 -m prediction.forecasting_mvp persistence-build \
   --source examples/persistence_only/observations.json \
   --actuals examples/persistence_only/actuals.json \
   --out "$registry/example"
-python3 -m forecasting_mvp persistence-verify --bundle "$registry/example"
-python3 -m forecasting_mvp persistence-serve --registry "$registry" --port 8765
+python3 -m prediction.forecasting_mvp persistence-verify --bundle "$registry/example"
+python3 -m prediction.forecasting_mvp persistence-serve --registry "$registry" --port 8765
 ```
 
-Open `http://127.0.0.1:8765`. These example observations/actuals are explicitly synthetic software validation. For real use, supply the observation/actual schemas documented in [PERSISTENCE.md](../forecasting_mvp/PERSISTENCE.md). Never put private input data or generated research bundles in a public Git checkout.
+Open `http://127.0.0.1:8765`. These example observations/actuals are explicitly synthetic software validation. For real use, supply the observation/actual schemas documented in [PERSISTENCE.md](../prediction/forecasting_mvp/PERSISTENCE.md). Never put private input data or generated research bundles in a public Git checkout.
 
 The separate `persistence-import` command projects the already sealed principal study into persistence-only display records. It verifies the original artifact manifest, prediction/request seals and target membership. No source study is rerun or rewritten.
 

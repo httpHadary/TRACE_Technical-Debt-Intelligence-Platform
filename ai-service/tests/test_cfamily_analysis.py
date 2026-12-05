@@ -5,13 +5,13 @@ import subprocess
 
 import pytest
 
-from forecasting_multilanguage.cfamily_analysis import (
+from prediction.forecasting_multilanguage.cfamily_analysis import (
     CFamilyAnalysisCache, analyze, build_inventory, cache_key, dependency_graph,
     read_compile_database, reconcile_scope, reverse_impact,
 )
-from forecasting_multilanguage.cfamily_analysis.context import read_context
-from forecasting_multilanguage.cfamily_analysis.syntax import parse_sources
-from forecasting_multilanguage.contracts import digest
+from prediction.forecasting_multilanguage.cfamily_analysis.context import read_context
+from prediction.forecasting_multilanguage.cfamily_analysis.syntax import parse_sources
+from prediction.forecasting_multilanguage.contracts import digest
 
 
 def build_evidence(units=('src/main.cpp',)):
@@ -34,7 +34,7 @@ def test_cfamily_inventory_keeps_c_cpp_shared_and_headers_ambiguous():
 
 
 def test_inventory_recognizes_required_cfamily_suffixes_without_resolving_headers():
-    from forecasting_multilanguage.cfamily_analysis.inventory import CFAMILY_SUFFIXES, classify_path
+    from prediction.forecasting_multilanguage.cfamily_analysis.inventory import CFAMILY_SUFFIXES, classify_path
     required = {'.c', '.h', '.cpp', '.cc', '.cxx', '.c++', '.hpp', '.hh', '.hxx',
                 '.h++', '.ipp', '.tpp', '.inl'}
     assert required <= CFAMILY_SUFFIXES
@@ -85,7 +85,7 @@ def test_header_resolution_uses_compilation_includers_and_search_paths(tmp_path)
     inventory = build_inventory(['src/a.cpp', 'include/api.h'], roots=['src', 'include'])
     database = read_compile_database([dict(directory=str(tmp_path), file='src/a.cpp',
         arguments=['clang++', '-I', 'include', '-std=c++20', '-c', 'src/a.cpp'])], repository_root=tmp_path)
-    from forecasting_multilanguage.cfamily_analysis.inventory import resolve_header_languages
+    from prediction.forecasting_multilanguage.cfamily_analysis.inventory import resolve_header_languages
     result = resolve_header_languages(inventory, {'src/a.cpp': '#include "api.h"\n'}, database)
     assert result['headers']['include/api.h']['source_language'] == 'cpp'
     assert result['headers']['include/api.h']['status'] == 'INFERRED_SINGLE_TU_CONTEXT'
@@ -220,7 +220,7 @@ def test_treesitter_is_optional_syntax_only_and_headers_abstain():
 
 
 def test_standalone_analysis_returns_partial_feedback_without_build_or_sonar():
-    from forecasting_multilanguage.cfamily_analysis.syntax import standalone_analysis
+    from prediction.forecasting_multilanguage.cfamily_analysis.syntax import standalone_analysis
     result = standalone_analysis({'upload/main.c': b'int main(void) { return 0; }\n',
                                  'upload/api.h': b'int api(void);\n'})
     assert result['analysis_tier'] == 'STANDALONE_SYNTAX_AND_OPTIONAL_SOURCE_ANALYSIS'
@@ -232,8 +232,8 @@ def test_standalone_analysis_returns_partial_feedback_without_build_or_sonar():
 
 
 def test_preliminary_evidence_artifact_is_hash_bound_and_publishable(tmp_path):
-    from forecasting_multilanguage.cfamily_analysis.syntax import standalone_analysis
-    from forecasting_multilanguage.cfamily_analysis.evidence import publish_artifact, list_artifacts
+    from prediction.forecasting_multilanguage.cfamily_analysis.syntax import standalone_analysis
+    from prediction.forecasting_multilanguage.cfamily_analysis.evidence import publish_artifact, list_artifacts
     result = standalone_analysis({'src/main.cpp': b'int main() {}\n'})
     registry = tmp_path/'registry'; registry.mkdir()
     published = publish_artifact(registry, 'fixture-repo', result)
@@ -241,14 +241,14 @@ def test_preliminary_evidence_artifact_is_hash_bound_and_publishable(tmp_path):
     assert published['status'] == 'PUBLISHED'
     assert rows[0]['repository_id'] == 'fixture-repo'
     tampered = rows[0].copy(); tampered['analysis_sha256'] = '0'*64
-    from forecasting_multilanguage.cfamily_analysis.evidence import validate_artifact
+    from prediction.forecasting_multilanguage.cfamily_analysis.evidence import validate_artifact
     with pytest.raises(ValueError, match='digest'):
         validate_artifact(tampered)
 
 
 def test_standalone_cli_writes_a_versioned_preliminary_artifact(tmp_path):
     from contracts import read_json
-    from forecasting_multilanguage.cli import main as mlmain
+    from prediction.forecasting_multilanguage.cli import main as mlmain
     source = tmp_path/'main.cpp'
     source.write_text('int main() { return 0; }\n')
     output = tmp_path/'analysis.json'
@@ -262,7 +262,7 @@ def test_standalone_cli_writes_a_versioned_preliminary_artifact(tmp_path):
 
 def test_cppcheck_is_explicit_pinned_bounded_and_retains_machine_finding(tmp_path):
     import os
-    from forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
+    from prediction.forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
     source = tmp_path/'src'; source.mkdir()
     (source/'main.cpp').write_text('int main() { return 0; }\n')
     executable = tmp_path/'cppcheck-fixture'
@@ -285,7 +285,7 @@ else:
 
 
 def test_cppcheck_location_free_diagnostics_are_not_file_findings(tmp_path):
-    from forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
+    from prediction.forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
     source = tmp_path/'main.cpp'
     source.write_text('int main() { return 0; }\n')
     executable = tmp_path/'cppcheck-fixture'
@@ -305,7 +305,7 @@ else:
 
 
 def test_cppcheck_imports_compilation_database_without_running_commands(tmp_path):
-    from forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
+    from prediction.forecasting_multilanguage.cfamily_analysis.analysis import _cppcheck
     source = tmp_path/'src'; source.mkdir()
     (source/'main.cpp').write_text('int main() { return 0; }\n')
     database = read_compile_database([
@@ -382,7 +382,7 @@ def test_header_resolution_abstains_when_c_and_cpp_contexts_both_include_header(
         dict(directory=str(tmp_path), file='src/a.c', arguments=['clang', '-I', 'include', '-c', 'src/a.c']),
         dict(directory=str(tmp_path), file='src/b.cpp', arguments=['clang++', '-I', 'include', '-c', 'src/b.cpp']),
     ], repository_root=tmp_path)
-    from forecasting_multilanguage.cfamily_analysis.inventory import resolve_header_languages
+    from prediction.forecasting_multilanguage.cfamily_analysis.inventory import resolve_header_languages
     result = resolve_header_languages(inventory, {
         'src/a.c': '#include "shared.h"\n',
         'src/b.cpp': '#include "shared.h"\n',

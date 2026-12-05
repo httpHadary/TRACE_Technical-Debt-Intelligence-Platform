@@ -26,13 +26,13 @@ Included:
 - `compatibility_tests.xml`: permitted regression tests; training test excluded.
 
 Reproduce full outputs locally from the already acquired source DB. Edit a copy
-of `forecasting_mvp/study.phase1.example.json` to an ignored local configuration,
+of `prediction/forecasting_mvp/study.phase1.example.json` to an ignored local configuration,
 retaining the registered release source hash. From the project root:
 
 ```bash
-python3 -m forecasting_mvp ingest-history \
-  --config forecasting_mvp/study.phase1.local.json --out /absolute/registered-output/new-run
-python3 -m forecasting_mvp verify-bundle --bundle /absolute/registered-output/new-run
+python3 -m prediction.forecasting_mvp ingest-history \
+  --config prediction/forecasting_mvp/study.phase1.local.json --out /absolute/registered-output/new-run
+python3 -m prediction.forecasting_mvp verify-bundle --bundle /absolute/registered-output/new-run
 ```
 
 Use a new output directory. Exit 2/PARTIAL is expected for the source's documented

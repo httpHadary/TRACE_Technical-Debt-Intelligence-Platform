@@ -28,9 +28,9 @@ projects and protect both Java/JVM and Python-generated artifacts.
 
 1. Read the root [`README.md`](../README.md) for the project overview and active
    MVP status.
-2. Read [`ai-service/forecasting_mvp/README.md`](../ai-service/forecasting_mvp/README.md) for the
+2. Read [`ai-service/prediction/forecasting_mvp/README.md`](../ai-service/prediction/forecasting_mvp/README.md) for the
    implementation entry point.
-3. Read [`ai-service/forecasting_mvp/PERSISTENCE.md`](../ai-service/forecasting_mvp/PERSISTENCE.md)
+3. Read [`ai-service/prediction/forecasting_mvp/PERSISTENCE.md`](../ai-service/prediction/forecasting_mvp/PERSISTENCE.md)
    for the current persistence workflow.
 4. Run the offline test suite after installing the pinned development
    requirements:
@@ -44,10 +44,10 @@ projects and protect both Java/JVM and Python-generated artifacts.
 
 ## Directory guide
 
-- `ai-service/forecasting_mvp/`: active MVP implementation and local serving flow.
-- `ai-service/forecasting_multilanguage/`: multi-language ingestion and readiness contracts.
-- `ai-service/forecasting/`: shared forecasting data and evaluation foundations.
-- `ai-service/forecasting_research/`: archived research-stage forecasting modules.
+- `ai-service/prediction/forecasting_mvp/`: active MVP implementation and local serving flow.
+- `ai-service/prediction/forecasting_multilanguage/`: multi-language ingestion and readiness contracts.
+- `ai-service/prediction/forecasting/`: shared forecasting data and evaluation foundations.
+- `ai-service/prediction/forecasting_research/`: archived research-stage forecasting modules.
 - `ai-service/tests/`: offline regression and integration coverage.
 - `ai-service/examples/`: published validation evidence and reproducible artifacts.
 - `ai-service/architecture-redesign/`: architecture plans, reviews, and implementation roadmaps.

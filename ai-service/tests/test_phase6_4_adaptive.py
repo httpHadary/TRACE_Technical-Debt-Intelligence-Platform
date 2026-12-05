@@ -4,9 +4,9 @@ from datetime import timedelta
 from pathlib import Path
 import numpy as np
 import pytest
-from forecasting_research.phase6_0.contracts import Request,iso,utc
-from forecasting_research.phase6_4 import model,population,selection,study,evaluation
-from forecasting_research.phase6_4.run import limit_failure
+from prediction.forecasting_research.phase6_0.contracts import Request,iso,utc
+from prediction.forecasting_research.phase6_4 import model,population,selection,study,evaluation
+from prediction.forecasting_research.phase6_4.run import limit_failure
 
 
 @pytest.fixture(scope='module',autouse=True)

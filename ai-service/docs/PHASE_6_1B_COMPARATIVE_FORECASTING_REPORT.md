@@ -217,7 +217,7 @@ not establish CPU memory eligibility. Timing order was fixed, not randomized.
 
 The published 540 endpoint rows independently reproduce all aggregate, scenario,
 stratum and paired metrics through regenerated synthetic truth and denominators,
-without inference replay. The [package README](../forecasting_research/phase6_1b/README.md)
+without inference replay. The [package README](../prediction/forecasting_research/phase6_1b/README.md)
 documents setup, exact interface and reproduction. Small evidence is under
 `examples/phase6_1b/`; raw paths, models, installed source trees, logs and environments
 remain outside Git under the private Phase 6.1B directory.

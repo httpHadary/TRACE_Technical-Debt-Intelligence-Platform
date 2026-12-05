@@ -24,7 +24,7 @@ original research findings and adding the new Git-path qualification below.
 
 | Component | Implemented behavior |
 | --- | --- |
-| `forecasting_multilanguage/contracts.py` | Schema2 identity, finite typed measures/null reasons, UTC clocks, exact horizons, analyzer-domain and observation contracts; native estimated minutes remain distinct from actual effort |
+| `prediction/forecasting_multilanguage/contracts.py` | Schema2 identity, finite typed measures/null reasons, UTC clocks, exact horizons, analyzer-domain and observation contracts; native estimated minutes remain distinct from actual effort |
 | `registry.py` | Separate code/data rights, source/family exposure, fixed production scope, seven language groups, mixed-first classification; JS+TS are one programming family |
 | `git_events.py` | Existing-object-only first-parent Git adapter; immutable tip/tree/ref identities, no shallow/inverted history admission, literal paths, pinned Myers/no-renames diffs, merge/root handling; no checkout/fetch/hooks/textconv |
 | `adapters/v2.py` | Read-only/query-only SQLite audit, exact project+analysis joins, raw reference/date preservation, typed candidate metrics in `LEGACY_DOMAIN_UNVERIFIED`, deterministic churn diagnostics |
@@ -36,9 +36,9 @@ original research findings and adding the new Git-path qualification below.
 | `inventory.py` | Bounded, explicit-local-root search, metadata-only exposure union, unresolved-name/fork reporting; discovery cannot certify admission |
 | `io.py`, `cli.py`, `__main__.py` | Deterministic atomic new-directory publication, source/code hashes, COMPLETE integrity verification; `audit-legacy`, `inventory-local`, development-only `build-archive`; no model/scanner command |
 
-The [package README](../forecasting_multilanguage/README.md) specifies exact archive,
+The [package README](../prediction/forecasting_multilanguage/README.md) specifies exact archive,
 registry, coverage, inventory and feature interfaces. The quarantined
-[template](../forecasting_multilanguage/study.schema2.example.json) is not a real
+[template](../prediction/forecasting_multilanguage/study.schema2.example.json) is not a real
 repository registration. No new package or infrastructure was introduced.
 
 Strict archive output includes `analysis_snapshots.csv`, `measurements.csv`,
@@ -251,12 +251,12 @@ PYTHONDONTWRITEBYTECODE=1 "$TD51_PY" -m pytest -q -p no:cacheprovider tests \
   -k 'not test_actual_catboost_models_shared_folds_predictions_and_purging'
 
 TD51_ROOT=/home/hp/tst/research/forecasting_mvp/phase5_1/2026-10-15
-PYTHONDONTWRITEBYTECODE=1 "$TD51_PY" -m forecasting_multilanguage audit-legacy \
+PYTHONDONTWRITEBYTECODE=1 "$TD51_PY" -m prediction.forecasting_multilanguage audit-legacy \
   --db /home/hp/TECH_DEBT/td_V2.db \
   --sha256 8eb329e5e5690b884b98df824c4b94fc7582c5d610fa3bd12784b1e417b2684e \
   --git-sources "$TD51_ROOT/git_sources.local.json" \
   --output "$TD51_ROOT/reproduce-legacy-new"
-PYTHONDONTWRITEBYTECODE=1 "$TD51_PY" -m forecasting_multilanguage inventory-local \
+PYTHONDONTWRITEBYTECODE=1 "$TD51_PY" -m prediction.forecasting_multilanguage inventory-local \
   --root /home/hp/TECH_DEBT --root /home/hp/tst/research \
   --root /home/hp/tst/td360_v3_real_operator_v0100/workspace/repos \
   --root /home/hp/tst/td360_v3_real_operator_v0100/workspace/admission_raw \
@@ -272,7 +272,7 @@ Checksums and counts are portable, absolute audit paths are host-specific.
 
 ## Files and publication
 
-Added: the 15 Python modules under `forecasting_multilanguage/`, its README and
+Added: the 15 Python modules under `prediction/forecasting_multilanguage/`, its README and
 quarantined template, `tests/test_multilanguage_foundation.py`, this report and
 small attributed `examples/phase5_1/` evidence. Modified only the four Phase5
 documents for pilot/path qualifications, root README and `GITHUB_SYNC.md` for the

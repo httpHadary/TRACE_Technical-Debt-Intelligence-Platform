@@ -18,7 +18,7 @@ was a different90-day population; none of its old metrics is used as this study'
 short-context comparator. The original Java results and validation-selected
 persistence default remain frozen. All24 rights decisions remain NOT_APPROVED.
 
-New code is isolated in `forecasting_research/phase6_1a/` with population/adapter
+New code is isolated in `prediction/forecasting_research/phase6_1a/` with population/adapter
 version `phase6.1a.context-study.v1`; request/response encoding reuses the unchanged
 strict synthetic v1 contract. No Phase4/6.0 implementation was edited.
 
@@ -201,7 +201,7 @@ exactly without inference replay. Published files include registration, scalar
 aggregate/paired/scenario CSVs, endpoint rows and small resource/source receipts;
 full daily requests/paths, failed-path capacity, logs and raw traces remain private.
 
-Run/setup and explicit commands: [package README](../forecasting_research/phase6_1a/README.md).
+Run/setup and explicit commands: [package README](../prediction/forecasting_research/phase6_1a/README.md).
 Numerical artifacts: [paired CSV](../examples/phase6_1a/paired_metrics.csv),
 [aggregate CSV](../examples/phase6_1a/aggregate_metrics.csv),
 [scenario CSV](../examples/phase6_1a/scenario_metrics.csv),

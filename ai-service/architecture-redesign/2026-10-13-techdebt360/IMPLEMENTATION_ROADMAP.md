@@ -80,7 +80,7 @@ M3 is optional: failure does not block M7. M5 exports an explicit disabled capab
 **Objective:** give forecasting its strongest low-cost test before a large backfill commitment.
 
 - Tasks: first audit V2 revision/clock/domain/cadence/target semantics; select actual measured cutoff states; separate exact90 from weekly 91-day and calendar-month contracts; calculate eligible origin/endpoints and grouped precision; inspect small Zenodo series as external-domain replication; preserve original NPF sealed outcomes. Only then consider recovering existing own scans and a small compiled backfill.
-- Reuse/data: local V2 DB, dataset/missingness/lineage contracts, `forecasting/schema.py` and evaluator concepts. Public V2 is research-only licensed; NPF requires license/provenance resolution.
+- Reuse/data: local V2 DB, dataset/missingness/lineage contracts, `prediction/forecasting/schema.py` and evaluator concepts. Public V2 is research-only licensed; NPF requires license/provenance resolution.
 - Inputs → outputs: raw imported/own observations → `TargetContract`, eligibility table, series inventory, immutable dataset/splits, power/precision note and gate decision.
 - Dependencies: M0; fresh own history additionally M2. Effort: 5–8 days for imported audit; optional fresh pilot 5–15 days beyond base plan.
 - Tests: timestamp/timezone joins; branch reachability; repeated source states; current/export/domain ambiguity; 90/91/92 separation; missing targets/lineage deletion; future feature contamination; no model padding counted as history.

@@ -4,7 +4,7 @@ Checked 2026-10-19 using official metadata/configs and the existing local runtim
 No model/dependency was acquired or installed. Documented API capability,
 checkpoint license evidence, local availability and execution admission are
 separate. Full machine-readable identities, URLs, retrieval hashes and unknowns:
-[`model_eligibility.json`](../forecasting_research/phase6_0/model_eligibility.json).
+[`model_eligibility.json`](../prediction/forecasting_research/phase6_0/model_eligibility.json).
 Weight hashes for absent candidates are **publisher LFS metadata**, not locally
 verified bytes. No technical-debt accuracy is claimed for any untested candidate.
 

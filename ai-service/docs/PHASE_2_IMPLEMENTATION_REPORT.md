@@ -10,15 +10,15 @@ No model was trained or run, no forecast generated, and no Phase 3 work begun.
 
 ## Created/modified files
 
-- New `forecasting_mvp/targets.py`: monotonic first-parent state selection,
+- New `prediction/forecasting_mvp/targets.py`: monotonic first-parent state selection,
   exact endpoints, measured same-state reuse, metadata barriers, complete/masked
   past contexts and causal feature summaries.
-- New `forecasting_mvp/splits.py`: metadata/eligibility-only shared calendar and
+- New `prediction/forecasting_mvp/splits.py`: metadata/eligibility-only shared calendar and
   repository-held-out assignments, exact-horizon checks, purging and embargo.
-- New `forecasting_mvp/dataset.py`: verified Phase 1 bundle loading, example/context/
+- New `prediction/forecasting_mvp/dataset.py`: verified Phase 1 bundle loading, example/context/
   feature/label projections, feasibility/rejection diagnostics, deterministic
   compressed publication and unchanged-input/code checks.
-- New `forecasting_mvp/study.phase2.example.json` and
+- New `prediction/forecasting_mvp/study.phase2.example.json` and
   `tests/test_forecasting_mvp_phase2.py`.
 - Updated CLI with `build-forecasting-dataset`, package scope docstring, package/
   root README, `.gitignore` and `GITHUB_SYNC.md`. Existing phase reports, legacy
@@ -175,11 +175,11 @@ reproduction instructions under `examples/phase2/`.
 From the working project, change output to a **new** directory on reproduction:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp build-forecasting-dataset \
-  --config forecasting_mvp/study.phase2.example.json \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp build-forecasting-dataset \
+  --config prediction/forecasting_mvp/study.phase2.example.json \
   --out /home/hp/tst/research/forecasting_mvp/phase2/2026-10-14/run-003
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle \
   --bundle /home/hp/tst/research/forecasting_mvp/phase2/2026-10-14/run-003
 
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider tests \

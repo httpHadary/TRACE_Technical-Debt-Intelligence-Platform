@@ -2,9 +2,9 @@
 
 Implementation update — 2026-10-30: the persistence input/evidence pipeline,
 sealed bundles, evaluator and read-only API/dashboard are implemented in
-`forecasting_mvp/persistence_flow.py`, `api.py` and `static/`. See the
+`prediction/forecasting_mvp/persistence_flow.py`, `api.py` and `static/`. See the
 [implementation report](../../PERSISTENCE_IMPLEMENTATION_REPORT.md) and
-[exact operator commands/schemas](../../forecasting_mvp/PERSISTENCE.md).
+[exact operator commands/schemas](../../prediction/forecasting_mvp/PERSISTENCE.md).
 A new real current-repository scan/demo and calendar data/evaluation admission
 remain separate gates. Earlier future-tense statements below record the approved plan.
 
@@ -15,8 +15,8 @@ Existing ingestion, targets/splits, persistence and research evidence already ex
 | Package | Action/files | Dependency | Acceptance |
 |---|---|---|---|
 | P0: bind persistence evidence | Audit original principal source/target/clock and persistence rows in authorized frozen results | Start | Original identities/hashes and 678 endpoints reconcile; no neural imports or rerun |
-| P1: persistence bundle bridge | Add `forecasting_mvp/comparison_bundle.py`, focused `tests/test_mvp_comparison_bundle.py`; reuse existing persistence/IO helpers | P0 | Only persistence forecast rows; exact origin stock at every horizon; zero delta/null interval; reject wrong target/clock, missing origin and tampered evidence; preserve original artifacts |
-| P2: read-only dashboard | Add `forecasting_mvp/api.py`, `static/index.html`, `static/app.js`, `static/style.css` and focused API checks | P1 | Select repository/horizon; see persistence, history, measured change, actual/error or pending status; no model chooser/job endpoint; malformed units/models fail |
+| P1: persistence bundle bridge | Add `prediction/forecasting_mvp/comparison_bundle.py`, focused `tests/test_mvp_comparison_bundle.py`; reuse existing persistence/IO helpers | P0 | Only persistence forecast rows; exact origin stock at every horizon; zero delta/null interval; reject wrong target/clock, missing origin and tampered evidence; preserve original artifacts |
+| P2: read-only dashboard | Add `prediction/forecasting_mvp/api.py`, `static/index.html`, `static/app.js`, `static/style.css` and focused API checks | P1 | Select repository/horizon; see persistence, history, measured change, actual/error or pending status; no model chooser/job endpoint; malformed units/models fail |
 | P3: current measurement/change | Reuse collector/registration and compatible component exports; narrow additive mapping only if needed | P1; UI uses P2 | Revision-bound native total; signed change between compatible observations; new origin uses new measured stock; missing/changed domain stays unavailable/incomparable |
 | P4: handoff | Add `reports/MVP_PERSISTENCE_HANDOFF.md` and reproducibility instructions | P2 and P3 | Trace origin → persistence → measured endpoint/error; show failure/pending/calendar limits; no claim of anticipating change |
 | C1: calendar readiness | Audit exact-state total-principal endpoints/domain coverage in existing targets/import sources; register persistence-only contract and any new population | May inspect alongside P1 | Genuine exact 30/60/90-day target identity/evaluation coverage or explicit insufficiency; do not relabel revision steps |

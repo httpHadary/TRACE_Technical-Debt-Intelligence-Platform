@@ -10,18 +10,18 @@ import subprocess
 
 import pytest
 
-from forecasting_multilanguage.contracts import *
-from forecasting_multilanguage.registry import *
-from forecasting_multilanguage.io import publish, verify, file_sha256
-from forecasting_multilanguage.git_events import GitArchive, first_parent_numstat, legacy_path_proof, MissingGitObject
-from forecasting_multilanguage.admission import PastStore
-from forecasting_multilanguage.adapters.sonar_archive import read_archive
-from forecasting_multilanguage.adapters.v2 import numstat, read_only_database, churn_audit
-from forecasting_multilanguage.features import build_features, prediction_input, FEATURES
-from forecasting_multilanguage.targets import origin_identity, target_status
-from forecasting_multilanguage.cohorts import validate_cohorts, purged_training_ids
-from forecasting_multilanguage.inventory import discover_local_sources
-from forecasting_multilanguage.cli import build_archive, main
+from prediction.forecasting_multilanguage.contracts import *
+from prediction.forecasting_multilanguage.registry import *
+from prediction.forecasting_multilanguage.io import publish, verify, file_sha256
+from prediction.forecasting_multilanguage.git_events import GitArchive, first_parent_numstat, legacy_path_proof, MissingGitObject
+from prediction.forecasting_multilanguage.admission import PastStore
+from prediction.forecasting_multilanguage.adapters.sonar_archive import read_archive
+from prediction.forecasting_multilanguage.adapters.v2 import numstat, read_only_database, churn_audit
+from prediction.forecasting_multilanguage.features import build_features, prediction_input, FEATURES
+from prediction.forecasting_multilanguage.targets import origin_identity, target_status
+from prediction.forecasting_multilanguage.cohorts import validate_cohorts, purged_training_ids
+from prediction.forecasting_multilanguage.inventory import discover_local_sources
+from prediction.forecasting_multilanguage.cli import build_archive, main
 
 
 def write(path, value):
@@ -360,7 +360,7 @@ def test_archive_inventory_language_missing_and_exact_origin_identity(archive):
 
 
 def test_fatal_git_errors_are_not_missing_objects(monkeypatch,tmp_path):
-    from forecasting_multilanguage import git_events
+    from prediction.forecasting_multilanguage import git_events
     def fatal(*args):
         raise subprocess.CalledProcessError(128,["git"],stderr=b"fatal: unsafe repository ownership")
     monkeypatch.setattr(git_events,"git",fatal)
@@ -369,7 +369,7 @@ def test_fatal_git_errors_are_not_missing_objects(monkeypatch,tmp_path):
 
 
 def test_exposure_union_and_unresolved_names():
-    from forecasting_multilanguage.inventory import exposure_inventory
+    from prediction.forecasting_multilanguage.inventory import exposure_inventory
     records=[dict(identity="Apache/Commons-IO",source_ref="prior_registry"),
              dict(identity="https://github.com/apache/commons-io.git",source_ref="v2"),
              dict(identity="unresolved-project-name",source_ref="restricted_archive_metadata")]
@@ -381,7 +381,7 @@ def test_exposure_union_and_unresolved_names():
 
 
 def test_legacy_candidate_join_and_raw_missingness():
-    from forecasting_multilanguage.adapters.v2 import candidate_measurements, METRICS
+    from prediction.forecasting_multilanguage.adapters.v2 import candidate_measurements, METRICS
     c=sqlite3.connect(":memory:");c.row_factory=sqlite3.Row
     c.execute("CREATE TABLE SONAR_ANALYSIS (PROJECT_ID,ANALYSIS_KEY,REVISION,DATE)")
     c.execute("CREATE TABLE SONAR_MEASURES (PROJECT_ID,ANALYSIS_KEY,NCLOC_LANGUAGE_DISTRIBUTION,"+",".join(METRICS)+")")

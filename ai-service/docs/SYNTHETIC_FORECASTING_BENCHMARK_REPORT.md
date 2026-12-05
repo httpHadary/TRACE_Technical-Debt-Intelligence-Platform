@@ -123,7 +123,7 @@ contracts, scoring and resources, **not H1–H7 on real technical debt**. Persis
 remains the real-study reference and original validation-selected default.
 
 Run commands and interfaces are in the
-[package README](../forecasting_research/phase6_0/README.md). Full requests, latent
+[package README](../prediction/forecasting_research/phase6_0/README.md). Full requests, latent
 truth, daily paths, logs, seals and manifests remain under
 `/home/hp/tst/research/forecasting_mvp/phase6_0/2026-10-19/` in fresh task directories.
 Git contains only original code, small generated samples and sanitized summaries.

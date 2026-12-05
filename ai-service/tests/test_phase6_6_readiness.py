@@ -4,8 +4,8 @@ import json
 from datetime import timedelta
 from pathlib import Path
 import pytest
-from forecasting_multilanguage.contracts import utc,iso,horizon_endpoint
-from forecasting_research.phase6_6 import readiness as r
+from prediction.forecasting_multilanguage.contracts import utc,iso,horizon_endpoint
+from prediction.forecasting_research.phase6_6 import readiness as r
 from tools import check_phase6_6_readiness as audit
 
 BASE=Path(__file__).resolve().parents[1]
@@ -157,7 +157,7 @@ def test_actual_readiness_audit_stays_blocked_and_deterministic():
     assert all(v==0 for v in a['operations'].values())
     assert (BASE/'examples/phase5_2_2_c/human_permission_checklist.json').read_bytes()==before
 
-@pytest.mark.parametrize('path',['/etc/passwd','../db','examples/../raw.json','data.csv','forecasting_multilanguage/remediation/content.py'])
+@pytest.mark.parametrize('path',['/etc/passwd','../db','examples/../raw.json','data.csv','prediction/forecasting_multilanguage/remediation/content.py'])
 def test_only_allowlisted_metadata_can_be_opened(path):
     with pytest.raises(ValueError):audit.reference(BASE,dict(path=path,sha256='a'*64))
 

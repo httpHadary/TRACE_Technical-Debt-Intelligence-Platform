@@ -10,12 +10,12 @@ This is a baseline result, not evidence about unrun pretrained models.
 
 ## Implemented scope and files
 
-- `forecasting_mvp/baselines.py`: persistence, past rolling mean and anchored daily
+- `prediction/forecasting_mvp/baselines.py`: persistence, past rolling mean and anchored daily
   OLS trend. The predictor accepts only the Phase 2.1 admitted immutable request.
-- `forecasting_mvp/baseline_run.py`: verified inputs, request planning from past
+- `prediction/forecasting_mvp/baseline_run.py`: verified inputs, request planning from past
   features, registration, generation, seals, validation-only selection, final
   evaluation, deterministic outputs and input/code-change guards.
-- `forecasting_mvp/baseline_evaluation.py`: paired macro/pooled MAE and RMSE,
+- `prediction/forecasting_mvp/baseline_evaluation.py`: paired macro/pooled MAE and RMSE,
   per-repository/subset metrics, repository bootstrap, diversity counts and plot.
 - `tests/test_forecasting_mvp_phase3.py`: ten checks, including parameterized exact
   horizons, analytical errors, pairing, bootstrap, leakage, seals and full replay.
@@ -268,13 +268,13 @@ or requirement locks were changed.
 From the working project, choose a **new** output directory:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp run-baselines \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp run-baselines \
   --bundle /home/hp/tst/research/forecasting_mvp/phase2/2026-10-14/run-003 \
   --history-bundle /home/hp/tst/research/forecasting_mvp/phase1/2026-10-14/run-002 \
   --hardening-bundle /home/hp/tst/research/forecasting_mvp/phase2_1/2026-10-14/run-003 \
   --out /home/hp/tst/research/forecasting_mvp/phase3/2026-10-14/new-run
 
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle \
   --bundle /home/hp/tst/research/forecasting_mvp/phase3/2026-10-14/new-run
 
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider tests \

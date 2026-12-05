@@ -92,7 +92,7 @@ approve the existing rights decisions.
 Real validation needs an existing authorized completed export, explicit source
 reuse/content review, full analyzer/rules/runtime/settings/dependency/suppression
 domain evidence, complete production scope, successful scanner/CE evidence and
-project-level native measurements. The [archive contract and commands](../forecasting_multilanguage/NATIVE_PROJECT.md)
+project-level native measurements. The [archive contract and commands](../prediction/forecasting_multilanguage/NATIVE_PROJECT.md)
 describe precisely what to provide. Then ingest Click separately for SQALE and,
 only if all components exist, total principal; inspect the resulting dashboard
 and supply independently archived future actuals before reporting accuracy.

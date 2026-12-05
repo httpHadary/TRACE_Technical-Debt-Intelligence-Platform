@@ -5,12 +5,12 @@ import copy
 import json
 import math
 import pytest
-from forecasting_research.phase6_0.contracts import Request, validate_response
-from forecasting_research.phase6_0.synthetic import SCENARIOS
-from forecasting_research.phase6_1b.population import Spec, history, future, population, specs
-from forecasting_research.phase6_1b.adapters import baseline, native_path, UnadmittedModel, BlockedAcquisition, TTM512, TimesFM512
-from forecasting_research.phase6_1b.study import safe, MODELS, LIMITS
-from forecasting_research.phase6_1b.evaluate import score, summarize, validate_rows, denominator
+from prediction.forecasting_research.phase6_0.contracts import Request, validate_response
+from prediction.forecasting_research.phase6_0.synthetic import SCENARIOS
+from prediction.forecasting_research.phase6_1b.population import Spec, history, future, population, specs
+from prediction.forecasting_research.phase6_1b.adapters import baseline, native_path, UnadmittedModel, BlockedAcquisition, TTM512, TimesFM512
+from prediction.forecasting_research.phase6_1b.study import safe, MODELS, LIMITS
+from prediction.forecasting_research.phase6_1b.evaluate import score, summarize, validate_rows, denominator
 
 
 @pytest.mark.parametrize('scenario',SCENARIOS)
@@ -24,7 +24,7 @@ def test_generated_population(scenario):
 
 
 def test_population_disjoint_from_exposed_context_study():
-    from forecasting_research.phase6_1a.population import specs as old
+    from prediction.forecasting_research.phase6_1a.population import specs as old
     assert not {s.case_id for s in specs()} & {s.case_id for s in old()}
     assert len(population())==42
     assert sum(r['eligible'] for r in population())==36
@@ -106,7 +106,7 @@ def test_owned_path_guard(path):
 
 
 def test_symlink_guard(tmp_path,monkeypatch):
-    import forecasting_research.phase6_1b.study as study
+    import prediction.forecasting_research.phase6_1b.study as study
     monkeypatch.setattr(study,'ROOT',tmp_path)
     (tmp_path/'link').symlink_to(tmp_path/'other')
     with pytest.raises(ValueError):safe(tmp_path/'link'/'output')
@@ -162,7 +162,7 @@ def test_scale_balancing_and_undefined_intervals():
 
 def test_cpu_memory_and_no_acquisition_surface():
     assert LIMITS['rss_bytes']==2*1024**3 and LIMITS['seconds']==900 and LIMITS['numerical_threads']==2
-    root=Path(__file__).resolve().parents[1]/'forecasting_research/phase6_1b'
+    root=Path(__file__).resolve().parents[1]/'prediction/forecasting_research/phase6_1b'
     text='\n'.join(p.read_text() for p in root.glob('*.py'))
     assert 'pip install' not in text and 'snapshot_download' not in text
     assert "fix_quantile_crossing=False" in text
@@ -170,7 +170,7 @@ def test_cpu_memory_and_no_acquisition_surface():
 
 
 def test_native_models_do_not_receive_truth(monkeypatch):
-    import forecasting_research.phase6_1b.population as generator
+    import prediction.forecasting_research.phase6_1b.population as generator
     def forbidden(*args):raise AssertionError('Evaluator-only future function')
     monkeypatch.setattr(generator,'future',forbidden)
     for model in ('persistence','rolling_mean','linear_trend'):
@@ -178,12 +178,12 @@ def test_native_models_do_not_receive_truth(monkeypatch):
 
 
 def test_runtime_metadata_import_not_shadowed_by_model_loader():
-    from forecasting_research.phase6_1b.worker import execute
+    from prediction.forecasting_research.phase6_1b.worker import execute
     assert 'importlib' not in execute.__code__.co_varnames
 
 
 def test_published_arithmetic_and_native_identity_receipts():
-    from forecasting_research.phase6_1b.evaluate import read_rows
+    from prediction.forecasting_research.phase6_1b.evaluate import read_rows
     root=Path(__file__).resolve().parents[1]/'examples/phase6_1b'
     reg=json.loads((root/'registration.json').read_text())
     result=summarize(read_rows(root/'endpoints.csv'),reg,json.loads((root/'execution_status.json').read_text()))

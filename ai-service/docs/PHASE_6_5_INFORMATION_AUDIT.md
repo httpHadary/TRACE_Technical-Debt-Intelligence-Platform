@@ -56,7 +56,7 @@ when the conditional future relationship changes without an input shift.
 Evaluate information groups and their availability before adding model complexity:
 debt history; complete past activity; versioned origin-known intent; reliable
 measurement/scope/domain context. Separate detecting a change already observed
-from forecasting a change not yet observed. Use delayed realized labels to monitor
+from prediction.forecasting a change not yet observed. Use delayed realized labels to monitor
 risk after deployment, with the delay enforced separately for every horizon.
 Do not claim this can prevent the first invisible regime change.
 

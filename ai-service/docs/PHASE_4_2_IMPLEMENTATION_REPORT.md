@@ -8,11 +8,11 @@ Date: 2026-10-15. Working project: `/home/hp/tst/td_pipeline_module_level/td_pip
 
 Only Phase 4.2 was implemented. No installation, model download, fine-tuning, dataset rebuilding, Granite, CatBoost, SonarQube scans or dashboard work occurred. Existing Phase 3 baseline predictions and metrics were reused unchanged. SonarQube `SQALE_INDEX` is estimated remediation stock in minutes, **not actual developer repair time**.
 
-- New `forecasting_mvp/chronos_run.py`: immutable input admission, registered study, metadata-only request routing, bounded pilot/full workers, validation freeze, test sealing, paired evaluation, audit and small sample.
-- New `forecasting_mvp/chronos_eval_worker.py`: offline label-free worker reusing the Phase 4.1 adapter and Phase 2.1 input boundary; exact horizon identities, status/error reporting, pilot repetition and explicit failure policy.
-- New `forecasting_mvp/chronos_evaluation.py`: four-model paired comparison, validation-only selection, successful-native interval metrics, collapsed intervals, cluster bootstrap and comparison plot.
-- `forecasting_mvp/baseline_evaluation.py`: optional keyword-only model list; default original three-model behavior preserved. All reused baseline metric fields were checked against the original values, without tolerance changes.
-- `forecasting_mvp/cli.py`: additive `evaluate-chronos` command.
+- New `prediction/forecasting_mvp/chronos_run.py`: immutable input admission, registered study, metadata-only request routing, bounded pilot/full workers, validation freeze, test sealing, paired evaluation, audit and small sample.
+- New `prediction/forecasting_mvp/chronos_eval_worker.py`: offline label-free worker reusing the Phase 4.1 adapter and Phase 2.1 input boundary; exact horizon identities, status/error reporting, pilot repetition and explicit failure policy.
+- New `prediction/forecasting_mvp/chronos_evaluation.py`: four-model paired comparison, validation-only selection, successful-native interval metrics, collapsed intervals, cluster bootstrap and comparison plot.
+- `prediction/forecasting_mvp/baseline_evaluation.py`: optional keyword-only model list; default original three-model behavior preserved. All reused baseline metric fields were checked against the original values, without tolerance changes.
+- `prediction/forecasting_mvp/cli.py`: additive `evaluate-chronos` command.
 - New `tests/test_forecasting_mvp_phase4_2.py`: 13 software checks including negative leakage/identity tests, analytical metrics, fallback pairing, seal-before-label access, nondeterminism stop and full orchestration ordering.
 - `.gitignore`: excludes full generated `chronos_predictions.csv`; root/package README and `GITHUB_SYNC.md` document Phase 4.2 scope.
 - This report and `examples/phase4_2/`: numerical comparison tables, plot, 45-row deterministic sample, study/config/seals, resource/failure evidence, regression XML and reproducibility receipts. Weights, environments, full context datasets and full prediction exports remain local.
@@ -191,7 +191,7 @@ Run from the working project; output must be a new path. Source DB is not needed
 
 ```bash
 cd /home/hp/tst/td_pipeline_module_level/td_pipeline
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp evaluate-chronos \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp evaluate-chronos \
   --bundle /home/hp/tst/research/forecasting_mvp/phase2/2026-10-14/run-003 \
   --history-bundle /home/hp/tst/research/forecasting_mvp/phase1/2026-10-14/run-002 \
   --baseline-bundle /home/hp/tst/research/forecasting_mvp/phase3/2026-10-14/run-002 \
@@ -204,9 +204,9 @@ PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp evaluate-
 Expected exit **2**, status PARTIAL, COMPLETE checksummed output bundle and explicit recovered failures. This is different from exit 3/BLOCKED (no valid pilot, nondeterminism, input/seal mismatch or process/resource failure). Exit 0 requires complete native success. Hashes and manifest checks are not proof that the source labels are unbiased; inherited historical-scan limitations still apply.
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle \
   --bundle /absolute/new-phase4_2-run
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle \
   --bundle examples/phase4_2
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider \
   tests/test_forecasting_mvp_phase4_2.py

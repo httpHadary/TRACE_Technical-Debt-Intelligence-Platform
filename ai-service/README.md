@@ -6,10 +6,10 @@ service boundary is developed.
 
 ## Components
 
-- `forecasting_mvp/` — active persistence, API, and dashboard flow.
-- `forecasting_multilanguage/` — language inventory, CFamily analysis, native evidence, and ingestion contracts.
-- `forecasting/` — shared forecasting data and evaluation foundations.
-- `forecasting_research/` — archived research-stage forecasting modules.
+- `prediction/forecasting_mvp/` — active persistence, API, and dashboard flow.
+- `prediction/forecasting_multilanguage/` — language inventory, CFamily analysis, native evidence, and ingestion contracts.
+- `prediction/forecasting/` — shared forecasting data and evaluation foundations.
+- `prediction/forecasting_research/` — archived research-stage forecasting modules.
 - `scripts` at this level — repository collection and pipeline entry points.
 - `tools/` — recovery, inspection, build, and verification helpers.
 - `examples/` — reproducible evidence and validation artifacts.
@@ -20,7 +20,7 @@ service boundary is developed.
 
 ## Running the service tests
 
-Run from this directory so the preserved Python module paths resolve correctly:
+Run from this directory so the `prediction.*` Python package paths resolve correctly:
 
 ```bash
 cd ai-service

@@ -17,7 +17,7 @@ TRACE aims to transform technical debt management from a reactive maintenance ac
 
 ## Integrated MVP
 
-This migration branch integrates the complete `TechDebt360-MVP` implementation and its source history into TRACE. The Python analysis implementation is organized under `ai-service/`, while its package names and module paths are preserved when commands are run from that directory.
+This migration branch integrates the complete `TechDebt360-MVP` implementation and its source history into TRACE. The Python analysis implementation is organized under `ai-service/prediction/`, with the shared service support files remaining directly under `ai-service/`.
 
 See [`docs/TECHDEBT360_MVP_MIGRATION.md`](docs/TECHDEBT360_MVP_MIGRATION.md) for the exact source revision, branch/base details, repository map, and verification notes.
 
@@ -39,7 +39,7 @@ TRACE covers the technical debt lifecycle through the following capabilities:
 
 ## TechDebt360 MVP: current implementation
 
-The persistence-only flow is implemented. See [run instructions](ai-service/forecasting_mvp/PERSISTENCE.md)
+The persistence-only flow is implemented. See [run instructions](ai-service/prediction/forecasting_mvp/PERSISTENCE.md)
 and the [implementation/verification report](ai-service/docs/PERSISTENCE_IMPLEMENTATION_REPORT.md).
 Use `persistence-build`, `persistence-import`, `persistence-verify` and `persistence-serve`
 for the active MVP; older multi-model commands below retain their research-only scope.
@@ -74,7 +74,7 @@ to rescan, train, or execute the separate TechDebt360 V3 experiment.
 ## MVP phase status
 
 Phase 0 verification, Phase 1 ingestion and Phase 2 exact-target construction are available in
-[`ai-service/forecasting_mvp/`](ai-service/forecasting_mvp/README.md). See
+[`ai-service/prediction/forecasting_mvp/`](ai-service/prediction/forecasting_mvp/README.md). See
 [`PHASE_2_IMPLEMENTATION_REPORT.md`](ai-service/docs/PHASE_2_IMPLEMENTATION_REPORT.md) for dataset
 statistics, limitations and test evidence.
 [`GITHUB_SYNC.md`](ai-service/docs/GITHUB_SYNC.md) documents the central repository and safe sync.
@@ -106,7 +106,7 @@ failed contexts. The original experiment remains frozen. See the
 [diagnostic report](ai-service/docs/PHASE_4_2_1_DIAGNOSTIC_REPORT.md) and
 [diagnostic evidence](ai-service/examples/phase4_2_1/README.md). No benchmark was rerun.
 
-Phase 5.1 adds an isolated [schema-v2 data foundation](ai-service/forecasting_multilanguage/README.md): read-only source adapters, F0/F1 features, exact target-status construction and a strict past-only input boundary. [Implementation/data-readiness report](ai-service/docs/PHASE_5_1_IMPLEMENTATION_REPORT.md). F2 and the real non-Java pilot remain blocked; no training, inference or scans were run. Earlier experiments stay frozen.
+Phase 5.1 adds an isolated [schema-v2 data foundation](ai-service/prediction/forecasting_multilanguage/README.md): read-only source adapters, F0/F1 features, exact target-status construction and a strict past-only input boundary. [Implementation/data-readiness report](ai-service/docs/PHASE_5_1_IMPLEMENTATION_REPORT.md). F2 and the real non-Java pilot remain blocked; no training, inference or scans were run. Earlier experiments stay frozen.
 
 Phase 5.2 pins three real development sources and their historical code states.
 See the [preflight report](ai-service/docs/PHASE_5_2_PREFLIGHT_REPORT.md),
@@ -119,9 +119,9 @@ inspects Git source metadata; it cannot run a build, scanner or model.
 
 ## Repository map
 
-- `ai-service/forecasting_mvp/` — active persistence MVP and serving flow.
-- `ai-service/forecasting_multilanguage/` — multi-language ingestion and readiness contracts.
-- `ai-service/forecasting/` and `ai-service/forecasting_research/` — forecasting foundations and archived studies.
+- `ai-service/prediction/forecasting_mvp/` — active persistence MVP and serving flow.
+- `ai-service/prediction/forecasting_multilanguage/` — multi-language ingestion and readiness contracts.
+- `ai-service/prediction/forecasting/` and `ai-service/prediction/forecasting_research/` — forecasting foundations and archived studies.
 - `ai-service/tests/` — regression, integration, and validation tests.
 - `ai-service/examples/` — reproducible evidence and phase artifacts.
 - `ai-service/architecture-redesign/` — architecture plans and design decisions.

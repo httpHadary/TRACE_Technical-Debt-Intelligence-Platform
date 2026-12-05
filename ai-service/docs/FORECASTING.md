@@ -28,13 +28,13 @@ configuration. It takes the collector's workspace lock while reading; it never
 checks out, clones, fetches, or scans during `build`.
 
 ```bash
-.venv-forecast/bin/python -m forecasting build \
+.venv-forecast/bin/python -m prediction.forecasting build \
   --workspace /absolute/workspace/commons-io \
   --workspace /absolute/workspace/commons-lang \
   --output forecast_runs/dataset-001 \
   --horizon approx91 --strategy auto --growth-threshold-minutes 30
 
-.venv-forecast/bin/python -m forecasting evaluate \
+.venv-forecast/bin/python -m prediction.forecasting evaluate \
   --dataset forecast_runs/dataset-001 \
   --output forecast_runs/evaluation-001 \
   --first-validation-cutoff 2022-01-06T00:00:00Z \
@@ -83,7 +83,7 @@ The existing weekly collector need not be modified. First produce explicit
 requests from verified weekly origins:
 
 ```bash
-.venv-forecast/bin/python -m forecasting endpoint-plan \
+.venv-forecast/bin/python -m prediction.forecasting endpoint-plan \
   --workspace /absolute/workspace/commons-io \
   --output /absolute/endpoint-requests.json
 ```
@@ -96,7 +96,7 @@ Sonar environment and credentials. This command **can submit real scans**:
 cd /absolute/workspace/commons-io
 PYTHONPATH=/absolute/source/td_pipeline \
   /absolute/source/td_pipeline/.venv-forecast/bin/python \
-  -m forecasting.collector_bridge --collect-endpoints /absolute/endpoint-requests.json
+  -m prediction.forecasting.collector_bridge --collect-endpoints /absolute/endpoint-requests.json
 ```
 
 Supplemental scans are isolated in `forecast_endpoints/data/`, keeping the legacy

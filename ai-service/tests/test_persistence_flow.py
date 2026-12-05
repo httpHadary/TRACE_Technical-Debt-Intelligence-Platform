@@ -9,8 +9,8 @@ import sys
 import pytest
 
 from contracts import digest, read_json, write_json
-from forecasting_mvp.io import file_sha256
-from forecasting_mvp.persistence_flow import (
+from prediction.forecasting_mvp.io import file_sha256
+from prediction.forecasting_mvp.persistence_flow import (
     ACTUAL_VERSION, HORIZONS, SOURCE_VERSION, TARGET, archive_projection,
     build, derive, evaluate, import_historical, load_presentation, verify_presentation,
 )
@@ -163,7 +163,7 @@ def test_actual_sequence_order_across_horizons_and_clocks(source, actuals, contr
 
 
 def test_actuals_open_only_after_prediction_seal_and_failed_evidence_retained(tmp_path, monkeypatch):
-    import forecasting_mvp.persistence_flow as flow
+    import prediction.forecasting_mvp.persistence_flow as flow
     original = flow.read_json
     output = tmp_path/'failed'
     def checked(path):
@@ -230,7 +230,7 @@ def historical_manifest(root):
 def test_historical_import_preserves_ids_counts_mae_and_order(tmp_path, monkeypatch):
     src, out = tmp_path/'source', tmp_path/'output'
     registration, requests, predictions, scores = historical_fixture(src)
-    import forecasting_mvp.persistence_flow as flow
+    import prediction.forecasting_mvp.persistence_flow as flow
     original = flow.read_json
     def checked(path):
         if Path(path).name == 'scored_predictions.json':
@@ -319,10 +319,10 @@ def test_cli_and_neural_import_free_subprocess(tmp_path):
 import importlib.abc,json,sys
 class NoNeural(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
-        if fullname.split('.')[0] in ('torch','chronos','transformers') or fullname in ('forecasting_mvp.chronos_run','forecasting_mvp.baseline_run'):
+        if fullname.split('.')[0] in ('torch','chronos','transformers') or fullname in ('prediction.forecasting_mvp.chronos_run','prediction.forecasting_mvp.baseline_run'):
             raise AssertionError('Forbidden research import '+fullname)
 sys.meta_path.insert(0, NoNeural())
-from forecasting_mvp.cli import main
+from prediction.forecasting_mvp.cli import main
 assert main(['persistence-build','--source',sys.argv[1],'--actuals',sys.argv[2],'--out',sys.argv[3]]) == 0
 assert main(['persistence-verify','--bundle',sys.argv[3]]) == 0
 assert main(['persistence-build','--source',sys.argv[1],'--out',sys.argv[3]]) == 3
@@ -332,14 +332,14 @@ assert main(['persistence-serve','--registry',sys.argv[4],'--host','0.0.0.0']) =
     assert result.returncode == 0, result.stdout+result.stderr
     malformed = tmp_path/'malformed.json'
     malformed.write_text('{"version":1,"version":2}')
-    result = subprocess.run([sys.executable,'-m','forecasting_mvp','persistence-build','--source',str(malformed),'--out',str(tmp_path/'invalid')],capture_output=True,text=True)
+    result = subprocess.run([sys.executable,'-m','prediction.forecasting_mvp','persistence-build','--source',str(malformed),'--out',str(tmp_path/'invalid')],capture_output=True,text=True)
     assert result.returncode == 3
     assert not (tmp_path/'invalid').exists()
 
 
 def test_evaluation_summary_macro_pooled_subsets_and_coverage():
     import math
-    from forecasting_mvp.persistence_flow import evaluation_summary
+    from prediction.forecasting_mvp.persistence_flow import evaluation_summary
     fs = [dict(forecast_id=str(i),horizon_unit='revision_step',horizon=3,status='AVAILABLE') for i in range(4)]
     rows = [dict(forecast_id=str(i),repository_id=repo,horizon_unit='revision_step',horizon=3,status='MEASURED',error_minutes=err,actual_change_minutes=change)
             for i,(repo,err,change) in enumerate([('a',0,0),('a',2,-2),('b',8,8)])]

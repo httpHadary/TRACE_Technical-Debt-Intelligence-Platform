@@ -4,7 +4,7 @@ Date: 2026-10-15. **PROPOSED future work; not authorized or executed by Phase5.*
 
 ## Outcome and scope
 
-Implement a small **new** `forecasting_multilanguage/` batch package that imports historical evidence, validates domain/state/time identities, emits auditable F0/F1 feature records and separate exact-horizon label-status records, and demonstrates those contracts on a tiny real multi-language development pilot. Do not change previous source/configuration/constants, datasets, splits, baselines, weights, numerical outputs or reports. Importing a legacy archive into a new candidate/quarantine lane does not certify its missing analyzer metadata.
+Implement a small **new** `prediction/forecasting_multilanguage/` batch package that imports historical evidence, validates domain/state/time identities, emits auditable F0/F1 feature records and separate exact-horizon label-status records, and demonstrates those contracts on a tiny real multi-language development pilot. Do not change previous source/configuration/constants, datasets, splits, baselines, weights, numerical outputs or reports. Importing a legacy archive into a new candidate/quarantine lane does not certify its missing analyzer metadata.
 
 Phase5.1 ends at **data readiness**, not modeling. No fitting Ridge/CatBoost, pretrained inference, calibration, performance claims, dashboard/backend or autonomous remediation. The later evaluation roster/protocol is already specified; it requires separate authorization after the data gate. A new CLI package avoids accidentally calling old weekly/scanning or `evaluate-chronos` commands.
 
@@ -19,7 +19,7 @@ If route A is unavailable and B is not authorized/possible, deliver the working 
 
 | Existing component | Treatment in Phase5.1 | Reason / reuse boundary |
 | --- | --- | --- |
-| `forecasting_mvp/io.py`, root `contracts.py`, timestamp/hash helpers | Reuse read-only pure helpers with code-hash provenance, or a thin new wrapper when schema differs | Existing serialization/checksum conventions already work; no rewrite |
+| `prediction/forecasting_mvp/io.py`, root `contracts.py`, timestamp/hash helpers | Reuse read-only pure helpers with code-hash provenance, or a thin new wrapper when schema differs | Existing serialization/checksum conventions already work; no rewrite |
 | Phase1 `historical_debt.csv`, `git_history.csv`, audit/manifests and `v2_import.py` identity rules | Reuse as immutable source/evidence; new adapter supplements raw measures by exact keys | Do not add columns to or rebuild the frozen export |
 | Phase2/2.1 target, state-proof, past-input and purge rules | Reuse principles/tests; new v2 implementation/IDs | New languages/domains/feature vectors cannot masquerade as old core90 IDs |
 | Existing Phase3/4.x forecast code/results/checkpoint/environments | Preserve; data readiness has no model invocation | No rescoring or benchmark replacement |
@@ -45,7 +45,7 @@ One person-day =8h. Estimates assume two contributors at10h/week each (20h total
 
 ### M0 — Freeze study and source selection
 
-Expected new files: `forecasting_multilanguage/study.schema2.example.json`, `forecasting_multilanguage/registry.py`, data-source/feature/target contract templates and a new study output manifest. No old config is edited. Real local paths/tokens belong to ignored local config, not examples.
+Expected new files: `prediction/forecasting_multilanguage/study.schema2.example.json`, `prediction/forecasting_multilanguage/registry.py`, data-source/feature/target contract templates and a new study output manifest. No old config is edited. Real local paths/tokens belong to ignored local config, not examples.
 
 Tasks:
 
@@ -60,7 +60,7 @@ I/O: source/capability manifests + metadata-only coverage -> registration, attem
 
 ### M1 — Minimal additive contract and serialization foundation
 
-Expected files: `forecasting_multilanguage/__init__.py`, `contracts.py`, `io.py`, `cli.py`, `__main__.py`; `tests/test_multilanguage_contracts.py`.
+Expected files: `prediction/forecasting_multilanguage/__init__.py`, `contracts.py`, `io.py`, `cli.py`, `__main__.py`; `tests/test_multilanguage_contracts.py`.
 
 Implement dataclasses/validators for repository/capability/domain, snapshots/measures, Git events, feature evidence, origin/target/label status and COMPLETE manifests. Logical schemas and units are fixed by the architecture. Keep observations, features, labels and cohort metadata in separate files/bundles. Feature input must not accept a label-store object.
 

@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 import resource
 import re
-from forecasting_multilanguage.contracts import canonical, digest
-from forecasting_multilanguage.git_events import GitArchive, git
-from forecasting_multilanguage.production_scope.scope import ScopedGit, VERSION
-from forecasting_multilanguage.production_scope.registry import validate_registration
+from prediction.forecasting_multilanguage.contracts import canonical, digest
+from prediction.forecasting_multilanguage.git_events import GitArchive, git
+from prediction.forecasting_multilanguage.production_scope.scope import ScopedGit, VERSION
+from prediction.forecasting_multilanguage.production_scope.registry import validate_registration
 
 MAX_FILE=1024*1024
 MAX_TOTAL=8*1024*1024

@@ -3,7 +3,7 @@ import hashlib
 import torch
 import pytest
 from safetensors.torch import save_file,load_file
-from forecasting_research.phase6_1c.loader import bind_meta
+from prediction.forecasting_research.phase6_1c.loader import bind_meta
 
 
 def fixture(tmp_path):

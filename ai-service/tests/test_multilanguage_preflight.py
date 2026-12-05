@@ -7,10 +7,10 @@ import subprocess
 import pytest
 
 from test_multilanguage_foundation import archive, command, write
-from forecasting_multilanguage import preflight
-from forecasting_multilanguage.contracts import iso, utc, digest
-from forecasting_multilanguage.io import verify, file_sha256
-from forecasting_multilanguage.registry import SCOPE_ID
+from prediction.forecasting_multilanguage import preflight
+from prediction.forecasting_multilanguage.contracts import iso, utc, digest
+from prediction.forecasting_multilanguage.io import verify, file_sha256
+from prediction.forecasting_multilanguage.registry import SCOPE_ID
 
 
 def config(a):

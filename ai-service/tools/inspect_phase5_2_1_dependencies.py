@@ -21,7 +21,7 @@ def inspect(base):
     for job in jobs:
         if job['repository_id']!=source['repository_id']:continue
         # No checkout, build hooks or lazy object fetch.
-        from forecasting_multilanguage.git_events import git
+        from prediction.forecasting_multilanguage.git_events import git
         raw=git(source['path'],'show',job['commit_sha']+':pom.xml')
         pom=ET.fromstring(raw)
         get=lambda element,key:element.findtext('m:'+key,namespaces=NS)

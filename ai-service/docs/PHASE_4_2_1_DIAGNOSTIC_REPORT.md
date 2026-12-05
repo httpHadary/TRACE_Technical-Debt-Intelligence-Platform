@@ -107,8 +107,8 @@ Confirmed defect: `infer_records` previously caught `Exception`, silently turnin
 
 The smallest responsible changes are:
 
-- `forecasting_mvp/chronos_adapter.py`: adds `NativeQuantileCrossingError(ValueError)`. The **entire** 90-step output is checked for identity, target name, exact UTC daily timestamps and finite quantiles/generic output before a typed crossing can be raised. An early crossing must not mask a later identity or numerical defect. Crossing detection still has zero tolerance; all raw/native/clipped path calculations remain unchanged.
-- `forecasting_mvp/chronos_eval_worker.py`: catches **only** `NativeQuantileCrossingError` from the first attempt. It emits the existing explicit persistence point and null interval under the existing failure policy. Generic `ValueError`, runtime/memory/IO/assertion/type/key failures propagate and abort before a COMPLETE worker result is published. Error **type**, never error-message matching, authorizes recovery.
+- `prediction/forecasting_mvp/chronos_adapter.py`: adds `NativeQuantileCrossingError(ValueError)`. The **entire** 90-step output is checked for identity, target name, exact UTC daily timestamps and finite quantiles/generic output before a typed crossing can be raised. An early crossing must not mask a later identity or numerical defect. Crossing detection still has zero tolerance; all raw/native/clipped path calculations remain unchanged.
+- `prediction/forecasting_mvp/chronos_eval_worker.py`: catches **only** `NativeQuantileCrossingError` from the first attempt. It emits the existing explicit persistence point and null interval under the existing failure policy. Generic `ValueError`, runtime/memory/IO/assertion/type/key failures propagate and abort before a COMPLETE worker result is published. Error **type**, never error-message matching, authorizes recovery.
 - The pilot repeat executes outside the recovery block. A differing valid repeat or **any** repeat failure (including a typed crossing after a successful first path) aborts. No partial successful rows are published on a fatal failure.
 - The broad catch in worker `main` is intentionally retained only as a **fatal process boundary**: it emits `BLOCKED`, returns exit 3 and performs no fallback. The parent supervisor blocks on that nonzero exit. It is distinct from per-context recovery.
 
@@ -191,7 +191,7 @@ Reproduce **diagnostics only**, from the working project, with a new output dire
 
 ```bash
 cd /home/hp/tst/td_pipeline_module_level/td_pipeline
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp.chronos_diagnostics \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp.chronos_diagnostics \
   --benchmark /home/hp/tst/research/forecasting_mvp/phase4_2/2026-10-15/run-004 \
   --checkpoint /home/hp/tst/research/forecasting_mvp/model_cache/chronos-2-small/ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a \
   --runtime-python /home/hp/tst/td_pipeline_module_level/td_pipeline/.venv-chronos-cpu/bin/python \
@@ -203,7 +203,7 @@ The above command uses shell continuation backslashes between lines. Expected ex
 ```bash
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider tests/test_forecasting_mvp_phase4_1.py tests/test_forecasting_mvp_phase4_2.py tests/test_forecasting_mvp_phase4_2_1.py
 PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m pytest -q -p no:cacheprovider tests -k 'not test_actual_catboost_models_shared_folds_predictions_and_purging'
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bundle --bundle examples/phase4_2_1
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp verify-bundle --bundle examples/phase4_2_1
 ```
 
 ## Tests, changed files and publication
@@ -214,7 +214,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp verify-bu
 - Working checkout regression after explicit source synchronization: **336 passed, 1 deselected**, no failures; recorded in `working_regression_tests.xml`.
 - Tests use synthetic engines/fixtures; the real model executed only the 24 bounded diagnostic calls above. No full test-cohort inference occurred.
 
-Changed source: `forecasting_mvp/chronos_adapter.py`, `forecasting_mvp/chronos_eval_worker.py`; new `forecasting_mvp/chronos_diagnostics.py` and `tests/test_forecasting_mvp_phase4_2_1.py`. Root/package README and `GITHUB_SYNC.md` document the new stop boundary. This report and small attributed evidence are new files. No other implementation module, dependency file or old report/result was changed.
+Changed source: `prediction/forecasting_mvp/chronos_adapter.py`, `prediction/forecasting_mvp/chronos_eval_worker.py`; new `prediction/forecasting_mvp/chronos_diagnostics.py` and `tests/test_forecasting_mvp_phase4_2_1.py`. Root/package README and `GITHUB_SYNC.md` document the new stop boundary. This report and small attributed evidence are new files. No other implementation module, dependency file or old report/result was changed.
 
 Local diagnostic bundle: `/home/hp/tst/research/forecasting_mvp/phase4_2_1/2026-10-15/run-001`.
 Published `examples/phase4_2_1/` contains all raw diagnostic paths (2,160 rows = 12 × 2 × 90), exact past-only failed-context requests, all failure summaries with 36 endpoint values, published-interval descriptive tables, resource measurements, source/model identities, source-precision arithmetic, preservation receipts, regression XML and a published-evidence manifest. Its `diagnostic_worker_manifest.json` preserves the original worker manifest covering the four byte-identical worker result files; the evidence root gets its own manifest for all published files. Existing Phase 4.2 files and manifests are untouched.

@@ -9,14 +9,14 @@ No final benchmark, test-cohort inference, CatBoost, Granite or dashboard ran.
 
 ## Completed work and changed files
 
-- `forecasting_mvp/chronos_adapter.py`: immutable checkpoint/config hash admission,
+- `prediction/forecasting_mvp/chronos_adapter.py`: immutable checkpoint/config hash admission,
   CPU float32 loading, strict admitted past-only input, native daily quantile path,
   exact UTC timestamp/shape checks, q50 point and raw/nonnegative stock outputs.
-- `forecasting_mvp/chronos_smoke.py`: deterministic six-cell training/validation
+- `prediction/forecasting_mvp/chronos_smoke.py`: deterministic six-cell training/validation
   selection, frozen request publication and fixed-process timeout/RSS supervisor.
-- `forecasting_mvp/chronos_smoke_worker.py`: offline worker, all-input validation
+- `prediction/forecasting_mvp/chronos_smoke_worker.py`: offline worker, all-input validation
   before loading, pinned version checks, duplicate inference and small sealed results.
-- `forecasting_mvp/cli.py`: additive `prepare-chronos-smoke` and `chronos-smoke` only.
+- `prediction/forecasting_mvp/cli.py`: additive `prepare-chronos-smoke` and `chronos-smoke` only.
 - `requirements-chronos-cpu.txt`, `requirements-chronos-cpu-lock.txt`: new standalone
   direct requirements and complete 32-package runtime freeze. All old locks preserved.
 - `tests/test_forecasting_mvp_phase4_1.py`: 19 new checks with fake engines and
@@ -223,7 +223,7 @@ HF_HUB_DISABLE_XET=1 .venv-chronos-cpu/bin/python - <<'PY_DOWNLOAD'
 from pathlib import Path
 import shutil
 from huggingface_hub import snapshot_download
-from forecasting_mvp.chronos_adapter import MODEL_ID, REVISION, verify_checkpoint
+from prediction.forecasting_mvp.chronos_adapter import MODEL_ID, REVISION, verify_checkpoint
 checkpoint = Path('model_cache/chronos-2-small') / REVISION
 snapshot_download(MODEL_ID, revision=REVISION, local_dir=checkpoint,
                   allow_patterns=['README.md', 'config.json', 'model.safetensors'],
@@ -236,13 +236,13 @@ PY_DOWNLOAD
 To reproduce the actual full-data selection, use **new** output paths:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m forecasting_mvp prepare-chronos-smoke \
+PYTHONDONTWRITEBYTECODE=1 .venv-forecast/bin/python -m prediction.forecasting_mvp prepare-chronos-smoke \
   --bundle /home/hp/tst/research/forecasting_mvp/phase2/2026-10-14/run-003 \
   --history-bundle /home/hp/tst/research/forecasting_mvp/phase1/2026-10-14/run-002 \
   --baseline-bundle /home/hp/tst/research/forecasting_mvp/phase3/2026-10-14/run-002 \
   --out /home/hp/tst/research/forecasting_mvp/phase4_1/2026-10-14/new-requests
 
-PYTHONDONTWRITEBYTECODE=1 .venv-chronos-cpu/bin/python -m forecasting_mvp chronos-smoke \
+PYTHONDONTWRITEBYTECODE=1 .venv-chronos-cpu/bin/python -m prediction.forecasting_mvp chronos-smoke \
   --requests-bundle /home/hp/tst/research/forecasting_mvp/phase4_1/2026-10-14/new-requests \
   --checkpoint /home/hp/tst/research/forecasting_mvp/model_cache/chronos-2-small/ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a \
   --out /home/hp/tst/research/forecasting_mvp/phase4_1/2026-10-14/new-smoke

@@ -5,9 +5,9 @@ from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
 import pytest
-from forecasting_research.phase6_0.contracts import Request, iso, utc, digest
-from forecasting_research.phase6_5 import contracts as c, population as pop, model as m, experiment as e, evaluation as ev
-from forecasting_research.phase6_5.runner import limit_failure
+from prediction.forecasting_research.phase6_0.contracts import Request, iso, utc, digest
+from prediction.forecasting_research.phase6_5 import contracts as c, population as pop, model as m, experiment as e, evaluation as ev
+from prediction.forecasting_research.phase6_5.runner import limit_failure
 
 
 def row(i=0,role='train',family='growth'):return pop.generate(11,role,family,i)

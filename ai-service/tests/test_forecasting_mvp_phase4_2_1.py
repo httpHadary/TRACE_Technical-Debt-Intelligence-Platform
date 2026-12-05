@@ -5,12 +5,12 @@ import json
 import pytest
 
 from contracts import write_json,write_csv
-from forecasting_mvp.chronos_adapter import ChronosSmallAdapter,NativeQuantileCrossingError
-from forecasting_mvp.chronos_eval_worker import admitted_records,infer_records
-import forecasting_mvp.chronos_eval_worker as worker
-from forecasting_mvp.chronos_diagnostics import (CapturePipeline,raw_path_diagnostics,input_characteristics,
+from prediction.forecasting_mvp.chronos_adapter import ChronosSmallAdapter,NativeQuantileCrossingError
+from prediction.forecasting_mvp.chronos_eval_worker import admitted_records,infer_records
+import prediction.forecasting_mvp.chronos_eval_worker as worker
+from prediction.forecasting_mvp.chronos_diagnostics import (CapturePipeline,raw_path_diagnostics,input_characteristics,
                                               published_interval_diagnostics,run_diagnostics)
-from forecasting_mvp.io import publish_manifest
+from prediction.forecasting_mvp.io import publish_manifest
 from test_forecasting_mvp_phase4_1 import FakeEngine,request
 from test_forecasting_mvp_phase4_2 import prepared
 
@@ -148,7 +148,7 @@ def test_interval_diagnostics_read_published_metrics_only_no_new_labels(tmp_path
 
 
 def test_diagnostic_scope_rejects_other_studies_before_inference_or_output(tmp_path,monkeypatch):
-    import forecasting_mvp.chronos_diagnostics as diagnostic
+    import prediction.forecasting_mvp.chronos_diagnostics as diagnostic
     benchmark=tmp_path/'benchmark';benchmark.mkdir()
     monkeypatch.setattr(diagnostic,'verify_bundle',lambda p:{'metadata':{'phase':'4.2'}})
     monkeypatch.setattr(diagnostic,'read_json',lambda p:{'study_id':'different-study','failed_contexts':12})
