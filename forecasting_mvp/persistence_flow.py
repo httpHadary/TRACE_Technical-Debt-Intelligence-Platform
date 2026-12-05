@@ -68,7 +68,7 @@ def provenance(value):
 
 
 def derive(source, _target=TARGET, _stock=total):
-    if isinstance(source, dict) and source.get('version') == 'persistence.observations.v2':
+    if isinstance(source, dict) and source.get('version') in ('persistence.observations.v2', 'persistence.observations.cfamily.v1'):
         from .persistence_native import derive as native_derive
         return native_derive(source)
     exact(source, ('version', 'source', 'horizons', 'observations'))
@@ -308,7 +308,7 @@ def build(source_path, output, actuals_path=None):
         evaluations = evaluate(forecasts, actuals)
         write_json(root/'actuals.json', actuals)
         write_json(root/'evaluations.json', evaluations)
-        if source['version'] == 'persistence.observations.v2':
+        if source['version'] in ('persistence.observations.v2', 'persistence.observations.cfamily.v1'):
             from .persistence_native import metadata
             return _finish(root, 'NATIVE_OBSERVATIONS', metadata(source))
         return _finish(root, 'OBSERVATIONS', dict(source=source['source'],
@@ -568,7 +568,7 @@ def verify_presentation(bundle):
         expected_metadata = dict(source=source['source'], evidence='SOFTWARE_VALIDATION_ONLY' if source['source']['kind'] == 'SYNTHETIC' else 'OPERATOR_PROVIDED_UNVALIDATED')
         if manifest['kind'] == 'NATIVE_OBSERVATIONS':
             from .persistence_native import metadata
-            if source['version'] != 'persistence.observations.v2':
+            if source['version'] not in ('persistence.observations.v2', 'persistence.observations.cfamily.v1'):
                 raise ValueError('Native source version mismatch')
             expected_metadata = metadata(source)
         elif source['version'] != SOURCE_VERSION:

@@ -13,6 +13,10 @@ def stock(components, target):
 
 
 def validate_source(source):
+    if source.get('version') == 'persistence.observations.cfamily.v1':
+        from forecasting_multilanguage.native_cfamily import validate_source as validate_cfamily
+        projection, _ = validate_cfamily(source)
+        return projection
     flow.exact(source, ('version', 'source', 'target', 'unit', 'horizons', 'admission', 'observations'))
     if source['version'] != SOURCE_VERSION or source['target'] not in TARGETS or source['unit'] != UNIT:
         raise ValueError('Unsupported native observation version/target/unit')
@@ -28,6 +32,9 @@ def validate_source(source):
 
 
 def derive(source):
+    if source.get('version') == 'persistence.observations.cfamily.v1':
+        from forecasting_multilanguage.native_cfamily import derive as derive_cfamily
+        return derive_cfamily(source)
     projection = validate_source(source)
     target = source['target']
     history, forecasts = flow.derive(projection, _target=target, _stock=lambda c: stock(c, target))
@@ -42,12 +49,19 @@ def derive(source):
 def evaluate(forecasts, actuals):
     target = forecasts[0]['target']
     if any(f['target'] != target for f in forecasts): raise ValueError('One native target per bundle required')
+    cfamily = forecasts[0]['native'].get('analyzer_language') == 'cpp'
+    admission_validator = validate_admission
+    expected_version = ACTUAL_VERSION
+    if cfamily:
+        from forecasting_multilanguage.native_cfamily import validate_admission as admission_validator, ACTUAL_VERSION as expected_version
+    if any((f['native'].get('analyzer_language') == 'cpp') != cfamily for f in forecasts):
+        raise ValueError('One native archive lane per evaluation required')
     projection = None
     if actuals is not None:
         flow.exact(actuals, ('version', 'source', 'target', 'unit', 'admission', 'actuals'))
-        if actuals['version'] != ACTUAL_VERSION or actuals['target'] != target or actuals['unit'] != UNIT:
+        if actuals['version'] != expected_version or actuals['target'] != target or actuals['unit'] != UNIT:
             raise ValueError('Actual target/version/unit mismatch')
-        admitted = validate_admission(actuals['admission'])
+        admitted = admission_validator(actuals['admission'])
         sequence = actuals['admission']['revision_sequence']
         for f in forecasts:
             if admitted[0]['native']['project_key'] != f['native']['project_key']:
@@ -79,6 +93,9 @@ def evaluate(forecasts, actuals):
 
 
 def metadata(source):
+    if source.get('version') == 'persistence.observations.cfamily.v1':
+        from forecasting_multilanguage.native_cfamily import metadata as metadata_cfamily
+        return metadata_cfamily(source)
     return dict(source=source['source'], target=source['target'], unit=UNIT,
                 evidence='SOFTWARE_VALIDATION_ONLY' if source['source']['kind'] == 'SYNTHETIC' else 'OPERATOR_PROVIDED_UNVALIDATED',
                 source_evidence_sha256=digest(source['admission']),

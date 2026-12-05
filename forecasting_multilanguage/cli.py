@@ -10,6 +10,7 @@ from .adapters.v2 import read_only_database, source_audit, churn_audit, candidat
 from .adapters.sonar_archive import read_archive
 from .admission import PastStore, UnmeasuredOrigin
 from .contracts import analyzer_domain, canonical, digest, utc, iso, Observation
+from contracts import read_json
 from .features import build_features, prediction_input, FEATURE_CONTRACT, FEATURES
 from .git_events import GitArchive, OutsideRefEvidence
 from .inventory import discover_local_sources, exposure_inventory
@@ -129,6 +130,38 @@ def main(argv=None):
     native = sub.add_parser('ingest-native-project', help='Verify archived project aggregates against existing local Git; no scans')
     for name in ('index', 'archive', 'git', 'target', 'output'):
         native.add_argument('--' + name, required=True)
+    cfi = sub.add_parser('cfamily-inventory', help='Build CFamily inventory v2 from an existing Git tree; no build or scan')
+    cfi.add_argument('--git', required=True)
+    cfi.add_argument('--revision', required=True)
+    cfi.add_argument('--root', action='append', required=True)
+    cfi.add_argument('--exclude', action='append', default=[])
+    cfi.add_argument('--output', required=True)
+    cfa = sub.add_parser('cfamily-analyze', help='Validate supplied CFamily coverage/findings; no build or scanner')
+    for name in ('inventory', 'build', 'coverage', 'output'):
+        cfa.add_argument('--' + name, required=True)
+    cfa.add_argument('--cppcheck-executable')
+    cfa.add_argument('--cppcheck-version')
+    cfa.add_argument('--tool-root')
+    cfa.add_argument('--tool-path', action='append', default=[])
+    cfa.add_argument('--cppcheck-include', action='append', default=[])
+    cfa.add_argument('--cppcheck-define', action='append', default=[])
+    cfa.add_argument('--cppcheck-platform')
+    cfa.add_argument('--cochange', help='JSON list of historical changed-path lists; evidence only, no Git execution')
+    cfa.add_argument('--syntax-git', help='Existing local Git repository holding the exact inventory revision')
+    cfa.add_argument('--syntax-path', action='append', default=[],
+                     help='Selected inventory paths whose exact Git blobs should be parsed')
+    standalone = sub.add_parser('cfamily-analyze-files', help='Analyze caller-supplied CFamily files without a repository/build; no scan or build')
+    standalone.add_argument('--source', action='append', required=True,
+                            help='PATH=FILE maps a safe repository-relative name to an input file')
+    standalone.add_argument('--header-language', action='append', default=[],
+                            help='PATH=c or PATH=cpp only when explicit TU context resolved the header')
+    standalone.add_argument('--cppcheck-executable')
+    standalone.add_argument('--cppcheck-version')
+    standalone.add_argument('--repository-id', default='standalone')
+    standalone.add_argument('--output', required=True)
+    publish_analysis = sub.add_parser('cfamily-publish-analysis', help='Publish a verified preliminary artifact into a persistence API registry')
+    publish_analysis.add_argument('--analysis', required=True)
+    publish_analysis.add_argument('--registry', required=True)
     args = parser.parse_args(argv)
     if args.command == 'ingest-native-project':
         from .native_project import ingest, output_outside_sources
@@ -136,6 +169,102 @@ def main(argv=None):
         source = ingest(args.index, args.archive, args.git, args.target)
         with Path(args.output).open('xb') as stream:
             stream.write(canonical(source) + b'\n')
+    elif args.command == 'cfamily-inventory':
+        from .preflight import cfamily_inventory_v2
+        output = Path(args.output).resolve()
+        if output.exists() or output.is_relative_to(Path(args.git).resolve()):
+            raise ValueError('New CFamily inventory output required')
+        result = cfamily_inventory_v2(args.git, args.revision, args.root, args.exclude)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open('xb') as stream:
+            stream.write(canonical(result) + b'\n')
+    elif args.command == 'cfamily-analyze':
+        from .cfamily_analysis import analyze
+        inventory = read_json(args.inventory)
+        build = read_json(args.build)
+        syntax_sources = None
+        if args.syntax_path:
+            if not args.syntax_git:
+                raise ValueError('--syntax-git is required with --syntax-path')
+            from .git_events import git
+            entries = {row['path']: row for row in inventory['entries']}
+            syntax_sources = {}
+            total_size = 0
+            if len(args.syntax_path) > 256:
+                raise ValueError('At most 256 selected syntax paths')
+            if len(set(args.syntax_path)) != len(args.syntax_path):
+                raise ValueError('Duplicate selected syntax path')
+            expected_tree = inventory.get('source_tree_sha')
+            expected_revision = inventory.get('revision')
+            if not expected_tree or not expected_revision:
+                raise ValueError('Syntax extraction requires revision/tree-bound inventory')
+            if (git(args.syntax_git, 'rev-parse', f'{expected_revision}^{{tree}}').decode().strip() != expected_tree):
+                raise ValueError('Syntax Git repository does not contain the exact inventory revision/tree')
+            for path in sorted(set(args.syntax_path)):
+                from contracts import source_path
+                source_path(path)
+                row = entries.get(path)
+                if (row is None or not row.get('in_scope') or not row.get('analyzer_language')
+                        or row.get('binary') is True or row.get('object_type', 'blob') != 'blob'
+                        or row.get('mode', '100644') not in ('100644', '100755')):
+                    raise ValueError('Syntax path must be an in-scope regular CFamily Git blob')
+                raw = git(args.syntax_git, 'cat-file', 'blob', row['git_object_id'])
+                total_size += len(raw)
+                if total_size > 20_000_000:
+                    raise ValueError('Selected syntax blob budget exceeded')
+                syntax_sources[path] = raw
+        output = Path(args.output).resolve()
+        if output.exists():
+            raise ValueError('New CFamily analysis output required')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        result = analyze(inventory, build, read_json(args.coverage),
+                         tool_executable=args.cppcheck_executable,
+                         tool_version=args.cppcheck_version, tool_paths=args.tool_path,
+                         tool_cwd=args.tool_root, syntax_sources=syntax_sources,
+                         cppcheck_include_paths=args.cppcheck_include,
+                         cppcheck_defines=args.cppcheck_define,
+                         cppcheck_platform=args.cppcheck_platform,
+                         historical_changes=read_json(args.cochange) if args.cochange else ())
+        with output.open('xb') as stream:
+            stream.write(canonical(result) + b'\n')
+    elif args.command == 'cfamily-analyze-files':
+        from .cfamily_analysis.syntax import standalone_analysis
+        from .cfamily_analysis.evidence import make_artifact
+        from contracts import source_path
+        sources = {}
+        for item in args.source:
+            if '=' not in item:
+                raise ValueError('Each --source must be PATH=FILE')
+            virtual, actual = item.split('=', 1)
+            source_path(virtual)
+            if virtual in sources:
+                raise ValueError('Duplicate standalone virtual source path')
+            path = Path(actual)
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > 20_000_000:
+                raise ValueError('Bounded regular standalone source file required')
+            sources[virtual] = path.read_bytes()
+        header_languages = {}
+        for item in args.header_language:
+            try: path, language = item.rsplit('=', 1)
+            except ValueError as exc: raise ValueError('Header language must be PATH=c or PATH=cpp') from exc
+            if path in header_languages:
+                raise ValueError('Duplicate header language context')
+            header_languages[path] = language
+        analysis = standalone_analysis(sources, repository_id=args.repository_id,
+            header_languages=header_languages,
+            cppcheck_executable=args.cppcheck_executable, cppcheck_version=args.cppcheck_version)
+        output = Path(args.output).resolve()
+        if output.exists() or output.is_symlink():
+            raise ValueError('New standalone analysis output required')
+        artifact = make_artifact(args.repository_id, analysis)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open('xb') as stream:
+            stream.write(canonical(artifact) + b'\n')
+    elif args.command == 'cfamily-publish-analysis':
+        from .cfamily_analysis.evidence import validate_artifact, publish_artifact
+        artifact = validate_artifact(read_json(args.analysis))
+        result = publish_artifact(args.registry, artifact['repository_id'], artifact['analysis'])
+        print(json.dumps(result, sort_keys=True))
     elif args.command == "audit-legacy":
         sources = json.loads(Path(args.git_sources).read_text())
         with read_only_database(args.db, args.sha256) as con:

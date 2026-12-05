@@ -77,6 +77,25 @@ def create_server(registry, host='127.0.0.1', port=8765):
                     if query:
                         raise ValueError('Health takes no query')
                     return self.respond(200, {'status': 'PASS', 'model': 'persistence', 'current_accuracy': 'UNVALIDATED'})
+                if route[0] == 'cfamily-analysis':
+                    if query:
+                        raise ValueError('CFamily preliminary evidence takes no query')
+                    from forecasting_multilanguage.cfamily_analysis.evidence import list_artifacts
+                    artifacts = list_artifacts(root)
+                    if len(route) == 1:
+                        return self.respond(200, {'status': 'AVAILABLE' if artifacts else 'UNAVAILABLE',
+                            'data': [dict(repository_id=a['repository_id'], revision=a['revision'],
+                                source_tree_sha=a['source_tree_sha'], analysis_tier=a['analysis']['analysis_tier'],
+                                status=a['analysis']['status'], artifact_sha256=a['artifact_sha256'])
+                                for a in artifacts]})
+                    if len(route) != 2:
+                        return self.respond(404, {'error': 'Unknown route'})
+                    repository_id = safe_id(route[1])
+                    matches = [a for a in artifacts if a['repository_id'] == repository_id]
+                    if not matches:
+                        return self.respond(200, {'status': 'UNAVAILABLE', 'data': None,
+                            'reason': 'No verified preliminary CFamily analysis for this repository'})
+                    return self.respond(200, {'status': 'AVAILABLE', 'data': matches})
                 if route[0] != 'bundles':
                     return self.respond(404, {'error': 'Unknown route'})
                 # A request always re-verifies the artifacts; no stale trusted cache.
@@ -106,6 +125,42 @@ def create_server(registry, host='127.0.0.1', port=8765):
                 repo = safe_id(route[3])
                 if repo not in repos:
                     return self.respond(404, {'error': 'Unknown repository'})
+                if len(route) == 5 and route[4] in ('file-risk', 'cfamily-analysis'):
+                    if query:
+                        raise ValueError('CFamily snapshots take no query')
+                    from forecasting_multilanguage.native_cfamily import file_risk
+                    snapshots = []
+                    preliminary = []
+                    for row in bundle['history']:
+                        if row['repository_id'] != repo:
+                            continue
+                        native = row.get('native') or {}
+                        if native.get('analyzer_language') != 'cpp':
+                            continue
+                        if route[4] == 'file-risk':
+                            if native['file_measures']: snapshots.append(file_risk(native))
+                        else:
+                            snapshots.append(dict(version='cfamily.analysis-view.v1',
+                                provenance={k: native[k] for k in ('project_key', 'analysis_id', 'revision',
+                                    'source_tree_sha', 'domain_id', 'scope_id', 'source_evidence_sha256')},
+                                analysis=dict(build_mode=native['build_mode'], snapshot_utc=native['snapshot_utc']),
+                                findings=native['findings'], graph=native['graph'], coverage=native['coverage'],
+                                missingness=native['missingness'], cache=native['cache'],
+                                review_order=native['review_order'],
+                                debt=dict(status='PROJECT_AGGREGATE_ONLY', unit='estimated_remediation_minutes',
+                                          measures=native['project_measures']),
+                                forecast=dict(status='PROJECT_PERSISTENCE_ONLY', file_forecast='UNSUPPORTED',
+                                              current_accuracy='UNVALIDATED')))
+                    if route[4] == 'cfamily-analysis':
+                        from forecasting_multilanguage.cfamily_analysis.evidence import list_artifacts
+                        preliminary = [a for a in list_artifacts(root) if a['repository_id'] == repo]
+                    if not snapshots and not preliminary:
+                        return self.respond(200, {'status': 'UNAVAILABLE', 'data': None,
+                            'reason': 'No complete provenance-bound CFamily ' +
+                                      ('file measures' if route[4] == 'file-risk' else 'analysis evidence') + ' in this bundle'})
+                    return self.respond(200, {'status': 'AVAILABLE', 'data': snapshots,
+                        'preliminary': preliminary,
+                        'semantics': 'Source facts, analyzer findings, graph evidence, native debt and forecasts remain separate.'})
                 if len(route) != 5 or route[4] not in ('history', 'forecasts', 'evaluations'):
                     return self.respond(404, {'error': 'Unknown route'})
                 resource = route[4]

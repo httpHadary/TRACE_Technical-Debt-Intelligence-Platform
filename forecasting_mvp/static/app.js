@@ -13,7 +13,8 @@ function card(label, value, detail) { const node = text('article', '', 'metric')
 async function selectBundle() {
   serial++;
   const identity = el('bundle').value;
-  el('metrics').replaceChildren(); el('forecast').replaceChildren(); el('history').replaceChildren();
+  el('metrics').replaceChildren(); el('forecast').replaceChildren(); el('history').replaceChildren(); el('file-risk').replaceChildren();
+  el('cfamily-analysis').replaceChildren();
   const bundle = bundles.find(b => b.bundle_id === identity);
   const meta = bundle.metadata;
   const source = meta.source || meta.registration;
@@ -37,7 +38,9 @@ async function refresh() {
   const base = `/bundles/${identity}/repositories/${encodeURIComponent(repo)}`;
   const query = `?model=persistence&horizon_unit=${unit}&horizon=${h}`;
   el('status').textContent = 'Verifying evidence…';
-  const [history, forecasts, evaluations, summaries] = await Promise.all([get(base+'/history'), get(base+'/forecasts'+query), get(base+'/evaluations'+query), get(base+'/evaluations'+query+'&summary=true')]);
+  const [history, forecasts, evaluations, summaries, risk, analysis] = await Promise.all([
+    get(base+'/history'), get(base+'/forecasts'+query), get(base+'/evaluations'+query),
+    get(base+'/evaluations'+query+'&summary=true'), get(base+'/file-risk'), get(base+'/cfamily-analysis')]);
   if (token !== serial) return;
   const f = forecasts[forecasts.length-1], e = evaluations.find(r => r.forecast_id === f.forecast_id), origin = history.find(r => r.observation_id === f.origin_observation_id) || history.find(r => r.revision === f.origin_revision);
   const label = targetLabel(f.target);
@@ -45,6 +48,8 @@ async function refresh() {
   el('stock-heading').textContent = `${label} stock`;
   const native = origin?.native;
   el('coverage').replaceChildren(text('h2', 'Native measured language coverage'), text('p', native ? Object.entries(native.languages).map(([lang, ncloc]) => `${lang}: ${fmt(ncloc)} NCLOC${native.ancillary_languages.includes(lang) ? ' (ancillary)' : ''}`).join(' · ') : 'Native language coverage unavailable in this original bundle.'), text('p', native ? `Project ${native.project_key} · analysis ${native.analysis_id} · domain ${f.domain_id} · scope ${f.scope_id} · evidence ${native.source_evidence_sha256}` : `Domain ${f.domain_id} · scope ${f.scope_id}`), text('p', 'Language NCLOC describes analyzed coverage; project debt is never attributed by language share.'));
+  renderFileRisk(risk);
+  renderCFamilyAnalysis(analysis);
   el('metrics').replaceChildren(card(`${label} origin stock`, fmt(f.origin_stock_minutes), 'estimated minutes'), card('Measured change', signed(origin?.measured_change_minutes), origin?.change_status || 'Unavailable'), card('Projected change', signed(f.predicted_change_minutes), 'persistence · estimated minutes'), card('Actual / absolute error', e.status === 'PENDING' ? 'Pending' : `${fmt(e.actual_minutes)} / ${fmt(e.absolute_error_minutes)}`, e.status));
   const summary = summaries[0];
   el('summary').replaceChildren(text('h2', 'Bundle evaluation coverage'), text('p', `${summary.measured_actuals} measured / ${summary.available_forecasts} available forecasts · ${summary.pending} pending · ${summary.unavailable} unavailable. Current accuracy unvalidated.`));
@@ -54,6 +59,61 @@ async function refresh() {
   el('history').replaceChildren();
   for (const row of history) { const tr = document.createElement('tr'); const values = [`${row.revision.slice(0,12)} / ${row.observed_utc || row.commit_date}`, ...['maintainability','reliability','security'].map(k => fmt(row.components?.[k])), fmt(row.stock_minutes), signed(row.measured_change_minutes), row.change_status]; values.forEach(value => tr.append(text('td', value))); el('history').append(tr); }
   el('status').className = ''; el('status').textContent = `${forecasts.length} verified persistence endpoint(s) · ${unit === 'revision_step' ? 'Revision steps are not calendar days' : 'Exact elapsed UTC days'} · Current accuracy unvalidated`;
+}
+function renderFileRisk(result) {
+  const panel = el('file-risk');
+  panel.append(text('h2', 'CFamily file-risk snapshots'));
+  if (!result || result.status !== 'AVAILABLE') {
+    panel.append(text('p', result?.reason || 'File measures unavailable; project measures are not attributed to files.'));
+    return;
+  }
+  panel.append(text('p', 'Authoritative native snapshots only. These values are separate from project SQALE/principal, are never summed, and are not forecasts.'));
+  for (const snapshot of result.data) {
+    panel.append(text('p', `Project ${snapshot.project_key} · analysis ${snapshot.analysis_id} · revision ${snapshot.revision} · snapshot ${snapshot.snapshot_utc}`));
+    const table = document.createElement('table');
+    const head = document.createElement('tr');
+    for (const label of ['Path', 'Analyzer language', 'Scope', 'Native measures']) head.append(text('th', label));
+    table.append(head);
+    for (const file of snapshot.files) {
+      const row = document.createElement('tr');
+      const measures = file.measures.map(m => `${m.metric}: ${fmt(m.value)} ${m.unit}`).join(' · ');
+      for (const value of [file.path, file.language, file.scope_status, measures]) row.append(text('td', value));
+      table.append(row);
+    }
+    panel.append(table);
+  }
+}
+function renderCFamilyAnalysis(result) {
+  const panel = el('cfamily-analysis');
+  panel.replaceChildren(text('h2', 'CFamily analysis evidence'));
+  if (!result || result.status !== 'AVAILABLE') {
+    panel.append(text('p', result?.reason || 'No CFamily analyzer evidence in this bundle.'));
+    return;
+  }
+  for (const artifact of result.preliminary || []) {
+    const analysis = artifact.analysis;
+    panel.append(text('p', `Preliminary analysis · ${artifact.repository_id} · revision ${artifact.revision || 'unbound standalone upload'} · tier ${analysis.analysis_tier} · status ${analysis.status} · evidence ${artifact.artifact_sha256}`));
+    panel.append(text('h3', 'Source facts and analyzer findings'));
+    for (const [path, metrics] of Object.entries(analysis.source_metrics || {})) panel.append(text('p', `${path} · ${Object.entries(metrics).map(([k, v]) => `${k} ${v}`).join(' · ')}`));
+    for (const finding of analysis.findings || []) panel.append(text('p', `${finding.tool || finding.rule} · ${finding.severity} · ${finding.rule || 'syntax'} · ${finding.file}:${finding.line ?? '?'} · ${finding.message}`));
+    panel.append(text('p', `Coverage ${analysis.coverage.status}; ${analysis.coverage.parsed_files}/${analysis.coverage.expected_files} syntax files. Missing context: ${analysis.coverage.missing_context.join(', ')}`));
+    panel.append(text('p', `Dependencies ${analysis.graph.status}; debt ${analysis.debt.status}; forecast ${analysis.forecast.status}. Preliminary findings are not Sonar debt.`));
+  }
+  for (const item of result.data || []) {
+    panel.append(text('p', `Project ${item.provenance.project_key} · analysis ${item.provenance.analysis_id} · revision ${item.provenance.revision} · mode ${item.analysis.build_mode}`));
+    panel.append(text('h3', 'Analysis findings'));
+    for (const finding of item.findings.findings || []) panel.append(text('p', `${finding.severity} · ${finding.rule} · ${finding.file}:${finding.line ?? '?'} · ${finding.message}`));
+    if (!(item.findings.findings || []).length) panel.append(text('p', 'No retained analyzer findings.'));
+    panel.append(text('h3', 'Dependencies and reverse-impact evidence'));
+    panel.append(text('p', `${item.graph.edge_count} supplied graph edges · ${item.graph.context} · confidence-labelled, not semantic inference`));
+    panel.append(text('h3', 'Analyzer coverage and missingness'));
+    panel.append(text('p', `${item.coverage.status} · ${item.coverage.analyzed_source_files}/${item.coverage.expected_source_files} translation units · ${item.coverage.analyzed_header_files} included headers`));
+    panel.append(text('p', `Outside analyzer scope: ${item.missingness.outside_analyzer_scope.join(', ') || 'none'} · Missing context: ${item.missingness.missing_context.join(', ') || 'none'}`));
+    panel.append(text('h3', 'Cache and review evidence'));
+    panel.append(text('p', `${item.cache.status}: ${item.cache.reason || 'reuse disabled unless fresh parity passes'} · ${item.review_order.method} review order`));
+    for (const row of item.review_order.order) panel.append(text('p', `${row.priority} · ${row.path} · ${row.reasons.join(', ')}`));
+    panel.append(text('p', `Debt: ${item.debt.status} · ${item.debt.unit}. File debt is not summed. ${item.forecast.status}; file forecast ${item.forecast.file_forecast}; accuracy ${item.forecast.current_accuracy}.`));
+  }
 }
 el('bundle').addEventListener('change', () => selectBundle().catch(error));
 for (const id of ['repository','horizon']) el(id).addEventListener('change', () => refresh().catch(error));

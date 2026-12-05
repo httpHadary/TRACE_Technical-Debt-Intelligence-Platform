@@ -68,10 +68,19 @@ def main(argv=None):
     for name in ('index', 'archive', 'git', 'target', 'out'):
         native.add_argument('--' + name, required=True)
     native.add_argument('--actuals')
+    cfamily = commands.add_parser('persistence-ingest-cfamily', help='Verify archived CFamily evidence and build a target-specific persistence bundle')
+    for name in ('index', 'archive', 'git', 'target', 'out'):
+        cfamily.add_argument('--' + name, required=True)
+    cfamily.add_argument('--actuals')
     args = parser.parse_args(argv)
     try:
         if args.command == 'persistence-ingest-native':
             from forecasting_multilanguage.native_project import ingest, output_outside_sources
+            from .persistence_flow import build
+            output_outside_sources(args.out, args.archive, args.git)
+            record = build(ingest(args.index, args.archive, args.git, args.target), args.out, args.actuals)
+        elif args.command == 'persistence-ingest-cfamily':
+            from forecasting_multilanguage.native_cfamily import ingest, output_outside_sources
             from .persistence_flow import build
             output_outside_sources(args.out, args.archive, args.git)
             record = build(ingest(args.index, args.archive, args.git, args.target), args.out, args.actuals)
