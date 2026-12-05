@@ -1,8 +1,10 @@
-# TRACE AI service
+# TRACE AI core
 
 This directory contains the Python technical-debt analysis service migrated from
 TechDebt360-MVP. It is kept separate from TRACE's Java and web services while the
-service boundary is developed.
+service boundary is developed. All AI-service implementation and supporting files
+live under `ai-service/ai-core/`; the prediction packages remain grouped under
+`prediction/` within this directory.
 
 ## Components
 
@@ -23,7 +25,7 @@ service boundary is developed.
 Run from this directory so the `prediction.*` Python package paths resolve correctly:
 
 ```bash
-cd ai-service
+cd ai-service/ai-core
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q

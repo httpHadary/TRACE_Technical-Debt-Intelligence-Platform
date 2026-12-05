@@ -28,15 +28,15 @@ projects and protect both Java/JVM and Python-generated artifacts.
 
 1. Read the root [`README.md`](../README.md) for the project overview and active
    MVP status.
-2. Read [`ai-service/prediction/forecasting_mvp/README.md`](../ai-service/prediction/forecasting_mvp/README.md) for the
+2. Read [`ai-service/ai-core/prediction/forecasting_mvp/README.md`](../ai-service/ai-core/prediction/forecasting_mvp/README.md) for the
    implementation entry point.
-3. Read [`ai-service/prediction/forecasting_mvp/PERSISTENCE.md`](../ai-service/prediction/forecasting_mvp/PERSISTENCE.md)
+3. Read [`ai-service/ai-core/prediction/forecasting_mvp/PERSISTENCE.md`](../ai-service/ai-core/prediction/forecasting_mvp/PERSISTENCE.md)
    for the current persistence workflow.
 4. Run the offline test suite after installing the pinned development
    requirements:
 
    ```bash
-   cd ai-service
+    cd ai-service/ai-core
    python3 -m venv .venv
    .venv/bin/python -m pip install -r requirements-dev.txt
    .venv/bin/python -m pytest -q
@@ -44,15 +44,15 @@ projects and protect both Java/JVM and Python-generated artifacts.
 
 ## Directory guide
 
-- `ai-service/prediction/forecasting_mvp/`: active MVP implementation and local serving flow.
-- `ai-service/prediction/forecasting_multilanguage/`: multi-language ingestion and readiness contracts.
-- `ai-service/prediction/forecasting/`: shared forecasting data and evaluation foundations.
-- `ai-service/prediction/forecasting_research/`: archived research-stage forecasting modules.
-- `ai-service/tests/`: offline regression and integration coverage.
-- `ai-service/examples/`: published validation evidence and reproducible artifacts.
-- `ai-service/architecture-redesign/`: architecture plans, reviews, and implementation roadmaps.
-- `ai-service/research/`: research records and experiment inputs.
-- `ai-service/tools/`: recovery, inspection, build, and verification helpers.
+- `ai-service/ai-core/prediction/forecasting_mvp/`: active MVP implementation and local serving flow.
+- `ai-service/ai-core/prediction/forecasting_multilanguage/`: multi-language ingestion and readiness contracts.
+- `ai-service/ai-core/prediction/forecasting/`: shared forecasting data and evaluation foundations.
+- `ai-service/ai-core/prediction/forecasting_research/`: archived research-stage forecasting modules.
+- `ai-service/ai-core/tests/`: offline regression and integration coverage.
+- `ai-service/ai-core/examples/`: published validation evidence and reproducible artifacts.
+- `ai-service/ai-core/architecture-redesign/`: architecture plans, reviews, and implementation roadmaps.
+- `ai-service/ai-core/research/`: research records and experiment inputs.
+- `ai-service/ai-core/tools/`: recovery, inspection, build, and verification helpers.
 
 ## Scope note
 
