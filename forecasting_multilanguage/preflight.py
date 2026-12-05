@@ -27,6 +27,42 @@ DATA_EXTENSIONS = {".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".properti
 EXTRA_TEST_PARTS = {"testing", "testdata", "fixtures", "__mocks__", "example", "examples", "docs", "doc", "benchmarks"}
 
 
+def cfamily_inventory_v2(path, commit_sha, production_roots, excluded_paths=()):
+    """Read-only CFamily inventory v2 for a complete Git tree.
+
+    This intentionally does not alter ``SCOPE_ID`` or any frozen schema-2
+    output.  Git object type and content are recorded; compilation and header
+    inclusion remain analyzer evidence questions.
+    """
+    from .cfamily_analysis.inventory import build_inventory
+    from .contracts import revision
+    revision(commit_sha)
+    rows = []
+    listing = git(path, 'ls-tree', '-r', '-z', '--full-tree', commit_sha)
+    for line in listing.split(b'\0'):
+        if not line: continue
+        metadata, raw_path = line.split(b'\t', 1)
+        mode, object_type, object_id = metadata.decode().split()
+        path_name = raw_path.decode('utf-8', errors='strict')
+        from .cfamily_analysis.inventory import classify_path
+        facts = classify_path(path_name)
+        rows.append(dict(facts, mode=mode, object_type=object_type,
+                         git_object_id=object_id))
+    files = [row['path'] for row in rows]
+    inventory = build_inventory(files, repository_id='git', revision=commit_sha,
+                                source_tree_sha=git(path, 'rev-parse', f'{commit_sha}^{{tree}}').decode().strip(),
+                                roots=production_roots, excluded_paths=excluded_paths)
+    for row, original in zip(inventory['entries'], rows):
+        raw_blob = git(path, 'cat-file', 'blob', original['git_object_id']) if original['object_type'] == 'blob' else b''
+        row.update(mode=original['mode'], object_type=original['object_type'],
+                   git_object_id=original['git_object_id'], binary=b'\0' in raw_blob)
+    # The digest covers the enriched Git identity rows.
+    from .contracts import digest
+    without = dict(inventory); without.pop('inventory_sha256', None)
+    inventory['inventory_sha256'] = digest(without)
+    return inventory
+
+
 def six_cutoffs(t0):
     origin = utc(t0)
     return [{"offset_days": d, "cutoff_utc": iso(origin + timedelta(seconds=d * 86400))} for d in OFFSETS]

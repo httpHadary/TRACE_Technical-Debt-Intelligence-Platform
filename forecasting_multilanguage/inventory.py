@@ -10,6 +10,41 @@ from .io import file_sha256
 from .registry import language_distribution
 from .contracts import digest
 
+# The frozen schema-2 suffix map above is intentionally untouched.  CFamily v2
+# uses this separate inventory contract so a shared Sonar ``cpp`` measurement
+# cannot be mistaken for a C/C++ split or for compilation evidence.
+CFAMILY_SUFFIXES = frozenset({'.c', '.cc', '.cp', '.cpp', '.cxx', '.c++',
+                              '.h', '.hh', '.hp', '.hpp', '.hxx', '.h++',
+                              '.inl', '.ipp', '.tcc', '.tpp'})
+CFAMILY_SOURCE_SUFFIXES = frozenset({'.c', '.cc', '.cp', '.cpp', '.cxx', '.c++'})
+CFAMILY_HEADER_SUFFIXES = CFAMILY_SUFFIXES - CFAMILY_SOURCE_SUFFIXES
+CFAMILY_INVENTORY_VERSION = 'cfamily.inventory.v2'
+
+
+def cfamily_path_kind(path):
+    """Classify a C-family suffix without claiming analyzer coverage."""
+    from contracts import source_path
+    from pathlib import PurePosixPath
+    source_path(path)
+    suffix = PurePosixPath(path).suffix.lower()
+    if suffix in CFAMILY_SOURCE_SUFFIXES:
+        return {'suffix': suffix, 'source_kind': 'C_SOURCE' if suffix == '.c' else 'CPP_SOURCE',
+                'analyzer_language': 'cpp', 'header_ambiguous': False}
+    if suffix in CFAMILY_HEADER_SUFFIXES:
+        return {'suffix': suffix, 'source_kind': 'AMBIGUOUS_HEADER',
+                'analyzer_language': 'cpp', 'header_ambiguous': True}
+    return {'suffix': suffix, 'source_kind': 'NOT_C_FAMILY',
+            'analyzer_language': None, 'header_ambiguous': False}
+
+
+def cfamily_inventory(paths, *, repository_id='standalone', revision=None,
+                      source_tree_sha=None, roots=('.',), excluded_paths=()):
+    """Compatibility entry point for the independent CFamily inventory v2."""
+    from .cfamily_analysis.inventory import build_inventory
+    return build_inventory(paths, repository_id=repository_id, revision=revision,
+                           source_tree_sha=source_tree_sha, roots=roots,
+                           excluded_paths=excluded_paths)
+
 
 def exposure_inventory(records):
     """Exact URL aliases coalesce; names/fork families remain unresolved.

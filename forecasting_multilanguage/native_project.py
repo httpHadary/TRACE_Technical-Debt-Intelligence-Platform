@@ -45,7 +45,13 @@ def registration(value):
         raise ValueError('Credential-free canonical HTTPS source claim required')
     revision(value['tip_sha']); utc(value['ref_observed_utc'])
     langs = value['declared_languages']
-    if not isinstance(langs, list) or not langs or len(langs) != len(set(langs)) or set(langs) - PROGRAMMING:
+    if not isinstance(langs, list) or not langs or len(langs) != len(set(langs)):
+        raise ValueError('Unique supported programming languages required')
+    # Keep the frozen v1 archive closed to CFamily, whose scope/build proof has
+    # its own additive versioned importer.
+    if 'cpp' in langs:
+        raise ValueError('CFamily requires native.cfamily.archive.v2')
+    if set(langs) - PROGRAMMING:
         raise ValueError('Unique supported programming languages required')
     scope = value['scope']
     exact(scope, ('roots', 'excluded_paths', 'review_status', 'reviewer'))
