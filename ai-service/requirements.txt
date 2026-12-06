@@ -14,3 +14,7 @@ python-dotenv
 # API
 fastapi
 uvicorn[standard]
+
+# SATD comment extraction
+tree-sitter==0.25.2
+tree-sitter-java==0.23.5

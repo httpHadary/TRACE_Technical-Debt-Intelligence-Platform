@@ -40,6 +40,7 @@ Usage:
 import bisect
 import csv
 import hashlib
+import importlib
 import json
 import subprocess
 import sys
@@ -101,6 +102,11 @@ OBS_COLS = [f'{metric}_{suffix}' for metric in ['ncloc', *SUM_MEASURES]
             for suffix in ('status', 'observed_files', 'missing_files', 'partial_sum')]
 STATE_COLS += OBS_COLS + ['issues_status', 'effort_status', 'missing_effort_findings',
                         'observed_effort_minutes_partial', 'membership_hash', 'commit_timestamp', 'mapping_id']
+SATD_COLS = ['satd_status_t0', 'satd_comment_count_t0', 'satd_candidate_count_t0',
+             'satd_not_satd_count_t0', 'satd_abstained_count_t0', 'satd_candidate_file_count_t0',
+             'satd_analyzer_overlap_candidate_count_t0', 'satd_detector_version_t0',
+             'satd_snapshot_id_t0', 'satd_snapshot_sha256_t0']
+STATE_COLS += SATD_COLS
 
 
 # ------------------------------------------------------------------ small helpers
@@ -133,6 +139,14 @@ def load_csv_by(path, key):
     return {r[key]: r for r in rows}
 
 
+def satd_service():
+    """Load the isolated SATD service without introducing import-time I/O."""
+    service_dir = Path(__file__).parent.parent / 'satd'
+    if str(service_dir) not in sys.path:
+        sys.path.insert(0, str(service_dir))
+    return importlib.import_module('satd_service')
+
+
 def analyzers_compatible(meta_t0, snap_t0, meta_h, snap_h):
     pairs = [(meta_t0.get("sonarqube_version"), meta_h.get("sonarqube_version")),
              (meta_t0.get("java_analyzer_version"), meta_h.get("java_analyzer_version")),
@@ -155,7 +169,8 @@ def aggregate_week(label, mapper, expected_paths=None):
             states[m] = {"file_count": 0, "ncloc": 0.0, "findings": 0, "td": 0.0,
                          "bug": 0.0, "vulnerability": 0.0, "code_smell": 0.0,
                          "sev": defaultdict(int), "typ": defaultdict(int),
-                         "file_td": defaultdict(float), 'paths': set(), 'issues_observed': True,
+                         "file_td": defaultdict(float), 'file_issue_keys': defaultdict(set),
+                         'paths': set(), 'issues_observed': True,
                          'missing': defaultdict(int), 'partial': defaultdict(float),
                          'missing_effort': 0, 'partial_effort': 0.0,
                          **{k: 0.0 for k in SUM_MEASURES}}
@@ -216,6 +231,7 @@ def aggregate_week(label, mapper, expected_paths=None):
             for field in ('td', t):
                 s[field] = None if minutes is None or s[field] is None else s[field] + minutes
             s['file_td'][fp] = None if minutes is None or s['file_td'][fp] is None else s['file_td'][fp] + minutes
+            s['file_issue_keys'][fp].add(i['key'])
             s["sev"][i.get("severity")] += 1
             s["typ"][i.get("type")] += 1
             keys[m].add(i["key"])
@@ -418,12 +434,13 @@ def build():
     assert_contiguous_weeks([f"week_{w:02d}" for w in wnums])
     weeks = {w: weeks[w] for w in wnums}
     from sonar_evidence import verify_snapshot
-    inventories = {}
+    inventories, source_proofs = {}, {}
     for w in wnums:
         label = f'week_{w:02d}'
         if label not in snapshots or label not in meta or snapshots[label]['commit_hash'] != weeks[w]['commit']:
             raise ValueError(f'{label}: missing/mismatched snapshot commit or metadata')
-        inventories[w] = verify_snapshot(label, config.REPO_PATH, weeks[w]['commit'])['eligible_paths']
+        source_proofs[w] = verify_snapshot(label, config.REPO_PATH, weeks[w]['commit'])
+        inventories[w] = source_proofs[w]['eligible_paths']
     print(f">>> {len(wnums)} scanned weeks ({wnums[0]}..{wnums[-1]})")
 
     # ---- module definition (frozen) + one mapper per week -------------------------------------
@@ -432,10 +449,71 @@ def build():
     mapper_by_week = {w: modules.mapper_for_commit(config.REPO_PATH, weeks[w]["commit"], decision)
                       for w in wnums}
 
+    # SATD is a distinct evidence family: extract only from each already-verified
+    # exact source revision and its hashed eligible-file inventory.
+    satd = satd_service()
+    satd_snapshots, satd_links = {}, []
+    for w in wnums:
+        snapshot = satd.build_snapshot(
+            config.REPO_PATH, weeks[w]['commit'], config.REPOSITORY_ID, mapper_by_week[w],
+            expected_paths=inventories[w], expected_inventory=source_proofs[w]['source_inventory'],
+            snapshot_time_utc=weeks[w]['end'].isoformat() + 'Z')
+        satd.verify_snapshot_record(snapshot)
+        satd_snapshots[w] = snapshot
+
+    satd_manifest = {
+        'schema_version': 'satd-weekly-manifest-v1',
+        'repository_id': config.REPOSITORY_ID,
+        'mapping_id': decision['mapping_id'],
+        'detector_version': satd.DETECTOR_VERSION,
+        'snapshot_count': len(satd_snapshots),
+        'snapshots': {
+            f'week_{w:02d}': {
+                'snapshot_id': s['snapshot_id'], 'snapshot_sha256': s['snapshot_sha256'],
+                'repository_id': s['repository_id'], 'commit_sha': s['commit_sha'],
+                'source_tree_oid': s['source_tree_oid'], 'snapshot_time_utc': s['snapshot_time_utc'],
+                'status': s['snapshot_status'], 'inventory_count': s['inventory_count'],
+                'extraction_failure_count': len(s['extraction_failures']),
+            } for w, s in satd_snapshots.items()
+        },
+    }
+    from contracts import atomic_bytes
+    jsonl = ''.join(satd.snapshot_to_jsonl_line(satd_snapshots[w]) + '\n' for w in wnums)
+    snapshot_file = OUTPUT_DIR / 'satd_snapshots.jsonl'
+    atomic_bytes(snapshot_file, jsonl.encode('utf-8'))
+    satd_manifest['snapshots_jsonl_sha256'] = sha256(snapshot_file)
+    write_json(OUTPUT_DIR / 'satd_snapshot_manifest.json', satd_manifest)
+
     # ---- Sonar state per week x module ----------------------------------------------------------
     states, keys = {}, {}
     for w in wnums:
         states[w], keys[w] = aggregate_week(f"week_{w:02d}", mapper_by_week[w], inventories[w])
+    # Analyzer overlap is a review link at exact file/module/snapshot identity;
+    # it never changes the existing analyzer evidence or effort arithmetic.
+    for w in wnums:
+        snapshot = satd_snapshots[w]
+        issue_files = {m: set(state['file_td']) for m, state in states[w].items()}
+        for candidate in snapshot['candidates']:
+            if candidate['file_path'] in issue_files.get(candidate['module_id'], set()):
+                satd_links.append({
+                    'week': f'week_{w:02d}',
+                    'snapshot_id': snapshot['snapshot_id'],
+                    'candidate_id': candidate['candidate_id'],
+                    'repository_id': candidate['repository_id'],
+                    'commit_sha': candidate['commit_sha'],
+                    'module_id': candidate['module_id'],
+                    'file_path': candidate['file_path'],
+                    'analyzer_issue_keys': sorted(states[w][candidate['module_id']][
+                        'file_issue_keys'][candidate['file_path']]),
+                    'relation': 'REVIEW_LINK_ONLY',
+                })
+    overlap_counts = defaultdict(int)
+    label_to_week = {f'week_{week:02d}': week for week in wnums}
+    for link in satd_links:
+        overlap_counts[(label_to_week[link['week']], link['module_id'])] += 1
+    atomic_bytes(OUTPUT_DIR / 'satd_analyzer_links.jsonl', ''.join(
+        json.dumps(link, sort_keys=True, separators=(',', ':'), ensure_ascii=False) + '\n'
+        for link in satd_links).encode('utf-8'))
     n_mod = len({m for w in wnums for m in states[w]})
     print(f">>> {n_mod} distinct modules across all weeks (strategy: {strategy})")
 
@@ -488,6 +566,25 @@ def build():
                     "compatible_rule_domain_version", config.COMPATIBLE_RULE_DOMAIN_VERSION),
             }
             row.update(state_to_columns(s))
+            satd_snapshot = satd_snapshots[w]
+            satd_aggregate = satd_snapshot['module_aggregates'].get(m, {
+                'status': 'UNAVAILABLE', 'comment_count': None,
+                'rule_candidate_count': None, 'not_satd_count': None,
+                'abstained_count': None, 'rule_candidate_file_count': None,
+            })
+            row.update({
+                'satd_status_t0': satd_aggregate['status'],
+                'satd_comment_count_t0': satd_aggregate['comment_count'],
+                'satd_candidate_count_t0': satd_aggregate['rule_candidate_count'],
+                'satd_not_satd_count_t0': satd_aggregate['not_satd_count'],
+                'satd_abstained_count_t0': satd_aggregate['abstained_count'],
+                'satd_candidate_file_count_t0': satd_aggregate['rule_candidate_file_count'],
+                'satd_analyzer_overlap_candidate_count_t0': (overlap_counts[(w, m)]
+                    if satd_aggregate['status'] == 'OBSERVED' and s['issues_observed'] else None),
+                'satd_detector_version_t0': satd_snapshot['detector_version'],
+                'satd_snapshot_id_t0': satd_snapshot['snapshot_id'],
+                'satd_snapshot_sha256_t0': satd_snapshot['snapshot_sha256'],
+            })
 
             # git (committer dates <= T0, merges excluded)
             ev_times = times.get(m, [])
@@ -700,7 +797,8 @@ def feature_policy():
             'extra_production_roots': config.EXTRA_PRODUCTION_ROOTS,
             'module_strategy': config.MODULE_STRATEGY, 'package_extra_depth': config.MODULE_PACKAGE_EXTRA_DEPTH,
             'implementation': {name:sha256(Path(__file__).parent/name) for name in
-                ('build_module_mart.py','modules.py','contracts.py','weekly_commits.py','sonar_evidence.py','td_utils.py')}}
+                ('build_module_mart.py','modules.py','contracts.py','weekly_commits.py','sonar_evidence.py','td_utils.py',
+                '../satd/satd_service.py', '../satd/snapshot.schema.json')}}
 
 
 def publish_generation():
@@ -713,7 +811,9 @@ def publish_generation():
     write_json('module_generation.json', record)
     try:
         record.update(build())
-        outputs = {p.name: sha256(p) for p in OUTPUT_DIR.glob('*.csv')}
+        published = [p for p in OUTPUT_DIR.iterdir() if p.is_file() and
+                     (p.suffix == '.csv' or p.name.startswith('satd_'))]
+        outputs = {p.name: sha256(p) for p in published}
         inputs = {str(p): sha256(p) for p in DATA_DIR.rglob('*') if p.is_file() and p.name != 'run.lock'}
         for name in ('repo_context.json', 'module_strategy.json'):
             if Path(name).is_file():

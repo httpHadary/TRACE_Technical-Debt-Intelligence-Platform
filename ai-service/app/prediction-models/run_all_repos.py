@@ -35,7 +35,8 @@ instead of pooling their rows into the per-repo chronological split.
 
 MODULE LEVEL (default): after scanning, build_module_mart.py aggregates the weekly Sonar snapshots +
 git history per MODULE (see modules.py / config.MODULE_STRATEGY) and writes module_weekly_state.csv
-(every week x module, with sqale_index), module_latest_snapshot.csv and module_td_mart.csv.
+(every week x module, with sqale_index and separate SATD candidate features),
+module_latest_snapshot.csv, module_td_mart.csv, and the hashed SATD snapshot evidence family.
 Use --level file for the old file-level mart, or --level both.
 
 WEEKLY COLLECTION: run the same command once a week with --weekly-update. It fast-forwards each clone
@@ -323,7 +324,7 @@ def run_one_repo(repo_row, args):
             raise RuntimeError(f"{repository_id}: build_td_mart.py did not produce td_mart.csv")
 
     if args.level in ("module", "both"):
-        step(f"{repository_id}: build module-level dataset (module_weekly_state.csv, module_td_mart.csv)")
+        step(f"{repository_id}: build module-level dataset and separate SATD snapshot evidence")
         run([PYTHON, here("build_module_mart.py"), *date_args], cwd=wd)
         if not (workdir / "module_weekly_state.csv").exists():
             raise RuntimeError(f"{repository_id}: build_module_mart.py did not produce module_weekly_state.csv")
@@ -380,6 +381,110 @@ def verify_generation(workdir):
         path = workdir / name
         if not path.resolve().is_relative_to(workdir.resolve()) or sha256(path) != checksum:
             raise ValueError('Stale or modified generation input/output')
+    required_satd = {'satd_snapshot_manifest.json', 'satd_snapshots.jsonl',
+                     'satd_analyzer_links.jsonl', 'module_weekly_state.csv',
+                     'module_latest_snapshot.csv', 'module_td_mart.csv'}
+    if not required_satd <= set(record['outputs']):
+        raise ValueError('Module generation is missing required SATD evidence or outputs')
+    manifest = read_json(workdir / 'satd_snapshot_manifest.json')
+    if (manifest.get('schema_version') != 'satd-weekly-manifest-v1'
+            or manifest.get('repository_id') != record['repository_id']
+            or manifest.get('snapshots_jsonl_sha256') != sha256(workdir / 'satd_snapshots.jsonl')):
+        raise ValueError('SATD manifest identity or snapshot checksum mismatch')
+    from build_module_mart import satd_service
+    satd = satd_service()
+    snapshots = {}
+    with (workdir / 'satd_snapshots.jsonl').open(encoding='utf-8') as stream:
+        for line in stream:
+            if not line.strip():
+                raise ValueError('Blank line in SATD snapshot evidence')
+            snapshot = json.loads(line, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+            satd.verify_snapshot_record(snapshot)
+            if snapshot['snapshot_id'] in snapshots:
+                raise ValueError('Duplicate SATD snapshot identity')
+            snapshots[snapshot['snapshot_id']] = snapshot
+    listed = manifest.get('snapshots', {})
+    if len(snapshots) != manifest.get('snapshot_count') or len(listed) != len(snapshots):
+        raise ValueError('SATD snapshot manifest cardinality mismatch')
+    manifest_ids = set()
+    for item in listed.values():
+        snapshot_id = item.get('snapshot_id')
+        snapshot = snapshots.get(snapshot_id)
+        if (snapshot is None or snapshot_id in manifest_ids
+                or item.get('snapshot_sha256') != snapshot.get('snapshot_sha256')
+                or item.get('commit_sha') != snapshot.get('commit_sha')
+                or item.get('repository_id') != snapshot.get('repository_id')
+                or item.get('status') != snapshot.get('snapshot_status')):
+            raise ValueError('SATD snapshot does not match its manifest identity')
+        manifest_ids.add(snapshot_id)
+    snapshot_by_week = {}
+    for week, item in listed.items():
+        snapshot = snapshots[item['snapshot_id']]
+        if (item.get('snapshot_time_utc') != snapshot.get('snapshot_time_utc')
+                or item.get('source_tree_oid') != snapshot.get('source_tree_oid')
+                or item.get('inventory_count') != snapshot.get('inventory_count')
+                or item.get('extraction_failure_count') != len(snapshot.get('extraction_failures', []))):
+            raise ValueError('SATD weekly manifest metadata differs from snapshot evidence')
+        snapshot_by_week[week] = snapshot
+    _, state_rows = read_csv(workdir / 'module_weekly_state.csv',
+                             required=['repository_id', 'module_id', 'week', 'satd_status_t0',
+                                       'satd_candidate_count_t0', 'satd_candidate_file_count_t0',
+                                       'satd_analyzer_overlap_candidate_count_t0',
+                                       'satd_detector_version_t0', 'satd_snapshot_id_t0',
+                                       'satd_snapshot_sha256_t0', 'commit_hash_t0',
+                                       'week_end_utc', 'mapping_id'])
+    links_by_week_module = {}
+    candidates_by_snapshot = {
+        snapshot_id: {candidate['candidate_id']: candidate for candidate in snapshot['candidates']}
+        for snapshot_id, snapshot in snapshots.items()
+    }
+    with (workdir / 'satd_analyzer_links.jsonl').open(encoding='utf-8') as stream:
+        for line in stream:
+            if not line.strip():
+                raise ValueError('Blank line in SATD analyzer-link evidence')
+            link = json.loads(line, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+            snapshot = snapshot_by_week.get(link.get('week'))
+            candidate = candidates_by_snapshot.get(link.get('snapshot_id'), {}).get(link.get('candidate_id'))
+            if (snapshot is None or link.get('snapshot_id') != snapshot.get('snapshot_id')
+                    or link.get('relation') != 'REVIEW_LINK_ONLY' or candidate is None
+                    or link.get('repository_id') != snapshot.get('repository_id')
+                    or link.get('commit_sha') != snapshot.get('commit_sha')
+                    or link.get('module_id') != candidate.get('module_id')
+                    or link.get('file_path') != candidate.get('file_path')
+                    or not isinstance(link.get('analyzer_issue_keys'), list)
+                    or not link['analyzer_issue_keys']
+                    or any(not isinstance(key, str) or not key for key in link['analyzer_issue_keys'])
+                    or link['analyzer_issue_keys'] != sorted(set(link['analyzer_issue_keys']))):
+                raise ValueError('Invalid SATD/analyzer review-link provenance')
+            key = (link['week'], link['module_id'])
+            links_by_week_module[key] = links_by_week_module.get(key, 0) + 1
+    for row in state_rows:
+        snapshot = snapshot_by_week.get(row['week'])
+        if (snapshot is None or snapshot['repository_id'] != row['repository_id']
+                or snapshot['snapshot_id'] != row['satd_snapshot_id_t0']
+                or snapshot['snapshot_sha256'] != row['satd_snapshot_sha256_t0']
+                or snapshot['commit_sha'] != row['commit_hash_t0']
+                or snapshot['snapshot_time_utc'] != row['week_end_utc']
+                or row['mapping_id'] != manifest.get('mapping_id')):
+            raise ValueError('Weekly module SATD feature lacks its exact evidence snapshot')
+        aggregate = snapshot['module_aggregates'].get(row['module_id'], {
+            'status': 'UNAVAILABLE', 'rule_candidate_count': None,
+            'rule_candidate_file_count': None,
+        })
+        if (row['satd_status_t0'] != aggregate['status']
+                or row['satd_detector_version_t0'] != snapshot['detector_version']):
+            raise ValueError('Weekly module SATD status differs from evidence')
+        expected_count = aggregate['rule_candidate_count']
+        if row['satd_candidate_count_t0'] != ('' if expected_count is None else str(expected_count)):
+            raise ValueError('Weekly module SATD candidate count differs from evidence')
+        expected_file_count = aggregate['rule_candidate_file_count']
+        if row['satd_candidate_file_count_t0'] != ('' if expected_file_count is None else str(expected_file_count)):
+            raise ValueError('Weekly module SATD candidate-file count differs from evidence')
+        expected_overlap = (str(links_by_week_module.get((row['week'], row['module_id']), 0))
+                            if aggregate['status'] == 'OBSERVED' and row.get('issues_status') == 'OBSERVED'
+                            else '')
+        if row['satd_analyzer_overlap_candidate_count_t0'] != expected_overlap:
+            raise ValueError('Weekly SATD analyzer-overlap count differs from review links')
     return record
 
 

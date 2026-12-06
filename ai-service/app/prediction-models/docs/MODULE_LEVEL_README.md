@@ -99,6 +99,20 @@ analysis is no longer that exact analysis, recovery fails closed: current issues
 not be attributed to an older analysis. Dedicated project keys are required; do not share a project
 with another running scanner. `run_all_repos.py` checks workspace identity on reuse.
 
+## Separate SATD evidence
+
+The module builder also runs the local Tree-sitter Java SATD service from
+[`../../satd/README.md`](../../satd/README.md) against each exact, already-verified weekly Git revision
+and eligible-file hash inventory. Tree-sitter extracts every eligible line/block comment, then the
+classifier records `SATD`, `NOT_SATD`, or `ABSTAINED` evidence. SATD is a separate evidence family:
+it does not alter Sonar TD/SQALE minutes, targets, or forecasting arithmetic.
+
+The module mart stores separate `satd_*_t0` columns for status, all-comment/SATD/NOT_SATD/ABSTAINED
+counts, candidate/file counts, review-link counts, detector version, and snapshot identity. A
+same-file analyzer relationship is only `REVIEW_LINK_ONLY`; it is not confirmed overlap or a second
+effort estimate. Missing extraction is `UNAVAILABLE` with blank feature counts, never zero. Chronos
+activation and model-based classifier calibration remain separate future work.
+
 SOURCE_ONLY uses a clean source archive, explicit empty binaries/libraries and no build. It rejects
 tracked class files and JARs in owned build-output trees. COMPILED requires an externally retained
 successful build record, the exact source inventory/commit/tree, pinned build image, JDK 17 claim,
@@ -135,6 +149,9 @@ output directory. No new collection was launched as part of this repair.
 | `module_weekly_state.csv` | Every observed module/week, including missingness flags |
 | `module_latest_snapshot.csv` | Most recent observed module state |
 | `module_td_mart.csv` | Origins with history, per-horizon TD/SQALE status and fixed split |
+| `satd_snapshots.jsonl` | Immutable exact-revision comment classifications and SATD candidates |
+| `satd_snapshot_manifest.json` | SATD snapshot identities and artifact checksum |
+| `satd_analyzer_links.jsonl` | Review-only links between SATD candidates and analyzer findings |
 | `module_generation.json` | Required publication status, input/output hashes, generation identity |
 | `.generations/<id>/` | Preserved output generation or failure record |
 | `combined_module_*.csv` | Combined verified repository generations |

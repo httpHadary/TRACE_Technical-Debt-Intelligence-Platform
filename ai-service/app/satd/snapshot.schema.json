@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:td-pipeline:satd-snapshot-v1",
+  "title": "Immutable revision-bound Java SATD candidate snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "detector_version", "extractor_version", "parser_version", "provenance", "repository_id", "commit_sha", "source_tree_oid", "snapshot_time_utc", "snapshot_status", "adapter_status", "adapter_version", "inventory_count", "file_records", "extraction_failures", "comments", "candidates", "module_aggregates", "snapshot_sha256", "snapshot_id"],
+  "properties": {
+    "schema_version": {"const": "satd-snapshot-v1"},
+    "detector_version": {"const": "java-comment-rules-v1"},
+    "extractor_version": {"const": "java-comment-lexer-v1"},
+    "parser_version": {"const": "tree-sitter-java-0.23.5"},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "study_mode", "historical_online_availability", "extracted_at_utc", "service_sha256"],
+      "properties": {
+        "source": {"const": "EXACT_GIT_BLOBS"},
+        "study_mode": {"const": "RETROSPECTIVE_SOURCE_SNAPSHOT"},
+        "historical_online_availability": {"const": "NOT_CLAIMED"},
+        "extracted_at_utc": {"$ref": "#/$defs/utc"},
+        "service_sha256": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "repository_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "commit_sha": {"$ref": "#/$defs/git_oid"},
+    "source_tree_oid": {"$ref": "#/$defs/git_oid"},
+    "snapshot_time_utc": {"$ref": "#/$defs/utc"},
+    "snapshot_status": {"$ref": "#/$defs/status"},
+    "adapter_status": {"enum": ["NOT_CONFIGURED", "CONFIGURED"]},
+    "adapter_version": {"type": "string"},
+    "inventory_count": {"$ref": "#/$defs/count"},
+    "file_records": {"type": "array", "items": {"$ref": "#/$defs/file"}},
+    "extraction_failures": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["file_path", "module_id", "failure_code"],
+        "properties": {
+          "file_path": {"type": "string", "minLength": 1},
+          "module_id": {"type": "string", "minLength": 1},
+          "failure_code": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "comments": {"type": "array", "items": {"$ref": "#/$defs/comment"}},
+    "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+    "module_aggregates": {
+      "type": "object", "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["status", "comment_count", "rule_candidate_count", "rule_candidate_file_count", "satd_count", "not_satd_count", "abstained_count"],
+        "properties": {
+          "status": {"$ref": "#/$defs/status"},
+          "comment_count": {"type": ["integer", "null"], "minimum": 0},
+          "rule_candidate_count": {"type": ["integer", "null"], "minimum": 0},
+          "rule_candidate_file_count": {"type": ["integer", "null"], "minimum": 0}
+          ,"satd_count": {"type": ["integer", "null"], "minimum": 0}
+          ,"not_satd_count": {"type": ["integer", "null"], "minimum": 0}
+          ,"abstained_count": {"type": ["integer", "null"], "minimum": 0}
+        },
+        "allOf": [{"if": {"properties": {"status": {"const": "UNAVAILABLE"}}},
+          "then": {"properties": {"rule_candidate_count": {"type": "null"}, "rule_candidate_file_count": {"type": "null"}}},
+          "else": {"properties": {"rule_candidate_count": {"type": "integer"}, "rule_candidate_file_count": {"type": "integer"}}}}]
+      }
+    },
+    "snapshot_sha256": {"$ref": "#/$defs/hash"},
+    "snapshot_id": {"$ref": "#/$defs/hash"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "git_oid": {"type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "count": {"type": "integer", "minimum": 0},
+    "status": {"enum": ["OBSERVED", "UNAVAILABLE"]},
+    "file": {
+      "type": "object", "additionalProperties": false,
+      "required": ["file_path", "module_id", "git_blob_oid", "source_sha256", "extraction_status"],
+      "properties": {
+        "file_path": {"type": "string", "minLength": 1},
+        "module_id": {"type": "string", "minLength": 1},
+        "git_blob_oid": {"$ref": "#/$defs/git_oid"},
+        "source_sha256": {"$ref": "#/$defs/hash"},
+        "extraction_status": {"$ref": "#/$defs/status"},
+        "line_count": {"$ref": "#/$defs/count"},
+        "failure_code": {"type": "string", "minLength": 1}
+      }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "comment_id", "repository_id", "commit_sha", "file_path", "module_id", "start_line", "end_line", "comment_sha256", "comment_text", "evidence_status", "classification_status", "rule_ids", "model_candidate", "model_adapter_version"],
+      "properties": {
+        "candidate_id": {"$ref": "#/$defs/hash"},
+        "comment_id": {"$ref": "#/$defs/hash"},
+        "repository_id": {"type": "string", "minLength": 1},
+        "commit_sha": {"$ref": "#/$defs/git_oid"},
+        "file_path": {"type": "string", "minLength": 1},
+        "module_id": {"type": "string", "minLength": 1},
+        "start_line": {"type": "integer", "minimum": 1},
+        "end_line": {"type": "integer", "minimum": 1},
+        "comment_sha256": {"$ref": "#/$defs/hash"},
+        "comment_text": {"type": "string"},
+        "evidence_status": {"const": "CANDIDATE"},
+        "classification_status": {"const": "CANDIDATE"},
+        "rule_ids": {"type": "array", "uniqueItems": true, "items": {"enum": ["TODO", "FIXME", "XXX", "HACK", "WORKAROUND", "TEMPORARY", "DEBT_LANGUAGE", "NOT_IMPLEMENTED"]}},
+        "model_candidate": {"type": ["boolean", "null"]},
+        "model_adapter_version": {"type": "string"}
+      }
+    }
+    ,"comment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_id", "comment_id", "repository_id", "commit_sha", "file_path", "module_id", "start_line", "end_line", "comment_sha256", "comment_text", "satd_label", "classification_status", "rule_ids", "model_candidate", "model_adapter_version"],
+      "properties": {
+        "candidate_id": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "comment_id": {"$ref": "#/$defs/hash"}, "repository_id": {"type": "string", "minLength": 1},
+        "commit_sha": {"$ref": "#/$defs/git_oid"}, "file_path": {"type": "string", "minLength": 1},
+        "module_id": {"type": "string", "minLength": 1}, "start_line": {"type": "integer", "minimum": 1},
+        "end_line": {"type": "integer", "minimum": 1}, "comment_sha256": {"$ref": "#/$defs/hash"},
+        "comment_text": {"type": "string"}, "satd_label": {"enum": ["SATD", "NOT_SATD", "ABSTAINED"]},
+        "classification_status": {"enum": ["CANDIDATE", "CLASSIFIED", "ABSTAINED"]},
+        "rule_ids": {"type": "array", "uniqueItems": true, "items": {"enum": ["TODO", "FIXME", "XXX", "HACK", "WORKAROUND", "TEMPORARY", "DEBT_LANGUAGE", "NOT_IMPLEMENTED"]}},
+        "model_candidate": {"type": ["boolean", "null"]}, "model_adapter_version": {"type": "string"}
+      }
+    }
+  }
+}
