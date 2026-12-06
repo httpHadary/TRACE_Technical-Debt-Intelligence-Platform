@@ -1,13 +1,13 @@
 # GitHub Integration Service
 
-**Project:** TechDept365  
+**Project:** Trace  
 **Module:** GitHub Authentication & Repository Discovery  
 **Status:** Implemented and locally verified with `./mvnw clean verify`  
 **Last documented source snapshot:** 9 November 2026
 
 ## 1. Purpose and scope
 
-The GitHub Integration Service connects an authenticated TechDept365 user to GitHub. It is responsible for:
+The GitHub Integration Service connects an authenticated Trace user to GitHub. It is responsible for:
 
 1. Starting and completing GitHub OAuth 2.0 authorization.
 2. Maintaining the authenticated user's GitHub authorized client through Spring Security.
@@ -407,7 +407,7 @@ The handler intentionally does not return GitHub's upstream response body, excep
 Relevant `application.properties` entries:
 
 ```properties
-spring.application.name=TechDept365
+spring.application.name=Trace
 spring.security.oauth2.client.registration.github.client-id=${GITHUB_CLIENT_ID}
 spring.security.oauth2.client.registration.github.client-secret=${GITHUB_CLIENT_SECRET}
 spring.security.oauth2.client.registration.github.client-authentication-method=client_secret_post
@@ -441,7 +441,7 @@ The Spring Boot tests provide dummy OAuth client credentials through test proper
 
 ### 10.2 Test classes and coverage
 
-#### `TechDept365ApplicationTests`
+#### `TraceApplicationTests`
 
 - `contextLoads`: verifies that the Spring application context starts successfully.
 
@@ -641,8 +641,8 @@ The next planned feature can build on the returned `GithubRepo` data: repository
 ## 14. Source files
 
 ```text
-src/main/java/com/example/TechDept365/
-├── TechDept365Application.java
+src/main/java/com/example/Trace/
+├── TraceApplication.java
 ├── config/
 │   ├── GithubClientConfig.java
 │   └── SecurityConfig.java
@@ -658,8 +658,8 @@ src/main/java/com/example/TechDept365/
 └── web/
     └── GithubExceptionHandler.java
 
-src/test/java/com/example/TechDept365/
-├── TechDept365ApplicationTests.java
+src/test/java/com/example/Trace/
+├── TraceApplicationTests.java
 ├── config/
 │   ├── GithubOAuthScopeTest.java
 │   └── SecurityConfigTest.java
