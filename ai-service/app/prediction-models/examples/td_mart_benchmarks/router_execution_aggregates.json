@@ -1,0 +1,47 @@
+{
+  "chronos_origin_call_count_derived_from_route": 21,
+  "endpoints": 678,
+  "evidence": "same exposed population; post-hoc routing choice, not a new blind holdout",
+  "fallback_count": 0,
+  "metrics": {
+    "12": {
+      "endpoints": 226,
+      "persistence_pooled_mae": 201.0486725663717,
+      "persistence_repository_macro_mae": 384.54113175560207,
+      "relative_macro_skill": 0.0,
+      "routed_pooled_mae": 201.0486725663717,
+      "routed_repository_macro_mae": 384.54113175560207
+    },
+    "3": {
+      "endpoints": 226,
+      "persistence_pooled_mae": 66.82743362831859,
+      "persistence_repository_macro_mae": 104.42072378764885,
+      "relative_macro_skill": 0.0194745264451609,
+      "routed_pooled_mae": 66.26056070243362,
+      "routed_repository_macro_mae": 102.38717964082345
+    },
+    "4": {
+      "endpoints": 226,
+      "persistence_pooled_mae": 83.90707964601769,
+      "persistence_repository_macro_mae": 135.55081142419644,
+      "relative_macro_skill": 0.02252842150221923,
+      "routed_pooled_mae": 83.05581421978705,
+      "routed_repository_macro_mae": 132.4970656094643
+    }
+  },
+  "notes": [
+    "One origin-level Chronos call supplies selected horizons 3 and 4; its 12-step path is generated but not selected at horizon 12.",
+    "Per-method pooled_mae fields in the private run are contributions divided by all endpoints, not conditional method MAE; omitted here in favor of independently recomputed totals.",
+    "Chronos call count follows routing code and selected origins, not a separately instrumented call log."
+  ],
+  "origins": 226,
+  "peak_rss_bytes": 908636160,
+  "policy_id": "java-websocket-h3-h4-chronos-quality-activity-v1",
+  "route_prediction_seal_sha256": "a5e36d806fa061b88833c84b205d2de1277e2c0d6fcc44732a6ad4126d5ead90",
+  "runtime_seconds_after_model_initialization": 3.3231737650003197,
+  "schema": "td-mart-router-aggregate-v1",
+  "selected_endpoint_counts": {
+    "chronos_quality_activity": 42,
+    "persistence": 636
+  }
+}

@@ -1,0 +1,80 @@
+"""Single-model routing policy for the fresh E2 benchmark contract.
+
+The route uses only origin-known repository identity and requested horizon.
+It never computes the non-selected neural alternative.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+
+ROUTING_POLICY_ID = 'java-websocket-h3-h4-chronos-quality-activity-v1'
+CHRONOS_VARIANT = 'chronos_quality_activity'
+HORIZON_INDEX = {3: 0, 4: 1, 12: 2}
+
+
+def choose_method(repository_id: str, horizon_revision_steps: int) -> str:
+    """Choose a method using information available before the target exists."""
+    normalized = repository_id.lower().replace('_', '-')
+    if normalized == 'java-websocket' and horizon_revision_steps in (3, 4):
+        return CHRONOS_VARIANT
+    return 'persistence'
+
+
+@dataclass(frozen=True)
+class RoutedForecast:
+    method: str
+    prediction: float
+    raw_prediction: float
+    signed_delta: float
+    status: str
+    policy_id: str = ROUTING_POLICY_ID
+    fallback_reason: str | None = None
+
+
+def forecast_one(request: dict[str, Any], horizon_revision_steps: int, chronos_adapter: Any = None,
+                 chronos_forecast_fn: Any = None) -> RoutedForecast:
+    """Return one forecast without evaluating the unselected alternative.
+
+    ``chronos_adapter`` must expose the existing principal adapter's ``predict``
+    method. Persistence is constant-time and does not require model loading.
+    If the selected Chronos call fails, persistence is used as a typed safety
+    fallback; persistence is never called as a comparison calculation.
+    """
+    return forecast_origin(request, (horizon_revision_steps,), chronos_adapter, chronos_forecast_fn)[horizon_revision_steps]
+
+
+def forecast_origin(request: dict[str, Any], horizons: tuple[int, ...], chronos_adapter: Any = None,
+                    chronos_forecast_fn: Any = None) -> dict[int, RoutedForecast]:
+    """Forecast several horizons while invoking Chronos at most once."""
+    if not horizons or any(h not in HORIZON_INDEX for h in horizons):
+        raise ValueError('Unregistered measured-revision horizon')
+    values = request.get('past_values')
+    if not isinstance(values, list) or not values:
+        raise ValueError('Origin-known past_values are required')
+    current = float(values[-1])
+    selected = {h: choose_method(request['repository_id'], h) for h in horizons}
+    result = {h: RoutedForecast('persistence', current, current, 0.0, 'BASELINE')
+              for h, method in selected.items() if method == 'persistence'}
+    neural_horizons = [h for h, method in selected.items() if method != 'persistence']
+    if not neural_horizons:
+        return result
+    if chronos_adapter is None:
+        raise ValueError('Chronos adapter required for selected route')
+    try:
+        if chronos_forecast_fn is None:
+            from td360_chronos2_principal.model import forecast as chronos_forecast_fn
+        outputs, _ = chronos_forecast_fn(chronos_adapter, request, CHRONOS_VARIANT)
+        by_horizon = {output['horizon_revision_steps']: output for output in outputs}
+        for horizon in neural_horizons:
+            output = by_horizon[horizon]
+            result[horizon] = RoutedForecast(CHRONOS_VARIANT, float(output['prediction']),
+                                             float(output['raw_prediction']), float(output['signed_delta']),
+                                             output['status'])
+    except Exception as exc:
+        for horizon in neural_horizons:
+            result[horizon] = RoutedForecast('persistence', current, current, 0.0,
+                                             'ROUTER_PERSISTENCE_FALLBACK',
+                                             fallback_reason=f'{type(exc).__name__}: {exc}')
+    return result
