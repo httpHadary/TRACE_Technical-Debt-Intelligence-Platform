@@ -1,0 +1,1575 @@
+.
+├── ai-service
+│   └── ai-core
+│       ├── add_weekly_commits_churn.py
+│       ├── architecture-redesign
+│       │   ├── 2026-10-13-forecasting-mvp
+│       │   │   ├── digests
+│       │   │   │   ├── code-reuse.md
+│       │   │   │   ├── prior-plan-reconciliation.md
+│       │   │   │   └── research-check.md
+│       │   │   ├── MVP_ARCHITECTURE.md
+│       │   │   ├── MVP_EXECUTIVE_SUMMARY.md
+│       │   │   ├── MVP_EXPERIMENT_PLAN.md
+│       │   │   ├── MVP_FORECASTING_PLAN.md
+│       │   │   ├── MVP_HYBRID_FORECASTING_PLAN.md
+│       │   │   ├── MVP_IMPLEMENTATION_ROADMAP.md
+│       │   │   ├── MVP_SCOPE.md
+│       │   │   ├── README.md
+│       │   │   ├── reviews
+│       │   │   │   ├── review-scope-roadmap.md
+│       │   │   │   ├── review-seams.md
+│       │   │   │   └── review-technology-forecasting.md
+│       │   │   ├── SOURCE_PRESERVATION.md
+│       │   │   └── VERIFICATION.md
+│       │   ├── 2026-10-13-refinement
+│       │   │   ├── 2026-10-13-refinement.md
+│       │   │   ├── brief.md
+│       │   │   ├── digests
+│       │   │   │   ├── data-reaudit.md
+│       │   │   │   └── model-reverification.md
+│       │   │   ├── FORECASTING_FEASIBILITY.md
+│       │   │   ├── PRETRAINED_MODEL_STRATEGY.md
+│       │   │   ├── README.md
+│       │   │   ├── RESEARCH_EXPERIMENTS.md
+│       │   │   ├── RESEARCH_NOTES.md
+│       │   │   ├── reviews
+│       │   │   │   ├── review-architecture.md
+│       │   │   │   ├── review-experiments.md
+│       │   │   │   ├── review-final-spine.md
+│       │   │   │   ├── review-forecast-feasibility.md
+│       │   │   │   ├── review-model-strategy.md
+│       │   │   │   ├── review-research-notes.md
+│       │   │   │   └── review-roadmap.md
+│       │   │   ├── REVISED_ARCHITECTURE.md
+│       │   │   ├── REVISED_IMPLEMENTATION_ROADMAP.md
+│       │   │   ├── SOURCE_PRESERVATION.md
+│       │   │   └── VERIFICATION.md
+│       │   ├── 2026-10-13-techdebt360
+│       │   │   ├── 2026-10-13-techdebt360.md
+│       │   │   ├── brief.md
+│       │   │   ├── CURRENT_SYSTEM_AUDIT.md
+│       │   │   ├── DATASET_AND_FORECAST_FEASIBILITY.md
+│       │   │   ├── DELIVERABLE_VERIFICATION.md
+│       │   │   ├── digests
+│       │   │   │   ├── additional-candidates.md
+│       │   │   │   ├── code-models.md
+│       │   │   │   ├── forecast-models.md
+│       │   │   │   ├── local-audit.md
+│       │   │   │   └── public-datasets.md
+│       │   │   ├── END_TO_END_WORKFLOW.md
+│       │   │   ├── FORECASTING_RESEARCH_PLAN.md
+│       │   │   ├── IMPLEMENTATION_ROADMAP.md
+│       │   │   ├── imports
+│       │   │   │   └── LOCAL_SOURCE_HASHES.md
+│       │   │   ├── MODEL_EVALUATION_PLAN.md
+│       │   │   ├── OPTIMAL_SYSTEM_ARCHITECTURE.md
+│       │   │   ├── PRETRAINED_MODEL_RESEARCH.md
+│       │   │   ├── PROOF_OF_CONCEPT_PLAN.md
+│       │   │   ├── README.md
+│       │   │   ├── REQUIREMENTS_TRACEABILITY.md
+│       │   │   ├── RESEARCH_DIRECTION_DECISION.md
+│       │   │   ├── RESEARCH_SUMMARY.md
+│       │   │   └── reviews
+│       │   │       ├── review-citations.md
+│       │   │       ├── review-direction-data.md
+│       │   │       ├── review-final-coverage.md
+│       │   │       ├── review-prose-audit-decision.md
+│       │   │       ├── review-prose-forecast-workflow.md
+│       │   │       ├── review-prose-roadmap-poc.md
+│       │   │       ├── review-prose-summary.md
+│       │   │       ├── review-rubric.md
+│       │   │       ├── review-seams.md
+│       │   │       └── review-technology.md
+│       │   ├── TechDebt360_Architecture_Redesign_2026-10-13.zip
+│       │   └── TechDebt360_Architecture_Refinement_2026-10-13.zip
+│       ├── build_module_mart.py
+│       ├── build_project_dataset.py
+│       ├── build_td_mart.py
+│       ├── clean_stale_weeks.py
+│       ├── compute_features.py
+│       ├── compute_finding_lifecycle.py
+│       ├── compute_git_window_features.py
+│       ├── compute_issue_persistence.py
+│       ├── compute_label.py
+│       ├── compute_lineage.py
+│       ├── compute_ownership_entropy.py
+│       ├── compute_project_git_features.py
+│       ├── compute_project_sonar_features.py
+│       ├── compute_sonar_trend_features.py
+│       ├── config.py
+│       ├── contracts.py
+│       ├── docs
+│       │   ├── BENCHMARK_ACCURACY_SUMMARY.md
+│       │   ├── CHANGE_AWARE_FORECASTING_DESIGN.md
+│       │   ├── CHANGE_AWARE_MODEL_COMPARISON.md
+│       │   ├── CHANGE_DETECTION_MODEL_REPORT.md
+│       │   ├── CHANGES.md
+│       │   ├── CHRONOS2_TOTAL_PRINCIPAL_KAGGLE_RESULTS_REPORT.md
+│       │   ├── FEATURE_AVAILABILITY_MATRIX.md
+│       │   ├── FORECASTING.md
+│       │   ├── FUTURE_ISOLATED_SERVER_INSPECTION.md
+│       │   ├── GITHUB_SYNC.md
+│       │   ├── HISTORICAL_SCAN_EXECUTION_PLAN.md
+│       │   ├── HYBRID_PRINCIPAL_DIAGNOSTIC_REPORT.md
+│       │   ├── M3_M4_DESIGN.md
+│       │   ├── MIGRATION_NOTES.md
+│       │   ├── MILESTONE1_REPORT.md
+│       │   ├── MODULE_LEVEL_README.md
+│       │   ├── MULTILANGUAGE_ARCHITECTURE.md
+│       │   ├── MULTILANGUAGE_PERSISTENCE_IMPLEMENTATION_REPORT.md
+│       │   ├── MVP_REPOSITORY_INDEX.md
+│       │   ├── PERSISTENCE_FAILURE_AND_SUCCESS_ANALYSIS.md
+│       │   ├── PERSISTENCE_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_0_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_1_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_2_1_VALIDATION_REPORT.md
+│       │   ├── PHASE_2_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_3_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_4_1_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_4_2_1_DIAGNOSTIC_REPORT.md
+│       │   ├── PHASE_4_2_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_5_1_IMPLEMENTATION_PLAN.md
+│       │   ├── PHASE_5_1_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_5_2_1_IMPLEMENTATION_REPORT.md
+│       │   ├── PHASE_5_2_2_A_REPORT.md
+│       │   ├── PHASE_5_2_2_B_REPORT.md
+│       │   ├── PHASE_5_2_2_C_RIGHTS_DECISION_REPORT.md
+│       │   ├── PHASE_5_2_2_D_1_REPORT.md
+│       │   ├── PHASE_5_2_2_D_2_REPORT.md
+│       │   ├── PHASE_5_2_2_D_3_REPORT.md
+│       │   ├── PHASE_5_2_2_D_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_2_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_3_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_4_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_5_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_5_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_6_REPORT.md
+│       │   ├── PHASE_5_2_2_E_0_REPORT.md
+│       │   ├── PHASE_5_2_2_E_1_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_2_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_2_REPORT.md
+│       │   ├── PHASE_5_2_2_E_3_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_3_REPORT.md
+│       │   ├── PHASE_5_2_2_E_4_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_4_REPORT.md
+│       │   ├── PHASE_5_2_2_E_5_1_REPORT.md
+│       │   ├── PHASE_5_2_2_E_5_REPORT.md
+│       │   ├── PHASE_5_2_PREFLIGHT_REPORT.md
+│       │   ├── PHASE_5_RESEARCH_REPORT.md
+│       │   ├── PHASE_6_0_FORECASTING_RESEARCH_REPORT.md
+│       │   ├── PHASE_6_1A_CHRONOS_CONTEXT_REPORT.md
+│       │   ├── PHASE_6_1B_COMPARATIVE_FORECASTING_REPORT.md
+│       │   ├── PHASE_6_1B_HANDOFF.md
+│       │   ├── PHASE_6_1B_NEXT_STEP_HANDOFF.md
+│       │   ├── PHASE_6_1C_TIMESFM_MEMORY_REPORT.md
+│       │   ├── PHASE_6_1_HANDOFF.md
+│       │   ├── PHASE_6_2_CHANGE_AWARE_FORECASTING_REPORT.md
+│       │   ├── PHASE_6_2_RESEARCH_HANDOFF.md
+│       │   ├── PHASE_6_3_ADAPTIVE_PERSISTENCE_REPORT.md
+│       │   ├── PHASE_6_3_DIRECTION_AWARE_MODEL_REPORT.md
+│       │   ├── PHASE_6_3_FAILURE_MODE_AUDIT.md
+│       │   ├── PHASE_6_3_PREREGISTRATION.md
+│       │   ├── PHASE_6_3_RESEARCH_HANDOFF.md
+│       │   ├── PHASE_6_3_ROBUSTNESS_COMPARISON.md
+│       │   ├── PHASE_6_3_UNCERTAINTY_CALIBRATION_REPORT.md
+│       │   ├── PHASE_6_4_ADAPTIVE_PERSISTENCE_REPORT.md
+│       │   ├── PHASE_6_4_PREREGISTRATION.md
+│       │   ├── PHASE_6_4_RESEARCH_FINDINGS_AND_HANDOFF.md
+│       │   ├── PHASE_6_4_RESEARCH_HANDOFF.md
+│       │   ├── PHASE_6_4_ROBUSTNESS_COMPARISON.md
+│       │   ├── PHASE_6_4_UNCERTAINTY_REPORT.md
+│       │   ├── PHASE_6_5_FORECAST_INFORMATION_REPORT.md
+│       │   ├── PHASE_6_5_INFORMATION_AUDIT.md
+│       │   ├── PHASE_6_5_INFORMATION_COMPARISON.md
+│       │   ├── PHASE_6_5_PREREGISTRATION.md
+│       │   ├── PHASE_6_5_REAL_EVIDENCE_REQUIREMENTS.md
+│       │   ├── PHASE_6_5_UNCERTAINTY_AND_LIMITS.md
+│       │   ├── PHASE_6_6_EVIDENCE_HANDOFF.md
+│       │   ├── PHASE_6_6_NEXT_ACTION.md
+│       │   ├── PHASE_6_6_PREDICTIVE_SIGNAL_RESEARCH.md
+│       │   ├── PHASE_6_6_REAL_WORLD_EVIDENCE_REPORT.md
+│       │   ├── PHASE_6_6_REAL_WORLD_VALIDATION_PLAN.md
+│       │   ├── PRETRAINED_MODEL_COMPATIBILITY_MATRIX.md
+│       │   ├── REAL_PILOT_REPOSITORY_CANDIDATES.md
+│       │   ├── REPAIR_REPORT.md
+│       │   ├── RESEARCH_DIRECTION_STATUS.md
+│       │   ├── SIGNED_DELTA_FORECASTING_REPORT.md
+│       │   ├── SIX_REVISION_COMPILATION_CLOSEOUT.md
+│       │   ├── SYNTHETIC_FORECASTING_BENCHMARK_REPORT.md
+│       │   └── TD_Pipeline_Documentation.md
+│       ├── examples
+│       │   ├── chronos2_total_principal
+│       │   │   ├── returned_summary.csv
+│       │   │   └── returned_verification.json
+│       │   ├── offline_multilanguage_e2e
+│       │   │   ├── api_receipt.json
+│       │   │   ├── browser_check.py
+│       │   │   ├── browser_receipt.json
+│       │   │   ├── cases.json
+│       │   │   ├── jsts-principal.png
+│       │   │   ├── jsts-sqale.png
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_check.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── python-missing-security-principal.png
+│       │   │   ├── python-missing-security-sqale.png
+│       │   │   ├── python-principal.png
+│       │   │   ├── python-sqale.png
+│       │   │   ├── README.md
+│       │   │   ├── registry
+│       │   │   │   ├── jsts-principal
+│       │   │   │   │   ├── actuals.json
+│       │   │   │   │   ├── evaluations.json
+│       │   │   │   │   ├── evaluation_summary.json
+│       │   │   │   │   ├── forecasts.json
+│       │   │   │   │   ├── history.json
+│       │   │   │   │   ├── manifest.json
+│       │   │   │   │   ├── prediction_seal.json
+│       │   │   │   │   └── source.json
+│       │   │   │   ├── jsts-sqale
+│       │   │   │   │   ├── actuals.json
+│       │   │   │   │   ├── evaluations.json
+│       │   │   │   │   ├── evaluation_summary.json
+│       │   │   │   │   ├── forecasts.json
+│       │   │   │   │   ├── history.json
+│       │   │   │   │   ├── manifest.json
+│       │   │   │   │   ├── prediction_seal.json
+│       │   │   │   │   └── source.json
+│       │   │   │   ├── python-missing-security-principal
+│       │   │   │   │   ├── actuals.json
+│       │   │   │   │   ├── evaluations.json
+│       │   │   │   │   ├── evaluation_summary.json
+│       │   │   │   │   ├── forecasts.json
+│       │   │   │   │   ├── history.json
+│       │   │   │   │   ├── manifest.json
+│       │   │   │   │   ├── prediction_seal.json
+│       │   │   │   │   └── source.json
+│       │   │   │   ├── python-missing-security-sqale
+│       │   │   │   │   ├── actuals.json
+│       │   │   │   │   ├── evaluations.json
+│       │   │   │   │   ├── evaluation_summary.json
+│       │   │   │   │   ├── forecasts.json
+│       │   │   │   │   ├── history.json
+│       │   │   │   │   ├── manifest.json
+│       │   │   │   │   ├── prediction_seal.json
+│       │   │   │   │   └── source.json
+│       │   │   │   ├── python-principal
+│       │   │   │   │   ├── actuals.json
+│       │   │   │   │   ├── evaluations.json
+│       │   │   │   │   ├── evaluation_summary.json
+│       │   │   │   │   ├── forecasts.json
+│       │   │   │   │   ├── history.json
+│       │   │   │   │   ├── manifest.json
+│       │   │   │   │   ├── prediction_seal.json
+│       │   │   │   │   └── source.json
+│       │   │   │   └── python-sqale
+│       │   │   │       ├── actuals.json
+│       │   │   │       ├── evaluations.json
+│       │   │   │       ├── evaluation_summary.json
+│       │   │   │       ├── forecasts.json
+│       │   │   │       ├── history.json
+│       │   │   │       ├── manifest.json
+│       │   │   │       ├── prediction_seal.json
+│       │   │   │       └── source.json
+│       │   │   ├── REPORT.md
+│       │   │   ├── result.json
+│       │   │   └── run_offline.py
+│       │   ├── persistence_only
+│       │   │   ├── actuals.json
+│       │   │   ├── observations.json
+│       │   │   ├── README.md
+│       │   │   └── real_import_verification.json
+│       │   ├── phase1
+│       │   │   ├── compatibility_tests.xml
+│       │   │   ├── determinism.json
+│       │   │   ├── full_output_hashes.json
+│       │   │   ├── historical_data_audit.json
+│       │   │   ├── historical_debt_sample.csv
+│       │   │   ├── raw_spot_checks.json
+│       │   │   └── README.md
+│       │   ├── phase2
+│       │   │   ├── compatibility_tests.xml
+│       │   │   ├── determinism.json
+│       │   │   ├── forecasting_dataset_sample.csv
+│       │   │   ├── forecasting_feasibility.json
+│       │   │   ├── forecasting_splits_summary.json
+│       │   │   ├── full_output_hashes.json
+│       │   │   ├── README.md
+│       │   │   ├── serialized_context_checks.json
+│       │   │   └── target_spot_checks.json
+│       │   ├── phase2_1
+│       │   │   ├── dataset_quality.json
+│       │   │   ├── dataset_validation.json
+│       │   │   ├── determinism.json
+│       │   │   ├── manifest.json
+│       │   │   ├── raw_sql_validation_sample.csv
+│       │   │   ├── README.md
+│       │   │   ├── regression_tests.xml
+│       │   │   └── working_regression_tests.xml
+│       │   ├── phase3
+│       │   │   ├── baseline_comparison.png
+│       │   │   ├── baseline_metrics.csv
+│       │   │   ├── baseline_predictions_sample.csv
+│       │   │   ├── candidate_seal.json
+│       │   │   ├── determinism.json
+│       │   │   ├── full_output_hashes.json
+│       │   │   ├── manifest.json
+│       │   │   ├── prediction_seal.json
+│       │   │   ├── README.md
+│       │   │   ├── regression_tests.xml
+│       │   │   ├── repeat_resources.txt
+│       │   │   ├── run_audit.json
+│       │   │   ├── selected_parameters.json
+│       │   │   ├── study.json
+│       │   │   └── working_regression_tests.xml
+│       │   ├── phase4_1
+│       │   │   ├── checkpoint_admission.json
+│       │   │   ├── determinism.json
+│       │   │   ├── lock_reproduction_check.txt
+│       │   │   ├── manifest.json
+│       │   │   ├── pip_check.txt
+│       │   │   ├── preservation_and_resources.json
+│       │   │   ├── README.md
+│       │   │   ├── regression_tests.xml
+│       │   │   ├── requests
+│       │   │   │   ├── manifest.json
+│       │   │   │   ├── smoke_policy.json
+│       │   │   │   └── smoke_requests.jsonl
+│       │   │   ├── results
+│       │   │   │   ├── chronos_smoke_paths.csv
+│       │   │   │   ├── chronos_smoke_predictions.csv
+│       │   │   │   ├── chronos_smoke_summary.json
+│       │   │   │   └── manifest.json
+│       │   │   ├── runtime_admission.json
+│       │   │   ├── smoke_resources.json
+│       │   │   ├── worker_log.txt
+│       │   │   └── working_regression_tests.xml
+│       │   ├── phase4_2
+│       │   │   ├── chronos_comparison_metrics.csv
+│       │   │   ├── chronos_comparison.png
+│       │   │   ├── chronos_interval_metrics.csv
+│       │   │   ├── chronos_predictions_sample.csv
+│       │   │   ├── chronos_success_matched_metrics.csv
+│       │   │   ├── determinism.json
+│       │   │   ├── full_local_output_hashes.json
+│       │   │   ├── manifest.json
+│       │   │   ├── pilot
+│       │   │   │   ├── full_local_worker_hashes.json
+│       │   │   │   ├── resources.json
+│       │   │   │   └── worker_summary.json
+│       │   │   ├── pip_check.txt
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── regression_tests.xml
+│       │   │   ├── repeat_resources.txt
+│       │   │   ├── run_audit.json
+│       │   │   ├── run_resources.txt
+│       │   │   ├── selection.json
+│       │   │   ├── study.json
+│       │   │   ├── test
+│       │   │   │   ├── full_local_worker_hashes.json
+│       │   │   │   ├── resources.json
+│       │   │   │   └── worker_summary.json
+│       │   │   ├── test_prediction_seal.json
+│       │   │   ├── validation
+│       │   │   │   ├── full_local_worker_hashes.json
+│       │   │   │   ├── resources.json
+│       │   │   │   └── worker_summary.json
+│       │   │   ├── validation_prediction_seal.json
+│       │   │   └── working_regression_tests.xml
+│       │   ├── phase4_2_1
+│       │   │   ├── constant_precision_evidence.json
+│       │   │   ├── diagnostic_raw_quantiles.csv
+│       │   │   ├── diagnostic_summary.json
+│       │   │   ├── diagnostic_worker_manifest.json
+│       │   │   ├── failed_context_inputs.json
+│       │   │   ├── focused_tests.xml
+│       │   │   ├── manifest.json
+│       │   │   ├── preservation.json
+│       │   │   ├── published_interval_diagnostics.json
+│       │   │   ├── README.md
+│       │   │   ├── regression_tests.xml
+│       │   │   ├── resources.json
+│       │   │   └── working_regression_tests.xml
+│       │   ├── phase5_1
+│       │   │   ├── churn_diagnostics.json
+│       │   │   ├── legacy_identity_audit.json
+│       │   │   ├── legacy_source_audit.json
+│       │   │   ├── manifest.json
+│       │   │   ├── pilot_and_source_readiness.json
+│       │   │   ├── README.md
+│       │   │   └── verification.json
+│       │   ├── phase5_2
+│       │   │   ├── capability_manifest.json
+│       │   │   ├── historical_build_provenance.json
+│       │   │   ├── historical_collection_spec.json
+│       │   │   ├── manifest.json
+│       │   │   ├── readiness_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── replay_sources.example.json
+│       │   │   ├── schema2_contract_preflight.json
+│       │   │   ├── scope_extension_proposal.json
+│       │   │   ├── selected_source_plans.json
+│       │   │   ├── source_candidates.json
+│       │   │   ├── tracked_source_inventory.jsonl.gz
+│       │   │   └── verification.json
+│       │   ├── phase5_2_1
+│       │   │   ├── dependency_inspection.json
+│       │   │   ├── manifest.json
+│       │   │   ├── preservation.json
+│       │   │   ├── readiness_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── registrations.json
+│       │   │   ├── resource_observation.json
+│       │   │   ├── runtime_artifact_inspection.json
+│       │   │   ├── scope_contracts.json
+│       │   │   ├── source_inventory.json.gz
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_a
+│       │   │   ├── content_rights_checklist.json
+│       │   │   ├── manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── source_content_evidence.json.gz
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_b
+│       │   │   ├── build-java.log
+│       │   │   ├── manifest.json
+│       │   │   ├── maven.log
+│       │   │   ├── node.log
+│       │   │   ├── README.md
+│       │   │   ├── runtime_evidence.json
+│       │   │   ├── scanner-cli.log
+│       │   │   ├── scanner-java.log
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_c
+│       │   │   ├── compilation_closeout_reference.json
+│       │   │   ├── CONDITIONAL_NEXT_STEPS.md
+│       │   │   ├── data_field_rights_matrix.json
+│       │   │   ├── dossier_readiness.json
+│       │   │   ├── evidence_index.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── evidence_verification.json
+│       │   │   ├── HUMAN_DECISIONS.md
+│       │   │   ├── human_permission_checklist.json
+│       │   │   ├── INTENDED_USE_AND_FIELDS.md
+│       │   │   ├── intended_use_matrix.json
+│       │   │   ├── LICENSING_CLARIFICATION_DRAFT.md
+│       │   │   ├── licensing_evidence_matrix.json
+│       │   │   ├── LICENSING_EVIDENCE_MATRIX.md
+│       │   │   ├── NEXT_ACTION_HANDOFF.md
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_and_operation_receipt.json
+│       │   │   ├── RUNTIME_DOMAIN_PREREQUISITES.md
+│       │   │   ├── runtime_prerequisites.json
+│       │   │   ├── source_and_scope_reference.json
+│       │   │   ├── source_states_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_d
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── manifest.json
+│       │   │   ├── readiness_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── requirements.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_d_1
+│       │   │   ├── artifact_classification.json
+│       │   │   ├── compile_readiness_matrix.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── manifest.json
+│       │   │   ├── priority_plugin_readiness.json
+│       │   │   ├── readiness_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── requirements.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_d_2
+│       │   │   ├── artifact_classification.json
+│       │   │   ├── compile_readiness_matrix.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── manifest.json
+│       │   │   ├── readiness_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── requirements.json
+│       │   │   ├── unknown_profile_evidence.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_d_3
+│       │   │   ├── active-profiles.maven.stderr.log
+│       │   │   ├── active-profiles.maven.stdout.log
+│       │   │   ├── active-profiles.txt
+│       │   │   ├── effective_model_identity.json
+│       │   │   ├── effective-pom.maven.stderr.log
+│       │   │   ├── effective-pom.maven.stdout.log
+│       │   │   ├── execution_evidence.json
+│       │   │   ├── helper_dependency_manifest.json
+│       │   │   ├── helper_readiness.json
+│       │   │   ├── manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── seed_verification.json
+│       │   │   ├── source_identity.json
+│       │   │   ├── static_vs_maven.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── manifest.json
+│       │   │   ├── prerequisite_verification.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_admission.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0_1
+│       │   │   ├── cache.expected.sha256.txt
+│       │   │   ├── cache.observed.sha256.txt
+│       │   │   ├── capture_completeness.json
+│       │   │   ├── docker.stderr.txt
+│       │   │   ├── docker.stdout.txt
+│       │   │   ├── E_0_2_HANDOFF.md
+│       │   │   ├── execution_evidence.json
+│       │   │   ├── manifest.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── seed_verification.json
+│       │   │   ├── setup_smoke_evidence.json
+│       │   │   ├── setup.stderr.txt
+│       │   │   ├── setup.stdout.txt
+│       │   │   ├── source.expected.sha256.txt
+│       │   │   ├── source.observed.sha256.txt
+│       │   │   ├── user_cache_drift.json
+│       │   │   ├── verification.json
+│       │   │   └── verification_manifest.json
+│       │   ├── phase5_2_2_e_0_2
+│       │   │   ├── approved_code_transitions.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── cache_changes.json
+│       │   │   ├── capture_completeness.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── E_0_3_NEXT_ACTION.md
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── manifest.json
+│       │   │   ├── maven.stderr.txt
+│       │   │   ├── maven.stdout.txt
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── seed_verification.json
+│       │   │   ├── setup.stderr.txt
+│       │   │   ├── setup.stdout.txt
+│       │   │   ├── stage_evidence.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0_3
+│       │   │   ├── cache_identity.json
+│       │   │   ├── closure_evidence.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_0_4_HANDOFF.md
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── manifest.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── recovered_artifacts.json
+│       │   │   ├── registration.json
+│       │   │   ├── remaining_uncertainties.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── seed_verification.json
+│       │   │   ├── static_verification.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0_4
+│       │   │   ├── build_execution_manifest.json
+│       │   │   ├── cache_changes.json
+│       │   │   ├── capture_completeness.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── E_0_5_HANDOFF.md
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── log_inventory.json
+│       │   │   ├── manifest.json
+│       │   │   ├── maven_failure_excerpt.txt
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── setup_stage_evidence.json
+│       │   │   ├── shared_environment_observation.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0_5
+│       │   │   ├── acquisition_admission.json
+│       │   │   ├── cache_identity.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_0_6_HANDOFF.md
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── manifest.json
+│       │   │   ├── plan_after.json
+│       │   │   ├── plan_before.json
+│       │   │   ├── plugin_descriptor_evidence.json
+│       │   │   ├── preservation.json
+│       │   │   ├── rat_warning_classification.json
+│       │   │   ├── README.md
+│       │   │   ├── recovered_artifacts.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── runtime_dependency_disposition.json
+│       │   │   ├── source_references.json
+│       │   │   ├── static_verification.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0_5_1
+│       │   │   ├── cache_identity.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_0_6_HANDOFF.md
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── parent_bom_closure.json
+│       │   │   ├── plan_after.json
+│       │   │   ├── plan_before.json
+│       │   │   ├── plugin_runtime_uncertainty.json
+│       │   │   ├── plugin_verification_matrix.json
+│       │   │   ├── pre_download_validation_correction.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── t0_source_identity.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_0_6
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── capture_inventory.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── NEXT_STEP_HANDOFF.md
+│       │   │   ├── output_verification.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_dependency_resolution.json
+│       │   │   ├── runtime_inputs.json
+│       │   │   ├── sandbox_policy.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_1
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── buildplan_descriptor_verification.json
+│       │   │   ├── cache_identity.json
+│       │   │   ├── changed_compile_plugin_closure.json
+│       │   │   ├── configuration_difference.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_1_1_HANDOFF.md
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── initial_frontier_comparison.json
+│       │   │   ├── preservation.json
+│       │   │   ├── profiles_and_runtime_uncertainty.json
+│       │   │   ├── README.md
+│       │   │   ├── registered_compile_candidates.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── source_manifest.json
+│       │   │   ├── t0_preservation_verification.json
+│       │   │   ├── T0_T_MINUS_30_DIFFERENCE_MATRIX.md
+│       │   │   ├── test_dependency_closure.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_1_1
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── capture_inventory.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── NEXT_REVISION_HANDOFF.md
+│       │   │   ├── output_verification.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── runtime_dependency_resolution.json
+│       │   │   ├── sandbox_policy.json
+│       │   │   ├── setup_stage_evidence.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   ├── t0_preservation_verification.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_2
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── buildplan_descriptor_verification.json
+│       │   │   ├── cache_identity.json
+│       │   │   ├── changed_compile_plugin_closure.json
+│       │   │   ├── configuration_difference.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_2_1_HANDOFF.md
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── full_plugin_version_inventory.json
+│       │   │   ├── initial_frontier_comparison.json
+│       │   │   ├── preservation.json
+│       │   │   ├── profiles_and_runtime_uncertainty.json
+│       │   │   ├── README.md
+│       │   │   ├── registered_compile_candidates.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── source_manifest.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   ├── test_dependency_closure.json
+│       │   │   ├── T_MINUS_90_CONFIGURATION_MATRIX.md
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_2_1
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── capture_inventory.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── NEXT_REVISION_HANDOFF.md
+│       │   │   ├── output_verification.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── runtime_dependency_resolution.json
+│       │   │   ├── sandbox_policy.json
+│       │   │   ├── setup_stage_evidence.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_3
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── buildplan_descriptor_verification.json
+│       │   │   ├── cache_identity.json
+│       │   │   ├── changed_compile_plugin_closure.json
+│       │   │   ├── compile_phase_requirements.json
+│       │   │   ├── configuration_difference.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_3_1_HANDOFF.md
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── full_plugin_version_inventory.json
+│       │   │   ├── later_common_requirements.json
+│       │   │   ├── preservation.json
+│       │   │   ├── profiles_and_runtime_uncertainty.json
+│       │   │   ├── README.md
+│       │   │   ├── registered_compile_candidates.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── source_manifest.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   ├── T0_T_PLUS_30_CONFIGURATION_MATRIX.md
+│       │   │   ├── test_dependency_closure.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_3_1
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── capture_inventory.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── NEXT_REVISION_HANDOFF.md
+│       │   │   ├── output_verification.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── runtime_dependency_resolution.json
+│       │   │   ├── sandbox_policy.json
+│       │   │   ├── setup_stage_evidence.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_4
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── buildplan_descriptor_verification.json
+│       │   │   ├── cache_identity.json
+│       │   │   ├── changed_compile_plugin_closure.json
+│       │   │   ├── compile_phase_requirements.json
+│       │   │   ├── configuration_difference.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_4_1_HANDOFF.md
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── full_plugin_version_inventory.json
+│       │   │   ├── preservation.json
+│       │   │   ├── profiles_and_runtime_uncertainty.json
+│       │   │   ├── README.md
+│       │   │   ├── registered_compile_candidates.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── source_manifest.json
+│       │   │   ├── static_tracking_correction.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   ├── test_dependency_closure.json
+│       │   │   ├── T_PLUS_30_T_PLUS_60_CONFIGURATION_MATRIX.md
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_4_1
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── capture_inventory.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── NEXT_REVISION_HANDOFF.md
+│       │   │   ├── output_verification.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── runtime_dependency_resolution.json
+│       │   │   ├── sandbox_policy.json
+│       │   │   ├── setup_stage_evidence.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_5
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── artifact_recovery_manifest.json
+│       │   │   ├── buildplan_descriptor_verification.json
+│       │   │   ├── cache_identity.json
+│       │   │   ├── changed_compile_plugin_closure.json
+│       │   │   ├── compile_phase_requirements.json
+│       │   │   ├── configuration_difference.json
+│       │   │   ├── dependency_manifest.json
+│       │   │   ├── E_5_1_HANDOFF.md
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── final_static_readiness.json
+│       │   │   ├── frontier_comparison.json
+│       │   │   ├── full_plugin_version_inventory.json
+│       │   │   ├── initial_frontier_comparison.json
+│       │   │   ├── preservation.json
+│       │   │   ├── profiles_and_runtime_uncertainty.json
+│       │   │   ├── profile_scope_verification.json
+│       │   │   ├── README.md
+│       │   │   ├── registered_compile_candidates.json
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── source_manifest.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   ├── test_dependency_closure.json
+│       │   │   ├── T_PLUS_60_T_PLUS_90_CONFIGURATION_MATRIX.md
+│       │   │   └── verification.json
+│       │   ├── phase5_2_2_e_5_1
+│       │   │   ├── all_source_states_preservation.json
+│       │   │   ├── authoritative_evidence_review.json
+│       │   │   ├── build_execution_evidence.json
+│       │   │   ├── capture_inventory.json
+│       │   │   ├── class_output_manifest.json
+│       │   │   ├── compile_registration.json
+│       │   │   ├── evidence_manifest.json
+│       │   │   ├── failure_manifest.json
+│       │   │   ├── input_verification.json
+│       │   │   ├── lifecycle_evidence.json
+│       │   │   ├── output_verification.json
+│       │   │   ├── preservation.json
+│       │   │   ├── README.md
+│       │   │   ├── resource_evidence.json
+│       │   │   ├── runtime_cache_capacity.json
+│       │   │   ├── runtime_dependency_resolution.json
+│       │   │   ├── sandbox_policy.json
+│       │   │   ├── setup_stage_evidence.json
+│       │   │   ├── SIX_REVISION_COMPILATION_HANDOFF.md
+│       │   │   ├── six_revision_compile_gate.json
+│       │   │   ├── source_cache_preservation.json
+│       │   │   ├── successful_builds_preservation.json
+│       │   │   └── verification.json
+│       │   ├── phase6_0
+│       │   │   ├── chronos_registration.json
+│       │   │   ├── chronos_resources.json
+│       │   │   ├── chronos_supervisor.json
+│       │   │   ├── numerical_results.json
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── reproducibility.json
+│       │   │   ├── scenario_errors.json
+│       │   │   ├── scenario_population.json
+│       │   │   ├── source_identity.json
+│       │   │   ├── summary_audit.json
+│       │   │   ├── synthetic_sample.json
+│       │   │   └── verification.json
+│       │   ├── phase6_1a
+│       │   │   ├── aggregate_metrics.csv
+│       │   │   ├── endpoints.csv
+│       │   │   ├── forward_summary.json
+│       │   │   ├── host_admission.json
+│       │   │   ├── metrics.json
+│       │   │   ├── outcome.json
+│       │   │   ├── paired_metrics.csv
+│       │   │   ├── prediction_seal.json
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── registration.json
+│       │   │   ├── registration_seal.json
+│       │   │   ├── reproduction.json
+│       │   │   ├── resources_summary.json
+│       │   │   ├── runtime_admission.json
+│       │   │   ├── scenario_metrics.csv
+│       │   │   ├── supervisor.json
+│       │   │   └── verification.json
+│       │   ├── phase6_1b
+│       │   │   ├── acquisition_receipt.json
+│       │   │   ├── aggregate_metrics.csv
+│       │   │   ├── endpoints.csv
+│       │   │   ├── engineering_attempts.json
+│       │   │   ├── execution_status.json
+│       │   │   ├── forward_summary.json
+│       │   │   ├── input_pairing_verification.json
+│       │   │   ├── metrics.json
+│       │   │   ├── model_runtime_admission.json
+│       │   │   ├── native_failures.json
+│       │   │   ├── outcome.json
+│       │   │   ├── paired_metrics.csv
+│       │   │   ├── prediction_seal.json
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── registration.json
+│       │   │   ├── registration_seal.json
+│       │   │   ├── reproduction.json
+│       │   │   ├── resource_receipts.json
+│       │   │   ├── scenario_metrics.csv
+│       │   │   └── verification.json
+│       │   ├── phase6_1c
+│       │   │   ├── accuracy_calculation_receipt.json
+│       │   │   ├── approval.json
+│       │   │   ├── approval_status.json
+│       │   │   ├── assignment_verification.json
+│       │   │   ├── benchmark_accuracy_summary.csv
+│       │   │   ├── final_outcome.json
+│       │   │   ├── host_admission.json
+│       │   │   ├── load_receipt.json
+│       │   │   ├── native_diagnostic.json
+│       │   │   ├── outcome.json
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── registration.json
+│       │   │   ├── registration_seal.json
+│       │   │   ├── smoke_endpoint_sample.csv
+│       │   │   ├── smoke_seal.json
+│       │   │   ├── static_audit.json
+│       │   │   ├── static_resource_receipt.json
+│       │   │   ├── supervisor.json
+│       │   │   ├── verification.json
+│       │   │   └── worker_failure.json
+│       │   ├── phase6_2
+│       │   │   ├── accounting.json
+│       │   │   ├── aggregate_metrics.csv
+│       │   │   ├── calibration.json
+│       │   │   ├── classification_metrics.csv
+│       │   │   ├── classification_metrics.json
+│       │   │   ├── events.json
+│       │   │   ├── interval_metrics.csv
+│       │   │   ├── models.json
+│       │   │   ├── numerical_verification.json
+│       │   │   ├── paired_comparisons.csv
+│       │   │   ├── per_family_metrics.csv
+│       │   │   ├── prediction_seal.json
+│       │   │   ├── preservation.json
+│       │   │   ├── prior_research_audit.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── registration.json
+│       │   │   ├── registration_seal.json
+│       │   │   ├── repeatability.json
+│       │   │   ├── resource_receipt.json
+│       │   │   ├── runtime_identity_summary.json
+│       │   │   ├── selection.json
+│       │   │   ├── synthetic_prediction_sample.csv
+│       │   │   └── verification.json
+│       │   ├── phase6_3
+│       │   │   ├── accounting.json
+│       │   │   ├── aggregate_metrics.csv
+│       │   │   ├── calibration.json
+│       │   │   ├── classification_metrics.json
+│       │   │   ├── counterexamples.json
+│       │   │   ├── events.json
+│       │   │   ├── interval_metrics.csv
+│       │   │   ├── models.json
+│       │   │   ├── numerical_verification.json
+│       │   │   ├── paired_comparisons.csv
+│       │   │   ├── per_family_metrics.csv
+│       │   │   ├── phase6_2_audit.json
+│       │   │   ├── prediction_seal.json
+│       │   │   ├── preregistration_receipt.json
+│       │   │   ├── preservation.json
+│       │   │   ├── protocol_audit.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── README.md
+│       │   │   ├── registration.json
+│       │   │   ├── registration_seal.json
+│       │   │   ├── repeatability.json
+│       │   │   ├── research_targets.json
+│       │   │   ├── resource_receipt.json
+│       │   │   ├── runtime_identity_summary.json
+│       │   │   ├── selection.json
+│       │   │   ├── split_manifest.json
+│       │   │   ├── synthetic_prediction_sample.csv
+│       │   │   └── verification.json
+│       │   ├── phase6_4
+│       │   │   ├── 64120261020.calibration.json
+│       │   │   ├── 64120261020.prediction_seal.json
+│       │   │   ├── 64120261020.search.json
+│       │   │   ├── 64120261020.selection.json
+│       │   │   ├── 64120261021.calibration.json
+│       │   │   ├── 64120261021.prediction_seal.json
+│       │   │   ├── 64120261021.search.json
+│       │   │   ├── 64120261021.selection.json
+│       │   │   ├── aggregate_metrics.csv
+│       │   │   ├── classification_metrics.json
+│       │   │   ├── counterexamples.json
+│       │   │   ├── decision.json
+│       │   │   ├── events.json
+│       │   │   ├── interval_metrics.csv
+│       │   │   ├── model_identity.json
+│       │   │   ├── numerical_verification.json
+│       │   │   ├── paired_comparisons.json
+│       │   │   ├── per_family_metrics.csv
+│       │   │   ├── preregistration_receipt.json
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── registration.json
+│       │   │   ├── repeatability.json
+│       │   │   ├── resource_receipt.json
+│       │   │   └── verification.json
+│       │   ├── phase6_5
+│       │   │   ├── 65120261020.prediction_seal.json
+│       │   │   ├── 65120261020.selection.json
+│       │   │   ├── 65120261021.prediction_seal.json
+│       │   │   ├── 65120261021.selection.json
+│       │   │   ├── 65120261022.prediction_seal.json
+│       │   │   ├── 65120261022.selection.json
+│       │   │   ├── aggregate_metrics.csv
+│       │   │   ├── classification.json
+│       │   │   ├── comparison_summary.json
+│       │   │   ├── decision.json
+│       │   │   ├── events.json
+│       │   │   ├── information_requirements.json
+│       │   │   ├── intervals.json
+│       │   │   ├── interval_verification.json
+│       │   │   ├── model_identity.json
+│       │   │   ├── numerical_verification.json
+│       │   │   ├── paired.json
+│       │   │   ├── per_family_metrics.csv
+│       │   │   ├── preregistration_receipt.json
+│       │   │   ├── preservation.json
+│       │   │   ├── publication_manifest.json
+│       │   │   ├── registration.json
+│       │   │   ├── repeatability.json
+│       │   │   ├── research_sources.json
+│       │   │   ├── resources.json
+│       │   │   └── verification.json
+│       │   └── phase6_6
+│       │       ├── decision.json
+│       │       ├── evidence_index.json
+│       │       ├── gate_reconciliation.json
+│       │       ├── preservation.json
+│       │       ├── publication_manifest.json
+│       │       ├── readiness_execution.json
+│       │       ├── readiness_plan.json
+│       │       ├── readiness_receipt.json
+│       │       ├── research_sources.json
+│       │       ├── resource_observation.json
+│       │       ├── signal_matrix.json
+│       │       └── verification.json
+│       ├── merge_measures_issues.py
+│       ├── merge_weekly_features.py
+│       ├── modules.py
+│       ├── pipeline_g3.py
+│       ├── pipeline_total_line.py
+│       ├── prediction
+│       │   ├── forecasting
+│       │   │   ├── collector_bridge.py
+│       │   │   ├── dataset.py
+│       │   │   ├── evaluation.py
+│       │   │   ├── git.py
+│       │   │   ├── graphs.py
+│       │   │   ├── identity.py
+│       │   │   ├── __init__.py
+│       │   │   ├── interfaces.py
+│       │   │   ├── __main__.py
+│       │   │   └── schema.py
+│       │   ├── forecasting_multilanguage
+│       │   │   ├── adapters
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── sonar_archive.py
+│       │   │   │   └── v2.py
+│       │   │   ├── admission.py
+│       │   │   ├── cfamily_analysis
+│       │   │   │   ├── analysis.py
+│       │   │   │   ├── cache.py
+│       │   │   │   ├── compile_db.py
+│       │   │   │   ├── context.py
+│       │   │   │   ├── evidence.py
+│       │   │   │   ├── graph.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── inventory.py
+│       │   │   │   ├── source.py
+│       │   │   │   └── syntax.py
+│       │   │   ├── CFAMILY_ANALYSIS.md
+│       │   │   ├── CFAMILY_NATIVE.md
+│       │   │   ├── cli.py
+│       │   │   ├── cohorts.py
+│       │   │   ├── contracts.py
+│       │   │   ├── features.py
+│       │   │   ├── git_events.py
+│       │   │   ├── __init__.py
+│       │   │   ├── inventory.py
+│       │   │   ├── io.py
+│       │   │   ├── __main__.py
+│       │   │   ├── native_cfamily.py
+│       │   │   ├── NATIVE_PROJECT.md
+│       │   │   ├── native_project.py
+│       │   │   ├── preflight.py
+│       │   │   ├── production_scope
+│       │   │   │   ├── admission.py
+│       │   │   │   ├── archive.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── interfaces.py
+│       │   │   │   ├── readiness.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── registry.py
+│       │   │   │   └── scope.py
+│       │   │   ├── README.md
+│       │   │   ├── registry.py
+│       │   │   ├── study.schema2.example.json
+│       │   │   └── targets.py
+│       │   ├── forecasting_mvp
+│       │   │   ├── api.py
+│       │   │   ├── baseline_evaluation.py
+│       │   │   ├── baseline_run.py
+│       │   │   ├── baselines.py
+│       │   │   ├── chronos_adapter.py
+│       │   │   ├── chronos_diagnostics.py
+│       │   │   ├── chronos_evaluation.py
+│       │   │   ├── chronos_eval_worker.py
+│       │   │   ├── chronos_run.py
+│       │   │   ├── chronos_smoke.py
+│       │   │   ├── chronos_smoke_worker.py
+│       │   │   ├── cli.py
+│       │   │   ├── config.py
+│       │   │   ├── contracts.py
+│       │   │   ├── dataset.py
+│       │   │   ├── hardening.py
+│       │   │   ├── __init__.py
+│       │   │   ├── io.py
+│       │   │   ├── __main__.py
+│       │   │   ├── persistence_flow.py
+│       │   │   ├── PERSISTENCE.md
+│       │   │   ├── persistence_native.py
+│       │   │   ├── prediction_input.py
+│       │   │   ├── README.md
+│       │   │   ├── splits.py
+│       │   │   ├── static
+│       │   │   │   ├── app.js
+│       │   │   │   ├── index.html
+│       │   │   │   └── style.css
+│       │   │   ├── study.phase0.json
+│       │   │   ├── study.phase1.example.json
+│       │   │   ├── study.phase2.example.json
+│       │   │   ├── targets.py
+│       │   │   ├── v2_import.py
+│       │   │   └── verification.py
+│       │   ├── forecasting_research
+│       │   │   ├── __init__.py
+│       │   │   ├── phase6_0
+│       │   │   │   ├── artifacts.py
+│       │   │   │   ├── benchmark.py
+│       │   │   │   ├── chronos.py
+│       │   │   │   ├── contracts.py
+│       │   │   │   ├── evaluation.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── model_eligibility.json
+│       │   │   │   ├── predictors.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── registry.py
+│       │   │   │   ├── runtime.py
+│       │   │   │   ├── summary_audit.py
+│       │   │   │   ├── synthetic.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_1a
+│       │   │   │   ├── adapter.py
+│       │   │   │   ├── evaluate.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── population.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── run.py
+│       │   │   │   ├── study.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_1b
+│       │   │   │   ├── adapters.py
+│       │   │   │   ├── evaluate.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── model_admission.json
+│       │   │   │   ├── population.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── run.py
+│       │   │   │   ├── study.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_1c
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── integrity.py
+│       │   │   │   ├── loader.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── run.py
+│       │   │   │   ├── study.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_2
+│       │   │   │   ├── evaluation.py
+│       │   │   │   ├── features.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── models.py
+│       │   │   │   ├── population.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── run.py
+│       │   │   │   ├── runtime.py
+│       │   │   │   ├── study.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_3
+│       │   │   │   ├── calibration.py
+│       │   │   │   ├── evaluation.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── models.py
+│       │   │   │   ├── population.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── run.py
+│       │   │   │   ├── selection.py
+│       │   │   │   ├── study.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_4
+│       │   │   │   ├── evaluation.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── integrity.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── model.py
+│       │   │   │   ├── population.py
+│       │   │   │   ├── README.md
+│       │   │   │   ├── run.py
+│       │   │   │   ├── selection.py
+│       │   │   │   ├── study.py
+│       │   │   │   └── worker.py
+│       │   │   ├── phase6_5
+│       │   │   │   ├── contracts.py
+│       │   │   │   ├── evaluation.py
+│       │   │   │   ├── experiment.py
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── __main__.py
+│       │   │   │   ├── model.py
+│       │   │   │   ├── population.py
+│       │   │   │   ├── README.md
+│       │   │   │   └── runner.py
+│       │   │   └── phase6_6
+│       │   │       ├── __init__.py
+│       │   │       ├── readiness.py
+│       │   │       └── README.md
+│       │   └── __init__.py
+│       ├── pull_analysis_metadata.py
+│       ├── pull_issues.py
+│       ├── pull_metrics.py
+│       ├── README.md
+│       ├── repos.csv
+│       ├── requirements-chronos-cpu-lock.txt
+│       ├── requirements-chronos-cpu.txt
+│       ├── requirements-dev.txt
+│       ├── requirements-forecast-lock.txt
+│       ├── requirements-forecast.txt
+│       ├── requirements.txt
+│       ├── research
+│       │   └── forecasting_mvp
+│       │       └── phase0
+│       │           └── 2026-10-13
+│       │               ├── additional_datasets.json
+│       │               ├── compatibility_tests.log
+│       │               ├── compatibility_tests.xml
+│       │               ├── environment_forecast.json
+│       │               ├── environment_system.json
+│       │               ├── implementation_files.json
+│       │               ├── manifest.json
+│       │               ├── model_metadata.json
+│       │               ├── phase0_tests.xml
+│       │               ├── pip_check.log
+│       │               ├── source_baseline.json
+│       │               ├── source_preservation.json
+│       │               ├── tool_versions.json
+│       │               ├── torch_system.json
+│       │               ├── v2_audit_command.log
+│       │               └── v2_audit.json
+│       ├── run_all_repos.py
+│       ├── run_pipeline.py
+│       ├── scan_snapshot.py
+│       ├── scan_weekly_snapshots.py
+│       ├── sonar_evidence.py
+│       ├── td_utils.py
+│       ├── TESTED_ENVIRONMENT.txt
+│       ├── tests
+│       │   ├── conftest.py
+│       │   ├── test_binary_policy.py
+│       │   ├── test_build_compile_e02.py
+│       │   ├── test_build_compile_e04.py
+│       │   ├── test_build_compile_e06.py
+│       │   ├── test_build_compile_e11.py
+│       │   ├── test_build_compile_e21.py
+│       │   ├── test_build_compile_e31.py
+│       │   ├── test_build_compile_e41.py
+│       │   ├── test_build_compile_e51.py
+│       │   ├── test_buildplan_frontier_recovery.py
+│       │   ├── test_buildplan_plugin_recovery.py
+│       │   ├── test_build_sandbox.py
+│       │   ├── test_cfamily_analysis.py
+│       │   ├── test_cfamily_api.py
+│       │   ├── test_cfamily_native.py
+│       │   ├── test_cfamily_real_tools.py
+│       │   ├── test_collection.py
+│       │   ├── test_compile_test_dependency_recovery.py
+│       │   ├── test_contracts.py
+│       │   ├── test_forecasting_mvp_phase0.py
+│       │   ├── test_forecasting_mvp_phase1.py
+│       │   ├── test_forecasting_mvp_phase2_1.py
+│       │   ├── test_forecasting_mvp_phase2.py
+│       │   ├── test_forecasting_mvp_phase3.py
+│       │   ├── test_forecasting_mvp_phase4_1.py
+│       │   ├── test_forecasting_mvp_phase4_2_1.py
+│       │   ├── test_forecasting_mvp_phase4_2.py
+│       │   ├── test_forecasting.py
+│       │   ├── test_missingness.py
+│       │   ├── test_module_integration.py
+│       │   ├── test_multilanguage_foundation.py
+│       │   ├── test_multilanguage_preflight.py
+│       │   ├── test_native_project_persistence.py
+│       │   ├── test_orchestration.py
+│       │   ├── test_persistence_api.py
+│       │   ├── test_persistence_flow.py
+│       │   ├── test_phase5_2_2_a_review.py
+│       │   ├── test_phase5_2_2_b_probes.py
+│       │   ├── test_phase5_2_2_d_1_continuation.py
+│       │   ├── test_phase5_2_2_d_2_recovery.py
+│       │   ├── test_phase5_2_2_d_3_inspection.py
+│       │   ├── test_phase5_2_2_d_recovery.py
+│       │   ├── test_phase5_2_2_e_0_compilation.py
+│       │   ├── test_phase6_0_research.py
+│       │   ├── test_phase6_1a_context.py
+│       │   ├── test_phase6_1b_comparison.py
+│       │   ├── test_phase6_1b_native_contracts.py
+│       │   ├── test_phase6_1c_assignment.py
+│       │   ├── test_phase6_1c_memory.py
+│       │   ├── test_phase6_2_change_aware.py
+│       │   ├── test_phase6_3_protocol_audit.py
+│       │   ├── test_phase6_3_robustness.py
+│       │   ├── test_phase6_4_adaptive.py
+│       │   ├── test_phase6_4_audit.py
+│       │   ├── test_phase6_5_information.py
+│       │   ├── test_phase6_5_intervals.py
+│       │   ├── test_phase6_6_readiness.py
+│       │   ├── test_production_scope_readiness.py
+│       │   ├── test_rights_dossier.py
+│       │   ├── test_tminus30_readiness.py
+│       │   ├── test_tminus90_readiness.py
+│       │   ├── test_tplus30_readiness.py
+│       │   ├── test_tplus60_readiness.py
+│       │   ├── test_tplus90_readiness.py
+│       │   ├── test_verify_compile_e06.py
+│       │   ├── test_verify_compile_e11.py
+│       │   ├── test_verify_compile_e21.py
+│       │   ├── test_verify_compile_e31.py
+│       │   ├── test_verify_compile_e41.py
+│       │   └── test_verify_compile_e51.py
+│       ├── tools
+│       │   ├── audit_phase6_3_protocol.py
+│       │   ├── build_compile_e02.py
+│       │   ├── build_compile_e04.py
+│       │   ├── build_compile_e06.py
+│       │   ├── build_compile_e11.py
+│       │   ├── build_compile_e21.py
+│       │   ├── build_compile_e31.py
+│       │   ├── build_compile_e41.py
+│       │   ├── build_compile_e51.py
+│       │   ├── build_sandbox.py
+│       │   ├── build_sandbox_setup.sh
+│       │   ├── check_phase6_6_readiness.py
+│       │   ├── check_rights_dossier.py
+│       │   ├── compile_phase5_2_2_e_0.py
+│       │   ├── inspect_phase5_2_1_artifacts.py
+│       │   ├── inspect_phase5_2_1_dependencies.py
+│       │   ├── inspect_phase5_2_2_d_3.py
+│       │   ├── maven_recovery
+│       │   │   ├── acquisition.py
+│       │   │   ├── continuation.py
+│       │   │   ├── __init__.py
+│       │   │   └── model.py
+│       │   ├── prepare_tminus30.py
+│       │   ├── prepare_tminus90.py
+│       │   ├── prepare_tplus30.py
+│       │   ├── prepare_tplus60.py
+│       │   ├── prepare_tplus90.py
+│       │   ├── probe_phase5_2_2_b.py
+│       │   ├── recover_buildplan_frontier.py
+│       │   ├── recover_buildplan_plugin.py
+│       │   ├── recover_compile_test_dependencies.py
+│       │   ├── recover_phase5_2_2_d_1.py
+│       │   ├── recover_phase5_2_2_d_2.py
+│       │   ├── recover_phase5_2_2_d.py
+│       │   ├── review_phase5_2_2_a.py
+│       │   ├── verify_compile_e06.py
+│       │   ├── verify_compile_e11.py
+│       │   ├── verify_compile_e21.py
+│       │   ├── verify_compile_e31.py
+│       │   ├── verify_compile_e41.py
+│       │   ├── verify_compile_e51.py
+│       │   ├── verify_phase6_2.py
+│       │   ├── verify_phase6_3.py
+│       │   ├── verify_phase6_4.py
+│       │   ├── verify_phase6_5_intervals.py
+│       │   └── verify_phase6_5.py
+│       ├── validate_snapshots.py
+│       ├── weekly_commits.py
+│       └── weekly_update.py
+├── backend-service
+│   ├── HELP.md
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   ├── pom.xml
+│   ├── src
+│   │   ├── main
+│   │   │   ├── java
+│   │   │   │   └── com
+│   │   │   │       └── example
+│   │   │   │           └── TechDept365
+│   │   │   │               ├── config
+│   │   │   │               │   ├── GithubClientConfig.java
+│   │   │   │               │   └── SecurityConfig.java
+│   │   │   │               ├── controller
+│   │   │   │               │   ├── GithubController.java
+│   │   │   │               │   └── HomeController.java
+│   │   │   │               ├── dto
+│   │   │   │               │   └── GithubRepo.java
+│   │   │   │               ├── exception
+│   │   │   │               │   └── RepositoryLimitExceededException.java
+│   │   │   │               ├── service
+│   │   │   │               │   └── GithubService.java
+│   │   │   │               ├── TechDept365Application.java
+│   │   │   │               └── web
+│   │   │   │                   └── GithubExceptionHandler.java
+│   │   │   └── resources
+│   │   │       └── application.properties
+│   │   └── test
+│   │       └── java
+│   │           └── com
+│   │               └── example
+│   │                   └── TechDept365
+│   │                       ├── config
+│   │                       │   ├── GithubOAuthScopeTest.java
+│   │                       │   └── SecurityConfigTest.java
+│   │                       ├── controller
+│   │                       │   └── GithubControllerTest.java
+│   │                       ├── service
+│   │                       │   └── GithubServiceTest.java
+│   │                       ├── TechDept365ApplicationTests.java
+│   │                       └── web
+│   │                           ├── AuthorizedClientCleanupIntegrationTest.java
+│   │                           ├── GithubExceptionHandlerCleanupTest.java
+│   │                           └── GithubExceptionHandlerTest.java
+│   └── target
+│       ├── classes
+│       │   ├── application.properties
+│       │   └── com
+│       │       └── trace
+│       │           ├── auth
+│       │           │   ├── AuthController$MeResponse.class
+│       │           │   ├── AuthController.class
+│       │           │   └── SecurityConfig.class
+│       │           ├── github
+│       │           │   ├── api
+│       │           │   │   ├── dto
+│       │           │   │   │   ├── GithubRepo$Owner.class
+│       │           │   │   │   └── GithubRepo.class
+│       │           │   │   ├── GithubController.class
+│       │           │   │   └── GithubExceptionHandler.class
+│       │           │   ├── application
+│       │           │   │   ├── GithubService$1.class
+│       │           │   │   └── GithubService.class
+│       │           │   ├── domain
+│       │           │   │   └── exception
+│       │           │   │       └── RepositoryLimitExceededException.class
+│       │           │   └── infrastructure
+│       │           │       └── config
+│       │           │           └── GithubClientConfig.class
+│       │           └── TraceApplication.class
+│       ├── generated-sources
+│       │   └── annotations
+│       ├── generated-test-sources
+│       │   └── test-annotations
+│       └── test-classes
+│           └── com
+│               └── trace
+│                   ├── auth
+│                   │   ├── AuthControllerTest.class
+│                   │   └── SecurityConfigTest.class
+│                   ├── github
+│                   │   ├── api
+│                   │   │   ├── AuthorizedClientCleanupIntegrationTest.class
+│                   │   │   ├── GithubControllerTest.class
+│                   │   │   ├── GithubExceptionHandlerCleanupTest.class
+│                   │   │   └── GithubExceptionHandlerTest.class
+│                   │   ├── application
+│                   │   │   └── GithubServiceTest.class
+│                   │   └── infrastructure
+│                   │       └── config
+│                   │           └── GithubOAuthScopeTest.class
+│                   └── TraceApplicationTests.class
+├── data-service
+│   ├── add_driller.py
+│   ├── add_extras.py
+│   ├── align_paper.py
+│   ├── build_mart.py
+│   ├── diag_match.py
+│   ├── docker
+│   │   └── docker-compose.yml
+│   ├── extras.py
+│   ├── fingerprint.py
+│   ├── history.py
+│   ├── JavaDriller.java
+│   ├── PIPELINE_COMPARISON.md
+│   ├── preflight.py
+│   ├── README.md
+│   ├── repos.csv
+│   ├── requirements.txt
+│   ├── run_ckjm.py
+│   ├── RUN_GUIDE.md
+│   ├── run_repos.py
+│   ├── td_pipeline.py
+│   ├── upload_hf.py
+│   └── validate.py
+├── docker-compose.yml
+├── documentations
+│   ├── Github Login Service.md
+│   └── TECHDEBT360_MVP_MIGRATION.md
+├── frontend-service
+├── README.md
+├── scripts
+│   └── sync_story_assignees.py
+├── struct.txt
+└── validation
+    └── milestone1
+        ├── pytest.xml
+        └── verification.json
+
+156 directories, 1417 files

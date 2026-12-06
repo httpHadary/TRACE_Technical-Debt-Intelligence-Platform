@@ -64,7 +64,6 @@ repo_clones/
 forecast_runs/
 forecast_endpoints/
 .generations/
-
 repo_context.json
 module_strategy.json
 module_split.json
@@ -100,7 +99,6 @@ credentials*.json
 *.sqlite3
 *.db-wal
 *.db-shm
-
 *.pt
 *.pth
 *.ckpt
@@ -115,7 +113,6 @@ historical_debt.csv
 git_history.csv
 excluded_records.json
 study.*.local.json
-
 forecasting_dataset.csv
 forecasting_splits.json
 forecasting_features.csv
@@ -144,12 +141,10 @@ chronos_predictions.csv
 .settings/
 .springBeans
 .sts4-cache/
-
 .idea/
 *.iws
 *.iml
 *.ipr
-
 /nbproject/private/
 /nbbuild/
 /nbdist/
@@ -188,5 +183,28 @@ tmp/
 # ==========================================
 
 .DS_Store
+
+# ==========================================
+# Docker and local runtime
+# ==========================================
+
+*.pid
+*.sock
+docker-data/
+docker-volumes/
+
+# ==========================================
+# Local databases and caches
+# ==========================================
+
+.cache/
+.tmp/
+temp/
+tmp/
+
+# ==========================================
+# OS-generated files
+# ==========================================
+
 Thumbs.db
 Desktop.ini
