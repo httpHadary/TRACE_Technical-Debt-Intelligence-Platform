@@ -38,8 +38,17 @@ module_td_mart.csv
 module_generation.json
 
 # Private settings and credentials
-.env*
-*token*
+.env
+.env.*
+!.env.example
+!.env.template=
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+credentials*.json
 *.pem
 *.key
 secrets/
@@ -94,3 +103,68 @@ chronos_predictions.csv
 /nbbuild/
 /nbdist/
 /.nb-gradle/
+
+
+# ==========================================
+# Python tooling and additional caches
+# ==========================================
+
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pyre/
+hypothesis/
+
+# Python packaging
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+
+# ==========================================
+# Java / Maven
+# ==========================================
+
+**/target/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.properties
+
+# ==========================================
+# IDEs and editors
+# ==========================================
+
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ==========================================
+# Docker and local runtime
+# ==========================================
+
+*.pid
+*.sock
+docker-data/
+docker-volumes/
+
+# ==========================================
+# Local databases and caches
+# ==========================================
+
+.cache/
+.tmp/
+temp/
+tmp/
+
+# ==========================================
+# OS-generated files
+# ==========================================
+
+Thumbs.db
+Desktop.ini
+.DS_Store
