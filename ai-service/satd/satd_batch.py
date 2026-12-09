@@ -56,8 +56,7 @@ from satd_inference import SATDPredictor, build_output_record
 # override them with the command-line arguments.
 # ----------------------------------------------------------------------
 BASE_DIRECTORY = Path(
-    r"D:\university\Graduation project\Data\Kafka_Comment_Driller"
-    r"\satd\model_2_codebert_256_multiclass\SATD_Project"
+   #The path which contains the model and the csv for prediction 
 )
 
 DEFAULT_INPUT_CSV = BASE_DIRECTORY / "comment.csv"

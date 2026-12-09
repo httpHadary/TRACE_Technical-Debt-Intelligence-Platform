@@ -18,6 +18,11 @@ The model performs three related tasks:
 
 3. **Canonical SATD evidence emission** for the TRACE platform
 
+Two scripts are provided for inference:
+
+- `satd_inference.py` classifies **one comment** and prints a canonical evidence record.
+- `satd_batch.py` classifies **every comment in a CSV file** and writes the results to one JSON file.
+
 The model is trained and evaluated internally on a large multiclass dataset, then evaluated on a separate binary-labeled comments dataset.
 
 ---
@@ -430,7 +435,7 @@ This avoids compatibility problems with Transformers versions that do not accept
 The final model and tokenizer are saved to:
 
 ```text
-models/satd-codebert/outputs/codebert_cppsatd_multiclass
+outputs/codebert_cppsatd_multiclass
 ```
 
 ```python
@@ -636,7 +641,7 @@ from transformers import (
     AutoTokenizer,
 )
 
-MODEL_PATH = "models/satd-codebert/outputs/codebert_cppsatd_multiclass"
+MODEL_PATH = "path/to/codebert_cppsatd_multiclass"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -763,27 +768,180 @@ The model only knows the comment text, the predicted category, and the score. Re
 
 The `score` is an uncalibrated model probability and should not be interpreted as a calibrated confidence.
 
-### Running the Script
+The script generates `satd_id` as `satd-` followed by 12 hexadecimal characters of a SHA-256 hash of the comment and any supplied metadata. The same input always produces the same ID. It is a temporary ID for testing, and the persistence layer may replace it later.
+
+### Running `satd_inference.py`
+
+The script loads the model from a **local folder only**. It does not download anything, so the model must be on disk first (see [Using the Published Hugging Face Model](#using-the-published-hugging-face-model) or use your own trained model folder).
+
+The folder must contain `config.json`, `tokenizer_config.json` and `model.safetensors` (or `pytorch_model.bin`).
+
+Run from the folder that contains the script, and always pass `--model-path`:
 
 ```bash
-# Uses the published Hugging Face model by default
-python satd_inference.py --text "TODO: Remove this dependency cycle"
-
-# Use a local model directory instead
 python satd_inference.py \
-  --text "TODO: Remove this dependency cycle" \
-  --model-path models/satd-codebert/outputs/codebert_cppsatd_multiclass
+  --model-path path/to/codebert_cppsatd_multiclass \
+  --comment "TODO: Remove this dependency cycle"
 ```
+
+In PowerShell, put the command on one line or use a backtick (`` ` ``) instead of `\` for line continuation.
+
+Optional arguments:
+
+| Argument | Description |
+|---|---|
+| `--comment` | Comment to classify. A built-in example is used if omitted. |
+| `--satd-id` | Use an existing SATD ID instead of generating one. |
+| `--repository-id`, `--commit-sha`, `--file-path`, `--language` | Repository metadata supplied by the scanner. Left `null` if omitted. |
+| `--line-start`, `--line-end` | First and last line of the comment. |
+| `--max-length` | Maximum token length. Default `256`. |
+| `--remediation-minutes` | Reviewed estimate. The model never generates it. |
+
+Results go to standard output as JSON. Errors are printed to standard error as JSON, and the exit code is `1`.
+
+---
+
+## Batch Prediction from a CSV File (`satd_batch.py`)
+
+`satd_batch.py` classifies every comment in a CSV file and writes all results to a single JSON file. It imports `SATDPredictor` and `build_output_record` from `satd_inference.py`, so both files must be in the same folder. The model is loaded once, and the run does not reload it for every comment.
+
+### Quick start
+
+Run from the folder that contains both scripts:
+
+```bash
+# Quick test on the first 500 rows
+python satd_batch.py --limit 500
+
+# Full run
+python satd_batch.py
+```
+
+With no arguments, the script uses the defaults in the `CONFIG` block at the top of the file. Change it once, or override each setting on the command line:
+
+```bash
+python satd_batch.py \
+  --input path/to/comment.csv \
+  --model-path path/to/codebert_cppsatd_multiclass \
+  --output path/to/comment_predictions.json
+```
+
+### Configuration
+
+The `CONFIG` block defines `BASE_DIRECTORY`, which is empty by default. An empty `Path()` means the **current working folder**, so the defaults resolve to:
+
+| Setting | Default |
+|---|---|
+| Input CSV | `<BASE_DIRECTORY>/comment.csv` |
+| Model folder | `<BASE_DIRECTORY>/outputs/codebert_cppsatd_multiclass` |
+| Output JSON | `<BASE_DIRECTORY>/comment_predictions.json` |
+| Comment column | `comment` |
+| Maximum length | `256` |
+
+Set `BASE_DIRECTORY` to the folder that holds your data and model, for example:
+
+```python
+BASE_DIRECTORY = Path(r"D:\path\to\SATD_Project")
+```
+
+Do not commit machine-specific absolute paths. Use the command-line arguments in shared code.
+
+### Arguments
+
+| Argument | Default | Description |
+|---|---|---|
+| `--input` | `comment.csv` in `BASE_DIRECTORY` | CSV file to classify. |
+| `--output` | `comment_predictions.json` in `BASE_DIRECTORY` | JSON file to write. |
+| `--model-path` | `outputs/codebert_cppsatd_multiclass` in `BASE_DIRECTORY` | Local model folder. |
+| `--comment-column` | `comment` | Column that contains the comment text. For `cppsatd.csv` use `commenttext`. |
+| `--max-length` | `256` | Maximum token length. Longer comments are truncated. |
+| `--limit` | all rows | Only process the first N rows. |
+
+### Output format
+
+```json
+{
+  "generated_at": "2026-12-06T10:15:00+00:00",
+  "input_file": "comment.csv",
+  "model_path": "outputs/codebert_cppsatd_multiclass",
+  "comment_column": "comment",
+  "reference_columns": ["satd", "type"],
+  "results": [
+    {
+      "row_index": 0,
+      "evidence": {
+        "satd_id": "satd-3f9a1c7b2e41",
+        "repository_id": null,
+        "commit_sha": null,
+        "file_path": null,
+        "language": null,
+        "line_start": null,
+        "line_end": null,
+        "comment": "TODO: Remove this dependency cycle",
+        "classification": {
+          "label": "SATD",
+          "category": "DESIGN",
+          "score": 0.92,
+          "score_type": "uncalibrated_model_score"
+        },
+        "evidence": {
+          "explanation": null,
+          "source": "SOURCE_COMMENT"
+        },
+        "review_status": "DETECTED_UNVERIFIED",
+        "remediation_minutes": null
+      },
+      "reference": { "satd": "yes", "type": "design" },
+      "error": null
+    }
+  ],
+  "summary": {
+    "rows": 1,
+    "satd": 1,
+    "non_satd": 0,
+    "failed_or_skipped": 0,
+    "satd_by_category": { "DESIGN": 1 },
+    "complete": true
+  }
+}
+```
+
+The values above are illustrative.
+
+| Field | Meaning |
+|---|---|
+| `row_index` | Zero-based position of the row in the CSV, excluding the header. |
+| `evidence` | The canonical evidence record from `satd_inference.py`, unchanged. `null` if the row failed. |
+| `reference` | The other CSV columns (for `comment.csv`: `satd` and `type`). Copied for evaluation only. |
+| `error` | `null`, or the reason the row failed (for example `empty comment`). |
+| `summary` | Totals and counts per category. `complete` is `false` if the run was interrupted. |
+
+### Behavior
+
+- **No leakage.** Only the comment column is given to the model. Label columns such as `satd`, `type` or `annotation` are never model input.
+- **Repository metadata.** If the CSV has `repository_id`, `commit_sha`, `file_path`, `language`, `line_start` or `line_end` columns, they are copied into `evidence`. Missing ones stay `null`.
+- **Bad rows do not stop the run.** Empty or failing rows get `"evidence": null` and an `error` message.
+- **Streaming output.** Records are written one at a time, so large files do not have to fit in memory.
+- **Safe interruption.** Pressing `Ctrl+C` closes the JSON file correctly and sets `"complete": false` in the summary.
+- **Long comments.** The CSV field-size limit is raised so very long comments do not crash the reader.
+
+### Performance and limits
+
+- The script classifies **one comment at a time**. The `INFERENCE_BATCH_SIZE` setting in [External Evaluation](#external-evaluation-on-commentcsv) belongs to the original evaluation workflow and does not apply here.
+- Large files can take hours, especially on CPU. Time a `--limit 500` run and multiply to estimate the full duration.
+- The output JSON is typically larger than the input CSV because each record contains the full evidence object.
+- By default, the output is written in the folder the script is run from. Write large outputs outside the repository, or add `comment_predictions.json` to `.gitignore`, so they are not committed.
+- `cppsatd.csv` is the model's **training data**, so accuracy measured on it is optimistic. Use `comment.csv` for independent evaluation.
 
 ---
 
 ## Installation
 
 ```bash
-pip install -r requirements.txt
+pip install transformers torch safetensors
 ```
 
-The inference script requires `transformers`, `torch`, and `safetensors`. Training additionally uses `datasets`, `accelerate`, `scikit-learn`, and `pandas`.
+Both inference scripts require only `transformers`, `torch` and `safetensors`. Training additionally uses `datasets`, `accelerate`, `scikit-learn`, and `pandas`.
 
 ---
 
@@ -897,6 +1055,7 @@ The canonical schema already carries the identity fields that this work will nee
 - Inclusion of preceding and succeeding code context
 - Hyperparameter optimization for focal-loss gamma
 - Experiment tracking using MLflow or Weights & Biases
+- True batched inference in `satd_batch.py` (several comments per forward pass) for faster CSV processing
 - Automated unit and integration tests
 
 ---
@@ -904,31 +1063,28 @@ The canonical schema already carries the identity fields that this work will nee
 ## Project Structure
 
 ```text
-models/
-└── satd-codebert/
+ai-service/
+└── satd/
     ├── README.md
-    ├── satd_inference.py
-    ├── requirements.txt
+    ├── satd_inference.py    # Classify one comment, emit canonical evidence JSON
+    ├── satd_batch.py        # Classify every comment in a CSV, write one JSON file
     │
-    ├── outputs/
-    │   └── .gitkeep
-    │
-    ├── results/
-    │   ├── all_results.json
-    │   ├── binary_satd_classification_report.txt
-    │   ├── class_weights.csv
-    │   ├── config.json
-    │   ├── label_mapping.json
-    │   ├── test_classification_report.txt
-    │   ├── test_results.json
-    │   ├── tokenizer.json
-    │   ├── tokenizer_config.json
-    │   ├── train_results.json
-    │   ├── trainer_state.json
-    │   └── validation_results.json
-    │
-    └── docs/
+    └── results/
+        ├── all_results.json
+        ├── binary_satd_classification_report.txt
+        ├── class_weights.csv
+        ├── config.json
+        ├── label_mapping.json
+        ├── test_classification_report.txt
+        ├── test_results.json
+        ├── tokenizer.json
+        ├── tokenizer_config.json
+        ├── train_results.json
+        ├── trainer_state.json
+        └── validation_results.json
 ```
+
+Model weights and datasets are not stored in the repository.
 
 Datasets are hosted on Kaggle:
 
@@ -980,7 +1136,7 @@ Canonical SATD evidence JSON for TRACE
 
 1. Download the dataset from Kaggle (see [Dataset Access](#dataset-access)).
 2. Load the published model from Hugging Face (see [Using the Published Hugging Face Model](#using-the-published-hugging-face-model)).
-3. Run inference on `comment.csv` using the comment text only.
+3. Run `satd_batch.py` on `comment.csv`. Only the comment text is used as input (see [Batch Prediction](#batch-prediction-from-a-csv-file-satd_batchpy)).
 4. Derive the binary SATD decision from the multiclass prediction.
 5. Compare the results against the reports in `results/`.
 
