@@ -26,7 +26,7 @@ The test repo is **square/retrofit**:
 **Machine:** at least 8 GB RAM (SonarQube alone uses about 3–4 GB), 30 GB free disk, and internet.
 
 > **New (section 14):** the pipeline can also be started with only a **repo URL and a branch** and
-> analyses **every commit**. Use `from entry import run_analysis` or `python run_from_url.py`.
+> analyses **one commit per week**. Use `from entry import run_analysis` or `python run_from_url.py`.
 
 ### How the pieces fit
 
@@ -833,11 +833,11 @@ python run_repos.py repos.csv --mart-only                      # rebuild all mar
 
 ---
 
-## 14. Run on any GitHub repo: URL + branch, every commit
+## 14. Run on any GitHub repo: URL + branch, weekly snapshots
 
 This is how another system (the orchestrator, the backend, the AI team) uses the pipeline. Nobody
-edits `repos.csv`: they give a **URL and a branch**, and the pipeline analyses **every commit** of
-that branch, from the first to the last, with no human in the loop.
+edits `repos.csv`: they give a **URL and a branch**, and the pipeline analyses **one commit per week**
+(the last commit before each week's date, like the paper) with no human in the loop.
 
 **Needs** (once, same as sections 1-6): SonarQube running in Docker (`docker start <container>`;
 in WSL start Docker Desktop first), the Python venv active, and the token in the environment:
@@ -849,24 +849,39 @@ export SONAR_TOKEN=<user token>        # not stored in any file; export it again
 
 ### 14.1 From Python (what the AI team uses)
 
+**Install once** (so scripts in ANY folder can import it). The folder has a `pyproject.toml`; install it
+in editable mode, in the same venv the scripts will run in:
+
+```bash
+cd ~/project/data-service
+pip install -e .              # installs the dependencies and makes `import entry` work everywhere
+```
+
+Editable means the scripts, `ckjm_ext.jar` and `driller/` are still read from this folder (do not
+use a normal `pip install .`, it would copy the modules away from the jar). Without installing, a
+caller can instead put the folder on the path: `PYTHONPATH=~/project/data-service python their_script.py`.
+
 ```python
 from entry import run_analysis
 import pandas as pd
 
-path = run_analysis("https://github.com/square/retrofit", "trunk")
+path = run_analysis("https://github.com/square/retrofit", "trunk")                       # 150 weeks up to today
+path = run_analysis("https://github.com/square/retrofit", "trunk", weeks=52)             # 52 weeks up to today
+path = run_analysis("https://github.com/square/retrofit", "trunk", end="2019-12-31")     # 150 weeks up to a date
+path = run_analysis("https://github.com/square/retrofit", "trunk", since="2018-01-01")   # 150 weeks FROM a date
 df = pd.read_csv(path)        # mart_all_levels.csv: project + module + file rows, column "level"
 ```
 
-`run_analysis(url, branch, *, since=None, limit=0, force=False, update=False, out_dir=None, work=None,
-repo_marts=None, sonar=None, min_built_share=None)` waits until the run is finished (hours or days
-for big repos) and returns the path of `mart_all_levels.csv`. The same URL + branch asked again
-returns the finished file at once. Errors (all subclasses of `AnalysisError`, with `.result` = details):
+`run_analysis(url, branch, weeks=150, end=None, since=None, *, limit=0, force=False, update=False,
+out_dir=None, work=None, repo_marts=None, sonar=None, min_built_share=None)` waits until the run is
+finished and returns the path of `mart_all_levels.csv`. The same URL + branch asked again returns the finished file
+at once. Errors (all subclasses of `AnalysisError`, with `.result` = details):
 
 | Exception | Meaning | What to do |
 |---|---|---|
 | `InvalidInput` | bad URL, branch not found, `SONAR_TOKEN` missing | fix the input, do not retry |
 | `Busy` | another run is going (only one at a time) | retry later |
-| `AnalysisFailed` | build, scan or validation failed, or too few commits built | read `e.result` and `build_and_scan.log` |
+| `AnalysisFailed` | build, scan or validation failed, or too few weeks built | read `e.result` and `build_and_scan.log` |
 
 ### 14.2 From the command line (for an orchestrator that runs commands)
 
@@ -882,52 +897,75 @@ python run_from_url.py https://github.com/<owner>/<repo> --branch <main|master|t
 | 75 | busy, retry later |
 
 It prints a JSON and writes it to `<run folder>/result.json`: `status`, `message`, `snapshots_ok`,
-`snapshots_planned`, `run_folder`, `mart_csv`, `mart_zip`, `tables` (project/module/file CSVs), `cached`.
+`snapshots_planned`, `weeks`, `end`, `run_folder`, `mart_csv`, `mart_zip`, `tables`, `cached`.
 Results of a failed run are never listed.
 
-Options: `--since YYYY-MM-DD` and `--limit N` (**tests only**: first N commits), `--force` (delete the
-earlier run and start again), `--update` (add only the commits made since the last run),
-`--min-built-share` (default 0.3: share of commits that must build for status OK), `--give-up-after`
-(default 25), `--work`, `--out-dir`, `--repo-marts`, `--sonar`, `--dry-run` (show what would run).
+### 14.3 Which weeks are analysed
 
-### 14.3 Quick test (3 commits, separate folder)
+- `--weeks N` (default **150**, like the paper) weekly snapshots, ending at `--end YYYY-MM-DD`
+  (default: **the day the pipeline is started**, so the 150 weeks before today).
+- `--since YYYY-MM-DD`: the window **starts** there and `--weeks` weeks are counted forward from it;
+  `--end` is ignored (set to none) when `--since` is given.
+- A window never runs past the branch's **last commit**: weeks after it would only repeat that commit
+  (a build and scan for nothing), so the window is cut there. For a repo that is still active this changes nothing.
+- `--weeks 0` = the whole history: from the first commit (or from `--since`) to the end.
+- Week labels are the dates `end, end-7, end-14 ...`. A week with no new commit reuses the previous
+  commit (`same_commit_as_prev_week = 1`); weeks before the first commit are skipped.
+- The chosen `weeks` and `end` are saved in `<run folder>/run_params.json`. Asking again with the
+  same URL + branch keeps that grid. `--update` adds the whole weeks since the last run to the same
+  grid (nothing new = the finished result is returned). `--force` deletes the run and starts again.
+- `--limit N` = **test only**, just the first N weeks. Always use a separate `--out-dir` for tests.
+
+### 14.4 Quick test (3 weeks, separate folder)
 
 ```bash
-python run_from_url.py https://github.com/square/retrofit --branch trunk --since 2015-12-01 --limit 3 --out-dir ~/td-out-test
+python run_from_url.py https://github.com/square/retrofit --branch trunk --weeks 8 --end 2016-01-31 --limit 3 --out-dir ~/td-out-test
+# or: --since 2015-12-01 --weeks 8 --limit 3
 ```
 
-Always use a separate `--out-dir` for tests. Expect `status: OK`, `snapshots_ok: 3` and a `mart_csv`
-path. Run folder (`<out-dir>/<owner>_<repo>_<branch>_final/`): `project_level.csv`, `module_level.csv`,
-`file_level.csv`, `status.csv`, `weeks_plan.csv` (the commit list), `build_and_scan.log`,
-`validation.txt`, `result.json`.
+Expect `status: OK`, `snapshots_ok: 3` and a `mart_csv` path. Run folder
+(`<out-dir>/<owner>_<repo>_<branch>_final/`): `project_level.csv`, `module_level.csv`, `file_level.csv`,
+`status.csv`, `weeks_plan.csv`, `build_and_scan.log`, `validation.txt`, `result.json`, `run_params.json`.
+If you tested the old every-commit version in the same folder, add `--force` (or use a new `--out-dir`).
 
-### 14.4 What is different from the weekly runs
+### 14.5 Other behaviour
 
-- **One snapshot per commit** on the first-parent line of the branch (merge commits count once; the
-  commits inside a merged branch are not separate snapshots). The column `week` holds the **commit
-  time in UTC** (`2015-12-05 04:20:07`). SonarQube only accepts analyses in increasing time order,
-  so a label is pushed forward when needed to be at least 60 seconds after the previous one.
-- **Lags, windows and targets count commits, not weeks**: `td_3w_lag`, `td_change_*w`,
-  `td_slope_*w` and `target_td_3w / 1m / 3m` mean 3, 4 and 12 snapshots earlier or later. Day windows
-  (`_21d`, `_30d` ...) still use real commit time.
-- **Commits without `pom.xml` / `build.gradle`** (for example the first commits) get the status
-  `NO_BUILD_FILE` in `status.csv` and are skipped; they do not count as failures.
 - **No paper comparison**: `align_paper.py` and the Zenodo files are used only for the paper repos in `repos.csv`.
-- **Java Driller and JavaParser are not run** (see 13c). `validate.py` prints an `[INFO]` line for the
-  irregular spacing instead of the weekly WARN.
-- **Crash recovery**: starting the same URL + branch again resumes. A snapshot that was cut in
-  the middle is removed from the `raw_*` files and done again.
-- **Safety**: only `https://github.com/<owner>/<repo>` URLs are accepted; the branch is checked
-  against a strict pattern and against the remote (`git ls-remote`); no shell strings are built from the input.
+- **Java Driller and JavaParser are not run** (see 13c).
+- **Crash recovery**: starting the same URL + branch again resumes. A snapshot that was cut in the
+  middle is removed from the `raw_*` files and done again.
+- **Safety**: only `https://github.com/<owner>/<repo>` URLs are accepted; the branch is checked against
+  a strict pattern and against the remote (`git ls-remote`); no shell strings are built from the input.
+- **Optional every-commit mode**: `td_pipeline.py --all-commits` (one snapshot per commit; commit time
+  as the `week` label; lags and targets then count commits) still exists but the entry point does not use it.
 
-### 14.5 Limits to know
+### 14.6 Limits to know
 
-- **Time and disk**: every commit is a full build plus scan (2-4 minutes). A repo with thousands of
-  commits takes days and makes SonarQube's database grow.
+- **Time**: every week is a full build plus scan (about 2-4 minutes). 150 weeks is about 5-8 hours;
+  `--weeks 0` on an old repo takes longer. `history.py` and the mart add time at the end.
 - **No build timeout yet**: one hanging build can block the run.
-- Old commits often cannot be built (missing dependencies). They get `BUILD_FAILED`; the run is OK
-  when at least `--min-built-share` of the commits built.
+- Old weeks often cannot be built (missing dependencies): they get `BUILD_FAILED`. The run is OK when at
+  least `--min-built-share` (default 0.3) of the weeks built.
 - Modern repos that need Java 21 or Gradle may not build with the installed JDKs.
-- `history.py` and the mart on very large repos need a lot of memory and time.
 - Only one run at a time (a lock file in the out folder); a second call gets `Busy` / exit 75.
 - Public GitHub repos only.
+
+### 14.7 Tests
+
+```bash
+cd ~/project/data-service
+pytest -q test_entry.py test_run_from_url.py test_all_commits.py    # about 3 s, no network, no SonarQube
+```
+
+`test_entry.py` (the function, its arguments and errors, `pyproject.toml` lists every module),
+`test_run_from_url.py` (URL/branch checks, the weekly window with `end` / `since` / `update`, busy detection),
+`test_all_commits.py` (the optional every-commit mode). They use a throwaway git repo and a fake pipeline.
+The real end-to-end test is the 3-week run in 14.4.
+
+### 14.8 What goes into git
+
+Commit the code, `JavaDriller.java`, `repos.csv`, `requirements.txt`, `pyproject.toml`, the `.md` files and
+`.gitignore`. Do **not** commit: virtual environments, `__pycache__`, run outputs and logs (they contain
+the SonarQube token in `build_and_scan.log`), `~/td-work` clones, marts, `lib/` and `driller/` (built
+from source), zips, and `ckjm_ext.jar` (a binary that was never in the repo: ask the previous engineer
+or the team where the shared copy is, and put that in the README). See `.gitignore`.
