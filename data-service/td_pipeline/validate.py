@@ -16,6 +16,7 @@ import warnings
 import numpy as np
 warnings.filterwarnings("ignore")
 import pandas as pd
+import weeklabel as wl
 
 RANGES = {  # column: (min, max)   None = no limit
     "bugs": (0, None), "vulnerabilities": (0, None), "code_smells": (0, None),
@@ -32,7 +33,7 @@ RANGES = {  # column: (min, max)   None = no limit
     "MOA": (0, None), "MFA": (0, 1), "CAM": (0, 1), "IC": (0, None),
     "CBM": (0, None), "AMC": (0, None),
 }
-res = {"PASS": 0, "WARN": 0, "FAIL": 0}
+res = {"PASS": 0, "WARN": 0, "FAIL": 0, "INFO": 0}
 
 
 def say(level, msg):
@@ -75,8 +76,11 @@ def main():
         f"{len(proj)} of {len(plan)} planned weeks collected, {len(failed)} failed "
         f"{list(failed.status.value_counts().items()) if len(failed) else ''}")
     gaps = proj["week"].diff().dt.days.dropna()
-    say("PASS" if (gaps == 7).all() else "WARN",
-        f"week spacing: {gaps.value_counts().to_dict()} days (should all be 7)")
+    if (proj["week"].dt.normalize() != proj["week"]).any():       # per-commit run: spacing is irregular
+        say("INFO", f"per-commit snapshots: spacing {gaps.describe()[['min', '50%', 'max']].to_dict()} days")
+    else:
+        say("PASS" if (gaps == 7).all() else "WARN",
+            f"week spacing: {gaps.value_counts().to_dict()} days (should all be 7)")
     dup = proj["sha"].duplicated().sum()
     if dup:
         say("WARN", f"{dup} weeks reuse the previous commit (no commits that week) - normal")
@@ -116,7 +120,7 @@ def main():
             if "(project)" in set(mod["module"]):  # issues on the whole project belong to no file
                 fs = fs.add(mod[mod.module == "(project)"].groupby("week")[c].sum(), fill_value=0)
             ms = mod.groupby("week")[c].sum()
-            pv = p.set_index(p.week.dt.strftime("%Y-%m-%d"))[c]
+            pv = p.set_index(wl.fmt(p.week.astype(str)))[c]
             idx = fs.index.intersection(pv.index)
             ok_f = near(fs[idx].values, pv[idx].values, 0.001).all()
             ok_m = near(ms[idx].values, pv[idx].values, 0.001).all()
@@ -165,8 +169,8 @@ def main():
     # 4c. history features (history.py): lags = past values, targets = future values
     if "td_3w_lag" in p:
         plan = rd("weeks_plan.csv")
-        pidx = {str(pd.to_datetime(w).date()): i for i, w in enumerate(plan.week)}
-        q = p.assign(i=p.week.dt.strftime("%Y-%m-%d").map(pidx)).set_index("i")
+        pidx = {k: i for i, k in enumerate(wl.fmt(plan.week.astype(str)))}
+        q = p.assign(i=wl.fmt(p.week.astype(str)).map(pidx)).set_index("i")
         bad_lag = bad_tgt = 0
         for i, r in q.iterrows():
             if (i - 3) in q.index and r.td_3w_lag == r.td_3w_lag:
@@ -177,7 +181,7 @@ def main():
         say("PASS" if bad_tgt == 0 else "FAIL", f"target_td_3w equals the value 3 weeks later ({bad_tgt} wrong)")
         if "lineage_id" in fil:
             f2 = fil.dropna(subset=["lineage_id"]).copy()
-            f2["i"] = pd.to_datetime(f2.week).dt.strftime("%Y-%m-%d").map(pidx)
+            f2["i"] = wl.fmt(f2.week.astype(str)).map(pidx)
             look = f2.set_index(["lineage_id", "i"])["total_principal"]
             look = look[~look.index.duplicated()]
             ok = f2.dropna(subset=["target_td_3w"])
@@ -188,7 +192,7 @@ def main():
         for c in ("git_lines_churned_90d",):
             if c in fil and c in mod:
                 a1 = fil.groupby("week")[c].sum(); a2 = mod.groupby("week")[c].sum()
-                a3 = p.set_index(p.week.dt.strftime("%Y-%m-%d"))[c]
+                a3 = p.set_index(wl.fmt(p.week.astype(str)))[c]
                 okk = near(a1.values, a3.loc[a1.index].values, 1e-9).all() and near(a2.values, a3.loc[a2.index].values, 1e-9).all()
                 say("PASS" if okk else "FAIL", f"history: files == modules == project for {c}")
 

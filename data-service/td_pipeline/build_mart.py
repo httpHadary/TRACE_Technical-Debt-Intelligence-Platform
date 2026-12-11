@@ -20,6 +20,7 @@ Creates <out>/ and <out>.zip with:
 import argparse, os, shutil, subprocess, sys, datetime as dt
 import numpy as np
 import pandas as pd
+import weeklabel as wl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -256,7 +257,7 @@ def tidy(df, level, pid, plan):
     df = rename(df.copy())
     df.insert(0, "level", level)
     df.insert(0, "project_id", pid)
-    df["week"] = pd.to_datetime(df["week"]).dt.strftime("%Y-%m-%d")
+    df["week"] = wl.fmt(df["week"])
     if plan is not None and "commit_date" not in df:
         df = df.merge(plan[["sha", "commit_date"]].drop_duplicates("sha"), on="sha", how="left")
     weeks = sorted(df["week"].unique())
@@ -548,6 +549,9 @@ HISTORY_README = """
 - **Targets:** `target_td_3w`, `target_td_1m`, `target_td_3m` = `total_principal` of the same
   project / module / file 3, 4 and 12 weekly snapshots later. Use a target only where its
   `*_status == OBSERVED`. Missing targets are never filled.
+- **All-commit runs** (`snapshot_method.txt` = `all_commits`): one snapshot per commit. `week` then holds
+  the commit time (UTC, pushed to be >= 60 s after the previous one), so every `*_lag`, `*w` window and
+  `target_td_*` below counts COMMITS, not weeks (3w = 3 commits later, 1m = 4, 3m = 12).
 - **Week windows** (`td_*_lag`, `td_change_*w`, `td_slope_*w`, `td_volatility_4w`) count weekly
   snapshots, like the paper's sliding window. **Day windows** (`_21d`, `_30d`, `_90d`, `_180d`)
   use real commit time: (t0 - N days, t0]. Nothing after t0 is ever read, except the targets

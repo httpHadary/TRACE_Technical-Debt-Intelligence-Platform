@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""
+run_from_url.py - run the whole TD pipeline on EVERY commit of one branch of a public GitHub repo,
+given only the URL and the branch name. No Java Driller / JavaParser.
+
+    export SONAR_TOKEN=...            # SonarQube must be UP
+    python run_from_url.py https://github.com/square/retrofit --branch trunk
+    python run_from_url.py https://github.com/square/retrofit --branch trunk --since 2015-12-01 --limit 3  # quick test
+    python run_from_url.py https://github.com/square/retrofit --branch trunk --dry-run
+
+Snapshots = every commit on the first-parent line of the branch (a merged side branch counts once, as
+the merge), oldest first, from the first commit to the last. Commits with no pom.xml / build.gradle are
+skipped cheaply. A run is resumable: start the same command again after a crash and it continues.
+
+  same url+branch asked again   -> the finished result is returned (cached)
+  --update                      -> analyse only the commits added since the last run
+  --force                       -> delete the earlier run and start from the first commit
+  --limit / --since             -> for tests only (first N commits / commits from a date); use a separate
+                                   --out-dir for them, they must not be mixed with a full run
+
+Exit codes: 0 = OK (or cached) | 1 = the pipeline failed | 2 = bad input or setup | 75 = busy
+"""
+import argparse, csv, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# Only public GitHub repos for now. fullmatch (not match) so a trailing newline cannot slip through.
+URL_RE = re.compile(r"https://github\.com/([A-Za-z0-9_.-]{1,100})/([A-Za-z0-9_.-]{1,100}?)(?:\.git)?/?")
+BRANCH_RE = re.compile(r"[A-Za-z0-9._/-]{1,100}")
+CSV_FIELDS = ["name", "enabled", "git_url", "sonar_key", "paper_csv", "weeks", "end", "mvn_args",
+              "gradle_args", "build_cmd", "with_tests", "out", "notes", "branch", "all_commits"]
+BUSY_TEXT = "another run_repos.py full run is already going"
+TABLES = ("project_level.csv", "module_level.csv", "file_level.csv")
+
+
+class InputError(ValueError):
+    """The caller gave something we refuse to run."""
+
+
+# ---------------------------------------------------------------- input checks
+def parse_url(url):
+    m = URL_RE.fullmatch((url or "").strip())
+    if not m:
+        raise InputError("URL must look like https://github.com/<owner>/<repo>")
+    owner, repo = m.groups()
+    if owner in (".", "..") or repo in (".", ".."):
+        raise InputError("URL must look like https://github.com/<owner>/<repo>")
+    return owner, repo
+
+
+def check_branch(branch):
+    b = (branch or "").strip()
+    if (not BRANCH_RE.fullmatch(b) or b.startswith(("-", "/")) or b.endswith(("/", ".", ".lock"))
+            or ".." in b or "//" in b):
+        raise InputError("branch name has characters we do not accept (use letters, digits, . _ - /)")
+    return b
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9._-]+", "-", s.lower()).strip("-")
+
+
+def make_ids(owner, repo, branch):
+    """-> (name, sonar_key). One SonarQube project per repo AND branch: SonarQube only accepts analyses
+    in date order, so two branches of one repo cannot share a project."""
+    bs = slug(branch)
+    if bs != branch:            # 'release/1.x' or 'Main' lose information when slugged: add a short hash
+        bs = f"{bs}-{hashlib.sha1(branch.encode()).hexdigest()[:6]}"
+    o, r = slug(owner), slug(repo)
+    return f"{o}_{r}_{bs}", f"{o}:{r}-{bs}"
+
+
+# ---------------------------------------------------------------- git (list-form calls, never a shell)
+def git_env():
+    return dict(os.environ, GIT_TERMINAL_PROMPT="0")      # never wait for a password
+
+
+def check_remote(url, branch, timeout=60):
+    """Raise InputError unless the repo is reachable without a login and has this branch."""
+    try:
+        p = subprocess.run(["git", "ls-remote", "--heads", url, f"refs/heads/{branch}"],
+                           capture_output=True, text=True, timeout=timeout, env=git_env())
+    except subprocess.TimeoutExpired:
+        raise InputError("GitHub did not answer in time")
+    if p.returncode != 0:
+        raise InputError("repository not found or not public (git said: " + p.stderr.strip()[-200:] + ")")
+    if not any(line.split("\t")[-1] == f"refs/heads/{branch}" for line in p.stdout.splitlines()):
+        raise InputError(f"branch '{branch}' does not exist in this repository (main? master? trunk?)")
+
+
+def refresh_clone(clone):
+    """An old clone from an earlier request must see new commits and branches."""
+    if not os.path.isdir(os.path.join(clone, ".git")):
+        return
+    try:
+        subprocess.run(["git", "-C", clone, "fetch", "origin", "--prune"], capture_output=True,
+                       text=True, timeout=900, env=git_env())
+    except subprocess.TimeoutExpired:
+        print("warning: git fetch timed out - using the clone as it is", file=sys.stderr)
+
+
+# ---------------------------------------------------------------- run_repos bookkeeping
+def load_status(path):
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="") as f:
+        return {r["name"]: r for r in csv.DictReader(f)}
+
+
+def now():
+    return dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def build_result(name, url, branch, out, repo_marts, st, **extra):
+    status = extra.get("status") or st.get("status") or "ERROR"
+    mart = os.path.join(repo_marts, name + ".zip")
+    csv_path = os.path.join(repo_marts, name, "mart_all_levels.csv")
+    ok = status == "OK"            # results of a failed or unfinished run are never handed out
+    res = {"name": name, "url": url, "branch": branch, "snapshots": "every commit (first-parent line)",
+           "status": status, "message": st.get("message", ""),
+           "snapshots_ok": st.get("weeks_ok", ""), "snapshots_planned": st.get("weeks_planned", ""),
+           "run_folder": out,
+           "mart_zip": mart if ok and os.path.exists(mart) else None,
+           "mart_csv": csv_path if ok and os.path.exists(csv_path) else None,
+           "tables": {t: os.path.join(out, t) for t in TABLES
+                      if ok and os.path.exists(os.path.join(out, t))},
+           "cached": False}
+    res.update(extra)
+    return res
+
+
+def is_busy(out_dir):
+    """True when another full run_repos.py run holds its lock (same lock file as run_repos.py).
+    Checked BEFORE we delete anything, so a busy server never costs us an earlier good result."""
+    try:
+        import fcntl
+    except ImportError:                      # not Linux: run_repos.py itself cannot run there
+        return False
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, ".run_repos.lock"), "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+    return False
+
+
+def emit(res, out=None):
+    text = json.dumps(res, indent=2)
+    print(text)
+    if out and os.path.isdir(out):
+        with open(os.path.join(out, "result.json"), "w") as f:
+            f.write(text + "\n")
+
+
+def run_streaming(cmd):
+    """Run a command, show its output live, return (exit code, last lines)."""
+    tail = []
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as p:
+        for line in p.stdout:
+            print(line, end="", flush=True)
+            tail.append(line)
+            tail = tail[-200:]
+    return p.returncode, "".join(tail)
+
+
+# ---------------------------------------------------------------- main
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("url", help="https://github.com/<owner>/<repo>")
+    ap.add_argument("--branch", required=True, help="branch to analyse (main, master, trunk, ...)")
+    ap.add_argument("--update", action="store_true", help="analyse only the commits added since the last run")
+    ap.add_argument("--force", action="store_true", help="delete the earlier run and start again")
+    ap.add_argument("--limit", type=int, default=0, help="TEST ONLY: just the first N commits")
+    ap.add_argument("--since", default=None, help="TEST ONLY: commits from this date YYYY-MM-DD")
+    ap.add_argument("--min-built-share", type=float, default=0.3,
+                    help="share of commits that must build for status OK (old commits often cannot; default 0.3)")
+    ap.add_argument("--give-up-after", type=int, default=25,
+                    help="give up when the first N build attempts all fail (default 25)")
+    ap.add_argument("--work", default="~/td-work", help="where the git clones live")
+    ap.add_argument("--out-dir", default="~/td-out", help="run folders and repos_status.csv")
+    ap.add_argument("--zenodo", default="~/zenodo")
+    ap.add_argument("--repo-marts", default="~/td-marts", help="one mart per repo is written here")
+    ap.add_argument("--sonar", default=os.environ.get("SONAR_URL", "http://localhost:9000"))
+    ap.add_argument("--dry-run", action="store_true", help="show what would run; touch nothing")
+    a = ap.parse_args(argv)
+    work, out_dir, zenodo, repo_marts = (os.path.abspath(os.path.expanduser(p)) for p in
+                                         (a.work, a.out_dir, a.zenodo, a.repo_marts))
+
+    # 1. input checks
+    try:
+        owner, repo = parse_url(a.url)
+        branch = check_branch(a.branch)
+        if a.limit < 0:
+            raise InputError("--limit must be 0 or more")
+        if a.since:
+            dt.date.fromisoformat(a.since)
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.since):
+                raise InputError("--since must look like YYYY-MM-DD")
+        if not 0 <= a.min_built_share <= 1:
+            raise InputError("--min-built-share must be between 0 and 1")
+        if a.force and a.update:
+            raise InputError("use --force or --update, not both")
+    except (InputError, ValueError) as e:
+        print(json.dumps({"status": "BAD_INPUT", "message": str(e)}, indent=2))
+        return 2
+    git_url = f"https://github.com/{owner}/{repo}.git"
+    name, key = make_ids(owner, repo, branch)
+    out = os.path.join(out_dir, f"{name}_final")
+    clone = os.path.join(work, key.replace(":", "_").replace("/", "_"))   # same rule as run_repos.py
+    status_file = os.path.join(out_dir, "repos_status.csv")
+    extra = (["--limit", str(a.limit)] if a.limit else []) + (["--since", a.since] if a.since else [])
+    cmd = [sys.executable, os.path.join(HERE, "run_repos.py"), "<one-row csv>", "--only", name, "--redo",
+           "--no-mart", "--work", work, "--out-dir", out_dir, "--zenodo", zenodo,
+           "--repo-marts", repo_marts, "--sonar", a.sonar, "--min-weeks-share", str(a.min_built_share),
+           "--give-up-after", str(a.give_up_after)]
+    if extra:
+        cmd.append("--pipeline-args=" + " ".join(extra))     # one token: the value itself starts with "--"
+
+    if a.dry_run:
+        print(f"name       : {name}\nsonar key  : {key}\nbranch     : {branch}\nsnapshots  : every commit"
+              f"{' (test: ' + ' '.join(extra) + ')' if extra else ''}\nclone      : {clone}"
+              f"\nrun folder : {out}\ncommand    : {' '.join(cmd)}\n(dry run: nothing was run)")
+        return 0
+
+    if not os.environ.get("SONAR_TOKEN"):
+        print(json.dumps({"status": "BAD_SETUP", "message": "set SONAR_TOKEN first"}, indent=2))
+        return 2
+
+    # 2. same request already done? -> return it
+    old = load_status(status_file).get(name, {})
+    if old.get("status") == "OK" and os.path.isdir(out) and not (a.force or a.update):
+        emit(build_result(name, git_url, branch, out, repo_marts, old, cached=True), out)
+        return 0
+
+    # 3. is the pipeline free? does the repo / branch exist? (before anything is deleted)
+    if is_busy(out_dir):
+        emit(build_result(name, git_url, branch, out, repo_marts, {},
+                          status="BUSY", message="another full run is going - try again later"))
+        return 75
+    try:
+        check_remote(git_url, branch)
+    except InputError as e:
+        print(json.dumps({"status": "BAD_INPUT", "message": str(e)}, indent=2))
+        return 2
+
+    # 4. only --force starts over. Otherwise an earlier run folder is RESUMED (that is what makes a
+    #    multi-day run survive a crash) and --update adds the new commits to it.
+    os.makedirs(out_dir, exist_ok=True)
+    if a.force and os.path.isdir(out):
+        if not (os.path.abspath(out).startswith(out_dir + os.sep) and out.endswith("_final")):
+            print(json.dumps({"status": "BAD_SETUP", "message": f"refusing to delete {out}"}, indent=2))
+            return 2
+        shutil.rmtree(out)
+    refresh_clone(clone)
+
+    # 5. one-row repos CSV, then the existing pipeline does everything
+    row = {"name": name, "enabled": "1", "git_url": git_url, "sonar_key": key, "with_tests": "0",
+           "branch": branch, "all_commits": "1", "notes": "created by run_from_url.py"}
+    tmp = tempfile.NamedTemporaryFile("w", suffix=".csv", dir=out_dir, delete=False, newline="")
+    try:
+        w = csv.DictWriter(tmp, fieldnames=CSV_FIELDS)
+        w.writeheader()
+        w.writerow({k: row.get(k, "") for k in CSV_FIELDS})
+        tmp.close()
+        cmd[2] = tmp.name
+        started = now()
+        rc, tail = run_streaming(cmd)
+    finally:
+        tmp.close()
+        os.unlink(tmp.name)
+
+    # 6. read the outcome
+    st = load_status(status_file).get(name, {})
+    if BUSY_TEXT in tail:
+        res = build_result(name, git_url, branch, out, repo_marts, {},
+                           status="BUSY", message="another full run is going - try again later")
+        code = 75
+    else:
+        if not st or st.get("finished", "") < started:        # run_repos died before writing a status
+            st = {"status": "ERROR", "message": f"run_repos.py exited with {rc} before writing a status; "
+                                                f"see {out}/run_repos.log"}
+        res = build_result(name, git_url, branch, out, repo_marts, st)
+        code = 0 if res["status"] == "OK" else 1
+    emit(res, out)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

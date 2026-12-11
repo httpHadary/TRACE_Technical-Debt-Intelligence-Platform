@@ -25,6 +25,9 @@ The test repo is **square/retrofit**:
 
 **Machine:** at least 8 GB RAM (SonarQube alone uses about 3–4 GB), 30 GB free disk, and internet.
 
+> **New (section 14):** the pipeline can also be started with only a **repo URL and a branch** and
+> analyses **every commit**. Use `from entry import run_analysis` or `python run_from_url.py`.
+
 ### How the pieces fit
 
 ```
@@ -800,8 +803,9 @@ mkdir -p lib driller
 ls driller/JavaDriller.class lib/javaparser-core-3.26.2.jar      # both must exist
 ```
 
-- **New runs:** nothing to do. `td_pipeline.py` finds `driller/` and `lib/` and runs the Driller
-  on every snapshot (it never fails a snapshot; a problem is only logged).
+- **New runs:** the Driller is **off by default** (since the per-commit runs of section 14). To run it
+  on every snapshot, give `td_pipeline.py` the flag `--with-driller` (it finds `driller/` and `lib/`;
+  it never fails a snapshot; a problem is only logged).
 - **Runs already finished** (no rescan, no SonarQube needed; about 1-3 s per snapshot):
 
 ```bash
@@ -826,3 +830,104 @@ python run_repos.py repos.csv --mart-only                      # rebuild all mar
 - Output: `raw_jd_file.csv` and `raw_jd_deps.csv` (bronze); `jd_*` columns in file, module and
   project tables (silver and the marts). `validate.py` warns when more than 5% of SonarQube files
   have no Driller row.
+
+---
+
+## 14. Run on any GitHub repo: URL + branch, every commit
+
+This is how another system (the orchestrator, the backend, the AI team) uses the pipeline. Nobody
+edits `repos.csv`: they give a **URL and a branch**, and the pipeline analyses **every commit** of
+that branch, from the first to the last, with no human in the loop.
+
+**Needs** (once, same as sections 1-6): SonarQube running in Docker (`docker start <container>`;
+in WSL start Docker Desktop first), the Python venv active, and the token in the environment:
+
+```bash
+source ~/venv/bin/activate
+export SONAR_TOKEN=<user token>        # not stored in any file; export it again after a reboot
+```
+
+### 14.1 From Python (what the AI team uses)
+
+```python
+from entry import run_analysis
+import pandas as pd
+
+path = run_analysis("https://github.com/square/retrofit", "trunk")
+df = pd.read_csv(path)        # mart_all_levels.csv: project + module + file rows, column "level"
+```
+
+`run_analysis(url, branch, *, since=None, limit=0, force=False, update=False, out_dir=None, work=None,
+repo_marts=None, sonar=None, min_built_share=None)` waits until the run is finished (hours or days
+for big repos) and returns the path of `mart_all_levels.csv`. The same URL + branch asked again
+returns the finished file at once. Errors (all subclasses of `AnalysisError`, with `.result` = details):
+
+| Exception | Meaning | What to do |
+|---|---|---|
+| `InvalidInput` | bad URL, branch not found, `SONAR_TOKEN` missing | fix the input, do not retry |
+| `Busy` | another run is going (only one at a time) | retry later |
+| `AnalysisFailed` | build, scan or validation failed, or too few commits built | read `e.result` and `build_and_scan.log` |
+
+### 14.2 From the command line (for an orchestrator that runs commands)
+
+```bash
+python run_from_url.py https://github.com/<owner>/<repo> --branch <main|master|trunk|...> --out-dir ~/td-out
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | OK (or the finished result was already there) |
+| 1 | the run failed |
+| 2 | bad input or setup |
+| 75 | busy, retry later |
+
+It prints a JSON and writes it to `<run folder>/result.json`: `status`, `message`, `snapshots_ok`,
+`snapshots_planned`, `run_folder`, `mart_csv`, `mart_zip`, `tables` (project/module/file CSVs), `cached`.
+Results of a failed run are never listed.
+
+Options: `--since YYYY-MM-DD` and `--limit N` (**tests only**: first N commits), `--force` (delete the
+earlier run and start again), `--update` (add only the commits made since the last run),
+`--min-built-share` (default 0.3: share of commits that must build for status OK), `--give-up-after`
+(default 25), `--work`, `--out-dir`, `--repo-marts`, `--sonar`, `--dry-run` (show what would run).
+
+### 14.3 Quick test (3 commits, separate folder)
+
+```bash
+python run_from_url.py https://github.com/square/retrofit --branch trunk --since 2015-12-01 --limit 3 --out-dir ~/td-out-test
+```
+
+Always use a separate `--out-dir` for tests. Expect `status: OK`, `snapshots_ok: 3` and a `mart_csv`
+path. Run folder (`<out-dir>/<owner>_<repo>_<branch>_final/`): `project_level.csv`, `module_level.csv`,
+`file_level.csv`, `status.csv`, `weeks_plan.csv` (the commit list), `build_and_scan.log`,
+`validation.txt`, `result.json`.
+
+### 14.4 What is different from the weekly runs
+
+- **One snapshot per commit** on the first-parent line of the branch (merge commits count once; the
+  commits inside a merged branch are not separate snapshots). The column `week` holds the **commit
+  time in UTC** (`2015-12-05 04:20:07`). SonarQube only accepts analyses in increasing time order,
+  so a label is pushed forward when needed to be at least 60 seconds after the previous one.
+- **Lags, windows and targets count commits, not weeks**: `td_3w_lag`, `td_change_*w`,
+  `td_slope_*w` and `target_td_3w / 1m / 3m` mean 3, 4 and 12 snapshots earlier or later. Day windows
+  (`_21d`, `_30d` ...) still use real commit time.
+- **Commits without `pom.xml` / `build.gradle`** (for example the first commits) get the status
+  `NO_BUILD_FILE` in `status.csv` and are skipped; they do not count as failures.
+- **No paper comparison**: `align_paper.py` and the Zenodo files are used only for the paper repos in `repos.csv`.
+- **Java Driller and JavaParser are not run** (see 13c). `validate.py` prints an `[INFO]` line for the
+  irregular spacing instead of the weekly WARN.
+- **Crash recovery**: starting the same URL + branch again resumes. A snapshot that was cut in
+  the middle is removed from the `raw_*` files and done again.
+- **Safety**: only `https://github.com/<owner>/<repo>` URLs are accepted; the branch is checked
+  against a strict pattern and against the remote (`git ls-remote`); no shell strings are built from the input.
+
+### 14.5 Limits to know
+
+- **Time and disk**: every commit is a full build plus scan (2-4 minutes). A repo with thousands of
+  commits takes days and makes SonarQube's database grow.
+- **No build timeout yet**: one hanging build can block the run.
+- Old commits often cannot be built (missing dependencies). They get `BUILD_FAILED`; the run is OK
+  when at least `--min-built-share` of the commits built.
+- Modern repos that need Java 21 or Gradle may not build with the installed JDKs.
+- `history.py` and the mart on very large repos need a lot of memory and time.
+- Only one run at a time (a lock file in the out folder); a second call gets `Busy` / exit 75.
+- Public GitHub repos only.
