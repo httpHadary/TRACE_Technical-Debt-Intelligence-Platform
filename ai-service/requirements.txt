@@ -14,3 +14,8 @@ python-dotenv
 # API
 fastapi
 uvicorn[standard]
+
+# SATD detection (CodeBERT model loaded from Hugging Face)
+torch
+transformers
+huggingface-hub
