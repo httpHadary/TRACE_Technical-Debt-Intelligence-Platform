@@ -6,12 +6,18 @@ Run from the same folder as satd_inference.py:
 
     python satd_batch.py
 
-Everything has a default (see the CONFIG block below), so no arguments
-are needed. Override any of them from the command line:
+By default the model is loaded from Hugging Face
+(ahmedamirahmed/codebert-satd-multiclass, subfolder
+codebert_cppsatd_multiclass). It is downloaded on the first run and
+cached, so later runs do not download it again.
+
+The input CSV and the output JSON default to the current folder (see the
+CONFIG block below). Override anything from the command line:
 
     python satd_batch.py --limit 500
     python satd_batch.py --input other.csv --output other.json
     python satd_batch.py --model-path "D:\\path\\to\\model"
+    python satd_batch.py --revision COMMIT_HASH
 
 Output JSON structure
 ---------------------
@@ -48,22 +54,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from satd_inference import SATDPredictor, build_output_record
-
-
-# ----------------------------------------------------------------------
-# CONFIG - machine-specific defaults. Change these for your computer, or
-# override them with the command-line arguments.
-# ----------------------------------------------------------------------
-BASE_DIRECTORY = Path(
-   #The path which contains the model and the csv for prediction 
+from satd_inference import (
+    SATDPredictor,
+    add_model_arguments,
+    build_output_record,
+    describe_model_source,
 )
+
+
+# ----------------------------------------------------------------------
+# CONFIG - defaults. By default the current folder is used. Change
+# BASE_DIRECTORY, or override the paths with command-line arguments.
+# ----------------------------------------------------------------------
+BASE_DIRECTORY = Path(".")
 
 DEFAULT_INPUT_CSV = BASE_DIRECTORY / "comment.csv"
-
-DEFAULT_MODEL_PATH = (
-    BASE_DIRECTORY / "outputs" / "codebert_cppsatd_multiclass"
-)
 
 DEFAULT_OUTPUT_JSON = BASE_DIRECTORY / "comment_predictions.json"
 
@@ -82,7 +87,7 @@ def parse_arguments() -> argparse.Namespace:
     )
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT_CSV)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_JSON)
-    parser.add_argument("--model-path", type=Path, default=DEFAULT_MODEL_PATH)
+    add_model_arguments(parser)
     parser.add_argument("--comment-column", default=DEFAULT_COMMENT_COLUMN)
     parser.add_argument("--max-length", type=int, default=DEFAULT_MAX_LENGTH)
     parser.add_argument(
@@ -114,6 +119,15 @@ def clean_int(value: Optional[str]) -> Optional[int]:
 def main() -> int:
     args = parse_arguments()
 
+    if args.input.is_dir():
+        print(
+            f"The --input path is a folder, not a file: {args.input}\n"
+            "Add the CSV file name to the path, for example: "
+            f"{args.input / 'comment.csv'}",
+            file=sys.stderr,
+        )
+        return 1
+
     if not args.input.exists():
         print(f"Input file not found: {args.input}", file=sys.stderr)
         return 1
@@ -121,11 +135,28 @@ def main() -> int:
     # Some comments are very long. The default csv limit is 128 KB.
     csv.field_size_limit(2**31 - 1)
 
-    print(f"Loading model from: {args.model_path}", file=sys.stderr)
-    predictor = SATDPredictor(
-        model_path=args.model_path,
-        max_length=args.max_length,
+    print(
+        "Loading model from: "
+        + describe_model_source(
+            args.model_path,
+            args.hf_model_id,
+            args.hf_subfolder,
+            args.revision,
+        ),
+        file=sys.stderr,
     )
+
+    try:
+        predictor = SATDPredictor(
+            model_path=args.model_path,
+            max_length=args.max_length,
+            model_id=args.hf_model_id,
+            subfolder=args.hf_subfolder,
+            revision=args.revision,
+        )
+    except Exception as exc:
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
 
@@ -163,7 +194,7 @@ def main() -> int:
         header = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "input_file": str(args.input),
-            "model_path": str(args.model_path),
+            "model_path": predictor.model_source,
             "comment_column": args.comment_column,
             "reference_columns": reference_columns,
         }

@@ -1,23 +1,32 @@
 """
-Test the local multiclass CodeBERT SATD model.
+Classify a source-code comment with the multiclass CodeBERT SATD model.
 
-The script returns one JSON object per comment using the planned
-TRACE SATD detection schema.
+The script returns one JSON object per comment using the canonical
+TRACE SATD evidence schema.
+
+By default the model is loaded from Hugging Face:
+
+    ahmedamirahmed/codebert-satd-multiclass
+    (subfolder: codebert_cppsatd_multiclass)
+
+It is downloaded on the first run and cached on your computer, so later
+runs do not download it again. Use --model-path to load a local model
+folder instead.
 
 Examples
 --------
 Run the built-in example:
 
-    python test_model.py
+    python satd_inference.py
 
-Test one comment:
+Classify one comment:
 
-    python test_model.py \
+    python satd_inference.py \
         --comment "TODO: Remove this dependency cycle"
 
 Include repository metadata:
 
-    python test_model.py \
+    python satd_inference.py \
         --comment "TODO: Remove this dependency cycle" \
         --repository-id "shop-backend" \
         --commit-sha "full-git-commit-sha" \
@@ -26,10 +35,14 @@ Include repository metadata:
         --line-start 142 \
         --line-end 143
 
-Use a different local model:
+Use a local model folder instead of Hugging Face:
 
-    python test_model.py \
+    python satd_inference.py \
         --model-path "D:\\path\\to\\model"
+
+Pin an exact Hugging Face revision (commit hash) for reproducibility:
+
+    python satd_inference.py --revision COMMIT_HASH
 """
 
 import argparse
@@ -46,18 +59,10 @@ from transformers import (
 )
 
 
-# test_model.py is located in:
-# models/satd-codebert/notebooks/
-#
-# The model is located in:
-# models/satd-codebert/outputs/codebert_cppsatd_multiclass/
-PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
-
-DEFAULT_MODEL_PATH = (
-    PROJECT_DIRECTORY
-    / "outputs"
-    / "codebert_cppsatd_multiclass"
-)
+# Published model on Hugging Face. The model files are stored in a
+# subfolder of the repository, not at its root.
+DEFAULT_MODEL_ID = "ahmedamirahmed/codebert-satd-multiclass"
+DEFAULT_MODEL_SUBFOLDER = "codebert_cppsatd_multiclass"
 
 DEFAULT_MAX_LENGTH = 256
 
@@ -66,23 +71,146 @@ DEFAULT_COMMENT = (
 )
 
 
-def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Test the local multiclass CodeBERT SATD model "
-            "and output a TRACE-compatible JSON object."
+def normalize_subfolder(subfolder: Optional[str]) -> str:
+    """
+    Return the Hugging Face subfolder, or "" for the repository root.
+
+    "root", "." and "none" mean the files are at the repository root.
+    (Passing an empty string on the command line is unreliable in
+    PowerShell, so a word is accepted instead.)
+    """
+
+    value = (subfolder or "").strip().strip("/")
+
+    if value.lower() in {"root", ".", "none"}:
+        return ""
+
+    return value
+
+
+def check_remote_model_files(
+    model_id: str,
+    subfolder: str,
+    revision: Optional[str],
+) -> None:
+    """
+    Fail early with a clear message when config.json is not at the
+    requested Hugging Face location.
+
+    Without this check, a wrong subfolder produces confusing errors from
+    inside the transformers library. If the check itself cannot run
+    (offline, private repository without login, API error), it is
+    skipped and the normal loading code decides what to do.
+    """
+
+    try:
+        from huggingface_hub import HfApi
+
+        api = HfApi()
+        subfolder = normalize_subfolder(subfolder)
+        config_path = (
+            f"{subfolder}/config.json" if subfolder else "config.json"
         )
+        exists = api.file_exists(
+            model_id,
+            config_path,
+            revision=revision,
+        )
+    except Exception:
+        return
+
+    if exists:
+        return
+
+    try:
+        top_level = sorted(
+            name
+            for name in api.list_repo_files(model_id, revision=revision)
+            if "/" not in name
+        )
+    except Exception:
+        top_level = []
+
+    location = f"{model_id}/{subfolder}" if subfolder else model_id
+
+    raise FileNotFoundError(
+        f"config.json was not found at '{location}' on Hugging Face.\n"
+        f"Files at the repository root: {top_level}\n"
+        "If the model files are in a subfolder, pass "
+        "--hf-subfolder FOLDER_NAME. If they are at the repository "
+        "root, pass --hf-subfolder root."
     )
+
+
+def add_model_arguments(parser: argparse.ArgumentParser) -> None:
+    """Add the model-source arguments shared by the SATD scripts."""
 
     parser.add_argument(
         "--model-path",
         type=Path,
-        default=DEFAULT_MODEL_PATH,
+        default=None,
         help=(
-            "Path to the local Hugging Face model directory. "
-            f"Default: {DEFAULT_MODEL_PATH}"
+            "Local model folder. If omitted, the model is loaded from "
+            "Hugging Face."
         ),
     )
+
+    parser.add_argument(
+        "--hf-model-id",
+        type=str,
+        default=DEFAULT_MODEL_ID,
+        help=f"Hugging Face repository. Default: {DEFAULT_MODEL_ID}",
+    )
+
+    parser.add_argument(
+        "--hf-subfolder",
+        type=str,
+        default=DEFAULT_MODEL_SUBFOLDER,
+        help=(
+            "Subfolder of the Hugging Face repository that holds the "
+            "model files. Use 'root' if the files are at the repository "
+            f"root. Default: {DEFAULT_MODEL_SUBFOLDER!r}"
+        ),
+    )
+
+    parser.add_argument(
+        "--revision",
+        type=str,
+        default=None,
+        help=(
+            "Optional Hugging Face revision (branch, tag or commit hash) "
+            "to pin the exact model version."
+        ),
+    )
+
+
+def describe_model_source(
+    model_path: Optional[Path],
+    model_id: str,
+    subfolder: str,
+    revision: Optional[str],
+) -> str:
+    """Return a readable description of where the model is loaded from."""
+
+    if model_path is not None:
+        return str(model_path)
+
+    subfolder = normalize_subfolder(subfolder)
+    location = f"{model_id}/{subfolder}" if subfolder else model_id
+    suffix = f"@{revision}" if revision else ""
+
+    return f"huggingface:{location}{suffix}"
+
+
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Classify a source-code comment with the multiclass CodeBERT "
+            "SATD model and output a TRACE-compatible JSON object."
+        )
+    )
+
+    add_model_arguments(parser)
 
     parser.add_argument(
         "--comment",
@@ -175,8 +303,8 @@ def validate_model_directory(
         raise FileNotFoundError(
             "Model directory was not found:\n"
             f"{model_path.resolve()}\n\n"
-            "Expected default location:\n"
-            f"{DEFAULT_MODEL_PATH.resolve()}"
+            "Check the --model-path value, or omit it to load the "
+            "model from Hugging Face."
         )
 
     if not model_path.is_dir():
@@ -328,17 +456,50 @@ def create_satd_id(
 
 
 class SATDPredictor:
-    """Load the local model once and classify source-code comments."""
+    """
+    Load the model once and classify source-code comments.
+
+    If model_path is given, the model is loaded from that local folder
+    (no network access). Otherwise it is loaded from Hugging Face, using
+    model_id and subfolder. The first Hugging Face load downloads and
+    caches the files.
+    """
 
     def __init__(
         self,
-        model_path: Path,
+        model_path: Optional[Path] = None,
         max_length: int = 256,
+        model_id: str = DEFAULT_MODEL_ID,
+        subfolder: str = DEFAULT_MODEL_SUBFOLDER,
+        revision: Optional[str] = None,
     ) -> None:
-        validate_model_directory(model_path)
-
-        self.model_path = model_path.resolve()
         self.max_length = max_length
+
+        if model_path is not None:
+            model_path = Path(model_path)
+            validate_model_directory(model_path)
+
+            source = str(model_path.resolve())
+            load_options: dict[str, Any] = {"local_files_only": True}
+        else:
+            source = model_id
+            load_options = {"subfolder": normalize_subfolder(subfolder)}
+
+            if revision:
+                load_options["revision"] = revision
+
+            check_remote_model_files(
+                model_id=model_id,
+                subfolder=subfolder,
+                revision=revision,
+            )
+
+        self.model_source = describe_model_source(
+            model_path=model_path,
+            model_id=model_id,
+            subfolder=subfolder,
+            revision=revision,
+        )
 
         self.device = torch.device(
             "cuda"
@@ -346,19 +507,31 @@ class SATDPredictor:
             else "cpu"
         )
 
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            str(self.model_path),
-            local_files_only=True,
-        )
-
-        self.model = (
-            AutoModelForSequenceClassification
-            .from_pretrained(
-                str(self.model_path),
-                local_files_only=True,
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(
+                source,
+                **load_options,
             )
-            .to(self.device)
-        )
+
+            self.model = (
+                AutoModelForSequenceClassification
+                .from_pretrained(
+                    source,
+                    **load_options,
+                )
+                .to(self.device)
+            )
+        except Exception as error:
+            if model_path is not None:
+                raise
+
+            raise OSError(
+                "Could not load the model from Hugging Face "
+                f"({self.model_source}). Check the internet connection, "
+                "the repository name and the subfolder, or use "
+                "--model-path with a local model folder.\n"
+                f"Original error: {type(error).__name__}: {error}"
+            ) from error
 
         self.model.eval()
 
@@ -525,6 +698,9 @@ def main() -> int:
         predictor = SATDPredictor(
             model_path=args.model_path,
             max_length=args.max_length,
+            model_id=args.hf_model_id,
+            subfolder=args.hf_subfolder,
+            revision=args.revision,
         )
 
         output_record = build_output_record(

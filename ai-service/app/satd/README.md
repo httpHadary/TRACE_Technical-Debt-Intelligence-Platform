@@ -23,6 +23,8 @@ Two scripts are provided for inference:
 - `satd_inference.py` classifies **one comment** and prints a canonical evidence record.
 - `satd_batch.py` classifies **every comment in a CSV file** and writes the results to one JSON file.
 
+Both scripts load the published model from Hugging Face by default. A local model folder can be used instead with `--model-path`.
+
 The model is trained and evaluated internally on a large multiclass dataset, then evaluated on a separate binary-labeled comments dataset.
 
 ---
@@ -609,10 +611,14 @@ The final model is available at:
 
 https://huggingface.co/ahmedamirahmed/codebert-satd-multiclass
 
+The model files are stored in the `codebert_cppsatd_multiclass` **subfolder** of the repository, not at its root. When loading the model directly with `transformers`, pass `subfolder="codebert_cppsatd_multiclass"`. The inference scripts do this automatically.
+
+The repository is public, so no login or token is needed. The first load downloads the model weights (about 499 MB) and later loads use the local cache.
+
 ### Install Dependencies
 
 ```bash
-pip install transformers torch safetensors
+pip install transformers torch huggingface-hub
 ```
 
 ### Load the Published Model
@@ -624,9 +630,10 @@ from transformers import (
 )
 
 MODEL_ID = "ahmedamirahmed/codebert-satd-multiclass"
+SUBFOLDER = "codebert_cppsatd_multiclass"
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, subfolder=SUBFOLDER)
+model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID, subfolder=SUBFOLDER)
 
 print(model.config.id2label)
 ```
@@ -772,11 +779,15 @@ The script generates `satd_id` as `satd-` followed by 12 hexadecimal characters 
 
 ### Running `satd_inference.py`
 
-The script loads the model from a **local folder only**. It does not download anything, so the model must be on disk first (see [Using the Published Hugging Face Model](#using-the-published-hugging-face-model) or use your own trained model folder).
+By default the script loads the model from Hugging Face (`ahmedamirahmed/codebert-satd-multiclass`, subfolder `codebert_cppsatd_multiclass`). The first run downloads the model files and caches them on your computer. Later runs use the cache and start much faster. The repository is public, so no login is needed.
 
-The folder must contain `config.json`, `tokenizer_config.json` and `model.safetensors` (or `pytorch_model.bin`).
+Run it from the folder that contains the script:
 
-Run from the folder that contains the script, and always pass `--model-path`:
+```bash
+python satd_inference.py --comment "TODO: Remove this dependency cycle"
+```
+
+To use a local model folder instead (no network access), pass `--model-path`. The folder must contain `config.json`, `tokenizer_config.json` and `model.safetensors` (or `pytorch_model.bin`):
 
 ```bash
 python satd_inference.py \
@@ -791,6 +802,10 @@ Optional arguments:
 | Argument | Description |
 |---|---|
 | `--comment` | Comment to classify. A built-in example is used if omitted. |
+| `--model-path` | Local model folder. If omitted, the model is loaded from Hugging Face. |
+| `--hf-model-id` | Hugging Face repository. Default `ahmedamirahmed/codebert-satd-multiclass`. |
+| `--hf-subfolder` | Subfolder that holds the model files. Default `codebert_cppsatd_multiclass`. Use `root` if the files are at the repository root. |
+| `--revision` | Pin an exact Hugging Face revision (branch, tag or commit hash) for reproducible results. |
 | `--satd-id` | Use an existing SATD ID instead of generating one. |
 | `--repository-id`, `--commit-sha`, `--file-path`, `--language` | Repository metadata supplied by the scanner. Left `null` if omitted. |
 | `--line-start`, `--line-end` | First and last line of the comment. |
@@ -799,50 +814,46 @@ Optional arguments:
 
 Results go to standard output as JSON. Errors are printed to standard error as JSON, and the exit code is `1`.
 
+#### Model download and cache
+
+- The first run needs an internet connection. After that, the cached files are used.
+- To run fully offline after the first download, set `HF_HUB_OFFLINE=1`.
+- On Windows, Hugging Face may print a long `UserWarning` about symlinks. It is harmless: files are still cached, using slightly more disk space. Set `HF_HUB_DISABLE_SYMLINKS_WARNING=1` to hide it, or enable Windows Developer Mode.
+- If the repository layout changes (for example, the files move to the repository root), update `DEFAULT_MODEL_SUBFOLDER` in `satd_inference.py`, or pass `--hf-subfolder`.
+
 ---
 
 ## Batch Prediction from a CSV File (`satd_batch.py`)
 
-`satd_batch.py` classifies every comment in a CSV file and writes all results to a single JSON file. It imports `SATDPredictor` and `build_output_record` from `satd_inference.py`, so both files must be in the same folder. The model is loaded once, and the run does not reload it for every comment.
+`satd_batch.py` classifies every comment in a CSV file and writes all results to a single JSON file. It imports `SATDPredictor` and `build_output_record` from `satd_inference.py`, so both files must be in the same folder. The model is loaded once, and the run does not reload it for every comment. Like `satd_inference.py`, it loads the model from Hugging Face by default.
 
 ### Quick start
 
 Run from the folder that contains both scripts:
 
 ```bash
-# Quick test on the first 500 rows
-python satd_batch.py --limit 500
+# Quick test on the first 50 rows
+python satd_batch.py --input path/to/comment.csv --limit 50
 
-# Full run
-python satd_batch.py
+# Full run, writing the output outside the repository
+python satd_batch.py --input path/to/comment.csv --output path/to/comment_predictions.json
 ```
 
-With no arguments, the script uses the defaults in the `CONFIG` block at the top of the file. Change it once, or override each setting on the command line:
+`--input` must be the CSV **file**, not the folder that contains it.
 
-```bash
-python satd_batch.py \
-  --input path/to/comment.csv \
-  --model-path path/to/codebert_cppsatd_multiclass \
-  --output path/to/comment_predictions.json
-```
+To use a local model folder instead of Hugging Face, add `--model-path path/to/codebert_cppsatd_multiclass`.
 
 ### Configuration
 
-The `CONFIG` block defines `BASE_DIRECTORY`, which is empty by default. An empty `Path()` means the **current working folder**, so the defaults resolve to:
+The `CONFIG` block defines `BASE_DIRECTORY`, which is `Path(".")` (the **current working folder**) by default. The input and output defaults resolve to:
 
 | Setting | Default |
 |---|---|
 | Input CSV | `<BASE_DIRECTORY>/comment.csv` |
-| Model folder | `<BASE_DIRECTORY>/outputs/codebert_cppsatd_multiclass` |
 | Output JSON | `<BASE_DIRECTORY>/comment_predictions.json` |
+| Model | Hugging Face (see below) |
 | Comment column | `comment` |
 | Maximum length | `256` |
-
-Set `BASE_DIRECTORY` to the folder that holds your data and model, for example:
-
-```python
-BASE_DIRECTORY = Path(r"D:\path\to\SATD_Project")
-```
 
 Do not commit machine-specific absolute paths. Use the command-line arguments in shared code.
 
@@ -852,7 +863,10 @@ Do not commit machine-specific absolute paths. Use the command-line arguments in
 |---|---|---|
 | `--input` | `comment.csv` in `BASE_DIRECTORY` | CSV file to classify. |
 | `--output` | `comment_predictions.json` in `BASE_DIRECTORY` | JSON file to write. |
-| `--model-path` | `outputs/codebert_cppsatd_multiclass` in `BASE_DIRECTORY` | Local model folder. |
+| `--model-path` | none | Local model folder. If omitted, the model is loaded from Hugging Face. |
+| `--hf-model-id` | `ahmedamirahmed/codebert-satd-multiclass` | Hugging Face repository. |
+| `--hf-subfolder` | `codebert_cppsatd_multiclass` | Subfolder that holds the model files. Use `root` if they are at the repository root. |
+| `--revision` | latest | Pin an exact Hugging Face revision. |
 | `--comment-column` | `comment` | Column that contains the comment text. For `cppsatd.csv` use `commenttext`. |
 | `--max-length` | `256` | Maximum token length. Longer comments are truncated. |
 | `--limit` | all rows | Only process the first N rows. |
@@ -863,7 +877,7 @@ Do not commit machine-specific absolute paths. Use the command-line arguments in
 {
   "generated_at": "2026-12-06T10:15:00+00:00",
   "input_file": "comment.csv",
-  "model_path": "outputs/codebert_cppsatd_multiclass",
+  "model_path": "huggingface:ahmedamirahmed/codebert-satd-multiclass/codebert_cppsatd_multiclass",
   "comment_column": "comment",
   "reference_columns": ["satd", "type"],
   "results": [
@@ -916,6 +930,8 @@ The values above are illustrative.
 | `error` | `null`, or the reason the row failed (for example `empty comment`). |
 | `summary` | Totals and counts per category. `complete` is `false` if the run was interrupted. |
 
+The `model_path` field records where the model was loaded from: a local folder path, or `huggingface:<repository>/<subfolder>` (with `@<revision>` when a revision is pinned).
+
 ### Behavior
 
 - **No leakage.** Only the comment column is given to the model. Label columns such as `satd`, `type` or `annotation` are never model input.
@@ -924,6 +940,7 @@ The values above are illustrative.
 - **Streaming output.** Records are written one at a time, so large files do not have to fit in memory.
 - **Safe interruption.** Pressing `Ctrl+C` closes the JSON file correctly and sets `"complete": false` in the summary.
 - **Long comments.** The CSV field-size limit is raised so very long comments do not crash the reader.
+- **Clear path errors.** If `--input` is a folder instead of a CSV file, the script stops immediately and shows the file path it expects.
 
 ### Performance and limits
 
@@ -937,11 +954,20 @@ The values above are illustrative.
 
 ## Installation
 
+The SATD scripts need `torch`, `transformers` and `huggingface-hub`. They are listed in `ai-service/requirements.txt`:
+
 ```bash
-pip install transformers torch safetensors
+cd ai-service
+pip install -r requirements.txt
 ```
 
-Both inference scripts require only `transformers`, `torch` and `safetensors`. Training additionally uses `datasets`, `accelerate`, `scikit-learn`, and `pandas`.
+To install only what the SATD scripts need:
+
+```bash
+pip install torch transformers huggingface-hub
+```
+
+Training additionally uses `datasets`, `accelerate`, `scikit-learn`, and `pandas`.
 
 ---
 
@@ -1064,27 +1090,16 @@ The canonical schema already carries the identity fields that this work will nee
 
 ```text
 ai-service/
-└── satd/
-    ├── README.md
-    ├── satd_inference.py    # Classify one comment, emit canonical evidence JSON
-    ├── satd_batch.py        # Classify every comment in a CSV, write one JSON file
-    │
-    └── results/
-        ├── all_results.json
-        ├── binary_satd_classification_report.txt
-        ├── class_weights.csv
-        ├── config.json
-        ├── label_mapping.json
-        ├── test_classification_report.txt
-        ├── test_results.json
-        ├── tokenizer.json
-        ├── tokenizer_config.json
-        ├── train_results.json
-        ├── trainer_state.json
-        └── validation_results.json
+├── requirements.txt         # includes torch, transformers, huggingface-hub
+└── app/
+    └── satd/
+        ├── README.md
+        ├── satd_inference.py    # Classify one comment, emit canonical evidence JSON
+        ├── satd_batch.py        # Classify every comment in a CSV, write one JSON file
+        └── .gitignore
 ```
 
-Model weights and datasets are not stored in the repository.
+Model weights, datasets and prediction outputs are not stored in the repository. The model is loaded from Hugging Face at run time.
 
 Datasets are hosted on Kaggle:
 
@@ -1135,10 +1150,10 @@ Canonical SATD evidence JSON for TRACE
 ## Reproducing the Results
 
 1. Download the dataset from Kaggle (see [Dataset Access](#dataset-access)).
-2. Load the published model from Hugging Face (see [Using the Published Hugging Face Model](#using-the-published-hugging-face-model)).
+2. The scripts load the published model from Hugging Face automatically (see [Using the Published Hugging Face Model](#using-the-published-hugging-face-model)). No manual download is needed.
 3. Run `satd_batch.py` on `comment.csv`. Only the comment text is used as input (see [Batch Prediction](#batch-prediction-from-a-csv-file-satd_batchpy)).
 4. Derive the binary SATD decision from the multiclass prediction.
-5. Compare the results against the reports in `results/`.
+5. Compare the results against the evaluation reports described in [Saved Files](#saved-files).
 
 The fine-tuning configuration is documented in the sections above.
 
