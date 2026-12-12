@@ -1,0 +1,16 @@
+# Workflow orchestration
+langgraph
+
+# Database
+sqlalchemy
+psycopg[binary]
+
+# Data validation and schemas
+pydantic
+
+# Environment configuration
+python-dotenv
+
+# API
+fastapi
+uvicorn[standard]

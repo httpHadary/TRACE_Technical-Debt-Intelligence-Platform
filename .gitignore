@@ -1,6 +1,9 @@
-# Java / JVM build artifacts
+
+# ==========================================
+# Java / JVM
+# ==========================================
+
 *.class
-*.jar
 *.war
 *.nar
 *.ear
@@ -9,20 +12,52 @@
 hs_err_pid*
 replay_pid*
 
-# Python caches and environments
+# Maven build output
+**/target/
+.mvn/timing.properties
+
+# ==========================================
+# Python
+# ==========================================
+
+# Bytecode and caches
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.pyre/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
 .venv/
-.venv-forecast/
 .venv*/
+venv/
+env/
+
+# Packaging
 *.egg-info/
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+
+# Build output
 build/
 dist/
 
+# ==========================================
 # Runtime, generated, and local data
+# ==========================================
+
 *.log
 *.ipynb
+
 data/
 runs/
 repo_clones/
@@ -37,24 +72,28 @@ module_*snapshot.csv
 module_td_mart.csv
 module_generation.json
 
+# ==========================================
 # Private settings and credentials
+# ==========================================
+
 .env
 .env.*
 !.env.example
-!.env.template=
+!.env.template
+
 *.pem
 *.key
 *.p12
 *.pfx
+
 secrets/
 credentials/
 credentials*.json
-*.pem
-*.key
-secrets/
-credentials*.json
 
-# MVP data/model artifacts
+# ==========================================
+# Databases and model artifacts
+# ==========================================
+
 *.db
 *.sqlite
 *.sqlite3
@@ -66,8 +105,10 @@ credentials*.json
 *.safetensors
 *.onnx
 *.cbm
+
 checkpoints/
 model_cache/
+
 historical_debt.csv
 git_history.csv
 excluded_records.json
@@ -81,13 +122,18 @@ baseline_predictions.csv
 candidate_predictions.csv
 chronos_predictions.csv
 
-# Compressed packages are generated artifacts by default.
+# ==========================================
+# Generated archives
+# ==========================================
+
 *.zip
 *.tar.gz
 *.rar
 
-# TRACE Java service and IDE files
-.mvn/wrapper/maven-wrapper.jar
+# ==========================================
+# Java IDEs and project files
+# ==========================================
+
 .apt_generated/
 .classpath
 .factorypath
@@ -104,43 +150,38 @@ chronos_predictions.csv
 /nbdist/
 /.nb-gradle/
 
-
 # ==========================================
-# Python tooling and additional caches
-# ==========================================
-
-.mypy_cache/
-.ruff_cache/
-.pyright/
-.tox/
-.nox/
-.coverage
-.coverage.*
-htmlcov/
-.pyre/
-hypothesis/
-
-# Python packaging
-.eggs/
-pip-wheel-metadata/
-MANIFEST
-
-# ==========================================
-# Java / Maven
-# ==========================================
-
-**/target/
-.mvn/timing.properties
-.mvn/wrapper/maven-wrapper.properties
-
-# ==========================================
-# IDEs and editors
+# Python IDEs and editors
 # ==========================================
 
 .vscode/
 *.swp
 *.swo
 *~
+
+# ==========================================
+# Docker and local runtime
+# ==========================================
+
+*.pid
+*.sock
+
+docker-data/
+docker-volumes/
+
+# ==========================================
+# Local databases and caches
+# ==========================================
+
+.cache/
+.tmp/
+temp/
+tmp/
+
+# ==========================================
+# Operating system
+# ==========================================
+
 .DS_Store
 
 # ==========================================
@@ -167,4 +208,3 @@ tmp/
 
 Thumbs.db
 Desktop.ini
-.DS_Store
