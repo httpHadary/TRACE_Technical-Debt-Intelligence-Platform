@@ -196,7 +196,13 @@ def one_repo(r, a, fp_server):
     pipe = [PY, os.path.join(HERE, "td_pipeline.py"), "--repo-url", r["git_url"],
             "--key", r["sonar_key"], "--work", a.work, "--out", out, "--sonar", a.sonar]
     paper = None
-    if r.get("paper_csv"):
+    allc = r.get("all_commits", "0").lower() in ("1", "yes", "true")
+    if r.get("branch"):
+        pipe += ["--branch", r["branch"]]
+    if allc:                    # every commit of the branch, first to last (no paper, no weeks)
+        pipe += ["--all-commits"]
+        res["method"] = "all_commits"
+    elif r.get("paper_csv"):
         paper = os.path.join(a.zenodo, r["paper_csv"])
         if not os.path.exists(paper):
             say("downloading", r["paper_csv"])

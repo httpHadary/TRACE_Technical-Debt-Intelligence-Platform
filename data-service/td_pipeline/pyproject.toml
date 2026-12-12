@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "td-data-service"
+version = "0.2.0"
+description = "TD data pipeline: give a GitHub URL + branch, get mart_all_levels.csv"
+requires-python = ">=3.10"
+dependencies = ["pandas", "numpy", "requests", "scipy", "javalang", "pyarrow", "polars", "huggingface_hub"]
+
+[tool.setuptools]
+# flat modules (the scripts import each other by name). Install with `pip install -e .` so the scripts,
+# ckjm_ext.jar and driller/ are still read from THIS folder.
+py-modules = ["add_driller", "add_extras", "align_paper", "build_mart", "diag_match", "entry", "extras", "fingerprint", "history", "preflight", "run_ckjm", "run_from_url", "run_repos", "td_pipeline", "upload_hf", "validate", "weeklabel"]

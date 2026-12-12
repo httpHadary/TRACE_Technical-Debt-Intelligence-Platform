@@ -67,6 +67,7 @@ from javalang import tree as JT
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import extras as ex  # noqa: E402
+import weeklabel as wl  # noqa: E402
 
 DAY_WINDOWS = {"21d": 21, "30d": 30, "90d": 90, "180d": 180}
 SUBWINDOWS = {"21d": 3, "30d": 4, "90d": 13, "180d": 26}       # equal sub-windows for slopes
@@ -294,10 +295,10 @@ def run(repo, out):
     tp.join_levels(out)                                     # fresh level files without history
 
     plan = pd.read_csv(os.path.join(out, "weeks_plan.csv"), sep=";")
-    plan["week"] = pd.to_datetime(plan["week"]).dt.strftime("%Y-%m-%d")
+    plan["week"] = wl.fmt(plan["week"])
     plan["idx"] = range(len(plan))
     st = pd.read_csv(os.path.join(out, "status.csv"), sep=";")
-    st["week"] = pd.to_datetime(st["week"]).dt.strftime("%Y-%m-%d")
+    st["week"] = wl.fmt(st["week"])
     ok_weeks = set(st[st.status == "SUCCESS"].week)
     plan["ok"] = plan.week.isin(ok_weeks)
     ctime = {}
@@ -310,7 +311,7 @@ def run(repo, out):
     rd = lambda n: pd.read_csv(os.path.join(out, f"{n}_level.csv"), sep=";")
     P, M, F = rd("project"), rd("module"), rd("file")
     for d in (P, M, F):
-        d["week"] = pd.to_datetime(d["week"]).dt.strftime("%Y-%m-%d")
+        d["week"] = wl.fmt(d["week"])
         d["idx"] = d.week.map(widx)
         d["t0"] = d.sha.map(ctime)
 

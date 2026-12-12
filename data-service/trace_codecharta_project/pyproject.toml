@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trace-codecharta"
+version = "0.2.0"
+description = "Data engineering pipeline for CodeCharta dependency extraction and CSV normalization."
+readme = "codecharta_Documentation.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trace_codecharta*"]

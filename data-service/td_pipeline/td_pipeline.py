@@ -26,6 +26,9 @@ sys.path.insert(0, HERE)
 import run_ckjm as ck  # noqa: E402
 import preflight as pf  # noqa: E402
 import extras as ex  # noqa: E402
+import weeklabel as wl  # noqa: E402
+
+BRANCH_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,99}")
 
 SONAR_METRICS = [
     "bugs", "vulnerabilities", "code_smells", "sqale_index",
@@ -65,6 +68,57 @@ def main_branch(repo):
         if ok("rev-parse", "--verify", "--quiet", cand):
             return cand
     return "HEAD"
+
+
+def commit_plan(repo, branch, since=None):
+    """EVERY commit on the first-parent line of `branch`, oldest first -> [(label, sha)].
+    label = commit time in UTC 'YYYY-MM-DD HH:MM:SS', pushed forward to be at least 60 s after the
+    previous label (SonarQube accepts analyses only in strictly increasing date order)."""
+    r = subprocess.run(["git", "-C", repo, "log", "--first-parent", "--reverse", "--format=%H %ct", branch, "--"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return []
+    plan, prev = [], None
+    for line in r.stdout.splitlines():
+        if not line.strip():
+            continue
+        sha, ct = line.split()
+        t = dt.datetime.fromtimestamp(int(ct), dt.timezone.utc).replace(tzinfo=None)
+        if prev is not None and t < prev + dt.timedelta(seconds=60):
+            t = prev + dt.timedelta(seconds=60)
+        prev = t
+        label = t.strftime("%Y-%m-%d %H:%M:%S")
+        if since and label < since:
+            continue
+        plan.append((label, sha))
+    return plan
+
+
+def drop_partial(out, done):
+    """After a crash: delete the rows of snapshots that are in raw_*.csv but never got a status line
+    (the run stopped half way through them). raw_hist_* are rebuilt later and left alone."""
+    partial, keep = set(), {}
+    for f in glob.glob(os.path.join(out, "raw_*.csv")):
+        if os.path.basename(f).startswith("raw_hist_"):
+            continue
+        with open(f, newline="") as fh:
+            rows = list(csv.reader(fh, delimiter=";"))
+        if not rows or "week" not in rows[0]:
+            continue
+        i = rows[0].index("week")
+        bad = {r[i] for r in rows[1:] if len(r) > i and r[i] not in done}
+        if bad:
+            partial |= bad
+            keep[f] = [rows[0]] + [r for r in rows[1:] if not (len(r) > i and r[i] in bad)]
+    for f, rows in keep.items():
+        with open(f, "w", newline="") as fh:
+            csv.writer(fh, delimiter=";", lineterminator="\n").writerows(rows)
+    return partial
+
+
+def has_build_file(repo, a):
+    return bool(a.build_cmd) or any(os.path.exists(os.path.join(repo, f))
+                                    for f in ("pom.xml", "build.gradle", "build.gradle.kts", "gradlew"))
 
 
 def sh(cmd, cwd, env=None, logfile=None):
@@ -416,6 +470,12 @@ def analysis_date(week, attempt):
     """First try: the plain date (local midnight, as before). A retry: the same day plus `attempt`
     minutes. A failed try can still leave a saved analysis at that time, and SonarQube only accepts
     a NEWER date ("It's only possible to rebuild the past in a chronological order")."""
+    s = str(week)
+    if ":" in s:                 # per-commit label (UTC): retries move < 60 s, never past the next commit
+        t = dt.datetime.strptime(s.replace("T", " ")[:19], "%Y-%m-%d %H:%M:%S") \
+            + dt.timedelta(seconds=min(attempt * 9, 54))
+        return t.strftime("%Y-%m-%dT%H:%M:%S+0000")
+    week = dt.date.fromisoformat(s[:10])
     if not attempt:
         return week.isoformat()
     t = dt.datetime.combine(week, dt.time(0, min(attempt, 59))).astimezone()
@@ -554,7 +614,20 @@ def main():
                          "build should not burn hours; 0 = never")
     ap.add_argument("--reset", action="store_true",
                     help="delete the SonarQube project and start again")
+    ap.add_argument("--branch", default=None, help="branch to analyse (main, master, trunk ...)")
+    ap.add_argument("--all-commits", action="store_true",
+                    help="one snapshot per commit (first-parent line of the branch), first to last")
+    ap.add_argument("--since", default=None, help="with --all-commits: skip commits before YYYY-MM-DD")
+    ap.add_argument("--with-driller", action="store_true", help="also run Java Driller (off by default)")
     a = ap.parse_args()
+    if a.branch and (not BRANCH_RE.fullmatch(a.branch) or ".." in a.branch or a.branch.endswith((".lock", "/", "."))):
+        sys.exit(f"invalid --branch {a.branch!r}")
+    if a.all_commits and a.plan_csv:
+        sys.exit("--all-commits and --plan-csv cannot be used together")
+    if a.since and not a.all_commits:
+        sys.exit("--since needs --all-commits")
+    if a.since and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.since):
+        sys.exit("--since must be YYYY-MM-DD")
     if not a.token:
         sys.exit("Set SONAR_TOKEN or pass --token")
 
@@ -581,11 +654,18 @@ def main():
     os.makedirs(a.work, exist_ok=True)
     if not os.path.isdir(os.path.join(repo, ".git")):
         log("cloning", a.repo_url)
-        if sh(f"git clone {a.repo_url} {repo}", a.work).returncode != 0:
+        if subprocess.run(["git", "clone", "--", a.repo_url, repo], cwd=a.work,
+                          env=dict(os.environ, GIT_TERMINAL_PROMPT="0")).returncode != 0:
             sys.exit("git clone failed")
-    branch = main_branch(repo)
+    if a.branch:
+        branch = "origin/" + a.branch
+        if subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "--quiet", branch + "^{commit}"],
+                          capture_output=True).returncode:
+            sys.exit(f"branch {a.branch} not found in {a.repo_url}")
+    else:
+        branch = main_branch(repo)
     log("branch:", branch)
-    if a.plan_csv:
+    if a.plan_csv or a.all_commits:
         weeks = []
     elif a.dates_from:
         weeks = read_dates(a.dates_from)
@@ -596,7 +676,11 @@ def main():
         weeks = weeks[:a.limit]
 
     plan = []
-    if a.plan_csv:
+    if a.all_commits:
+        plan = commit_plan(repo, branch, a.since)
+        if a.limit:
+            plan = plan[:a.limit]
+    elif a.plan_csv:
         pc = pd.read_csv(a.plan_csv, sep=";")
         weeks = []
         plan = [(pd.to_datetime(w).date(), sh_) for w, sh_ in zip(pc["week"], pc["sha"])]
@@ -637,6 +721,9 @@ def main():
             os.remove(f) if os.path.exists(f) else None
     elif os.path.exists(status_path):
         done = set(pd.read_csv(status_path, sep=";")["week"].astype(str))
+        part = drop_partial(a.out, done)
+        if part:
+            log(f"crash recovery: removed the unfinished snapshot(s) {sorted(part)[:3]}")
 
     raw = {n: os.path.join(a.out, f"raw_{n}.csv") for n in
            ["sonar_project", "sonar_file", "sonar_nonfile", "ck_class", "ck_file", "ck_module", "ck_project"]
@@ -674,6 +761,10 @@ def main():
             continue
         log(f"[{i}/{len(plan)}] {week} {sha[:10]}")
         sh(f"git checkout -f -q {sha} && git clean -fdxq", repo)
+        if a.all_commits and not has_build_file(repo, a):     # e.g. the first commits of a repo
+            log("   no pom.xml / build.gradle at this commit - skipped")
+            status(week, sha, "NO_BUILD_FILE")
+            continue
 
         log_start = os.path.getsize(logfile) if os.path.exists(logfile) else 0
         if not build(repo, a, logfile, settings, sha):
@@ -761,7 +852,7 @@ def main():
         prev_sha = plan[i - 2][1] if i > 1 else None
         modules = {r["module"] for r in frows} | {r["module"] for r in rows}
         write_extras(repo, week, sha, prev_sha, modules, append)
-        jd_cp = driller_classpath(a)
+        jd_cp = driller_classpath(a) if a.with_driller else None
         if jd_cp:
             run_driller(repo, week, sha, a.out, jd_cp, a.java17, logfile)
         status(week, sha, "SUCCESS")
@@ -821,8 +912,8 @@ def merge_extras(out, df, level, keys):
     if os.path.exists(hp):
         h = pd.read_csv(hp, sep=";").drop_duplicates(keys, keep="last")
         for k in ("week",):
-            h[k] = pd.to_datetime(h[k]).dt.strftime("%Y-%m-%d")
-            df[k] = pd.to_datetime(df[k]).dt.strftime("%Y-%m-%d")
+            h[k] = wl.fmt(h[k])
+            df[k] = wl.fmt(df[k])
         df = df.merge(h, on=keys, how="left")
     for kind in ["halstead", "git"]:
         path = os.path.join(out, f"raw_{kind}_{level}.csv")
