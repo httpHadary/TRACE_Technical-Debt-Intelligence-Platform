@@ -17,9 +17,18 @@ TRACE aims to transform technical debt management from a reactive maintenance ac
 
 ## Integrated MVP
 
-This migration branch integrates the complete `TechDebt360-MVP` implementation and its source history into TRACE. The Python analysis implementation is organized under `ai-service/ai-core/prediction/`, with the shared service support files remaining directly under `ai-service/ai-core/`.
+The current offline AI MVP connects explicit analysis columns, independent SATD
+evidence and persistence forecasts without a database, production scan or model
+download. Start with the [AI service index](documentations/ai-service/README.md)
+and [executable quick start](documentations/ai-service/MVP.md). Application code
+is under `ai-service/app/`, tests under `ai-service/tests/`, and new detailed
+guides under `documentations/ai-service/`.
 
-See [`docs/TECHDEBT360_MVP_MIGRATION.md`](docs/TECHDEBT360_MVP_MIGRATION.md) for the exact source revision, branch/base details, repository map, and verification notes.
+See the [consolidation map](documentations/ai-service/MIGRATION.md) for current
+entry points and source PR provenance, and the
+[original migration guide](documentations/TECHDEBT360_MVP_MIGRATION.md) for its
+historical source revision. Older phase notes below retain historical paths;
+use the current index for runnable commands.
 
 ## Project Scope
 

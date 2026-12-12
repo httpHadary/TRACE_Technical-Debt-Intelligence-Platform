@@ -15,7 +15,11 @@ python-dotenv
 fastapi
 uvicorn[standard]
 
-# SATD detection (CodeBERT model loaded from Hugging Face)
+# SATD detection (explicit local assets in the offline MVP)
 torch
 transformers
 huggingface-hub
+
+# Exact Java snapshot comment extraction
+tree-sitter==0.25.2
+tree-sitter-java==0.23.5

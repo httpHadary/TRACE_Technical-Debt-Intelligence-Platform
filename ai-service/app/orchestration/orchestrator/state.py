@@ -1,29 +1,16 @@
+"""State shape for the connected explicit-input analysis result."""
+from typing import Any, TypedDict
 
-from typing import TypedDict, Any
 
-
-class AnalysisState(TypedDict, total=False):
-    # Request information
+class AnalysisState(TypedDict):
+    version: str
     analysis_id: str
     repository_id: str
     commit_sha: str
-
-    # Retrieved data
-    static_analysis: dict[str, Any]
-    satd_data: dict[str, Any]
-    architecture_data: dict[str, Any]
-
-    # Prepared model input
-    model_features: dict[str, Any]
-
-    # Model output
-    baseline_results: dict[str, Any]
-
-    # Architecture-adjusted results
-    adjusted_results: dict[str, Any]
-
-    # Final output
-    insights: dict[str, Any]
-
-    # Execution information
-    errors: list[str]
+    status: str
+    features: dict[str, Any]
+    satd: dict[str, Any]
+    forecast: dict[str, Any]
+    architecture: dict[str, Any]
+    summary: dict[str, Any]
+    errors: list[dict[str, Any]]

@@ -52,11 +52,6 @@ import sys
 from pathlib import Path
 from typing import Any, Optional
 
-import torch
-from transformers import (
-    AutoModelForSequenceClassification,
-    AutoTokenizer,
-)
 
 
 # Published model on Hugging Face. The model files are stored in a
@@ -473,6 +468,11 @@ class SATDPredictor:
         subfolder: str = DEFAULT_MODEL_SUBFOLDER,
         revision: Optional[str] = None,
     ) -> None:
+        # Keep schema helpers and explicit-input orchestration usable without
+        # installing neural dependencies. Loading remains explicit.
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
         self.max_length = max_length
 
         if model_path is not None:
@@ -550,6 +550,8 @@ class SATDPredictor:
         comment: str,
     ) -> dict[str, Any]:
         """Return raw model classification information."""
+
+        import torch
 
         comment = str(comment).strip()
 

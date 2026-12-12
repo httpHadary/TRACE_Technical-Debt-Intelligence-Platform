@@ -1,0 +1,2 @@
+-r requirements-prediction.txt
+pytest==9.0.3

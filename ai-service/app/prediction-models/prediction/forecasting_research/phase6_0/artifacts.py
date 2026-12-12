@@ -23,9 +23,10 @@ def source_identity():
     project=Path(__file__).resolve().parents[3]
     files=sorted((project/'prediction/forecasting_research').rglob('*.py'))
     files += [project/name for name in ('prediction/forecasting_mvp/chronos_adapter.py','prediction/forecasting_mvp/baselines.py',
-              'prediction/forecasting_mvp/prediction_input.py','requirements-chronos-cpu-lock.txt')]
+              'prediction/forecasting_mvp/prediction_input.py')]
     files.append(project/'prediction/forecasting_research/phase6_0/model_eligibility.json')
-    return {str(p.relative_to(project)):sha(p) for p in files}
+    return {str(p.relative_to(project)):sha(p) for p in files} | {
+        'requirements-chronos-cpu-lock.txt': sha(project.parents[1]/'requirements-chronos-cpu-lock.txt')}
 
 
 def write(path, data):
