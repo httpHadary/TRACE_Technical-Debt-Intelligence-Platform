@@ -416,9 +416,14 @@ SELECT
     d.to_file_id,                                     -- j
     d.dependency_types,
     d.dependency_count                                      AS reference_count,   -- r_ij (fallback)
-    COALESCE(nf.commits_in_window, 0)                       AS n_i,
-    LEAST(COALESCE(c.cochange_count, 0),
-          COALESCE(nf.commits_in_window, 0))                AS n_ij,              -- enforces n_ij <= n_i
+    nf.commits_in_window AS n_i,
+    CASE
+        WHEN nf.analysis_file_id IS NULL THEN NULL
+        ELSE LEAST(
+                COALESCE(c.cochange_count, 0),
+                nf.commits_in_window
+             )
+        END AS n_ij,              -- enforces n_ij <= n_i
     SUM(d.dependency_count) OVER (PARTITION BY d.analysis_id, d.to_file_id) AS total_refs_into_target,
     d.dependency_count::NUMERIC
       / SUM(d.dependency_count) OVER (PARTITION BY d.analysis_id, d.to_file_id) AS reference_share
