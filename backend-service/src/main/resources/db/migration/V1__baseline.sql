@@ -203,7 +203,7 @@ CREATE TABLE satd_comments (
     line_start          INTEGER,
     line_end            INTEGER,
     comment_text        TEXT   NOT NULL,
-    satd_type           TEXT CHECK (satd_type IN ('design','requirement','defect','test','doc')),
+    satd_type           TEXT CHECK (satd_type IN('DESIGN', 'REQUIREMENT', 'DEFECT', 'TEST', 'DOCUMENTATION')),
     confidence          NUMERIC(5,4) CHECK (confidence BETWEEN 0 AND 1),  -- CodeBERT probability
     model_version       TEXT,
     CONSTRAINT fk_satd_file FOREIGN KEY (analysis_file_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE,
@@ -218,7 +218,15 @@ CREATE TABLE file_dependencies (
     from_file_id        BIGINT NOT NULL,                                  -- file that depends on another
     to_file_id          BIGINT NOT NULL CHECK (to_file_id <> from_file_id),                                  -- file being depended on
     dependency_count    INTEGER NOT NULL DEFAULT 1 CHECK (dependency_count > 0),                       -- r_ij fallback: declaration-level reference count
-    dependency_types    TEXT[]  NOT NULL CHECK (dependency_types <@ ARRAY['usage','inheritance','implementation']) CHECK (cardinality(dependency_types) > 0),
+    dependency_types TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[]
+    CHECK (
+        dependency_types <@ ARRAY[
+            'usage',
+            'inheritance',
+            'implementation',
+            'unknown'
+        ]::TEXT[]
+    ),
     source_declarations TEXT[],
     target_declarations TEXT[],
     source_kinds       TEXT[],
