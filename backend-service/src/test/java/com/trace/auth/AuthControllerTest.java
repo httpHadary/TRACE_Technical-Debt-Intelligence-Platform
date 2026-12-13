@@ -13,7 +13,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
         "spring.security.oauth2.client.registration.github.client-id=test-id",
-        "spring.security.oauth2.client.registration.github.client-secret=test-secret"
+        "spring.security.oauth2.client.registration.github.client-secret=test-secret",
+        "spring.autoconfigure.exclude=" +
+                "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration," +
+                "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @AutoConfigureMockMvc
 class AuthControllerTest {
