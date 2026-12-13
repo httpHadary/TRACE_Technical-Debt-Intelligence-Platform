@@ -1,5 +1,3 @@
-BEGIN;
-
 -- ---------------------------------------------------------------------
 -- ENUM TYPES
 -- ---------------------------------------------------------------------
@@ -466,5 +464,3 @@ FROM analysis_files f
          LEFT JOIN file_ck_metrics        c ON c.analysis_file_id = f.file_id
          LEFT JOIN file_halstead_metrics  h ON h.analysis_file_id = f.file_id
          LEFT JOIN file_git_metrics       g ON g.analysis_file_id = f.file_id;
-
-COMMIT;
