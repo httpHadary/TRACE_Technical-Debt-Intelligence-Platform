@@ -107,6 +107,28 @@ def test_missing_component_retains_sqale_and_latest_missing(tmp_path):
     assert derive(sqale)[0][-1]['components']['security'] is None
 
 
+def test_integrated_forecast_requires_total_principal(tmp_path):
+    from app.orchestration.orchestrator.runner import run_analysis
+
+    fixture = fixture_archive(tmp_path)
+    principal = source_from(fixture)
+    latest = principal['observations'][-1]
+    request = dict(version='trace.analysis.v1', analysis_id='principal-test',
+                   repository_id=latest['repository_id'], commit_sha=latest['revision'],
+                   columns={}, observations=principal)
+
+    forecast = run_analysis(request)['forecast']
+    assert forecast['status'] == 'AVAILABLE'
+    assert {row['target'] for row in forecast['forecasts']} == {'native_total_principal_minutes'}
+    assert {row['prediction_minutes'] for row in forecast['forecasts']} == {16}
+
+    request['observations'] = source_from(fixture, 'native_sqale_index_minutes')
+    forecast = run_analysis(request)['forecast']
+    assert forecast['status'] == 'UNAVAILABLE'
+    assert forecast['forecasts'] == []
+    assert forecast['errors'][0]['code'] == 'INVALID_OBSERVATIONS'
+
+
 def mutate_artifact(fixture, role, fn):
     path,archive,repo,index=fixture
     ref=index['entries'][0]['artifacts'][role]

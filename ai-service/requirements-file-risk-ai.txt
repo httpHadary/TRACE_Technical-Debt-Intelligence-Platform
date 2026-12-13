@@ -1,0 +1,6 @@
+# Optional offline Tesoro runtime. Installing does not authorize model acquisition.
+# Match the upstream integration runtime; CPU/GPU torch build is operator-owned.
+-r requirements-file-risk-parser.txt
+transformers==4.40.2
+safetensors>=0.4.3,<1
+torch>=2.2,<3
