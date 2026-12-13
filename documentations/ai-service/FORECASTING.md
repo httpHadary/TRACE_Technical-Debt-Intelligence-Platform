@@ -7,12 +7,14 @@ to request repository/revision. No scan, database, training or model weights are
 needed. Existing v1 analyzer-component and v2/native accounting contracts remain
 supported, with their own profile/domain/scope evidence.
 
-For v1, maintainability + reliability + security are static analyzer native
-principal minutes. Any unknown component makes latest stock and forecasts null
-with `LATEST_OBSERVATION_MISSING_COMPONENT`; older stock or zero is never
-substituted. Changes across incompatible domain/scope are incomparable. SATD and
-architecture are never added to debt principal. Forecast availability does not
-establish accuracy; current accuracy remains `UNVALIDATED`.
+The integrated MVP requires `native_total_principal_minutes` as its forecast
+target. Total principal is the sum of maintainability, reliability and security
+remediation estimates in minutes. A forecast requires all three components from
+the latest observation. An unknown component makes the latest stock and forecasts
+null with `LATEST_OBSERVATION_MISSING_COMPONENT`. Changes across incompatible
+domains or scopes are incomparable. SATD and architecture are tracked separately
+from debt principal. Forecast availability does not establish accuracy. Current
+accuracy remains `UNVALIDATED`.
 
 Registered clocks remain separate: `revision_step: [3,4,12]` means measured
 revisions with no calendar endpoint; `elapsed_day: [30,60,90]` means exact UTC
@@ -30,6 +32,10 @@ documented compatibility boundary over the existing implementation, not a second
 forecast implementation.
 
 ## Opt-in research only
+
+The [Milestone 1 module forecasting package](../../ai-service/app/prediction-models/docs/FORECASTING.md)
+uses the change in module `sqale_index` for its research labels. The integrated
+MVP obtains its forecasts through `forecasting_mvp.persistence_flow`.
 
 The [Chronos guides](chronos/README.md) preserve historical handoff/results, not
 production promotion. A separately approved local checkpoint/runtime is required
