@@ -13,6 +13,7 @@ download neural weights.
 - [Benchmark reports and caveats](benchmarks/README.md)
 - [Layout, migration and source provenance](MIGRATION.md)
 - [Verification and environmental limitations](VERIFICATION.md)
+- [TechDebt360 technical audit and TRACE follow-up](TECHDEBT360_TECHNICAL_AUDIT.md)
 
 Existing [SATD operator guide](../SATD_Inference_Batch_Guide.md),
 [TD pipeline guide](../TD_Pipeline_Documentation.md), and
