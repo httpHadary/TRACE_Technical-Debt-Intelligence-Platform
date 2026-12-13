@@ -22,9 +22,10 @@ def sources():
     project=Path(__file__).resolve().parents[3]
     files=sorted((project/'prediction/forecasting_research/phase6_1a').glob('*.py'))
     files+=sorted((project/'prediction/forecasting_research/phase6_0').glob('*.py'))
-    files += [project/'prediction/forecasting_mvp/chronos_adapter.py',project/'prediction/forecasting_mvp/baselines.py',project/'requirements-chronos-cpu-lock.txt']
+    files += [project/'prediction/forecasting_mvp/chronos_adapter.py',project/'prediction/forecasting_mvp/baselines.py']
     files.append(project/'examples/phase4_1/checkpoint_admission.json')
     result={str(p.relative_to(project)):sha(p) for p in files}
+    result['requirements-chronos-cpu-lock.txt']=sha(project.parents[1]/'requirements-chronos-cpu-lock.txt')
     for name in ('pipeline.py','model.py','layers.py','dataset.py'):
         result['installed_chronos2/'+name]=sha(ENV/'lib/python3.12/site-packages/chronos/chronos2'/name)
     result['installed_chronos/chronos_bolt.py']=sha(ENV/'lib/python3.12/site-packages/chronos/chronos_bolt.py')

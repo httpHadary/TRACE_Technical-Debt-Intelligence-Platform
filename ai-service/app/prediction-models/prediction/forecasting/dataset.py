@@ -36,7 +36,7 @@ def observed_sum(values):
 
 def source_hashes():
     base = Path(__file__).parent
-    service_root = base.parent.parent
+    service_root = base.parents[3]
     return {p.name: sha256(p) for p in sorted(base.glob("*.py"))} | {
         p.name: sha256(p) for p in (service_root / "requirements-forecast.txt", service_root / "requirements-forecast-lock.txt")}
 

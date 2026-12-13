@@ -54,7 +54,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from satd_inference import (
+if __package__ in (None, ''):
+    # Preserve the documented direct-script invocation as well as module use.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from app.satd.satd_inference import (
     SATDPredictor,
     add_model_arguments,
     build_output_record,
