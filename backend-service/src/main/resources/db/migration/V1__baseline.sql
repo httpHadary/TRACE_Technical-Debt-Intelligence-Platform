@@ -219,15 +219,15 @@ CREATE TABLE file_dependencies (
     analysis_id         BIGINT NOT NULL,
     from_file_id        BIGINT NOT NULL,                                  -- file that depends on another
     to_file_id          BIGINT NOT NULL CHECK (to_file_id <> from_file_id),                                  -- file being depended on
-    dependency_count    INTEGER NOT NULL DEFAULT 1 CHECK (dependency_count > 0),                       -- declaration-level count n_ij
-    dependency_types    TEXT[]  NOT NULL DEFAULT '{}' CHECK (dependency_types <@ ARRAY['usage','inheritance','implementation']),
+    dependency_count    INTEGER NOT NULL DEFAULT 1 CHECK (dependency_count > 0),                       -- r_ij fallback: declaration-level reference count
+    dependency_types    TEXT[]  NOT NULL CHECK (dependency_types <@ ARRAY['usage','inheritance','implementation']) CHECK (cardinality(dependency_types) > 0),
     source_declarations TEXT[],
     target_declarations TEXT[],
     source_kinds       TEXT[],
     target_kinds       TEXT[],
     is_cyclic_cc       BOOLEAN,
     is_pointing_upwards BOOLEAN,
-    weight              NUMERIC CHECK (weight >= 0),                                          -- edge weight w(i,j)
+    weight              NUMERIC CHECK (weight BETWEEN 0 AND 1),                                          -- edge weight w(i,j)
     CONSTRAINT uq_dependency_edge UNIQUE (analysis_id, from_file_id, to_file_id),
     CONSTRAINT fk_dep_from FOREIGN KEY (from_file_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE,
     CONSTRAINT fk_dep_to FOREIGN KEY (to_file_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE
@@ -241,6 +241,26 @@ CREATE TABLE file_architecture_metrics (
     incoming_dependencies   INTEGER NOT NULL DEFAULT 0 CHECK (incoming_dependencies >= 0)
 );
 
+-- file_cochange: to calculate how many commits changed both file A and B
+CREATE TABLE file_cochange (
+    analysis_id      BIGINT  NOT NULL,
+    file_a_id        BIGINT  NOT NULL,
+    file_b_id        BIGINT  NOT NULL,
+    cochange_count   INTEGER NOT NULL CHECK (cochange_count > 0),
+    PRIMARY KEY (analysis_id, file_a_id, file_b_id),
+    CONSTRAINT chk_cochange_order CHECK (file_a_id < file_b_id),
+    CONSTRAINT fk_cochange_a FOREIGN KEY (file_a_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE,
+    CONSTRAINT fk_cochange_b FOREIGN KEY (file_b_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE
+);
+CREATE INDEX idx_cochange_b ON file_cochange (analysis_id, file_b_id);
+
+-- n_i: commits touching each file, counted by the same run as file_cochange
+CREATE TABLE file_commit_counts (
+    analysis_file_id  BIGINT PRIMARY KEY REFERENCES analysis_files (file_id) ON DELETE CASCADE,
+    commits_in_window INTEGER NOT NULL CHECK (commits_in_window >= 0),
+    window_days       INTEGER CHECK (window_days > 0)   -- NULL = all history
+);
+
 
 -- ---------------------------------------------------------------------
 -- PER-FILE METRICS (all 1:1 with analysis_files)
@@ -248,16 +268,16 @@ CREATE TABLE file_architecture_metrics (
 
 -- td_forecasts: Chronos TD forecasts
 CREATE TABLE td_forecasts (
-                              forecast_id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-                              analysis_id             BIGINT NOT NULL,
-                              analysis_file_id        BIGINT NOT NULL,
-                              predicted_td_minutes    NUMERIC,
-                              predicted_file_risk     NUMERIC,
-                              commits_last_90_days    INTEGER,
-                              ai_model_version        TEXT   NOT NULL,
-                              generated_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
-                              CONSTRAINT uq_forecast UNIQUE (analysis_id, analysis_file_id, ai_model_version),
-                              CONSTRAINT fk_forecast_file FOREIGN KEY (analysis_file_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE
+    forecast_id             BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    analysis_id             BIGINT NOT NULL,
+    analysis_file_id        BIGINT NOT NULL,
+    predicted_td_minutes    NUMERIC CHECK(predicted_td_minutes >= 0),
+    predicted_file_risk     NUMERIC,
+    commits_last_90_days    INTEGER,
+    ai_model_version        TEXT   NOT NULL,
+    generated_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT uq_forecast UNIQUE (analysis_id, analysis_file_id, ai_model_version),
+    CONSTRAINT fk_forecast_file FOREIGN KEY (analysis_file_id, analysis_id) REFERENCES analysis_files (file_id, analysis_id) ON DELETE CASCADE
 );
 CREATE INDEX idx_forecasts_file ON td_forecasts (analysis_file_id);
 
@@ -377,6 +397,31 @@ CREATE TABLE file_git_metrics (
     knowledge_fragmentation_180d DOUBLE PRECISION,                        -- author entropy (0 = single author)
     major_author_commits        INTEGER                                   -- top author, all history
 );
+
+
+-- ---------------------------------------------------------------------
+-- VIEW: Get the cochange between 2 files
+-- ---------------------------------------------------------------------
+CREATE VIEW vw_dependency_weight_inputs AS
+SELECT
+    d.analysis_id,
+    d.dependency_id,
+    d.from_file_id,                                   -- i
+    d.to_file_id,                                     -- j
+    d.dependency_types,
+    d.dependency_count                                      AS reference_count,   -- r_ij (fallback)
+    COALESCE(nf.commits_in_window, 0)                       AS n_i,
+    LEAST(COALESCE(c.cochange_count, 0),
+          COALESCE(nf.commits_in_window, 0))                AS n_ij,              -- enforces n_ij <= n_i
+    SUM(d.dependency_count) OVER (PARTITION BY d.analysis_id, d.to_file_id) AS total_refs_into_target,
+    d.dependency_count::NUMERIC
+      / SUM(d.dependency_count) OVER (PARTITION BY d.analysis_id, d.to_file_id) AS reference_share
+FROM file_dependencies d
+         LEFT JOIN file_cochange c
+                   ON c.analysis_id = d.analysis_id
+                       AND c.file_a_id   = LEAST(d.from_file_id, d.to_file_id)
+                       AND c.file_b_id   = GREATEST(d.from_file_id, d.to_file_id)
+         LEFT JOIN file_commit_counts nf ON nf.analysis_file_id = d.from_file_id;
 
 
 -- ---------------------------------------------------------------------
