@@ -1,24 +1,210 @@
-# Compiled class file
+
+# ==========================================
+# Java / JVM
+# ==========================================
+
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
 *.war
 *.nar
 *.ear
+*.ctxt
+.mtj.tmp/
+hs_err_pid*
+replay_pid*
+
+# Maven build output
+**/target/
+.mvn/timing.properties
+
+# ==========================================
+# Python
+# ==========================================
+
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.pyre/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Packaging
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+
+# Build output
+build/
+dist/
+
+# ==========================================
+# Runtime, generated, and local data
+# ==========================================
+
+*.log
+*.ipynb
+
+data/
+runs/
+repo_clones/
+forecast_runs/
+forecast_endpoints/
+.generations/
+repo_context.json
+module_strategy.json
+module_split.json
+module_*state.csv
+module_*snapshot.csv
+module_td_mart.csv
+module_generation.json
+
+# ==========================================
+# Private settings and credentials
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+secrets/
+credentials/
+credentials*.json
+
+# ==========================================
+# Databases and model artifacts
+# ==========================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.cbm
+
+checkpoints/
+model_cache/
+
+historical_debt.csv
+git_history.csv
+excluded_records.json
+study.*.local.json
+forecasting_dataset.csv
+forecasting_splits.json
+forecasting_features.csv
+forecasting_labels.csv
+forecasting_contexts.jsonl*
+baseline_predictions.csv
+candidate_predictions.csv
+chronos_predictions.csv
+
+# ==========================================
+# Generated archives
+# ==========================================
+
 *.zip
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# ==========================================
+# Java IDEs and project files
+# ==========================================
+
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+.idea/
+*.iws
+*.iml
+*.ipr
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# ==========================================
+# Python IDEs and editors
+# ==========================================
+
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Docker and local runtime
+# ==========================================
+
+*.pid
+*.sock
+
+docker-data/
+docker-volumes/
+
+# ==========================================
+# Local databases and caches
+# ==========================================
+
+.cache/
+.tmp/
+temp/
+tmp/
+
+# ==========================================
+# Operating system
+# ==========================================
+
+.DS_Store
+
+# ==========================================
+# Docker and local runtime
+# ==========================================
+
+*.pid
+*.sock
+docker-data/
+docker-volumes/
+
+# ==========================================
+# Local databases and caches
+# ==========================================
+
+.cache/
+.tmp/
+temp/
+tmp/
+
+# ==========================================
+# OS-generated files
+# ==========================================
+
+Thumbs.db
+Desktop.ini

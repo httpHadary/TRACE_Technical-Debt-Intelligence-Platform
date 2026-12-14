@@ -1,0 +1,30 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: trace-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      HEALTHCHECK_DB_USER: ${DB_USERNAME}
+      HEALTHCHECK_DB_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'PGPASSWORD="$${HEALTHCHECK_DB_PASSWORD}" psql -h 127.0.0.1 -U "$${HEALTHCHECK_DB_USER}" -d "$${POSTGRES_DB}" -tAc "SELECT 1" | grep -q 1'
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
