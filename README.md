@@ -1,3 +1,4 @@
+
 # TRACE
 ### Technical Debt Intelligence
 
@@ -17,18 +18,9 @@ TRACE aims to transform technical debt management from a reactive maintenance ac
 
 ## Integrated MVP
 
-The current offline AI MVP connects explicit analysis columns, independent SATD
-evidence and persistence forecasts without a database, production scan or model
-download. Start with the [AI service index](documentations/ai-service/README.md)
-and [executable quick start](documentations/ai-service/MVP.md). Application code
-is under `ai-service/app/`, tests under `ai-service/tests/`, and new detailed
-guides under `documentations/ai-service/`.
+The current offline AI MVP connects explicit analysis columns, independent SATD evidence and persistence forecasts without a database, production scan or model download. Start with the [AI service index](documentations/ai-service/README.md) and [executable quick start](documentations/ai-service/MVP.md). Application code is under `ai-service/app/`, tests under `ai-service/tests/`, and new detailed guides under `documentations/ai-service/`.
 
-See the [consolidation map](documentations/ai-service/MIGRATION.md) for current
-entry points and source PR provenance, and the
-[original migration guide](documentations/TECHDEBT360_MVP_MIGRATION.md) for its
-historical source revision. Older phase notes below retain historical paths;
-use the current index for runnable commands.
+See the [consolidation map](documentations/ai-service/MIGRATION.md) for current entry points and source PR provenance, and the [original migration guide](documentations/TECHDEBT360_MVP_MIGRATION.md) for its historical source revision. Older phase notes below retain historical paths; use the current index for runnable commands.
 
 ## Project Scope
 
@@ -48,26 +40,21 @@ TRACE covers the technical debt lifecycle through the following capabilities:
 
 ## TechDebt360 MVP: current implementation
 
-The persistence-only flow is implemented. See [run instructions](ai-service/ai-core/prediction/forecasting_mvp/PERSISTENCE.md)
-and the [implementation/verification report](ai-service/ai-core/docs/PERSISTENCE_IMPLEMENTATION_REPORT.md).
-Use `persistence-build`, `persistence-import`, `persistence-verify` and `persistence-serve`
-for the active MVP; older multi-model commands below retain their research-only scope.
+The persistence-only flow is implemented. See [run instructions](ai-service/ai-core/prediction/forecasting_mvp/PERSISTENCE.md) and the [implementation/verification report](ai-service/ai-core/docs/PERSISTENCE_IMPLEMENTATION_REPORT.md).
 
-For the current MVP direction, use the
-[persistence-only workflow](ai-service/ai-core/architecture-redesign/2026-10-13-forecasting-mvp/MVP_FORECASTING_PLAN.md)
-and [repository index](ai-service/ai-core/docs/MVP_REPOSITORY_INDEX.md), updated 2026-10-30.
-Chronos-2 and hybrid studies remain archived research; they are not active forecast
-stages. The phase entries below retain their historical execution boundaries.
+Use `persistence-build`, `persistence-import`, `persistence-verify` and `persistence-serve` for the active MVP; older multi-model commands below retain their research-only scope.
 
-Start with [MODULE_LEVEL_README.md](ai-service/ai-core/docs/MODULE_LEVEL_README.md) for the corrected missing-value,
-evidence, calendar, output and compatibility contracts.
+For the current MVP direction, use the [persistence-only workflow](ai-service/ai-core/architecture-redesign/2026-10-13-forecasting-mvp/MVP_FORECASTING_PLAN.md) and [repository index](ai-service/ai-core/docs/MVP_REPOSITORY_INDEX.md), updated 2026-10-30.
+
+Chronos-2 and hybrid studies remain archived research; they are not active forecast stages. The phase entries below retain their historical execution boundaries.
+
+Start with [MODULE_LEVEL_README.md](ai-service/ai-core/docs/MODULE_LEVEL_README.md) for the corrected missing-value, evidence, calendar, output and compatibility contracts.
 
 - [REPAIR_REPORT.md](ai-service/ai-core/docs/REPAIR_REPORT.md): repair coverage and validation limits.
 - [CHANGES.md](ai-service/ai-core/docs/CHANGES.md): current repair and historical changelog.
 - [TESTED_ENVIRONMENT.txt](ai-service/ai-core/TESTED_ENVIRONMENT.txt): tested dependencies.
 - `ai-service/ai-core/tests/`: offline regression and end-to-end checks.
-- [FORECASTING.md](ai-service/ai-core/docs/FORECASTING.md): additive 90/91-day forecasting datasets,
-  historical graphs, and reproducible M0–M2 evaluation commands.
+- [FORECASTING.md](ai-service/ai-core/docs/FORECASTING.md): additive 90/91-day forecasting datasets, historical graphs, and reproducible M0–M2 evaluation commands.
 - [M3_M4_DESIGN.md](ai-service/ai-core/docs/M3_M4_DESIGN.md): causal TCN and GraphSAGE–TCN data interfaces.
 - [MILESTONE1_REPORT.md](ai-service/ai-core/docs/MILESTONE1_REPORT.md): implementation evidence and remaining gates.
 
@@ -78,54 +65,29 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-Missing values remain missing. Offline software PASS is not scientific approval or permission
-to rescan, train, or execute the separate TechDebt360 V3 experiment.
+Missing values remain missing. Offline software PASS is not scientific approval or permission to rescan, train, or execute the separate TechDebt360 V3 experiment.
 
 ## MVP phase status
 
-Phase 0 verification, Phase 1 ingestion and Phase 2 exact-target construction are available in
-[`ai-service/ai-core/prediction/forecasting_mvp/`](ai-service/ai-core/prediction/forecasting_mvp/README.md). See
-[`PHASE_2_IMPLEMENTATION_REPORT.md`](ai-service/ai-core/docs/PHASE_2_IMPLEMENTATION_REPORT.md) for dataset
-statistics, limitations and test evidence.
+Phase 0 verification, Phase 1 ingestion and Phase 2 exact-target construction are available in [`ai-service/ai-core/prediction/forecasting_mvp/`](ai-service/ai-core/prediction/forecasting_mvp/README.md). See [`PHASE_2_IMPLEMENTATION_REPORT.md`](ai-service/ai-core/docs/PHASE_2_IMPLEMENTATION_REPORT.md) for dataset statistics, limitations and test evidence.
+
 [`GITHUB_SYNC.md`](ai-service/ai-core/docs/GITHUB_SYNC.md) documents the central repository and safe sync.
 
-Phase 2.1 adds raw-SQL validation, independence diagnostics and a strict past-only
-input boundary. See [PHASE_2_1_VALIDATION_REPORT.md](ai-service/ai-core/docs/PHASE_2_1_VALIDATION_REPORT.md)
-and [small evidence files](ai-service/ai-core/examples/phase2_1/README.md). The Phase 2 dataset and
-splits remain frozen.
+Phase 2.1 adds raw-SQL validation, independence diagnostics and a strict past-only input boundary. See [PHASE_2_1_VALIDATION_REPORT.md](ai-service/ai-core/docs/PHASE_2_1_VALIDATION_REPORT.md) and [small evidence files](ai-service/ai-core/examples/phase2_1/README.md). The Phase 2 dataset and splits remain frozen.
 
-Phase 3 statistical baselines have been implemented and evaluated on those
-frozen cohorts. See [PHASE_3_IMPLEMENTATION_REPORT.md](ai-service/ai-core/docs/PHASE_3_IMPLEMENTATION_REPORT.md)
-and [results](ai-service/ai-core/examples/phase3/README.md). Persistence, rolling mean and linear trend
-are available through the offline `run-baselines` command. Full pretrained
-benchmarks, CatBoost and dashboards remain outside this implementation.
+Phase 3 statistical baselines have been implemented and evaluated on those frozen cohorts. See [PHASE_3_IMPLEMENTATION_REPORT.md](ai-service/ai-core/docs/PHASE_3_IMPLEMENTATION_REPORT.md) and [results](ai-service/ai-core/examples/phase3/README.md). Persistence, rolling mean and linear trend are available through the offline `run-baselines` command. Full pretrained benchmarks, CatBoost and dashboards remain outside this implementation.
 
-Phase 4.1 now admits a separate CPU Chronos-2 Small runtime and a six-context
-training/validation smoke test. See [PHASE_4_1_IMPLEMENTATION_REPORT.md](ai-service/ai-core/docs/PHASE_4_1_IMPLEMENTATION_REPORT.md)
-and [smoke evidence](ai-service/ai-core/examples/phase4_1/README.md). Phase 4.1 stopped at that
-boundary; its separately authorized evaluation follows below.
+Phase 4.1 now admits a separate CPU Chronos-2 Small runtime and a six-context training/validation smoke test. See [PHASE_4_1_IMPLEMENTATION_REPORT.md](ai-service/ai-core/docs/PHASE_4_1_IMPLEMENTATION_REPORT.md) and [smoke evidence](ai-service/ai-core/examples/phase4_1/README.md). Phase 4.1 stopped at that boundary; its separately authorized evaluation follows below.
 
-Phase 4.2 evaluates the pinned Chronos model against the original baselines on
-the unchanged validation, temporal-test and held-repository cohorts. See
-[PHASE_4_2_IMPLEMENTATION_REPORT.md](ai-service/ai-core/docs/PHASE_4_2_IMPLEMENTATION_REPORT.md) and
-[comparison evidence](ai-service/ai-core/examples/phase4_2/README.md) for coverage, failure handling,
-point/interval metrics and limitations. Later phases remain unauthorized.
+Phase 4.2 evaluates the pinned Chronos model against the original baselines on the unchanged validation, temporal-test and held-repository cohorts. See [PHASE_4_2_IMPLEMENTATION_REPORT.md](ai-service/ai-core/docs/PHASE_4_2_IMPLEMENTATION_REPORT.md) and [comparison evidence](ai-service/ai-core/examples/phase4_2/README.md) for coverage, failure handling, point/interval metrics and limitations. Later phases remain unauthorized.
 
-Phase 4.2.1 hardens typed inference recovery and audits only the 12 previously
-failed contexts. The original experiment remains frozen. See the
-[diagnostic report](ai-service/ai-core/docs/PHASE_4_2_1_DIAGNOSTIC_REPORT.md) and
-[diagnostic evidence](ai-service/ai-core/examples/phase4_2_1/README.md). No benchmark was rerun.
+Phase 4.2.1 hardens typed inference recovery and audits only the 12 previously failed contexts. The original experiment remains frozen. See the [diagnostic report](ai-service/ai-core/docs/PHASE_4_2_1_DIAGNOSTIC_REPORT.md) and [diagnostic evidence](ai-service/ai-core/examples/phase4_2_1/README.md). No benchmark was rerun.
 
 Phase 5.1 adds an isolated [schema-v2 data foundation](ai-service/ai-core/prediction/forecasting_multilanguage/README.md): read-only source adapters, F0/F1 features, exact target-status construction and a strict past-only input boundary. [Implementation/data-readiness report](ai-service/ai-core/docs/PHASE_5_1_IMPLEMENTATION_REPORT.md). F2 and the real non-Java pilot remain blocked; no training, inference or scans were run. Earlier experiments stay frozen.
 
-Phase 5.2 pins three real development sources and their historical code states.
-See the [preflight report](ai-service/ai-core/docs/PHASE_5_2_PREFLIGHT_REPORT.md),
-[candidate decision](ai-service/ai-core/docs/REAL_PILOT_REPOSITORY_CANDIDATES.md),
-[future collection plan](ai-service/ai-core/docs/HISTORICAL_SCAN_EXECUTION_PLAN.md) and
-[small metadata evidence](ai-service/ai-core/examples/phase5_2/README.md).
-Collection remains blocked by explicit scope, live-domain, build/runtime and
-resource gates. The new `forecasting_multilanguage.preflight` command only
-inspects Git source metadata; it cannot run a build, scanner or model.
+Phase 5.2 pins three real development sources and their historical code states. See the [preflight report](ai-service/ai-core/docs/PHASE_5_2_PREFLIGHT_REPORT.md), [candidate decision](ai-service/ai-core/docs/REAL_PILOT_REPOSITORY_CANDIDATES.md), [future collection plan](ai-service/ai-core/docs/HISTORICAL_SCAN_EXECUTION_PLAN.md) and [small metadata evidence](ai-service/ai-core/examples/phase5_2/README.md).
+
+Collection remains blocked by explicit scope, live-domain, build/runtime and resource gates. The new `forecasting_multilanguage.preflight` command only inspects Git source metadata; it cannot run a build, scanner or model.
 
 ## Repository map
 
@@ -141,8 +103,6 @@ inspects Git source metadata; it cannot run a build, scanner or model.
 
 ## TRACE service status
 
-The Java/Spring Boot GitHub integration service remains part of TRACE. It provides
-GitHub OAuth, repository discovery, pagination, session handling, and the initial
-analysis-service foundation. The Python MVP described above is retained as the
-offline evidence and persistence path; the two paths are intentionally kept
-separate while the service boundary is developed.
+The Java/Spring Boot GitHub integration service remains part of TRACE. It provides GitHub OAuth, repository discovery, pagination, session handling, and the initial analysis-service foundation.
+
+The Python MVP described above is retained as the offline evidence and persistence path; the two paths are intentionally kept separate while the service boundary is developed.
