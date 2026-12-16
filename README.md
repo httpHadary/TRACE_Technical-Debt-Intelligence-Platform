@@ -103,6 +103,16 @@ Collection remains blocked by explicit scope, live-domain, build/runtime and res
 
 ## TRACE service status
 
-The Java/Spring Boot GitHub integration service remains part of TRACE. It provides GitHub OAuth, repository discovery, pagination, session handling, and the initial analysis-service foundation.
+The Java/Spring Boot backend provides the authentication and GitHub integration foundation for TRACE.
+
+Current backend capabilities include:
+- **GitHub OAuth2 authentication** with server-side session management.
+- **Secure credential handling**, keeping GitHub access tokens on the backend.
+- **Session security** with CSRF protection and configurable CORS for frontend integration.
+- **GitHub data access**, including repositories, organizations, repository details, languages, branches, and commits.
+- **Repository synchronization**, maintaining the local repository catalog and user access relationships.
+- **API error handling** for authentication failures, permissions, rate limits, and upstream GitHub errors.
+
+The frontend communicates with the backend through its REST APIs and authenticated session; it does not handle GitHub access tokens directly. Detailed endpoint contracts and frontend integration instructions are maintained separately in the backend integration guide.
 
 The Python MVP described above is retained as the offline evidence and persistence path; the two paths are intentionally kept separate while the service boundary is developed.
