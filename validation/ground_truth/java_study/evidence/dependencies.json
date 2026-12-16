@@ -1,0 +1,155 @@
+[
+  {
+    "call_only": [],
+    "calls": 104,
+    "coverage": {
+      "calls": 2947,
+      "errors": 0,
+      "files": 80,
+      "unresolved": 0
+    },
+    "direct": {
+      "classfile": 180,
+      "classfile_hash": "bafff4826e4d4793ce754dbbabeae0d8b24d2b67c5ab879c468dc55e94598bab",
+      "intersection": 176,
+      "only_classfile": [
+        [
+          "org/apache/commons/codec/binary/Base16InputStream.java",
+          "org/apache/commons/codec/binary/BaseNCodec.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base16OutputStream.java",
+          "org/apache/commons/codec/binary/BaseNCodec.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base64InputStream.java",
+          "org/apache/commons/codec/binary/BaseNCodec.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base64OutputStream.java",
+          "org/apache/commons/codec/binary/BaseNCodec.java"
+        ]
+      ],
+      "only_source": [
+        [
+          "org/apache/commons/codec/StringEncoderComparator.java",
+          "org/apache/commons/codec/Encoder.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/StringUtils.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ]
+      ],
+      "source": 178,
+      "source_hash": "9d75498ae0cca5cd9ff38f406ad4e0bb1029ba5698be619ecf5a31ee75eb7eb5"
+    },
+    "project": "apache/commons-codec",
+    "reverse_reachability": {
+      "classfile": 402,
+      "classfile_hash": "2a07f300f363a330d57558fbdfa4794742c8301fd5bbdcf1f7c92eda9b9d575e",
+      "intersection": 402,
+      "only_classfile": [],
+      "only_source": [
+        [
+          "org/apache/commons/codec/binary/Base16.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base16InputStream.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base16OutputStream.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base32.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base32InputStream.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base32OutputStream.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base64.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ],
+        [
+          "org/apache/commons/codec/binary/Base64InputStream.java",
+          "org/apache/commons/codec/CharEncoding.java"
+        ]
+      ],
+      "source": 422,
+      "source_hash": "f3bed319d1fdb6921b9aeb14cc5a78b9879bee6409ec54a583a631c705acaed9"
+    },
+    "unmapped": []
+  },
+  {
+    "call_only": [],
+    "calls": 210,
+    "coverage": {
+      "calls": 4614,
+      "errors": 0,
+      "files": 52,
+      "unresolved": 0
+    },
+    "direct": {
+      "classfile": 247,
+      "classfile_hash": "7146bc0eb75a6eceb8af56136f6e96f31bef3967faefb25418ed92b11e8ef9ca",
+      "intersection": 242,
+      "only_classfile": [
+        [
+          "org/jsoup/nodes/Node.java",
+          "org/jsoup/select/Elements.java"
+        ],
+        [
+          "org/jsoup/parser/Tokeniser.java",
+          "org/jsoup/nodes/Attributes.java"
+        ],
+        [
+          "org/jsoup/parser/XmlTreeBuilder.java",
+          "org/jsoup/nodes/Attributes.java"
+        ],
+        [
+          "org/jsoup/parser/XmlTreeBuilder.java",
+          "org/jsoup/nodes/Document.java"
+        ],
+        [
+          "org/jsoup/select/StructuralEvaluator.java",
+          "org/jsoup/select/Elements.java"
+        ]
+      ],
+      "only_source": [
+        [
+          "org/jsoup/examples/ListLinks.java",
+          "org/jsoup/nodes/Node.java"
+        ],
+        [
+          "org/jsoup/helper/DataUtil.java",
+          "org/jsoup/nodes/Node.java"
+        ],
+        [
+          "org/jsoup/safety/Whitelist.java",
+          "org/jsoup/nodes/Node.java"
+        ]
+      ],
+      "source": 245,
+      "source_hash": "f1d04b823f65a555fd0341aa977eecbcc9b8c2d909cb5ed05a740f7db48597e1"
+    },
+    "project": "jhy/jsoup",
+    "reverse_reachability": {
+      "classfile": 1301,
+      "classfile_hash": "e0234b5e9c1ffd8c587add949da76a82ee719397ed081bd73c1c68d2556ad1e9",
+      "intersection": 1301,
+      "only_classfile": [],
+      "only_source": [],
+      "source": 1301,
+      "source_hash": "e0234b5e9c1ffd8c587add949da76a82ee719397ed081bd73c1c68d2556ad1e9"
+    },
+    "unmapped": []
+  }
+]

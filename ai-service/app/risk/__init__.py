@@ -2,7 +2,6 @@
 import json
 import re
 from app.file_risk.core import FileRiskError, verify_bundle
-from app.satd_removal import predict_batch
 from .legacy_forecast import derive
 
 VERSION = 'risk.handoff.v1'
@@ -55,8 +54,15 @@ def run(request, *, removal_model=None, removal_provenance=None):
         except (OSError, ValueError, KeyError, TypeError) as exc:
             result['priority'] = _unavailable('UNAVAILABLE', type(exc).__name__)
             result['experimental_warnings'] = _unavailable('UNAVAILABLE', type(exc).__name__)
-    if request['removal_inputs'] is not None:
-        result['removal'] = predict_batch(request['removal_inputs'], removal_model, removal_provenance)
+    if request['removal_inputs'] not in (None, []):
+        try:
+            from app.satd_removal import predict_batch
+        except ModuleNotFoundError as exc:
+            if exc.name != 'app.satd_removal':
+                raise
+            result['removal'] = _unavailable('UNAVAILABLE', 'SATD_REMOVAL_UNAVAILABLE')
+        else:
+            result['removal'] = predict_batch(request['removal_inputs'], removal_model, removal_provenance)
     if request['forecast_source'] is not None:
         try:
             _, forecasts = derive(request['forecast_source'])

@@ -15,6 +15,7 @@ def main():
         build.add_argument("--" + flag)
     build.add_argument("--max-methods", type=int, default=200)
     build.add_argument("--experimental-ai", action="store_true")
+    build.add_argument("--actionable", action="store_true", help="Use source-backed maintenance review priority")
     verify = commands.add_parser("verify")
     verify.add_argument("bundle")
     serve = commands.add_parser("serve")

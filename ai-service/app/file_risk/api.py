@@ -106,12 +106,14 @@ def create_server(registry, host='127.0.0.1', port=8765):
                             field = 'repository_id' if key == 'repository' else key
                             rows = [r for r in rows if (r['priority']['level'] if key == 'priority' else r[field]).lower() == value.lower()]
                     sort, order = query.get('sort', ['path'])[0], query.get('order', ['asc'])[0]
-                    if sort not in ('path', 'debt', 'activity') or order not in ('asc', 'desc'):
+                    if sort not in ('path', 'debt', 'activity', 'review') or order not in ('asc', 'desc'):
                         raise ValueError('Unsupported file-risk sort/order')
                     if sort == 'path':
                         rows = sorted(rows, key=lambda r: r['path'], reverse=order == 'desc')
                     else:
                         def value(row):
+                            if sort == 'review':
+                                return row['priority'].get('score')
                             return row['sonar']['maintainability_debt_minutes']['value'] if sort == 'debt' else row['git'].get('commits_90d')
                         # Missing evidence stays last for either direction.
                         rows = sorted([r for r in rows if value(r) is not None], key=value, reverse=order == 'desc') + [r for r in rows if value(r) is None]

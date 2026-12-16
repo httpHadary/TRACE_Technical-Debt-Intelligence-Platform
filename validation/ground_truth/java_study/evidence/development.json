@@ -1,0 +1,2081 @@
+{
+  "max_rss_kib": 115792,
+  "results": [
+    {
+      "arms": {
+        "coverage": {
+          "count": 2066,
+          "match": null,
+          "order": "51a61b22c44c857c1f84fb92ac3761c1ab224d3ebf149a2c62b98b6c2670417b",
+          "rank": null
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "cc8f84224713dd4e236946c74257c6fc761ee5a0af96e1f168056b8dce917b1a",
+            "information": 233.4427,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 138,
+                "end": 146,
+                "marker_line": null,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+                "start": 139
+              },
+              {
+                "declaration": 115,
+                "end": 123,
+                "marker_line": 114,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+                "start": 116
+              }
+            ],
+            "tokens": 53
+          },
+          "order": "d7c22fff5f90cfa29ca7b20c59bf0e2a60fa75445cdec58a8904d53f09ae22a2",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 1576,
+          "match": {
+            "id": "cc8f84224713dd4e236946c74257c6fc761ee5a0af96e1f168056b8dce917b1a",
+            "information": 233.4427,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 138,
+                "end": 146,
+                "marker_line": null,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+                "start": 139
+              },
+              {
+                "declaration": 115,
+                "end": 123,
+                "marker_line": 114,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+                "start": 116
+              }
+            ],
+            "tokens": 53
+          },
+          "order": "2a654938d7fd1a4cb46f18ace6fee7d0b93ddd1a6aaeb357335ce48f8d622ee9",
+          "rank": 366,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 2066,
+          "match": null,
+          "order": "2fd140b52986c19f2c3ed0459890d90806999ca209f021e67f3d6afd1735d41c",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 0,
+          "match": null,
+          "order": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rank": null
+        },
+        "markers": {
+          "count": 1576,
+          "match": {
+            "id": "cc8f84224713dd4e236946c74257c6fc761ee5a0af96e1f168056b8dce917b1a",
+            "information": 233.4427,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 138,
+                "end": 146,
+                "marker_line": null,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+                "start": 139
+              },
+              {
+                "declaration": 115,
+                "end": 123,
+                "marker_line": 114,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+                "start": 116
+              }
+            ],
+            "tokens": 53
+          },
+          "order": "e0624ba7254b21f3da61921004362e3d469e1432ffa9c41c9175f690d95b3565",
+          "rank": 33,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 1576,
+          "match": {
+            "id": "cc8f84224713dd4e236946c74257c6fc761ee5a0af96e1f168056b8dce917b1a",
+            "information": 233.4427,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 138,
+                "end": 146,
+                "marker_line": null,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+                "start": 139
+              },
+              {
+                "declaration": 115,
+                "end": 123,
+                "marker_line": 114,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+                "start": 116
+              }
+            ],
+            "tokens": 53
+          },
+          "order": "4be3c225e1e9ea0031c001296d0530489e29a26f4e94effc84f852c7acb14f51",
+          "rank": 505,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 1576,
+          "match": {
+            "id": "cc8f84224713dd4e236946c74257c6fc761ee5a0af96e1f168056b8dce917b1a",
+            "information": 233.4427,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 138,
+                "end": 146,
+                "marker_line": null,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+                "start": 139
+              },
+              {
+                "declaration": 115,
+                "end": 123,
+                "marker_line": 114,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+                "start": 116
+              }
+            ],
+            "tokens": 53
+          },
+          "order": "8d29f23119b8c9354fa89ff31fc45275e196e1ce3f4b5586e288cd25eb5c20cc",
+          "rank": 178,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 1576,
+          "match": {
+            "id": "cc8f84224713dd4e236946c74257c6fc761ee5a0af96e1f168056b8dce917b1a",
+            "information": 233.4427,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 138,
+                "end": 146,
+                "marker_line": null,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+                "start": 139
+              },
+              {
+                "declaration": 115,
+                "end": 123,
+                "marker_line": 114,
+                "method": "computeROCAUC",
+                "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+                "start": 116
+              }
+            ],
+            "tokens": 53
+          },
+          "order": "b2ca44510e527d1829c3971a67f63c0b45ccb93aa4cd8adf91215ac48380dac1",
+          "rank": 782,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 146,
+          "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+          "sha256": "5b183530761613669803168fce7ec13f51bfe9b563b901f0bc1fb6b14ba76e51",
+          "start": 139
+        },
+        {
+          "end": 123,
+          "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+          "sha256": "37a3e9aeb55fc01ae3845038e1034a4af7d2255c2b89b6f65440dedc53a23326",
+          "start": 116
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 685
+        },
+        "token_limit_reached": 2,
+        "units": 2552
+      },
+      "partition": "development",
+      "project": "elki-project/elki",
+      "seconds": {
+        "after": 1.9886414270004025,
+        "before": 2.2071841659999336,
+        "lexical": 3.5602378900002805
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 8294,
+          "candidates": 1574,
+          "files": 686,
+          "files_with_parse_errors": 0,
+          "methods": 4082,
+          "saturated_shapes": 23,
+          "source_manifest": "6e194229111ddc6827fb9cd109b0a025b293ade8ddb85ccbc59529ffee9a74ba"
+        },
+        "before": {
+          "blocks": 8297,
+          "candidates": 1576,
+          "files": 685,
+          "files_with_parse_errors": 0,
+          "methods": 4082,
+          "saturated_shapes": 23,
+          "source_manifest": "715e2686d5da204e4ce88dd182d45e6aef0a6be7e925841f7f5af43736e08886"
+        }
+      },
+      "top": [
+        {
+          "id": "6d27473b122cf24aeb579226469f8110374e3c53b9b5d1381de6cbbf951e1285",
+          "information": 1612.972,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 261,
+              "end": 307,
+              "marker_line": 260,
+              "method": "gnuplot",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/correlation/SubspaceAggregation.java",
+              "start": 262
+            },
+            {
+              "declaration": 449,
+              "end": 495,
+              "marker_line": 448,
+              "method": "gnuplot",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/correlation/SubspaceEM.java",
+              "start": 450
+            }
+          ],
+          "tokens": 355
+        },
+        {
+          "id": "29358c88e7e366386ce4f5c6b68564628b237581672f07a91578826e46841adf",
+          "information": 1155.0391,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 353,
+              "end": 389,
+              "marker_line": null,
+              "method": "initialMeans",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/EM.java",
+              "start": 354
+            },
+            {
+              "declaration": 196,
+              "end": 232,
+              "marker_line": null,
+              "method": "initialMeans",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/correlation/SubspaceAggregation.java",
+              "start": 197
+            },
+            {
+              "declaration": 384,
+              "end": 420,
+              "marker_line": null,
+              "method": "initialMeans",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/correlation/SubspaceEM.java",
+              "start": 385
+            }
+          ],
+          "tokens": 244
+        },
+        {
+          "id": "2a30f33911a02bd3f670ab3e79d11642540222ee9286c8ab37cd710a6046b7ee",
+          "information": 977.8838,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 353,
+              "end": 385,
+              "marker_line": null,
+              "method": "initialMeans",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/EM.java",
+              "start": 359
+            },
+            {
+              "declaration": 196,
+              "end": 228,
+              "marker_line": null,
+              "method": "initialMeans",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/correlation/SubspaceAggregation.java",
+              "start": 202
+            },
+            {
+              "declaration": 384,
+              "end": 416,
+              "marker_line": null,
+              "method": "initialMeans",
+              "path": "src/de/lmu/ifi/dbs/elki/algorithm/clustering/correlation/SubspaceEM.java",
+              "start": 390
+            }
+          ],
+          "tokens": 211
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 397,
+          "match": null,
+          "order": "7ad00cf968742004d9c1f2345848ab70fcc8c48300bd472a67b665efb54afefb",
+          "rank": null
+        },
+        "cursor": {
+          "count": 4,
+          "match": {
+            "id": "56504ced83672758f2de51d5a5efcbcaddebf17ea6e75cf5eab4487a6ef7820a",
+            "information": 65.8207,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 771,
+                "end": 808,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 807
+              },
+              {
+                "declaration": 771,
+                "end": 847,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 846
+              },
+              {
+                "declaration": 778,
+                "end": 815,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 814
+              },
+              {
+                "declaration": 778,
+                "end": 854,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 853
+              }
+            ],
+            "tokens": 19
+          },
+          "order": "e0758dab39f281bf47ff888999f6d9edcb28511f33b4145ac51af6c41c6112d1",
+          "rank": 4,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 402,
+          "match": {
+            "id": "56504ced83672758f2de51d5a5efcbcaddebf17ea6e75cf5eab4487a6ef7820a",
+            "information": 65.8207,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 771,
+                "end": 808,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 807
+              },
+              {
+                "declaration": 771,
+                "end": 847,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 846
+              },
+              {
+                "declaration": 778,
+                "end": 815,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 814
+              },
+              {
+                "declaration": 778,
+                "end": 854,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 853
+              }
+            ],
+            "tokens": 19
+          },
+          "order": "d16348e8697b03a4490537ccea3acd3f35300c72bd6596384f171cb1b9538eba",
+          "rank": 179,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 397,
+          "match": null,
+          "order": "166191f4c0f6c859250b41d3ef87980d4c3175f54d019468692a7dc62ac000cd",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 1,
+          "match": null,
+          "order": "64a1cce83a03c6440ed435d20beabc45e249271e754fa3d9a0b4042a4e222a4d",
+          "rank": null
+        },
+        "markers": {
+          "count": 402,
+          "match": {
+            "id": "56504ced83672758f2de51d5a5efcbcaddebf17ea6e75cf5eab4487a6ef7820a",
+            "information": 65.8207,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 771,
+                "end": 808,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 807
+              },
+              {
+                "declaration": 771,
+                "end": 847,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 846
+              },
+              {
+                "declaration": 778,
+                "end": 815,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 814
+              },
+              {
+                "declaration": 778,
+                "end": 854,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 853
+              }
+            ],
+            "tokens": 19
+          },
+          "order": "996390982322b7c00bab4186b6842ca6d526745f04747ca1160cc89826d54465",
+          "rank": 117,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 402,
+          "match": {
+            "id": "56504ced83672758f2de51d5a5efcbcaddebf17ea6e75cf5eab4487a6ef7820a",
+            "information": 65.8207,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 771,
+                "end": 808,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 807
+              },
+              {
+                "declaration": 771,
+                "end": 847,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 846
+              },
+              {
+                "declaration": 778,
+                "end": 815,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 814
+              },
+              {
+                "declaration": 778,
+                "end": 854,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 853
+              }
+            ],
+            "tokens": 19
+          },
+          "order": "996390982322b7c00bab4186b6842ca6d526745f04747ca1160cc89826d54465",
+          "rank": 117,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 402,
+          "match": {
+            "id": "56504ced83672758f2de51d5a5efcbcaddebf17ea6e75cf5eab4487a6ef7820a",
+            "information": 65.8207,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 771,
+                "end": 808,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 807
+              },
+              {
+                "declaration": 771,
+                "end": 847,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 846
+              },
+              {
+                "declaration": 778,
+                "end": 815,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 814
+              },
+              {
+                "declaration": 778,
+                "end": 854,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 853
+              }
+            ],
+            "tokens": 19
+          },
+          "order": "4469f10bb0a3b180da44878a28da2279a62b4763014e8bbcaa308eca9b27a46f",
+          "rank": 243,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 402,
+          "match": {
+            "id": "56504ced83672758f2de51d5a5efcbcaddebf17ea6e75cf5eab4487a6ef7820a",
+            "information": 65.8207,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 771,
+                "end": 808,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 807
+              },
+              {
+                "declaration": 771,
+                "end": 847,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+                "start": 846
+              },
+              {
+                "declaration": 778,
+                "end": 815,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 814
+              },
+              {
+                "declaration": 778,
+                "end": 854,
+                "marker_line": null,
+                "method": "readWithQuotes",
+                "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+                "start": 853
+              }
+            ],
+            "tokens": 19
+          },
+          "order": "8a42b1ea77ee6d8ef1143741733d67f511f711e624de9c7a3620ffbe1a1bfb0c",
+          "rank": 10,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 808,
+          "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+          "sha256": "c784c8ed4b6e36b9282ec08b0d94684c32a141a8f48a30ddaec8d237b9ae0bb7",
+          "start": 807
+        },
+        {
+          "end": 847,
+          "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+          "sha256": "c784c8ed4b6e36b9282ec08b0d94684c32a141a8f48a30ddaec8d237b9ae0bb7",
+          "start": 846
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 100
+        },
+        "token_limit_reached": 0,
+        "units": 733
+      },
+      "partition": "development",
+      "project": "apache/commons-text",
+      "seconds": {
+        "after": 0.36947645399959583,
+        "before": 0.31602088200088474,
+        "lexical": 0.4769421640012297
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 2201,
+          "candidates": 401,
+          "files": 100,
+          "files_with_parse_errors": 0,
+          "methods": 1077,
+          "saturated_shapes": 7,
+          "source_manifest": "e3388ad38bed2681c9e351483394d0edf0f3e9c55ceee8ac161a939e1869d87e"
+        },
+        "before": {
+          "blocks": 2201,
+          "candidates": 402,
+          "files": 100,
+          "files_with_parse_errors": 0,
+          "methods": 1077,
+          "saturated_shapes": 7,
+          "source_manifest": "7f3e88d17d24938d6f94328ec267dd1fafc1ce8087d00042415f32530c161d05"
+        }
+      },
+      "top": [
+        {
+          "id": "adb24bad7bc426af8e58c6e10de3bf835a54c431f073e3701cc7a253f9ed1b5e",
+          "information": 1807.9678,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 93,
+              "end": 146,
+              "marker_line": null,
+              "method": "matches",
+              "path": "src/main/java/org/apache/commons/text/similarity/JaroWinklerDistance.java",
+              "start": 94
+            },
+            {
+              "declaration": 106,
+              "end": 159,
+              "marker_line": null,
+              "method": "matches",
+              "path": "src/main/java/org/apache/commons/text/similarity/JaroWinklerSimilarity.java",
+              "start": 107
+            }
+          ],
+          "tokens": 455
+        },
+        {
+          "id": "441cf77d1c7483363189a1529fce59096647b7ffd3f0e4503cde651f0d0db9da",
+          "information": 1191.8761,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 771,
+              "end": 853,
+              "marker_line": null,
+              "method": "readWithQuotes",
+              "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+              "start": 775
+            },
+            {
+              "declaration": 778,
+              "end": 860,
+              "marker_line": null,
+              "method": "readWithQuotes",
+              "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+              "start": 782
+            }
+          ],
+          "tokens": 323
+        },
+        {
+          "id": "eea3c6028598fe0722adb8246fc49e5fe61b776a02f3354b5058e40ffda6a3aa",
+          "information": 995.3568,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 771,
+              "end": 848,
+              "marker_line": null,
+              "method": "readWithQuotes",
+              "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+              "start": 784
+            },
+            {
+              "declaration": 778,
+              "end": 855,
+              "marker_line": null,
+              "method": "readWithQuotes",
+              "path": "src/main/java/org/apache/commons/text/StringTokenizer.java",
+              "start": 791
+            }
+          ],
+          "tokens": 274
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 165,
+          "match": {
+            "id": "98adf5d7cf60d66eb0853a2c0701dd2209e70caa1e732a9d53ea8fbb2c38eed4",
+            "locations": [
+              {
+                "body_tokens": 35,
+                "end": 56,
+                "id": "src/main/java/junit/framework/TestFailure.java:51:trace",
+                "name": "trace",
+                "occurrence": "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "owner": "TestFailure",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "span_end": 53,
+                "span_start": 51,
+                "start": 51
+              },
+              {
+                "body_tokens": 35,
+                "end": 77,
+                "id": "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace",
+                "name": "getTrace",
+                "occurrence": "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0",
+                "owner": "Failure",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "span_end": 74,
+                "span_start": 72,
+                "start": 72
+              },
+              {
+                "body_tokens": 33,
+                "end": 110,
+                "id": "src/main/java/junit/framework/TestSuite.java:105:exceptionToString",
+                "name": "exceptionToString",
+                "occurrence": "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0",
+                "owner": "TestSuite",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "span_end": 107,
+                "span_start": 105,
+                "start": 105
+              },
+              {
+                "body_tokens": 43,
+                "end": 272,
+                "id": "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace",
+                "name": "getFilteredTrace",
+                "occurrence": "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0",
+                "owner": "BaseTestRunner",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "span_end": 268,
+                "span_start": 266,
+                "start": 266
+              }
+            ],
+            "tokens": 18,
+            "verified_pairs": [
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ],
+              [
+                "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ]
+            ]
+          },
+          "order": "bf49edf64408ff5d1f4b9fef82d2959397d27402bdf3e20ca14a235129381c48",
+          "rank": 67
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "8c4cab69d13cfec35ba3d0cf0429d437ee39361b9532234dc35a9d7d2db55152",
+            "information": 86.3846,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 51,
+                "end": 53,
+                "marker_line": null,
+                "method": "trace",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "start": 52
+              },
+              {
+                "declaration": 105,
+                "end": 107,
+                "marker_line": null,
+                "method": "exceptionToString",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "start": 106
+              },
+              {
+                "declaration": 266,
+                "end": 268,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 267
+              },
+              {
+                "declaration": 277,
+                "end": 283,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 282
+              },
+              {
+                "declaration": 72,
+                "end": 74,
+                "marker_line": null,
+                "method": "getTrace",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "start": 73
+              }
+            ],
+            "tokens": 17
+          },
+          "order": "c69b06659312a1c2a096f69f0155a320cdb0eeda97af9c2b69e13abb1d460b7e",
+          "rank": 1,
+          "same_group_after": true
+        },
+        "information": {
+          "count": 96,
+          "match": {
+            "id": "8c4cab69d13cfec35ba3d0cf0429d437ee39361b9532234dc35a9d7d2db55152",
+            "information": 86.3846,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 51,
+                "end": 53,
+                "marker_line": null,
+                "method": "trace",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "start": 52
+              },
+              {
+                "declaration": 105,
+                "end": 107,
+                "marker_line": null,
+                "method": "exceptionToString",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "start": 106
+              },
+              {
+                "declaration": 266,
+                "end": 268,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 267
+              },
+              {
+                "declaration": 277,
+                "end": 283,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 282
+              },
+              {
+                "declaration": 72,
+                "end": 74,
+                "marker_line": null,
+                "method": "getTrace",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "start": 73
+              }
+            ],
+            "tokens": 17
+          },
+          "order": "24f43aaa68d08bbdc75d236b22d1ea2f16856c9cc430f916263914d336018d8b",
+          "rank": 2,
+          "same_group_after": true
+        },
+        "length": {
+          "count": 165,
+          "match": {
+            "id": "98adf5d7cf60d66eb0853a2c0701dd2209e70caa1e732a9d53ea8fbb2c38eed4",
+            "locations": [
+              {
+                "body_tokens": 35,
+                "end": 56,
+                "id": "src/main/java/junit/framework/TestFailure.java:51:trace",
+                "name": "trace",
+                "occurrence": "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "owner": "TestFailure",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "span_end": 53,
+                "span_start": 51,
+                "start": 51
+              },
+              {
+                "body_tokens": 35,
+                "end": 77,
+                "id": "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace",
+                "name": "getTrace",
+                "occurrence": "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0",
+                "owner": "Failure",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "span_end": 74,
+                "span_start": 72,
+                "start": 72
+              },
+              {
+                "body_tokens": 33,
+                "end": 110,
+                "id": "src/main/java/junit/framework/TestSuite.java:105:exceptionToString",
+                "name": "exceptionToString",
+                "occurrence": "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0",
+                "owner": "TestSuite",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "span_end": 107,
+                "span_start": 105,
+                "start": 105
+              },
+              {
+                "body_tokens": 43,
+                "end": 272,
+                "id": "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace",
+                "name": "getFilteredTrace",
+                "occurrence": "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0",
+                "owner": "BaseTestRunner",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "span_end": 268,
+                "span_start": 266,
+                "start": 266
+              }
+            ],
+            "tokens": 18,
+            "verified_pairs": [
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ],
+              [
+                "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ]
+            ]
+          },
+          "order": "5f4b7a947e891cd505ccecb102fca03bbcbe1fe0b4e49aa22e125f29aec12be1",
+          "rank": 47
+        },
+        "lexical_cursor": {
+          "count": 1,
+          "match": {
+            "id": "98adf5d7cf60d66eb0853a2c0701dd2209e70caa1e732a9d53ea8fbb2c38eed4",
+            "locations": [
+              {
+                "body_tokens": 35,
+                "end": 56,
+                "id": "src/main/java/junit/framework/TestFailure.java:51:trace",
+                "name": "trace",
+                "occurrence": "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "owner": "TestFailure",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "span_end": 53,
+                "span_start": 51,
+                "start": 51
+              },
+              {
+                "body_tokens": 35,
+                "end": 77,
+                "id": "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace",
+                "name": "getTrace",
+                "occurrence": "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0",
+                "owner": "Failure",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "span_end": 74,
+                "span_start": 72,
+                "start": 72
+              },
+              {
+                "body_tokens": 33,
+                "end": 110,
+                "id": "src/main/java/junit/framework/TestSuite.java:105:exceptionToString",
+                "name": "exceptionToString",
+                "occurrence": "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0",
+                "owner": "TestSuite",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "span_end": 107,
+                "span_start": 105,
+                "start": 105
+              },
+              {
+                "body_tokens": 43,
+                "end": 272,
+                "id": "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace",
+                "name": "getFilteredTrace",
+                "occurrence": "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0",
+                "owner": "BaseTestRunner",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "span_end": 268,
+                "span_start": 266,
+                "start": 266
+              }
+            ],
+            "tokens": 18,
+            "verified_pairs": [
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestFailure.java:51:trace@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ],
+              [
+                "src/main/java/junit/framework/TestSuite.java:105:exceptionToString@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ],
+              [
+                "src/main/java/junit/runner/BaseTestRunner.java:266:getFilteredTrace@0",
+                "src/main/java/org/junit/runner/notification/Failure.java:72:getTrace@0"
+              ]
+            ]
+          },
+          "order": "920ab8d00064fe49a09845fc611df1e7e370bd31e8f8cf80a0f8ef1b3dc656c8",
+          "rank": 1
+        },
+        "markers": {
+          "count": 96,
+          "match": {
+            "id": "8c4cab69d13cfec35ba3d0cf0429d437ee39361b9532234dc35a9d7d2db55152",
+            "information": 86.3846,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 51,
+                "end": 53,
+                "marker_line": null,
+                "method": "trace",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "start": 52
+              },
+              {
+                "declaration": 105,
+                "end": 107,
+                "marker_line": null,
+                "method": "exceptionToString",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "start": 106
+              },
+              {
+                "declaration": 266,
+                "end": 268,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 267
+              },
+              {
+                "declaration": 277,
+                "end": 283,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 282
+              },
+              {
+                "declaration": 72,
+                "end": 74,
+                "marker_line": null,
+                "method": "getTrace",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "start": 73
+              }
+            ],
+            "tokens": 17
+          },
+          "order": "8d69acbf6b7521f3101f29eb7a004c41aa136ec0e79ee25129a30ff945ac2449",
+          "rank": 3,
+          "same_group_after": true
+        },
+        "savings": {
+          "count": 96,
+          "match": {
+            "id": "8c4cab69d13cfec35ba3d0cf0429d437ee39361b9532234dc35a9d7d2db55152",
+            "information": 86.3846,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 51,
+                "end": 53,
+                "marker_line": null,
+                "method": "trace",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "start": 52
+              },
+              {
+                "declaration": 105,
+                "end": 107,
+                "marker_line": null,
+                "method": "exceptionToString",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "start": 106
+              },
+              {
+                "declaration": 266,
+                "end": 268,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 267
+              },
+              {
+                "declaration": 277,
+                "end": 283,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 282
+              },
+              {
+                "declaration": 72,
+                "end": 74,
+                "marker_line": null,
+                "method": "getTrace",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "start": 73
+              }
+            ],
+            "tokens": 17
+          },
+          "order": "8d69acbf6b7521f3101f29eb7a004c41aa136ec0e79ee25129a30ff945ac2449",
+          "rank": 3,
+          "same_group_after": true
+        },
+        "statements": {
+          "count": 96,
+          "match": {
+            "id": "8c4cab69d13cfec35ba3d0cf0429d437ee39361b9532234dc35a9d7d2db55152",
+            "information": 86.3846,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 51,
+                "end": 53,
+                "marker_line": null,
+                "method": "trace",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "start": 52
+              },
+              {
+                "declaration": 105,
+                "end": 107,
+                "marker_line": null,
+                "method": "exceptionToString",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "start": 106
+              },
+              {
+                "declaration": 266,
+                "end": 268,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 267
+              },
+              {
+                "declaration": 277,
+                "end": 283,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 282
+              },
+              {
+                "declaration": 72,
+                "end": 74,
+                "marker_line": null,
+                "method": "getTrace",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "start": 73
+              }
+            ],
+            "tokens": 17
+          },
+          "order": "cedc7869e3bcb7d3db250f2af9741dbab049fa7cbe32a4612820150451b8f606",
+          "rank": 37,
+          "same_group_after": true
+        },
+        "within": {
+          "count": 96,
+          "match": {
+            "id": "8c4cab69d13cfec35ba3d0cf0429d437ee39361b9532234dc35a9d7d2db55152",
+            "information": 86.3846,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 51,
+                "end": 53,
+                "marker_line": null,
+                "method": "trace",
+                "path": "src/main/java/junit/framework/TestFailure.java",
+                "start": 52
+              },
+              {
+                "declaration": 105,
+                "end": 107,
+                "marker_line": null,
+                "method": "exceptionToString",
+                "path": "src/main/java/junit/framework/TestSuite.java",
+                "start": 106
+              },
+              {
+                "declaration": 266,
+                "end": 268,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 267
+              },
+              {
+                "declaration": 277,
+                "end": 283,
+                "marker_line": null,
+                "method": "getFilteredTrace",
+                "path": "src/main/java/junit/runner/BaseTestRunner.java",
+                "start": 282
+              },
+              {
+                "declaration": 72,
+                "end": 74,
+                "marker_line": null,
+                "method": "getTrace",
+                "path": "src/main/java/org/junit/runner/notification/Failure.java",
+                "start": 73
+              }
+            ],
+            "tokens": 17
+          },
+          "order": "7620b0d555a14f6875dd8fea4926e091526fea1002df9a9eb24e7aa039fdf5aa",
+          "rank": 7,
+          "same_group_after": true
+        }
+      },
+      "expected": [
+        {
+          "end": 53,
+          "path": "src/main/java/junit/framework/TestFailure.java",
+          "sha256": "c7dec4271047fdfa39e243031b8c76ad64fa7c1b19e85743f32e95bb553d7b48",
+          "start": 52
+        },
+        {
+          "end": 107,
+          "path": "src/main/java/junit/framework/TestSuite.java",
+          "sha256": "c7dec4271047fdfa39e243031b8c76ad64fa7c1b19e85743f32e95bb553d7b48",
+          "start": 106
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 196
+        },
+        "token_limit_reached": 0,
+        "units": 804
+      },
+      "partition": "development",
+      "project": "junit-team/junit4",
+      "seconds": {
+        "after": 0.234279289999904,
+        "before": 0.319289323000703,
+        "lexical": 0.3886849990012706
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 2116,
+          "candidates": 95,
+          "files": 196,
+          "files_with_parse_errors": 0,
+          "methods": 1389,
+          "saturated_shapes": 1,
+          "source_manifest": "e1d2a7153489b42a4fa732f8c44a9da0462bae09b169c1db9b9bda4dd2884b0f"
+        },
+        "before": {
+          "blocks": 2116,
+          "candidates": 96,
+          "files": 196,
+          "files_with_parse_errors": 0,
+          "methods": 1389,
+          "saturated_shapes": 1,
+          "source_manifest": "17c9b8fd72bbde2fb3f144e732437cf5d854875ebeaaa2b73cfeb0c7a379311b"
+        }
+      },
+      "top": [
+        {
+          "id": "fb7144eaeec09d12e76cf1f69ba5977a84720f72dd01574623342040708a81f6",
+          "information": 264.0142,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 87,
+              "end": 94,
+              "marker_line": null,
+              "method": "getSuperClasses",
+              "path": "src/main/java/org/junit/internal/runners/TestClass.java",
+              "start": 88
+            },
+            {
+              "declaration": 170,
+              "end": 177,
+              "marker_line": null,
+              "method": "getSuperClasses",
+              "path": "src/main/java/org/junit/runners/model/TestClass.java",
+              "start": 171
+            }
+          ],
+          "tokens": 54
+        },
+        {
+          "id": "2b4c028445ae80c2dd0f46a16636dedf9557f94b93b22841a76a927b823dc3c6",
+          "information": 173.4455,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 23,
+              "end": 33,
+              "marker_line": null,
+              "method": "getSingleDataPointFields",
+              "path": "src/main/java/org/junit/experimental/theories/internal/SpecificDataPointsSupplier.java",
+              "start": 30
+            },
+            {
+              "declaration": 57,
+              "end": 67,
+              "marker_line": null,
+              "method": "getSingleDataPointMethods",
+              "path": "src/main/java/org/junit/experimental/theories/internal/SpecificDataPointsSupplier.java",
+              "start": 64
+            }
+          ],
+          "tokens": 41
+        },
+        {
+          "id": "9adecc14fb6af9f64dfd9b3da399e13d27d3055cb0dcadcd0121756c1a1209b0",
+          "information": 173.0829,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 40,
+              "end": 50,
+              "marker_line": null,
+              "method": "getDataPointsFields",
+              "path": "src/main/java/org/junit/experimental/theories/internal/SpecificDataPointsSupplier.java",
+              "start": 47
+            },
+            {
+              "declaration": 74,
+              "end": 84,
+              "marker_line": null,
+              "method": "getDataPointsMethods",
+              "path": "src/main/java/org/junit/experimental/theories/internal/SpecificDataPointsSupplier.java",
+              "start": 81
+            }
+          ],
+          "tokens": 41
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 272,
+          "match": {
+            "id": "92f43eef32a894b7ad352da676dc3130c8db0d9344f00372828f5bbdcae52316",
+            "locations": [
+              {
+                "body_tokens": 49,
+                "end": 73,
+                "id": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt",
+                "name": "getLittleEndianInt",
+                "occurrence": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt@0",
+                "owner": "MurmurHash2",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "span_end": 73,
+                "span_start": 68,
+                "start": 68
+              },
+              {
+                "body_tokens": 49,
+                "end": 387,
+                "id": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt",
+                "name": "getLittleEndianInt",
+                "occurrence": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt@0",
+                "owner": "MurmurHash3",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "span_end": 387,
+                "span_start": 380,
+                "start": 380
+              }
+            ],
+            "tokens": 49,
+            "verified_pairs": [
+              [
+                "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt@0",
+                "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt@0"
+              ]
+            ]
+          },
+          "order": "6a6bd581758adb23510e08783625ca96942e6ea4e7a2548f171aba4f1adc9ff4",
+          "rank": 3
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "b83eb5db4a6597456587006cc54795d6c1fdbd2816edb781071f0ac568442070",
+            "information": 251.4569,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 68,
+                "end": 72,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "start": 69
+              },
+              {
+                "declaration": 380,
+                "end": 385,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "start": 382
+              },
+              {
+                "declaration": 56,
+                "end": 60,
+                "marker_line": null,
+                "method": "getInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/XXHash32.java",
+                "start": 57
+              }
+            ],
+            "tokens": 47
+          },
+          "order": "df061db8ca800b72fe81c6d9393714276f6d839282fdfd641cb0740d377c50f8",
+          "rank": 1,
+          "same_group_after": true
+        },
+        "information": {
+          "count": 227,
+          "match": {
+            "id": "b83eb5db4a6597456587006cc54795d6c1fdbd2816edb781071f0ac568442070",
+            "information": 251.4569,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 68,
+                "end": 72,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "start": 69
+              },
+              {
+                "declaration": 380,
+                "end": 385,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "start": 382
+              },
+              {
+                "declaration": 56,
+                "end": 60,
+                "marker_line": null,
+                "method": "getInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/XXHash32.java",
+                "start": 57
+              }
+            ],
+            "tokens": 47
+          },
+          "order": "2187cb62a119787cc16ab646fcd6d1cb56707f691245c0fbef9e7362d03923ca",
+          "rank": 7,
+          "same_group_after": true
+        },
+        "length": {
+          "count": 272,
+          "match": {
+            "id": "92f43eef32a894b7ad352da676dc3130c8db0d9344f00372828f5bbdcae52316",
+            "locations": [
+              {
+                "body_tokens": 49,
+                "end": 73,
+                "id": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt",
+                "name": "getLittleEndianInt",
+                "occurrence": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt@0",
+                "owner": "MurmurHash2",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "span_end": 73,
+                "span_start": 68,
+                "start": 68
+              },
+              {
+                "body_tokens": 49,
+                "end": 387,
+                "id": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt",
+                "name": "getLittleEndianInt",
+                "occurrence": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt@0",
+                "owner": "MurmurHash3",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "span_end": 387,
+                "span_start": 380,
+                "start": 380
+              }
+            ],
+            "tokens": 49,
+            "verified_pairs": [
+              [
+                "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt@0",
+                "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt@0"
+              ]
+            ]
+          },
+          "order": "51eecb657c607c7c74756a9482dff0e4587b685f73dca8ad92514496e44ede61",
+          "rank": 15
+        },
+        "lexical_cursor": {
+          "count": 1,
+          "match": {
+            "id": "92f43eef32a894b7ad352da676dc3130c8db0d9344f00372828f5bbdcae52316",
+            "locations": [
+              {
+                "body_tokens": 49,
+                "end": 73,
+                "id": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt",
+                "name": "getLittleEndianInt",
+                "occurrence": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt@0",
+                "owner": "MurmurHash2",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "span_end": 73,
+                "span_start": 68,
+                "start": 68
+              },
+              {
+                "body_tokens": 49,
+                "end": 387,
+                "id": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt",
+                "name": "getLittleEndianInt",
+                "occurrence": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt@0",
+                "owner": "MurmurHash3",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "span_end": 387,
+                "span_start": 380,
+                "start": 380
+              }
+            ],
+            "tokens": 49,
+            "verified_pairs": [
+              [
+                "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java:68:getLittleEndianInt@0",
+                "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java:380:getLittleEndianInt@0"
+              ]
+            ]
+          },
+          "order": "04041ce0281b585e9444b77ad653315d3f57173692da823ef5e7f8cc1e04ab12",
+          "rank": 1
+        },
+        "markers": {
+          "count": 227,
+          "match": {
+            "id": "b83eb5db4a6597456587006cc54795d6c1fdbd2816edb781071f0ac568442070",
+            "information": 251.4569,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 68,
+                "end": 72,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "start": 69
+              },
+              {
+                "declaration": 380,
+                "end": 385,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "start": 382
+              },
+              {
+                "declaration": 56,
+                "end": 60,
+                "marker_line": null,
+                "method": "getInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/XXHash32.java",
+                "start": 57
+              }
+            ],
+            "tokens": 47
+          },
+          "order": "9611aa2ba33c97d4a7f402036c13f5bf72def296f26f1b4ca344ec1438e6d402",
+          "rank": 19,
+          "same_group_after": true
+        },
+        "savings": {
+          "count": 227,
+          "match": {
+            "id": "b83eb5db4a6597456587006cc54795d6c1fdbd2816edb781071f0ac568442070",
+            "information": 251.4569,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 68,
+                "end": 72,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "start": 69
+              },
+              {
+                "declaration": 380,
+                "end": 385,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "start": 382
+              },
+              {
+                "declaration": 56,
+                "end": 60,
+                "marker_line": null,
+                "method": "getInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/XXHash32.java",
+                "start": 57
+              }
+            ],
+            "tokens": 47
+          },
+          "order": "9611aa2ba33c97d4a7f402036c13f5bf72def296f26f1b4ca344ec1438e6d402",
+          "rank": 19,
+          "same_group_after": true
+        },
+        "statements": {
+          "count": 227,
+          "match": {
+            "id": "b83eb5db4a6597456587006cc54795d6c1fdbd2816edb781071f0ac568442070",
+            "information": 251.4569,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 68,
+                "end": 72,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "start": 69
+              },
+              {
+                "declaration": 380,
+                "end": 385,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "start": 382
+              },
+              {
+                "declaration": 56,
+                "end": 60,
+                "marker_line": null,
+                "method": "getInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/XXHash32.java",
+                "start": 57
+              }
+            ],
+            "tokens": 47
+          },
+          "order": "ebc7630dd31ebda7393ba37c8a6b5ae50d7d29ddb9c1b4ae563ec1221a0738d6",
+          "rank": 21,
+          "same_group_after": true
+        },
+        "within": {
+          "count": 227,
+          "match": {
+            "id": "b83eb5db4a6597456587006cc54795d6c1fdbd2816edb781071f0ac568442070",
+            "information": 251.4569,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 68,
+                "end": 72,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+                "start": 69
+              },
+              {
+                "declaration": 380,
+                "end": 385,
+                "marker_line": null,
+                "method": "getLittleEndianInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+                "start": 382
+              },
+              {
+                "declaration": 56,
+                "end": 60,
+                "marker_line": null,
+                "method": "getInt",
+                "path": "src/main/java/org/apache/commons/codec/digest/XXHash32.java",
+                "start": 57
+              }
+            ],
+            "tokens": 47
+          },
+          "order": "954925bdda7399999bb397a41501c0ff9a94b1a2e31dfaa1df391fa5772daa39",
+          "rank": 70,
+          "same_group_after": true
+        }
+      },
+      "expected": [
+        {
+          "end": 72,
+          "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+          "sha256": "8db8f7868059aeb9dffe99205b958e2e63331be47d1f0ba4a318579688032891",
+          "start": 69
+        },
+        {
+          "end": 385,
+          "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+          "sha256": "8db8f7868059aeb9dffe99205b958e2e63331be47d1f0ba4a318579688032891",
+          "start": 382
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 80
+        },
+        "token_limit_reached": 0,
+        "units": 680
+      },
+      "partition": "development",
+      "project": "apache/commons-codec",
+      "seconds": {
+        "after": 0.34913584899913985,
+        "before": 0.3484337099998811,
+        "lexical": 0.46823635599866975
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 1909,
+          "candidates": 227,
+          "files": 81,
+          "files_with_parse_errors": 0,
+          "methods": 957,
+          "saturated_shapes": 2,
+          "source_manifest": "6bda3fee9cb231d3a7f38a7034e2dd4e15e5133bffe5bc544f6c1855b4f859b8"
+        },
+        "before": {
+          "blocks": 1911,
+          "candidates": 227,
+          "files": 80,
+          "files_with_parse_errors": 0,
+          "methods": 959,
+          "saturated_shapes": 2,
+          "source_manifest": "4eb3dbbf47ff576e0162721d060faff6e4a85220f5af826e5fd16a5f15282a6c"
+        }
+      },
+      "top": [
+        {
+          "id": "bf56c6beb5f61ca97b332235327620a7d9208dd5d1afe9bc52217b44e776e8b8",
+          "information": 1286.2332,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 53,
+              "end": 96,
+              "marker_line": null,
+              "method": "encode",
+              "path": "src/main/java/org/apache/commons/codec/language/Caverphone1.java",
+              "start": 71
+            },
+            {
+              "declaration": 53,
+              "end": 99,
+              "marker_line": null,
+              "method": "encode",
+              "path": "src/main/java/org/apache/commons/codec/language/Caverphone2.java",
+              "start": 75
+            }
+          ],
+          "tokens": 231
+        },
+        {
+          "id": "cd8340b3950edcdb29cce168e4b544bae5bc158754f3b34a8b59178822835976",
+          "information": 684.8557,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 82,
+              "end": 90,
+              "marker_line": null,
+              "method": "getLittleEndianLong",
+              "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+              "start": 83
+            },
+            {
+              "declaration": 396,
+              "end": 405,
+              "marker_line": null,
+              "method": "getLittleEndianLong",
+              "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+              "start": 398
+            }
+          ],
+          "tokens": 123
+        },
+        {
+          "id": "ba7cc78c22222772a8c7bfae47ee194e2c25ca0014c0f803729ce7fa9f543ddb",
+          "information": 671.9859,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 53,
+              "end": 107,
+              "marker_line": null,
+              "method": "encode",
+              "path": "src/main/java/org/apache/commons/codec/language/Caverphone1.java",
+              "start": 97
+            },
+            {
+              "declaration": 53,
+              "end": 114,
+              "marker_line": null,
+              "method": "encode",
+              "path": "src/main/java/org/apache/commons/codec/language/Caverphone2.java",
+              "start": 104
+            }
+          ],
+          "tokens": 121
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "coverage": {
+      "hits": 2,
+      "mrr": 0.08706467661691542,
+      "n": 4,
+      "ndcg10": 0.125,
+      "recall": {
+        "1": 0.0,
+        "10": 0.25,
+        "25": 0.25,
+        "5": 0.25
+      }
+    },
+    "cursor": {
+      "hits": 4,
+      "mrr": 0.8125,
+      "n": 4,
+      "ndcg10": 0.8576691395183482,
+      "recall": {
+        "1": 0.75,
+        "10": 1.0,
+        "25": 1.0,
+        "5": 1.0
+      }
+    },
+    "information": {
+      "hits": 4,
+      "mrr": 0.16279399386826807,
+      "n": 4,
+      "ndcg10": 0.2410657717261977,
+      "recall": {
+        "1": 0.0,
+        "10": 0.5,
+        "25": 0.5,
+        "5": 0.25
+      }
+    },
+    "length": {
+      "hits": 2,
+      "mrr": 0.02198581560283688,
+      "n": 4,
+      "ndcg10": 0.0,
+      "recall": {
+        "1": 0.0,
+        "10": 0.0,
+        "25": 0.25,
+        "5": 0.0
+      }
+    },
+    "lexical_cursor": {
+      "hits": 2,
+      "mrr": 0.5,
+      "n": 4,
+      "ndcg10": 0.5,
+      "recall": {
+        "1": 0.5,
+        "10": 0.5,
+        "25": 0.5,
+        "5": 0.5
+      }
+    },
+    "markers": {
+      "hits": 4,
+      "mrr": 0.10620373778268515,
+      "n": 4,
+      "ndcg10": 0.125,
+      "recall": {
+        "1": 0.0,
+        "10": 0.25,
+        "25": 0.5,
+        "5": 0.25
+      }
+    },
+    "savings": {
+      "hits": 4,
+      "mrr": 0.09912302971187807,
+      "n": 4,
+      "ndcg10": 0.125,
+      "recall": {
+        "1": 0.0,
+        "10": 0.25,
+        "25": 0.5,
+        "5": 0.25
+      }
+    },
+    "statements": {
+      "hits": 4,
+      "mrr": 0.021094819627903272,
+      "n": 4,
+      "ndcg10": 0.0,
+      "recall": {
+        "1": 0.0,
+        "10": 0.0,
+        "25": 0.25,
+        "5": 0.0
+      }
+    },
+    "within": {
+      "hits": 4,
+      "mrr": 0.06460540738034344,
+      "n": 4,
+      "ndcg10": 0.15559953991280528,
+      "recall": {
+        "1": 0.0,
+        "10": 0.5,
+        "25": 0.5,
+        "5": 0.0
+      }
+    }
+  }
+}

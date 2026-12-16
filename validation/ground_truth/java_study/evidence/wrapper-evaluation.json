@@ -1,0 +1,1797 @@
+{
+  "compiler_max_rss_kib": 279328,
+  "pooled": {
+    "pairs": 39,
+    "scores": {
+      "compiler": {
+        "accuracy_if_covered": 0.9615384615384616,
+        "correct_over_all": 0.9615384615384616,
+        "coverage": 1.0,
+        "covered": 78,
+        "f1": 0.96,
+        "fn": 3,
+        "fp": 0,
+        "n": 78,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 0.9230769230769231,
+        "tn": 39,
+        "tp": 36
+      },
+      "constructor_filter": {
+        "accuracy_if_covered": 1.0,
+        "correct_over_all": 1.0,
+        "coverage": 1.0,
+        "covered": 78,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 78,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 39,
+        "tp": 39
+      },
+      "name_only": {
+        "accuracy_if_covered": 1.0,
+        "correct_over_all": 1.0,
+        "coverage": 1.0,
+        "covered": 78,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 78,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 39,
+        "tp": 39
+      }
+    },
+    "traps": 0,
+    "unresolved": 6,
+    "verified_transition": 36
+  },
+  "projects": {
+    "glazedlists/glazedlists": {
+      "pairs": 12,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 12
+    },
+    "intive-FDV/DynamicJasper": {
+      "pairs": 3,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 0.5,
+          "correct_over_all": 0.5,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 3,
+          "tp": 0
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        }
+      },
+      "traps": 0,
+      "unresolved": 6,
+      "verified_transition": 0
+    },
+    "opencast/opencast": {
+      "pairs": 12,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 12
+    },
+    "reisaraujo-miguel/jflap-ng": {
+      "pairs": 12,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 12
+    }
+  },
+  "results": [
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 2135,
+          "errors": 1391,
+          "files": 9,
+          "unresolved": 1438
+        },
+        "edges": 0,
+        "seconds": 1.5927969470012613,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 49,
+            "name_only": false,
+            "path": "modules/asset-manager-api/src/test/java/org/opencastproject/assetmanager/api/test/ValueTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 49,
+                "path": "modules/asset-manager-api/src/test/java/org/opencastproject/assetmanager/api/test/ValueTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 68,
+            "name_only": false,
+            "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 68,
+                "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 80,
+            "name_only": false,
+            "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 80,
+                "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 189,
+            "name_only": false,
+            "path": "modules/common/src/test/java/org/opencastproject/mediapackage/track/AdaptivePlaylistTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 189,
+                "path": "modules/common/src/test/java/org/opencastproject/mediapackage/track/AdaptivePlaylistTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 41,
+            "name_only": false,
+            "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 41,
+                "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 62,
+            "name_only": false,
+            "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 62,
+                "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 123,
+            "name_only": false,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 123,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 342,
+            "name_only": false,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 342,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 106,
+            "name_only": false,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ConcatWorkflowOperationHandlerTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 106,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ConcatWorkflowOperationHandlerTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 103,
+            "name_only": false,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/DemuxWorkflowOperationHandlerTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 103,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/DemuxWorkflowOperationHandlerTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 102,
+            "name_only": false,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ImageToVideoWorkflowOperationHandlerTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 102,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ImageToVideoWorkflowOperationHandlerTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 104,
+            "name_only": false,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/MultiEncodeWorkflowOperationHandlerTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 104,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/MultiEncodeWorkflowOperationHandlerTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Long.valueOf"
+              }
+            ]
+          }
+        ],
+        "source": "52c12eb979982818e8ce6c09977af330318516a7eb3e716277ce819b1302dada",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "d2e8c5e47372eeb219331f61d7120a4579e5d720",
+      "before": {
+        "all_deprecations": 12,
+        "coverage": {
+          "calls": 2135,
+          "errors": 1391,
+          "files": 9,
+          "unresolved": 1438
+        },
+        "edges": 0,
+        "seconds": 2.088514054999905,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 49,
+            "name_only": true,
+            "path": "modules/asset-manager-api/src/test/java/org/opencastproject/assetmanager/api/test/ValueTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 49,
+                "path": "modules/asset-manager-api/src/test/java/org/opencastproject/assetmanager/api/test/ValueTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 68,
+            "name_only": true,
+            "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 68,
+                "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 80,
+            "name_only": true,
+            "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 80,
+                "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 189,
+            "name_only": true,
+            "path": "modules/common/src/test/java/org/opencastproject/mediapackage/track/AdaptivePlaylistTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 189,
+                "path": "modules/common/src/test/java/org/opencastproject/mediapackage/track/AdaptivePlaylistTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 41,
+            "name_only": true,
+            "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 41,
+                "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 62,
+            "name_only": true,
+            "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 62,
+                "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 123,
+            "name_only": true,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 123,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 342,
+            "name_only": true,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 342,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 106,
+            "name_only": true,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ConcatWorkflowOperationHandlerTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 106,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ConcatWorkflowOperationHandlerTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 103,
+            "name_only": true,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/DemuxWorkflowOperationHandlerTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 103,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/DemuxWorkflowOperationHandlerTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 102,
+            "name_only": true,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ImageToVideoWorkflowOperationHandlerTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 102,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ImageToVideoWorkflowOperationHandlerTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 104,
+            "name_only": true,
+            "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/MultiEncodeWorkflowOperationHandlerTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 104,
+                "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/MultiEncodeWorkflowOperationHandlerTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Long.<init>"
+              }
+            ]
+          }
+        ],
+        "source": "b0d88f3d7a5eb94d6b75a5cd39ef30f6a8c752af556c134ebec5e6c058e75950",
+        "specific": 12,
+        "traps": []
+      },
+      "partition": "evaluation",
+      "project": "opencast/opencast"
+    },
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 894,
+          "errors": 197,
+          "files": 6,
+          "unresolved": 346
+        },
+        "edges": 0,
+        "seconds": 1.062667906999195,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 674,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/ListSelection.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 674,
+                "path": "core/src/main/java/ca/odell/glazedlists/ListSelection.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 252,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 252,
+                "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 259,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 259,
+                "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 125,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 125,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 126,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 126,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 153,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 153,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 101,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/gui/SortingState.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 101,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/gui/SortingState.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 152,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 152,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 155,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 155,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 171,
+            "name_only": false,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 171,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 54,
+            "name_only": false,
+            "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 54,
+                "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 60,
+            "name_only": false,
+            "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 60,
+                "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          }
+        ],
+        "source": "c05eb20ccd2ed4a8b1f49643392907ef168fc42e0484210936fd8b64a5e05d3e",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "db2630efa572f4b45ae4757e1ad03b7f5886db3f",
+      "before": {
+        "all_deprecations": 33,
+        "coverage": {
+          "calls": 894,
+          "errors": 197,
+          "files": 6,
+          "unresolved": 346
+        },
+        "edges": 0,
+        "seconds": 1.1128157249986543,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 674,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/ListSelection.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 674,
+                "path": "core/src/main/java/ca/odell/glazedlists/ListSelection.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 252,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 252,
+                "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 259,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 259,
+                "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 125,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 125,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 126,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 126,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 153,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 153,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 101,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/gui/SortingState.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 101,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/gui/SortingState.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 152,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 152,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 155,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 155,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 171,
+            "name_only": true,
+            "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 171,
+                "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 54,
+            "name_only": true,
+            "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 54,
+                "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 60,
+            "name_only": true,
+            "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 60,
+                "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          }
+        ],
+        "source": "0cccd933ee0d652b3d25f0aa56e59e411f649adea104c3cc4a840a004c4a39da",
+        "specific": 33,
+        "traps": []
+      },
+      "partition": "evaluation",
+      "project": "glazedlists/glazedlists"
+    },
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 1591,
+          "errors": 761,
+          "files": 9,
+          "unresolved": 710
+        },
+        "edges": 3,
+        "seconds": 1.3356771430007939,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 69,
+            "name_only": false,
+            "path": "grammar/parse/LRParseTable.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 69,
+                "path": "grammar/parse/LRParseTable.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 71,
+            "name_only": false,
+            "path": "grammar/parse/LRParseTable.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 71,
+                "path": "grammar/parse/LRParseTable.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 154,
+            "name_only": false,
+            "path": "grammar/parse/LRParser.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 154,
+                "path": "grammar/parse/LRParser.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 88,
+            "name_only": false,
+            "path": "gui/HighlightTable.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 88,
+                "path": "gui/HighlightTable.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 130,
+            "name_only": false,
+            "path": "gui/HighlightTable.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 130,
+                "path": "gui/HighlightTable.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 150,
+            "name_only": false,
+            "path": "gui/HighlightTable.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 150,
+                "path": "gui/HighlightTable.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 529,
+            "name_only": false,
+            "path": "gui/action/BatchMultipleSimulateAction.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 529,
+                "path": "gui/action/BatchMultipleSimulateAction.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 553,
+            "name_only": false,
+            "path": "gui/action/MultipleSimulateAction.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 553,
+                "path": "gui/action/MultipleSimulateAction.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 64,
+            "name_only": false,
+            "path": "gui/grammar/convert/GrammarViewer.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 64,
+                "path": "gui/grammar/convert/GrammarViewer.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 202,
+            "name_only": false,
+            "path": "gui/grammar/parse/FirstFollowModel.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 202,
+                "path": "gui/grammar/parse/FirstFollowModel.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Character.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 359,
+            "name_only": false,
+            "path": "gui/grammar/parse/LRParseController.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 359,
+                "path": "gui/grammar/parse/LRParseController.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 224,
+            "name_only": false,
+            "path": "gui/grammar/parse/UnrestrictedTreePanel.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 224,
+                "path": "gui/grammar/parse/UnrestrictedTreePanel.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Double.valueOf"
+              }
+            ]
+          }
+        ],
+        "source": "2d6d4bf1b788610184eecd38495cc84375835f629440ddd84a46339af9610b99",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "c1ff33bc59e0c6928e93b2afe82c366be32a01fd",
+      "before": {
+        "all_deprecations": 12,
+        "coverage": {
+          "calls": 1591,
+          "errors": 761,
+          "files": 9,
+          "unresolved": 710
+        },
+        "edges": 3,
+        "seconds": 1.2232910380007525,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 69,
+            "name_only": true,
+            "path": "grammar/parse/LRParseTable.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 69,
+                "path": "grammar/parse/LRParseTable.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 71,
+            "name_only": true,
+            "path": "grammar/parse/LRParseTable.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 71,
+                "path": "grammar/parse/LRParseTable.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 154,
+            "name_only": true,
+            "path": "grammar/parse/LRParser.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 154,
+                "path": "grammar/parse/LRParser.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 88,
+            "name_only": true,
+            "path": "gui/HighlightTable.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 88,
+                "path": "gui/HighlightTable.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 130,
+            "name_only": true,
+            "path": "gui/HighlightTable.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 130,
+                "path": "gui/HighlightTable.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 150,
+            "name_only": true,
+            "path": "gui/HighlightTable.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 150,
+                "path": "gui/HighlightTable.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 529,
+            "name_only": true,
+            "path": "gui/action/BatchMultipleSimulateAction.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 529,
+                "path": "gui/action/BatchMultipleSimulateAction.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 553,
+            "name_only": true,
+            "path": "gui/action/MultipleSimulateAction.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 553,
+                "path": "gui/action/MultipleSimulateAction.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 64,
+            "name_only": true,
+            "path": "gui/grammar/convert/GrammarViewer.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 64,
+                "path": "gui/grammar/convert/GrammarViewer.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 202,
+            "name_only": true,
+            "path": "gui/grammar/parse/FirstFollowModel.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 202,
+                "path": "gui/grammar/parse/FirstFollowModel.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Character.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 359,
+            "name_only": true,
+            "path": "gui/grammar/parse/LRParseController.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 359,
+                "path": "gui/grammar/parse/LRParseController.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 224,
+            "name_only": true,
+            "path": "gui/grammar/parse/UnrestrictedTreePanel.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 224,
+                "path": "gui/grammar/parse/UnrestrictedTreePanel.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Double.<init>"
+              }
+            ]
+          }
+        ],
+        "source": "3c8f272f52a1b5f78f215150d736e86a9064401bad1f8200f248e61e4ee3a664",
+        "specific": 12,
+        "traps": []
+      },
+      "partition": "evaluation",
+      "project": "reisaraujo-miguel/jflap-ng"
+    },
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 161,
+          "errors": 99,
+          "files": 2,
+          "unresolved": 125
+        },
+        "edges": 0,
+        "seconds": 0.712177254999915,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 23,
+            "name_only": false,
+            "path": "src/main/java/ar/com/fdvs/dj/domain/entities/columns/PercentageColumn.java",
+            "replacement": false,
+            "symbols": []
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 33,
+            "name_only": false,
+            "path": "src/main/java/ar/com/fdvs/dj/domain/entities/columns/PercentageColumn.java",
+            "replacement": false,
+            "symbols": []
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 218,
+            "name_only": false,
+            "path": "src/test/java/ar/com/fdvs/dj/test/CustomExpressionReportTest3.java",
+            "replacement": false,
+            "symbols": []
+          }
+        ],
+        "source": "ec8f686f33514932a8dac309c899756417a5f6f8ac4eef50cb1fc8314cc16962",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "2f2ed2e1343e6f1534eb4fbbcb5640b9847977e2",
+      "before": {
+        "all_deprecations": 6,
+        "coverage": {
+          "calls": 167,
+          "errors": 99,
+          "files": 2,
+          "unresolved": 125
+        },
+        "edges": 0,
+        "seconds": 0.7435992310001893,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 23,
+            "name_only": true,
+            "path": "src/main/java/ar/com/fdvs/dj/domain/entities/columns/PercentageColumn.java",
+            "replacement": false,
+            "symbols": []
+          },
+          {
+            "compiler": false,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 33,
+            "name_only": true,
+            "path": "src/main/java/ar/com/fdvs/dj/domain/entities/columns/PercentageColumn.java",
+            "replacement": false,
+            "symbols": []
+          },
+          {
+            "compiler": false,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 218,
+            "name_only": true,
+            "path": "src/test/java/ar/com/fdvs/dj/test/CustomExpressionReportTest3.java",
+            "replacement": false,
+            "symbols": []
+          }
+        ],
+        "source": "a35f0d6cefafd0c7b5d7dbb15b6e75adb34587ba704e4fe92e25f0b61040a204",
+        "specific": 6,
+        "traps": []
+      },
+      "partition": "evaluation",
+      "project": "intive-FDV/DynamicJasper"
+    }
+  ]
+}

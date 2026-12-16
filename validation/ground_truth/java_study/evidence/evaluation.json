@@ -1,0 +1,2690 @@
+{
+  "max_rss_kib": 287728,
+  "results": [
+    {
+      "arms": {
+        "coverage": {
+          "count": 49,
+          "match": null,
+          "order": "3ee41c4900d8321670a83c5ec8a4d8277dff50472fe5f78b24334e1d97e32b03",
+          "rank": null
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+            "information": 243.5794,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 75,
+                "end": 83,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+                "start": 76
+              },
+              {
+                "declaration": 63,
+                "end": 71,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+                "start": 64
+              },
+              {
+                "declaration": 45,
+                "end": 53,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+                "start": 46
+              }
+            ],
+            "tokens": 56
+          },
+          "order": "0a070d86afa63011877d818cf6ce32c11a25d2e53bd95d2d3a99ea808a65377d",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 40,
+          "match": {
+            "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+            "information": 243.5794,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 75,
+                "end": 83,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+                "start": 76
+              },
+              {
+                "declaration": 63,
+                "end": 71,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+                "start": 64
+              },
+              {
+                "declaration": 45,
+                "end": 53,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+                "start": 46
+              }
+            ],
+            "tokens": 56
+          },
+          "order": "d078eafa4106303ca137545c7c913e1f256bf5dafee25a6bb64cbf1dee5b2210",
+          "rank": 4,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 49,
+          "match": null,
+          "order": "6c621270a7188dc4ecd45ea43d2ece09456683ed044001c7ebd84b938a4b353a",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 0,
+          "match": null,
+          "order": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rank": null
+        },
+        "markers": {
+          "count": 40,
+          "match": {
+            "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+            "information": 243.5794,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 75,
+                "end": 83,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+                "start": 76
+              },
+              {
+                "declaration": 63,
+                "end": 71,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+                "start": 64
+              },
+              {
+                "declaration": 45,
+                "end": 53,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+                "start": 46
+              }
+            ],
+            "tokens": 56
+          },
+          "order": "aabffa0c4dfdeed67eb9d01ea03753f85b0b3045e630183c9ca93bbe1021d252",
+          "rank": 4,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 40,
+          "match": {
+            "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+            "information": 243.5794,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 75,
+                "end": 83,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+                "start": 76
+              },
+              {
+                "declaration": 63,
+                "end": 71,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+                "start": 64
+              },
+              {
+                "declaration": 45,
+                "end": 53,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+                "start": 46
+              }
+            ],
+            "tokens": 56
+          },
+          "order": "aabffa0c4dfdeed67eb9d01ea03753f85b0b3045e630183c9ca93bbe1021d252",
+          "rank": 4,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 40,
+          "match": {
+            "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+            "information": 243.5794,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 75,
+                "end": 83,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+                "start": 76
+              },
+              {
+                "declaration": 63,
+                "end": 71,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+                "start": 64
+              },
+              {
+                "declaration": 45,
+                "end": 53,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+                "start": 46
+              }
+            ],
+            "tokens": 56
+          },
+          "order": "7e0f505c9d60372c6f1f299ce91e90490f9b325657ca29c2f5f4efe39d5ef54f",
+          "rank": 3,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 40,
+          "match": {
+            "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+            "information": 243.5794,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 75,
+                "end": 83,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+                "start": 76
+              },
+              {
+                "declaration": 63,
+                "end": 71,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+                "start": 64
+              },
+              {
+                "declaration": 45,
+                "end": 53,
+                "marker_line": null,
+                "method": "write",
+                "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+                "start": 46
+              }
+            ],
+            "tokens": 56
+          },
+          "order": "f0a731df8174cf8909305472c6249ef022af5252849326b44fa59124568b4208",
+          "rank": 14,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 70,
+          "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+          "sha256": "622ed0f4e0ebc8b3b77b2b7321a559ab8a74f2023ef7d1ffb14931a66becb612",
+          "start": 64
+        },
+        {
+          "end": 52,
+          "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+          "sha256": "622ed0f4e0ebc8b3b77b2b7321a559ab8a74f2023ef7d1ffb14931a66becb612",
+          "start": 46
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 30
+        },
+        "token_limit_reached": 0,
+        "units": 168
+      },
+      "partition": "evaluation",
+      "project": "square/javapoet",
+      "seconds": {
+        "after": 0.06532136299938429,
+        "before": 0.05772212900046725,
+        "lexical": 0.0955180829987512
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 387,
+          "candidates": 40,
+          "files": 30,
+          "files_with_parse_errors": 0,
+          "methods": 247,
+          "saturated_shapes": 1,
+          "source_manifest": "53d5bbdb7ea9d1b2d6de52f2888b3fa5a3ae3a1108fe0a00c260a7793ba7833e"
+        },
+        "before": {
+          "blocks": 388,
+          "candidates": 40,
+          "files": 30,
+          "files_with_parse_errors": 0,
+          "methods": 248,
+          "saturated_shapes": 1,
+          "source_manifest": "9aef78582bb2920cd30bb924f4e025ef62b0dbbd15765b2b65e4a7c387085fff"
+        }
+      },
+      "top": [
+        {
+          "id": "818affdd16eeef31080c58e596d69f2111ca7f35d2676024f5b8751b1fd730bf",
+          "information": 620.2815,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 75,
+              "end": 114,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+              "start": 93
+            },
+            {
+              "declaration": 63,
+              "end": 110,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+              "start": 89
+            }
+          ],
+          "tokens": 156
+        },
+        {
+          "id": "07e4199578761967b02c439a89d352f80bb3b6ba48d0013ae5bd1f6d413465bf",
+          "information": 258.2895,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 75,
+              "end": 114,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+              "start": 105
+            },
+            {
+              "declaration": 63,
+              "end": 110,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+              "start": 101
+            },
+            {
+              "declaration": 45,
+              "end": 67,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+              "start": 58
+            }
+          ],
+          "tokens": 68
+        },
+        {
+          "id": "670bd81b52fdfb7dd51bb834a7145be72f48fab1a654201f91b76012c2ff1a4e",
+          "information": 243.5794,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 75,
+              "end": 83,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/ClassWriter.java",
+              "start": 76
+            },
+            {
+              "declaration": 63,
+              "end": 71,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+              "start": 64
+            },
+            {
+              "declaration": 45,
+              "end": 53,
+              "marker_line": null,
+              "method": "write",
+              "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+              "start": 46
+            }
+          ],
+          "tokens": 56
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 5572,
+          "match": null,
+          "order": "e874f3de4d1baef397b3fac91520f841dffa902fb75e89354e77d4942ad68440",
+          "rank": null
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "4ff37d209623a7a03874d3faee51b8a085ffdc8b4beb392a489b5ac100929756",
+            "information": 56.6688,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 660,
+                "end": 664,
+                "marker_line": null,
+                "method": "commit",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 661
+              },
+              {
+                "declaration": 797,
+                "end": 800,
+                "marker_line": null,
+                "method": "rollback",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 798
+              },
+              {
+                "declaration": 1178,
+                "end": 1181,
+                "marker_line": null,
+                "method": "rollbackToSavepoint",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 1179
+              }
+            ],
+            "tokens": 12
+          },
+          "order": "f132f62760713c58f8f42e0e5930ae0c72615f094a23f0a6e6a2906cd629cb2f",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 3739,
+          "match": {
+            "id": "4ff37d209623a7a03874d3faee51b8a085ffdc8b4beb392a489b5ac100929756",
+            "information": 56.6688,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 660,
+                "end": 664,
+                "marker_line": null,
+                "method": "commit",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 661
+              },
+              {
+                "declaration": 797,
+                "end": 800,
+                "marker_line": null,
+                "method": "rollback",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 798
+              },
+              {
+                "declaration": 1178,
+                "end": 1181,
+                "marker_line": null,
+                "method": "rollbackToSavepoint",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 1179
+              }
+            ],
+            "tokens": 12
+          },
+          "order": "848f90a408732d577dc085caef0de93f41f6ae92566288250eae066a695c91f3",
+          "rank": 2391,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 5572,
+          "match": null,
+          "order": "ee119f24414e2c41ecd4de220fc24a7037d03ce45c4376404407f8b20729ba28",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 1,
+          "match": null,
+          "order": "1c58f7982adef4fecbd31088c3cdeb76ec460ec771680b863b6ba72c2d9417a6",
+          "rank": null
+        },
+        "markers": {
+          "count": 3739,
+          "match": {
+            "id": "4ff37d209623a7a03874d3faee51b8a085ffdc8b4beb392a489b5ac100929756",
+            "information": 56.6688,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 660,
+                "end": 664,
+                "marker_line": null,
+                "method": "commit",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 661
+              },
+              {
+                "declaration": 797,
+                "end": 800,
+                "marker_line": null,
+                "method": "rollback",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 798
+              },
+              {
+                "declaration": 1178,
+                "end": 1181,
+                "marker_line": null,
+                "method": "rollbackToSavepoint",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 1179
+              }
+            ],
+            "tokens": 12
+          },
+          "order": "2866b67acd6735ab26beef71e793d187d98b706e94196993e14efc82f723a2ac",
+          "rank": 2111,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 3739,
+          "match": {
+            "id": "4ff37d209623a7a03874d3faee51b8a085ffdc8b4beb392a489b5ac100929756",
+            "information": 56.6688,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 660,
+                "end": 664,
+                "marker_line": null,
+                "method": "commit",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 661
+              },
+              {
+                "declaration": 797,
+                "end": 800,
+                "marker_line": null,
+                "method": "rollback",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 798
+              },
+              {
+                "declaration": 1178,
+                "end": 1181,
+                "marker_line": null,
+                "method": "rollbackToSavepoint",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 1179
+              }
+            ],
+            "tokens": 12
+          },
+          "order": "2866b67acd6735ab26beef71e793d187d98b706e94196993e14efc82f723a2ac",
+          "rank": 2111,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 3739,
+          "match": {
+            "id": "4ff37d209623a7a03874d3faee51b8a085ffdc8b4beb392a489b5ac100929756",
+            "information": 56.6688,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 660,
+                "end": 664,
+                "marker_line": null,
+                "method": "commit",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 661
+              },
+              {
+                "declaration": 797,
+                "end": 800,
+                "marker_line": null,
+                "method": "rollback",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 798
+              },
+              {
+                "declaration": 1178,
+                "end": 1181,
+                "marker_line": null,
+                "method": "rollbackToSavepoint",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 1179
+              }
+            ],
+            "tokens": 12
+          },
+          "order": "0de45ac78a874a2cdbe6e619b755f399cc657c82cde725357548df2d6d0d8a47",
+          "rank": 3445,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 3739,
+          "match": {
+            "id": "4ff37d209623a7a03874d3faee51b8a085ffdc8b4beb392a489b5ac100929756",
+            "information": 56.6688,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 660,
+                "end": 664,
+                "marker_line": null,
+                "method": "commit",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 661
+              },
+              {
+                "declaration": 797,
+                "end": 800,
+                "marker_line": null,
+                "method": "rollback",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 798
+              },
+              {
+                "declaration": 1178,
+                "end": 1181,
+                "marker_line": null,
+                "method": "rollbackToSavepoint",
+                "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+                "start": 1179
+              }
+            ],
+            "tokens": 12
+          },
+          "order": "4c7238ce163eb1b1499652607f6cff1282a34d71f43c425aeeb7645f372d630d",
+          "rank": 2480,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 664,
+          "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+          "sha256": "f9d9254d0d92da92e2584d45ab64347d0099b9db3241aac0ca03e392dd0c77f1",
+          "start": 661
+        },
+        {
+          "end": 800,
+          "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+          "sha256": "60b11e02775015f185ae97f820a2f92b6614c5609cc4c4a4bdb831205ae25124",
+          "start": 798
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 781,
+          "PARTIAL_PARSE": 1,
+          "SIZE_LIMIT": 1
+        },
+        "token_limit_reached": 4,
+        "units": 7697
+      },
+      "partition": "evaluation",
+      "project": "h2database/h2database",
+      "seconds": {
+        "after": 6.823998996000228,
+        "before": 7.174351423998814,
+        "lexical": 6.947361032000117
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 36620,
+          "broken_blocks": 11,
+          "candidates": 3736,
+          "files": 783,
+          "files_with_parse_errors": 1,
+          "methods": 12673,
+          "saturated_shapes": 74,
+          "source_manifest": "26fae282f0a8165d4fbd636165a02b1e5c0cc4e1a6ac36b125a2443817d4482f"
+        },
+        "before": {
+          "blocks": 36621,
+          "broken_blocks": 11,
+          "candidates": 3739,
+          "files": 783,
+          "files_with_parse_errors": 1,
+          "methods": 12673,
+          "saturated_shapes": 74,
+          "source_manifest": "37889361b227d4a05768a6d2f73a543022792e613a52699c123c6f6d5eb422d8"
+        }
+      },
+      "top": [
+        {
+          "id": "57845546c421275db30ef35f32ec093ddd130d36637bdc8176b6c3c804af5009",
+          "information": 4269.5401,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 2929,
+              "end": 3028,
+              "marker_line": null,
+              "method": "settings",
+              "path": "h2/src/main/org/h2/table/InformationSchemaTable.java",
+              "start": 2952
+            },
+            {
+              "declaration": 729,
+              "end": 1178,
+              "marker_line": null,
+              "method": "generateRows",
+              "path": "h2/src/main/org/h2/table/InformationSchemaTableLegacy.java",
+              "start": 1100
+            }
+          ],
+          "tokens": 874
+        },
+        {
+          "id": "378f4194b8849624819023692d5ac9a293e7c00a364c2b6a49fcc7ff2d59cf20",
+          "information": 2890.7409,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 2929,
+              "end": 3027,
+              "marker_line": null,
+              "method": "settings",
+              "path": "h2/src/main/org/h2/table/InformationSchemaTable.java",
+              "start": 2970
+            },
+            {
+              "declaration": 729,
+              "end": 1177,
+              "marker_line": null,
+              "method": "generateRows",
+              "path": "h2/src/main/org/h2/table/InformationSchemaTableLegacy.java",
+              "start": 1119
+            }
+          ],
+          "tokens": 613
+        },
+        {
+          "id": "5950a224f48e55ea7d458d6147a8bf2d01b35fad3df10c25bef704a3692ff151",
+          "information": 1936.3482,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 2929,
+              "end": 3014,
+              "marker_line": null,
+              "method": "settings",
+              "path": "h2/src/main/org/h2/table/InformationSchemaTable.java",
+              "start": 2972
+            },
+            {
+              "declaration": 729,
+              "end": 1163,
+              "marker_line": null,
+              "method": "generateRows",
+              "path": "h2/src/main/org/h2/table/InformationSchemaTableLegacy.java",
+              "start": 1121
+            }
+          ],
+          "tokens": 408
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 537,
+          "match": null,
+          "order": "c10a7b4056e6b0c00e19cccc283c13264002f9c7da30b849d00241edd913a4d3",
+          "rank": null
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "be7d017f3df7e9f26c1fa81e92a3431dd0cd2f171f47492c666fddd05e0f6fa0",
+            "information": 250.0532,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 45,
+                "end": 57,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 52
+              },
+              {
+                "declaration": 45,
+                "end": 64,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 59
+              }
+            ],
+            "tokens": 57
+          },
+          "order": "453227f109b757a12e4c13acf08fe59ca0397bdc5b2ab317ee94db610a41ca5c",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 388,
+          "match": {
+            "id": "be7d017f3df7e9f26c1fa81e92a3431dd0cd2f171f47492c666fddd05e0f6fa0",
+            "information": 250.0532,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 45,
+                "end": 57,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 52
+              },
+              {
+                "declaration": 45,
+                "end": 64,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 59
+              }
+            ],
+            "tokens": 57
+          },
+          "order": "a5eb705fbaf39fc50f6e94477304c6022ae9f634a2557ccf394729c54686e718",
+          "rank": 19,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 537,
+          "match": null,
+          "order": "09f7d98927a8b8168fe312647c5d9a79c9c3872b0e05bce16809c23c3c46f232",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 0,
+          "match": null,
+          "order": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rank": null
+        },
+        "markers": {
+          "count": 388,
+          "match": {
+            "id": "be7d017f3df7e9f26c1fa81e92a3431dd0cd2f171f47492c666fddd05e0f6fa0",
+            "information": 250.0532,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 45,
+                "end": 57,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 52
+              },
+              {
+                "declaration": 45,
+                "end": 64,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 59
+              }
+            ],
+            "tokens": 57
+          },
+          "order": "4c958f9c28cd3624e6532c2f2a30fa065268666fa566abd9609cdf46b6275bb0",
+          "rank": 41,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 388,
+          "match": {
+            "id": "be7d017f3df7e9f26c1fa81e92a3431dd0cd2f171f47492c666fddd05e0f6fa0",
+            "information": 250.0532,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 45,
+                "end": 57,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 52
+              },
+              {
+                "declaration": 45,
+                "end": 64,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 59
+              }
+            ],
+            "tokens": 57
+          },
+          "order": "4c958f9c28cd3624e6532c2f2a30fa065268666fa566abd9609cdf46b6275bb0",
+          "rank": 41,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 388,
+          "match": {
+            "id": "be7d017f3df7e9f26c1fa81e92a3431dd0cd2f171f47492c666fddd05e0f6fa0",
+            "information": 250.0532,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 45,
+                "end": 57,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 52
+              },
+              {
+                "declaration": 45,
+                "end": 64,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 59
+              }
+            ],
+            "tokens": 57
+          },
+          "order": "c82e5f7d54de82167065b7758ba61e26164d0ab9f6221ccc24954b814147e22f",
+          "rank": 11,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 388,
+          "match": {
+            "id": "be7d017f3df7e9f26c1fa81e92a3431dd0cd2f171f47492c666fddd05e0f6fa0",
+            "information": 250.0532,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 45,
+                "end": 57,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 52
+              },
+              {
+                "declaration": 45,
+                "end": 64,
+                "marker_line": null,
+                "method": "invoke",
+                "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+                "start": 59
+              }
+            ],
+            "tokens": 57
+          },
+          "order": "76212f5e66bd7f066b4c8a5cdce8e406b496b2719572492fd10028ff9c71e249",
+          "rank": 7,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 57,
+          "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+          "sha256": "aec81f2f883202263085b276090e4059ffde41d5e27ddb10d0fa6db2c7030fa3",
+          "start": 52
+        },
+        {
+          "end": 64,
+          "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+          "sha256": "aec81f2f883202263085b276090e4059ffde41d5e27ddb10d0fa6db2c7030fa3",
+          "start": 59
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 384
+        },
+        "token_limit_reached": 0,
+        "units": 1406
+      },
+      "partition": "evaluation",
+      "project": "mybatis/mybatis-3",
+      "seconds": {
+        "after": 0.5607770679998794,
+        "before": 0.5272113000009995,
+        "lexical": 0.7333205809991341
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 4635,
+          "candidates": 386,
+          "files": 384,
+          "files_with_parse_errors": 0,
+          "methods": 2571,
+          "saturated_shapes": 5,
+          "source_manifest": "c6d5f2263152811299d1f037fbe7640b7edab801af15fe85c73c890e52374406"
+        },
+        "before": {
+          "blocks": 4637,
+          "candidates": 388,
+          "files": 384,
+          "files_with_parse_errors": 0,
+          "methods": 2571,
+          "saturated_shapes": 5,
+          "source_manifest": "5ae868a21663e9a8042c0cea566da9e80727977f147c2daabe9124006d2dca3a"
+        }
+      },
+      "top": [
+        {
+          "id": "6ca0b6c69125e65649ba819570990be59b6c765a10a9c1a32873a6db21282987",
+          "information": 679.0088,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 115,
+              "end": 129,
+              "marker_line": null,
+              "method": "resolveParameterizedType",
+              "path": "src/main/java/org/apache/ibatis/reflection/TypeParameterResolver.java",
+              "start": 118
+            },
+            {
+              "declaration": 139,
+              "end": 151,
+              "marker_line": null,
+              "method": "resolveWildcardTypeBounds",
+              "path": "src/main/java/org/apache/ibatis/reflection/TypeParameterResolver.java",
+              "start": 140
+            }
+          ],
+          "tokens": 142
+        },
+        {
+          "id": "85f9776c4d0e18f55cab99fe5f89b1fc0f2950d53d980a9dcffb7f4c50f88771",
+          "information": 518.0875,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 115,
+              "end": 128,
+              "marker_line": null,
+              "method": "resolveParameterizedType",
+              "path": "src/main/java/org/apache/ibatis/reflection/TypeParameterResolver.java",
+              "start": 120
+            },
+            {
+              "declaration": 139,
+              "end": 150,
+              "marker_line": null,
+              "method": "resolveWildcardTypeBounds",
+              "path": "src/main/java/org/apache/ibatis/reflection/TypeParameterResolver.java",
+              "start": 142
+            }
+          ],
+          "tokens": 111
+        },
+        {
+          "id": "fa7939e6dabb316c1437467a1d6e09822a80bd4c395f57e9f534adf6cdf30daf",
+          "information": 447.3435,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 122,
+              "end": 152,
+              "marker_line": null,
+              "method": "intercept",
+              "path": "src/main/java/org/apache/ibatis/executor/loader/cglib/CglibProxyFactory.java",
+              "start": 140
+            },
+            {
+              "declaration": 124,
+              "end": 154,
+              "marker_line": null,
+              "method": "invoke",
+              "path": "src/main/java/org/apache/ibatis/executor/loader/javassist/JavassistProxyFactory.java",
+              "start": 142
+            }
+          ],
+          "tokens": 110
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 3433,
+          "match": null,
+          "order": "f5ecc4fbacf9492fda1d7ca2307157e12a21650af2e362736ea142f6d42a3fd6",
+          "rank": null
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "ed7a7083e8b0c94f4c36aab67064baf61e05083e4db4ba1d0f6be279a9f0c6fe",
+            "information": 146.6801,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 152,
+                "end": 156,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 153
+              },
+              {
+                "declaration": 187,
+                "end": 194,
+                "marker_line": null,
+                "method": "tryToSolveTypeInModule",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 191
+              },
+              {
+                "declaration": 279,
+                "end": 283,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java",
+                "start": 280
+              }
+            ],
+            "tokens": 33
+          },
+          "order": "fbf4ab67d0c6400d4feb6965ec82e3f1771caf6025df9e99f90da9439cdc9607",
+          "rank": 1,
+          "same_group_after": true
+        },
+        "information": {
+          "count": 2295,
+          "match": {
+            "id": "ed7a7083e8b0c94f4c36aab67064baf61e05083e4db4ba1d0f6be279a9f0c6fe",
+            "information": 146.6801,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 152,
+                "end": 156,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 153
+              },
+              {
+                "declaration": 187,
+                "end": 194,
+                "marker_line": null,
+                "method": "tryToSolveTypeInModule",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 191
+              },
+              {
+                "declaration": 279,
+                "end": 283,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java",
+                "start": 280
+              }
+            ],
+            "tokens": 33
+          },
+          "order": "e3937aeeb91b971c3e0d40d2ad2aa1727721696389d01e3247654ae5f0e82ac9",
+          "rank": 816,
+          "same_group_after": true
+        },
+        "length": {
+          "count": 3433,
+          "match": null,
+          "order": "85b3ce967b6e6fb4f27c1df10c8f47f66fd4be37afef10bb7459f8fd074b0d0b",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 0,
+          "match": null,
+          "order": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rank": null
+        },
+        "markers": {
+          "count": 2295,
+          "match": {
+            "id": "ed7a7083e8b0c94f4c36aab67064baf61e05083e4db4ba1d0f6be279a9f0c6fe",
+            "information": 146.6801,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 152,
+                "end": 156,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 153
+              },
+              {
+                "declaration": 187,
+                "end": 194,
+                "marker_line": null,
+                "method": "tryToSolveTypeInModule",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 191
+              },
+              {
+                "declaration": 279,
+                "end": 283,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java",
+                "start": 280
+              }
+            ],
+            "tokens": 33
+          },
+          "order": "8edde716eb2514bb642541f2a2d45ebb38b37397566f0cc8e99d45c51708e188",
+          "rank": 870,
+          "same_group_after": true
+        },
+        "savings": {
+          "count": 2295,
+          "match": {
+            "id": "ed7a7083e8b0c94f4c36aab67064baf61e05083e4db4ba1d0f6be279a9f0c6fe",
+            "information": 146.6801,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 152,
+                "end": 156,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 153
+              },
+              {
+                "declaration": 187,
+                "end": 194,
+                "marker_line": null,
+                "method": "tryToSolveTypeInModule",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 191
+              },
+              {
+                "declaration": 279,
+                "end": 283,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java",
+                "start": 280
+              }
+            ],
+            "tokens": 33
+          },
+          "order": "56dccda3fb353914010d5b76a80669ae2e31076f3bab44131190ddae2e5b2ee5",
+          "rank": 856,
+          "same_group_after": true
+        },
+        "statements": {
+          "count": 2295,
+          "match": {
+            "id": "ed7a7083e8b0c94f4c36aab67064baf61e05083e4db4ba1d0f6be279a9f0c6fe",
+            "information": 146.6801,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 152,
+                "end": 156,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 153
+              },
+              {
+                "declaration": 187,
+                "end": 194,
+                "marker_line": null,
+                "method": "tryToSolveTypeInModule",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 191
+              },
+              {
+                "declaration": 279,
+                "end": 283,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java",
+                "start": 280
+              }
+            ],
+            "tokens": 33
+          },
+          "order": "aaafd702498e9729fddbec4d53d6c0016469d3ffcfec57fd8febbc34a6eac363",
+          "rank": 880,
+          "same_group_after": true
+        },
+        "within": {
+          "count": 2295,
+          "match": {
+            "id": "ed7a7083e8b0c94f4c36aab67064baf61e05083e4db4ba1d0f6be279a9f0c6fe",
+            "information": 146.6801,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 152,
+                "end": 156,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 153
+              },
+              {
+                "declaration": 187,
+                "end": 194,
+                "marker_line": null,
+                "method": "tryToSolveTypeInModule",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+                "start": 191
+              },
+              {
+                "declaration": 279,
+                "end": 283,
+                "marker_line": null,
+                "method": "tryToSolveType",
+                "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/JavaParserTypeSolver.java",
+                "start": 280
+              }
+            ],
+            "tokens": 33
+          },
+          "order": "4b3696c9a34f607a2df8e61e83ad9292cda5b476df9fd4a4d391aa8a82a0b97f",
+          "rank": 1079,
+          "same_group_after": true
+        }
+      },
+      "expected": [
+        {
+          "end": 156,
+          "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+          "sha256": "c967afe0ddd0ddc8ec6c1f22658597c9bf1f08867c005a464570d6a1976bcaef",
+          "start": 153
+        },
+        {
+          "end": 194,
+          "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+          "sha256": "0ce5193948522803f26781f4d45cea48c60153377fc7d18c1408c7bb88ccd2b9",
+          "start": 191
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 788
+        },
+        "token_limit_reached": 2,
+        "units": 5572
+      },
+      "partition": "evaluation",
+      "project": "javaparser/javaparser",
+      "seconds": {
+        "after": 2.9208805479993316,
+        "before": 2.6418215680005233,
+        "lexical": 4.002938494000773
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 15908,
+          "candidates": 2291,
+          "files": 788,
+          "files_with_parse_errors": 0,
+          "methods": 9604,
+          "saturated_shapes": 67,
+          "source_manifest": "693beeefae848388aad6f087fe5c250991e2891fd590d620ed6ebd50bc6838df"
+        },
+        "before": {
+          "blocks": 15913,
+          "candidates": 2295,
+          "files": 788,
+          "files_with_parse_errors": 0,
+          "methods": 9603,
+          "saturated_shapes": 67,
+          "source_manifest": "82f1f1317a84993453069ad110b7a8307432b946c543b3f4c94a7c12d9d177c8"
+        }
+      },
+      "top": [
+        {
+          "id": "f4b4ef10299c2b3371c13dd593fafa3f1fd6ffcfd93d6508e9a3807dcaf03bda",
+          "information": 2061.9904,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 362,
+              "end": 425,
+              "marker_line": null,
+              "method": "visit",
+              "path": "javaparser-core/src/main/java/com/github/javaparser/printer/DefaultPrettyPrinterVisitor.java",
+              "start": 363
+            },
+            {
+              "declaration": 279,
+              "end": 342,
+              "marker_line": null,
+              "method": "visit",
+              "path": "javaparser-core/src/main/java/com/github/javaparser/printer/PrettyPrintVisitor.java",
+              "start": 280
+            }
+          ],
+          "tokens": 447
+        },
+        {
+          "id": "c22d961feb9d7fa1bb07b848ce05d19ca94a58fb3d972dd86e511dd8b26c88ee",
+          "information": 1663.1614,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 1187,
+              "end": 1231,
+              "marker_line": null,
+              "method": "visit",
+              "path": "javaparser-core/src/main/java/com/github/javaparser/printer/DefaultPrettyPrinterVisitor.java",
+              "start": 1188
+            },
+            {
+              "declaration": 1092,
+              "end": 1136,
+              "marker_line": null,
+              "method": "visit",
+              "path": "javaparser-core/src/main/java/com/github/javaparser/printer/PrettyPrintVisitor.java",
+              "start": 1093
+            }
+          ],
+          "tokens": 371
+        },
+        {
+          "id": "759015c9e96543fb4744c1045a5a11fbcb2d5acba4e9a8cc55b2359abe3d1a84",
+          "information": 1800.0578,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 984,
+              "end": 1079,
+              "marker_line": null,
+              "method": "visit",
+              "path": "javaparser-core/src/main/java/com/github/javaparser/printer/DefaultPrettyPrinterVisitor.java",
+              "start": 1016
+            },
+            {
+              "declaration": 895,
+              "end": 990,
+              "marker_line": null,
+              "method": "visit",
+              "path": "javaparser-core/src/main/java/com/github/javaparser/printer/PrettyPrintVisitor.java",
+              "start": 927
+            }
+          ],
+          "tokens": 359
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 135,
+          "match": {
+            "id": "932af711047ca37490c195155e7f54275b698b3e56386983a1b07ae72227f627",
+            "locations": [
+              {
+                "body_tokens": 188,
+                "end": 81,
+                "id": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process",
+                "name": "process",
+                "occurrence": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process@95",
+                "owner": "PackageHtmlCheck",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "span_end": 76,
+                "span_start": 70,
+                "start": 59
+              },
+              {
+                "body_tokens": 235,
+                "end": 203,
+                "id": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets",
+                "name": "compareKeySets",
+                "occurrence": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets@141",
+                "owner": "TranslationCheck",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "span_end": 197,
+                "span_start": 191,
+                "start": 172
+              }
+            ],
+            "tokens": 67,
+            "verified_pairs": [
+              [
+                "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process@95",
+                "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets@141"
+              ]
+            ]
+          },
+          "order": "692aaca894200b121bc048aa07ab8b76aefb4c70d0bdebd26933c3ce358105fa",
+          "rank": 46
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+            "information": 263.0193,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 59,
+                "end": 74,
+                "marker_line": null,
+                "method": "process",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "start": 70
+              },
+              {
+                "declaration": 172,
+                "end": 195,
+                "marker_line": null,
+                "method": "compareKeySets",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "start": 191
+              }
+            ],
+            "tokens": 55
+          },
+          "order": "a61dc9dcafc86ef8fdf73288198b566d487785bcfae052a5277f38f43b94ca19",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 87,
+          "match": {
+            "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+            "information": 263.0193,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 59,
+                "end": 74,
+                "marker_line": null,
+                "method": "process",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "start": 70
+              },
+              {
+                "declaration": 172,
+                "end": 195,
+                "marker_line": null,
+                "method": "compareKeySets",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "start": 191
+              }
+            ],
+            "tokens": 55
+          },
+          "order": "4375717fd22481d5aebf50a19e78f701af1e8a501d1b02dc22d4e66930f0e675",
+          "rank": 2,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 135,
+          "match": {
+            "id": "932af711047ca37490c195155e7f54275b698b3e56386983a1b07ae72227f627",
+            "locations": [
+              {
+                "body_tokens": 188,
+                "end": 81,
+                "id": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process",
+                "name": "process",
+                "occurrence": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process@95",
+                "owner": "PackageHtmlCheck",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "span_end": 76,
+                "span_start": 70,
+                "start": 59
+              },
+              {
+                "body_tokens": 235,
+                "end": 203,
+                "id": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets",
+                "name": "compareKeySets",
+                "occurrence": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets@141",
+                "owner": "TranslationCheck",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "span_end": 197,
+                "span_start": 191,
+                "start": 172
+              }
+            ],
+            "tokens": 67,
+            "verified_pairs": [
+              [
+                "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process@95",
+                "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets@141"
+              ]
+            ]
+          },
+          "order": "d1b6cb49f9fdccee939b4ee5eaee6517134bc9105f2ace93e42fe047ded0c022",
+          "rank": 4
+        },
+        "lexical_cursor": {
+          "count": 1,
+          "match": {
+            "id": "932af711047ca37490c195155e7f54275b698b3e56386983a1b07ae72227f627",
+            "locations": [
+              {
+                "body_tokens": 188,
+                "end": 81,
+                "id": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process",
+                "name": "process",
+                "occurrence": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process@95",
+                "owner": "PackageHtmlCheck",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "span_end": 76,
+                "span_start": 70,
+                "start": 59
+              },
+              {
+                "body_tokens": 235,
+                "end": 203,
+                "id": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets",
+                "name": "compareKeySets",
+                "occurrence": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets@141",
+                "owner": "TranslationCheck",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "span_end": 197,
+                "span_start": 191,
+                "start": 172
+              }
+            ],
+            "tokens": 67,
+            "verified_pairs": [
+              [
+                "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java:59:process@95",
+                "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java:172:compareKeySets@141"
+              ]
+            ]
+          },
+          "order": "bf6e8e16e9964f5c4f8ac0b7aebb456826ea83c350142ead9926ea79ef87b58b",
+          "rank": 1
+        },
+        "markers": {
+          "count": 87,
+          "match": {
+            "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+            "information": 263.0193,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 59,
+                "end": 74,
+                "marker_line": null,
+                "method": "process",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "start": 70
+              },
+              {
+                "declaration": 172,
+                "end": 195,
+                "marker_line": null,
+                "method": "compareKeySets",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "start": 191
+              }
+            ],
+            "tokens": 55
+          },
+          "order": "ca5f5124537f349806e5b47f9a37671bdc8a7fd9b79400ec480225bc107dff67",
+          "rank": 15,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 87,
+          "match": {
+            "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+            "information": 263.0193,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 59,
+                "end": 74,
+                "marker_line": null,
+                "method": "process",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "start": 70
+              },
+              {
+                "declaration": 172,
+                "end": 195,
+                "marker_line": null,
+                "method": "compareKeySets",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "start": 191
+              }
+            ],
+            "tokens": 55
+          },
+          "order": "8eb68d6e76c622ae3ea0e385bb60990a29c7a96402992cb168a048e8a20672de",
+          "rank": 10,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 87,
+          "match": {
+            "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+            "information": 263.0193,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 59,
+                "end": 74,
+                "marker_line": null,
+                "method": "process",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "start": 70
+              },
+              {
+                "declaration": 172,
+                "end": 195,
+                "marker_line": null,
+                "method": "compareKeySets",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "start": 191
+              }
+            ],
+            "tokens": 55
+          },
+          "order": "263174f78ca047250219389ac29a63901bae6966f9a0f52b6b68f59da999be88",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 87,
+          "match": {
+            "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+            "information": 263.0193,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 59,
+                "end": 74,
+                "marker_line": null,
+                "method": "process",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+                "start": 70
+              },
+              {
+                "declaration": 172,
+                "end": 195,
+                "marker_line": null,
+                "method": "compareKeySets",
+                "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+                "start": 191
+              }
+            ],
+            "tokens": 55
+          },
+          "order": "6c4a529b27259eb9e82bce7bb5563476ffd5bf8bc68c474ca84ffa713d08444c",
+          "rank": 30,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 74,
+          "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+          "sha256": "20eb9490e05aaa1fb0208e6fd4a86aedd6ede4b14c28fd29b8c27e5293a3b79d",
+          "start": 71
+        },
+        {
+          "end": 195,
+          "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+          "sha256": "a001ba85e48ef513aac078863de02bc24fee10cd0cf1855e452f685813a80af2",
+          "start": 192
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "ENCODING_UNSUPPORTED": 15,
+          "OBSERVED": 92
+        },
+        "token_limit_reached": 0,
+        "units": 335
+      },
+      "partition": "evaluation",
+      "project": "checkstyle/checkstyle",
+      "seconds": {
+        "after": 0.13748410500011232,
+        "before": 0.14580286199998227,
+        "lexical": 0.2049050530004024
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 1119,
+          "candidates": 86,
+          "encoding_skips": 15,
+          "files": 107,
+          "files_with_parse_errors": 0,
+          "methods": 561,
+          "saturated_shapes": 2,
+          "source_manifest": "72bedb6151fd07166e3dacb19c627e3951cc2f5104988ae36d1dbfd9c18363ab"
+        },
+        "before": {
+          "blocks": 1118,
+          "candidates": 87,
+          "encoding_skips": 15,
+          "files": 107,
+          "files_with_parse_errors": 0,
+          "methods": 560,
+          "saturated_shapes": 2,
+          "source_manifest": "51d9a6afb22e27b81de68be0fd3da9854b3803985eda3abf60ba94b681ec7dd8"
+        }
+      },
+      "top": [
+        {
+          "id": "1307ab793483a08ec40029a4d52b61d12a11f75965eb5c35fe54015abd1597e7",
+          "information": 263.0193,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 59,
+              "end": 74,
+              "marker_line": null,
+              "method": "process",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+              "start": 70
+            },
+            {
+              "declaration": 172,
+              "end": 195,
+              "marker_line": null,
+              "method": "compareKeySets",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+              "start": 191
+            }
+          ],
+          "tokens": 55
+        },
+        {
+          "id": "f7cb0864eff779795f1adec50c971b3070fb4372429c7c5907bbf9e9b7f34a80",
+          "information": 198.2713,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 56,
+              "end": 66,
+              "marker_line": null,
+              "method": "visitToken",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/AbstractNameCheck.java",
+              "start": 60
+            },
+            {
+              "declaration": 83,
+              "end": 93,
+              "marker_line": null,
+              "method": "visitToken",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageNameCheck.java",
+              "start": 87
+            }
+          ],
+          "tokens": 45
+        },
+        {
+          "id": "94adad304878706cd180b919f53ebed030cfecc83943cfaef9ac568f365a242b",
+          "information": 180.2716,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 239,
+              "end": 246,
+              "marker_line": null,
+              "method": "processMethod",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/JavadocMethodCheck.java",
+              "start": 241
+            },
+            {
+              "declaration": 152,
+              "end": 157,
+              "marker_line": null,
+              "method": "visitToken",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/JavadocTypeCheck.java",
+              "start": 154
+            },
+            {
+              "declaration": 71,
+              "end": 79,
+              "marker_line": null,
+              "method": "visitToken",
+              "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/JavadocVariableCheck.java",
+              "start": 74
+            }
+          ],
+          "tokens": 41
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 1009,
+          "match": {
+            "id": "3d22173f6c52ebd0db17f645cff9fade3c5c499f25796986d1b46a90dc3581f0",
+            "locations": [
+              {
+                "body_tokens": 50,
+                "end": 101,
+                "id": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter",
+                "name": "DIMACSImporter",
+                "occurrence": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter@0",
+                "owner": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "span_end": 100,
+                "span_start": 91,
+                "start": 89
+              },
+              {
+                "body_tokens": 86,
+                "end": 126,
+                "id": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter",
+                "name": "CSVImporter",
+                "occurrence": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0",
+                "owner": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "span_end": 120,
+                "span_start": 111,
+                "start": 108
+              },
+              {
+                "body_tokens": 50,
+                "end": 98,
+                "id": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter",
+                "name": "DIMACSImporter",
+                "occurrence": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter@0",
+                "owner": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "span_end": 97,
+                "span_start": 88,
+                "start": 86
+              }
+            ],
+            "tokens": 45,
+            "verified_pairs": [
+              [
+                "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter@0",
+                "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0"
+              ],
+              [
+                "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0",
+                "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter@0"
+              ]
+            ]
+          },
+          "order": "9eee50df51ecd62f0607940cbac2b843ce509e9b75b634741e3b27b7ed19755d",
+          "rank": 292
+        },
+        "cursor": {
+          "count": 2,
+          "match": {
+            "id": "cf486ae959625333eb54658f0a7148dbc5669ce029c03c4cbb37f66b3e888768",
+            "information": 222.5329,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 89,
+                "end": 99,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "start": 92
+              },
+              {
+                "declaration": 108,
+                "end": 119,
+                "marker_line": null,
+                "method": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "start": 112
+              },
+              {
+                "declaration": 86,
+                "end": 96,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "start": 89
+              },
+              {
+                "declaration": 85,
+                "end": 94,
+                "marker_line": null,
+                "method": "GmlImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GmlImporter.java",
+                "start": 87
+              },
+              {
+                "declaration": 151,
+                "end": 160,
+                "marker_line": null,
+                "method": "GraphMLImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GraphMLImporter.java",
+                "start": 153
+              }
+            ],
+            "tokens": 42
+          },
+          "order": "d35495f43aae616a6b9c6b30dfca4ccc8b2d1bfde8a4ce289baabf0b3be9ae79",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 851,
+          "match": {
+            "id": "cf486ae959625333eb54658f0a7148dbc5669ce029c03c4cbb37f66b3e888768",
+            "information": 222.5329,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 89,
+                "end": 99,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "start": 92
+              },
+              {
+                "declaration": 108,
+                "end": 119,
+                "marker_line": null,
+                "method": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "start": 112
+              },
+              {
+                "declaration": 86,
+                "end": 96,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "start": 89
+              },
+              {
+                "declaration": 85,
+                "end": 94,
+                "marker_line": null,
+                "method": "GmlImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GmlImporter.java",
+                "start": 87
+              },
+              {
+                "declaration": 151,
+                "end": 160,
+                "marker_line": null,
+                "method": "GraphMLImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GraphMLImporter.java",
+                "start": 153
+              }
+            ],
+            "tokens": 42
+          },
+          "order": "364e6b61bcf4bb7de5c1295da2b6ad4f10f26e6a4e73d1451c68fcf6b4956196",
+          "rank": 43,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 1009,
+          "match": {
+            "id": "3d22173f6c52ebd0db17f645cff9fade3c5c499f25796986d1b46a90dc3581f0",
+            "locations": [
+              {
+                "body_tokens": 50,
+                "end": 101,
+                "id": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter",
+                "name": "DIMACSImporter",
+                "occurrence": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter@0",
+                "owner": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "span_end": 100,
+                "span_start": 91,
+                "start": 89
+              },
+              {
+                "body_tokens": 86,
+                "end": 126,
+                "id": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter",
+                "name": "CSVImporter",
+                "occurrence": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0",
+                "owner": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "span_end": 120,
+                "span_start": 111,
+                "start": 108
+              },
+              {
+                "body_tokens": 50,
+                "end": 98,
+                "id": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter",
+                "name": "DIMACSImporter",
+                "occurrence": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter@0",
+                "owner": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "span_end": 97,
+                "span_start": 88,
+                "start": 86
+              }
+            ],
+            "tokens": 45,
+            "verified_pairs": [
+              [
+                "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter@0",
+                "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0"
+              ],
+              [
+                "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0",
+                "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter@0"
+              ]
+            ]
+          },
+          "order": "98f7648866352a29427bf44503725e558fa01fa3f1463044cd4948dcceb57e22",
+          "rank": 91
+        },
+        "lexical_cursor": {
+          "count": 3,
+          "match": {
+            "id": "3d22173f6c52ebd0db17f645cff9fade3c5c499f25796986d1b46a90dc3581f0",
+            "locations": [
+              {
+                "body_tokens": 50,
+                "end": 101,
+                "id": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter",
+                "name": "DIMACSImporter",
+                "occurrence": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter@0",
+                "owner": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "span_end": 100,
+                "span_start": 91,
+                "start": 89
+              },
+              {
+                "body_tokens": 86,
+                "end": 126,
+                "id": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter",
+                "name": "CSVImporter",
+                "occurrence": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0",
+                "owner": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "span_end": 120,
+                "span_start": 111,
+                "start": 108
+              },
+              {
+                "body_tokens": 50,
+                "end": 98,
+                "id": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter",
+                "name": "DIMACSImporter",
+                "occurrence": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter@0",
+                "owner": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "span_end": 97,
+                "span_start": 88,
+                "start": 86
+              }
+            ],
+            "tokens": 45,
+            "verified_pairs": [
+              [
+                "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java:89:DIMACSImporter@0",
+                "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0"
+              ],
+              [
+                "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java:108:CSVImporter@0",
+                "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java:86:DIMACSImporter@0"
+              ]
+            ]
+          },
+          "order": "eb39ba61d942d634d34ee4599f742380b14bc93679bc57ada6e299ecef70eb7a",
+          "rank": 1
+        },
+        "markers": {
+          "count": 851,
+          "match": {
+            "id": "cf486ae959625333eb54658f0a7148dbc5669ce029c03c4cbb37f66b3e888768",
+            "information": 222.5329,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 89,
+                "end": 99,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "start": 92
+              },
+              {
+                "declaration": 108,
+                "end": 119,
+                "marker_line": null,
+                "method": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "start": 112
+              },
+              {
+                "declaration": 86,
+                "end": 96,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "start": 89
+              },
+              {
+                "declaration": 85,
+                "end": 94,
+                "marker_line": null,
+                "method": "GmlImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GmlImporter.java",
+                "start": 87
+              },
+              {
+                "declaration": 151,
+                "end": 160,
+                "marker_line": null,
+                "method": "GraphMLImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GraphMLImporter.java",
+                "start": 153
+              }
+            ],
+            "tokens": 42
+          },
+          "order": "f93348b2d519b070f1f3c823b45448d8a614250f5419e8f1feee717a4d63c1ab",
+          "rank": 40,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 851,
+          "match": {
+            "id": "cf486ae959625333eb54658f0a7148dbc5669ce029c03c4cbb37f66b3e888768",
+            "information": 222.5329,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 89,
+                "end": 99,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "start": 92
+              },
+              {
+                "declaration": 108,
+                "end": 119,
+                "marker_line": null,
+                "method": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "start": 112
+              },
+              {
+                "declaration": 86,
+                "end": 96,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "start": 89
+              },
+              {
+                "declaration": 85,
+                "end": 94,
+                "marker_line": null,
+                "method": "GmlImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GmlImporter.java",
+                "start": 87
+              },
+              {
+                "declaration": 151,
+                "end": 160,
+                "marker_line": null,
+                "method": "GraphMLImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GraphMLImporter.java",
+                "start": 153
+              }
+            ],
+            "tokens": 42
+          },
+          "order": "f93348b2d519b070f1f3c823b45448d8a614250f5419e8f1feee717a4d63c1ab",
+          "rank": 40,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 851,
+          "match": {
+            "id": "cf486ae959625333eb54658f0a7148dbc5669ce029c03c4cbb37f66b3e888768",
+            "information": 222.5329,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 89,
+                "end": 99,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "start": 92
+              },
+              {
+                "declaration": 108,
+                "end": 119,
+                "marker_line": null,
+                "method": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "start": 112
+              },
+              {
+                "declaration": 86,
+                "end": 96,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "start": 89
+              },
+              {
+                "declaration": 85,
+                "end": 94,
+                "marker_line": null,
+                "method": "GmlImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GmlImporter.java",
+                "start": 87
+              },
+              {
+                "declaration": 151,
+                "end": 160,
+                "marker_line": null,
+                "method": "GraphMLImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GraphMLImporter.java",
+                "start": 153
+              }
+            ],
+            "tokens": 42
+          },
+          "order": "07b1dc8e2a738056d37cfd99aa64266512bcea9e266ba34ad6c45b3b79a318c2",
+          "rank": 174,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 851,
+          "match": {
+            "id": "cf486ae959625333eb54658f0a7148dbc5669ce029c03c4cbb37f66b3e888768",
+            "information": 222.5329,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 89,
+                "end": 99,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-ext/src/main/java/org/jgrapht/ext/DIMACSImporter.java",
+                "start": 92
+              },
+              {
+                "declaration": 108,
+                "end": 119,
+                "marker_line": null,
+                "method": "CSVImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+                "start": 112
+              },
+              {
+                "declaration": 86,
+                "end": 96,
+                "marker_line": null,
+                "method": "DIMACSImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+                "start": 89
+              },
+              {
+                "declaration": 85,
+                "end": 94,
+                "marker_line": null,
+                "method": "GmlImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GmlImporter.java",
+                "start": 87
+              },
+              {
+                "declaration": 151,
+                "end": 160,
+                "marker_line": null,
+                "method": "GraphMLImporter",
+                "path": "jgrapht-io/src/main/java/org/jgrapht/io/GraphMLImporter.java",
+                "start": 153
+              }
+            ],
+            "tokens": 42
+          },
+          "order": "43afe1cbf813d871a07a98c43d9f7a044f314931a85d2e3ce9d3ccb9f694f75f",
+          "rank": 190,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 119,
+          "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+          "sha256": "323e1fc8d50ac410844058d32fe1f9f2fd6f0a1b510b80687c12f43988a0ca9c",
+          "start": 112
+        },
+        {
+          "end": 96,
+          "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+          "sha256": "323e1fc8d50ac410844058d32fe1f9f2fd6f0a1b510b80687c12f43988a0ca9c",
+          "start": 89
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 360
+        },
+        "token_limit_reached": 0,
+        "units": 1535
+      },
+      "partition": "evaluation",
+      "project": "jgrapht/jgrapht",
+      "seconds": {
+        "after": 0.6932129460001306,
+        "before": 0.6926611790004245,
+        "lexical": 0.9260607799988065
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 5094,
+          "candidates": 855,
+          "files": 362,
+          "files_with_parse_errors": 0,
+          "methods": 2405,
+          "saturated_shapes": 14,
+          "source_manifest": "d2f7ebf07ffaed76577fae735b34de5c00d9146405cb28e6187c4f5d56b57e7f"
+        },
+        "before": {
+          "blocks": 5100,
+          "candidates": 851,
+          "files": 360,
+          "files_with_parse_errors": 0,
+          "methods": 2399,
+          "saturated_shapes": 14,
+          "source_manifest": "2005a35d1b45785a8c62db52be3709d66c0fea0eeb6faddd0dff1168e9390e06"
+        }
+      },
+      "top": [
+        {
+          "id": "c2dc3029f286d331f084d3964e25d10069ff81611ec4a40ecf6e32409c846a60",
+          "information": 2062.2122,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 109,
+              "end": 183,
+              "marker_line": null,
+              "method": "computeMinimalTriangulation",
+              "path": "jgrapht-core/src/main/java/org/jgrapht/alg/CliqueMinimalSeparatorDecomposition.java",
+              "start": 112
+            },
+            {
+              "declaration": 107,
+              "end": 181,
+              "marker_line": null,
+              "method": "computeMinimalTriangulation",
+              "path": "jgrapht-core/src/main/java/org/jgrapht/alg/clique/CliqueMinimalSeparatorDecomposition.java",
+              "start": 110
+            }
+          ],
+          "tokens": 508
+        },
+        {
+          "id": "62ed96a12b451de40336e1a267119f6b063fff9813c6047285512d2e428f6e0d",
+          "information": 1686.2944,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 43,
+              "end": 103,
+              "marker_line": null,
+              "method": "isFeasiblePair",
+              "path": "jgrapht-core/src/main/java/org/jgrapht/alg/isomorphism/VF2GraphIsomorphismState.java",
+              "start": 45
+            },
+            {
+              "declaration": 43,
+              "end": 103,
+              "marker_line": null,
+              "method": "isFeasiblePair",
+              "path": "jgrapht-core/src/main/java/org/jgrapht/alg/isomorphism/VF2SubgraphIsomorphismState.java",
+              "start": 45
+            }
+          ],
+          "tokens": 371
+        },
+        {
+          "id": "a867acc92e9a78b632a7f680402e9de5a8c9243ea0670234bd88665fefb2b630",
+          "information": 1422.9817,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 109,
+              "end": 182,
+              "marker_line": null,
+              "method": "computeMinimalTriangulation",
+              "path": "jgrapht-core/src/main/java/org/jgrapht/alg/CliqueMinimalSeparatorDecomposition.java",
+              "start": 128
+            },
+            {
+              "declaration": 107,
+              "end": 180,
+              "marker_line": null,
+              "method": "computeMinimalTriangulation",
+              "path": "jgrapht-core/src/main/java/org/jgrapht/alg/clique/CliqueMinimalSeparatorDecomposition.java",
+              "start": 126
+            }
+          ],
+          "tokens": 370
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "coverage": {
+      "hits": 2,
+      "mrr": 0.004193964661504864,
+      "n": 6,
+      "ndcg10": 0.0,
+      "recall": {
+        "1": 0.0,
+        "10": 0.0,
+        "25": 0.0,
+        "5": 0.0
+      }
+    },
+    "cursor": {
+      "hits": 6,
+      "mrr": 1.0,
+      "n": 6,
+      "ndcg10": 1.0,
+      "recall": {
+        "1": 1.0,
+        "10": 1.0,
+        "25": 1.0,
+        "5": 1.0
+      }
+    },
+    "information": {
+      "hits": 6,
+      "mrr": 0.13792185302417204,
+      "n": 6,
+      "ndcg10": 0.17693438527414176,
+      "recall": {
+        "1": 0.0,
+        "10": 0.3333333333333333,
+        "25": 0.5,
+        "5": 0.3333333333333333
+      }
+    },
+    "length": {
+      "hits": 2,
+      "mrr": 0.0434981684981685,
+      "n": 6,
+      "ndcg10": 0.07177942634556551,
+      "recall": {
+        "1": 0.0,
+        "10": 0.16666666666666666,
+        "25": 0.16666666666666666,
+        "5": 0.16666666666666666
+      }
+    },
+    "lexical_cursor": {
+      "hits": 2,
+      "mrr": 0.3333333333333333,
+      "n": 6,
+      "ndcg10": 0.3333333333333333,
+      "recall": {
+        "1": 0.3333333333333333,
+        "10": 0.3333333333333333,
+        "25": 0.3333333333333333,
+        "5": 0.3333333333333333
+      }
+    },
+    "markers": {
+      "hits": 6,
+      "mrr": 0.06128000749984141,
+      "n": 6,
+      "ndcg10": 0.07177942634556551,
+      "recall": {
+        "1": 0.0,
+        "10": 0.16666666666666666,
+        "25": 0.3333333333333333,
+        "5": 0.16666666666666666
+      }
+    },
+    "savings": {
+      "hits": 6,
+      "mrr": 0.06683869622401516,
+      "n": 6,
+      "ndcg10": 0.11995689739854683,
+      "recall": {
+        "1": 0.0,
+        "10": 0.3333333333333333,
+        "25": 0.3333333333333333,
+        "5": 0.16666666666666666
+      }
+    },
+    "statements": {
+      "hits": 6,
+      "mrr": 0.2385693650129239,
+      "n": 6,
+      "ndcg10": 0.25,
+      "recall": {
+        "1": 0.16666666666666666,
+        "10": 0.3333333333333333,
+        "25": 0.5,
+        "5": 0.3333333333333333
+      }
+    },
+    "within": {
+      "hits": 6,
+      "mrr": 0.04236870256325837,
+      "n": 6,
+      "ndcg10": 0.05555555555555555,
+      "recall": {
+        "1": 0.0,
+        "10": 0.16666666666666666,
+        "25": 0.3333333333333333,
+        "5": 0.0
+      }
+    }
+  }
+}
