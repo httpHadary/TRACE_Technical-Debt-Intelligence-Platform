@@ -1,4 +1,9 @@
-package com.trace.auth;
+package com.trace.auth.infrastructure.security;
+
+import com.trace.auth.infrastructure.persistence.UserRepository;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.catalog.infrastructure.persistence.RepositoryCatalogRepository;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
@@ -10,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.web.util.UriUtils;
+import org.springframework.mock.web.MockHttpSession;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -31,6 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
                 "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @AutoConfigureMockMvc
+@MockitoBean(types = {UserRepository.class, AnalysisRepository.class, RepositoryCatalogRepository.class})
 class SecurityConfigTest {
 
     @Autowired MockMvc mvc;
@@ -95,5 +102,19 @@ class SecurityConfigTest {
         mvc.perform(post("/logout").with(csrf()).with(oauth2Login()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("http://frontend.test"));
+    }
+
+    @Test
+    void logoutInvalidatesTheHttpSession() throws Exception {
+        MockHttpSession session = new MockHttpSession();
+
+        mvc.perform(post("/logout")
+                        .session(session)
+                        .with(csrf())
+                        .with(oauth2Login()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("http://frontend.test"));
+
+        assertThat(session.isInvalid()).isTrue();
     }
 }

@@ -1,5 +1,10 @@
 package com.trace.github.infrastructure.config;
 
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import com.trace.auth.infrastructure.persistence.UserRepository;
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.catalog.infrastructure.persistence.RepositoryCatalogRepository;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
                 "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration," +
                 "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
+@MockitoBean(types = {UserRepository.class, AnalysisRepository.class, RepositoryCatalogRepository.class})
 class GithubOAuthScopeTest {
 
     @Autowired ClientRegistrationRepository registrations;
@@ -25,6 +31,6 @@ class GithubOAuthScopeTest {
     void defaultScopeAllowsPrivateRepositoriesAndProfile() {
         ClientRegistration github = registrations.findByRegistrationId("github");
 
-        assertThat(github.getScopes()).containsExactlyInAnyOrder("read:user", "repo");
+        assertThat(github.getScopes()).containsExactlyInAnyOrder("read:user", "read:org", "repo");
     }
 }

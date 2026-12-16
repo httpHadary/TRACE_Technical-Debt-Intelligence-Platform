@@ -1,4 +1,9 @@
-package com.trace.auth;
+package com.trace.auth.api;
+
+import com.trace.auth.infrastructure.persistence.UserRepository;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.catalog.infrastructure.persistence.RepositoryCatalogRepository;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
                 "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @AutoConfigureMockMvc
+@MockitoBean(types = {UserRepository.class, AnalysisRepository.class, RepositoryCatalogRepository.class})
 class AuthControllerTest {
 
     @Autowired MockMvc mvc;

@@ -1,5 +1,9 @@
 package com.trace.github.api;
 
+import com.trace.auth.infrastructure.persistence.UserRepository;
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.catalog.infrastructure.persistence.RepositoryCatalogRepository;
+
 import com.trace.github.application.GithubService;
 import com.trace.github.domain.exception.RepositoryLimitExceededException;
 import org.junit.jupiter.api.Test;
@@ -41,6 +45,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
                 "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @AutoConfigureMockMvc
+@MockitoBean(types = {UserRepository.class, AnalysisRepository.class, RepositoryCatalogRepository.class})
 class GithubExceptionHandlerTest {
 
     private static final String RAW_GITHUB_BODY = "{\"message\":\"internal-github-detail-do-not-leak\"}";

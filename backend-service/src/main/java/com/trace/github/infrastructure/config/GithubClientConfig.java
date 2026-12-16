@@ -17,12 +17,12 @@ public class GithubClientConfig {
     RestClient githubRestClient(@Value("${github.api.base-url:https://api.github.com}") String baseUrl) {
 
         HttpClient httpClient = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(3))
+                .connectTimeout(Duration.ofSeconds(5))
                 .build();
 
         JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
 
-        requestFactory.setReadTimeout(Duration.ofSeconds(10));
+        requestFactory.setReadTimeout(Duration.ofSeconds(30));
 
         return RestClient.builder()
                 .baseUrl(baseUrl)
