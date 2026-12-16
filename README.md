@@ -106,3 +106,7 @@ Collection remains blocked by explicit scope, live-domain, build/runtime and res
 The Java/Spring Boot GitHub integration service remains part of TRACE. It provides GitHub OAuth, repository discovery, pagination, session handling, and the initial analysis-service foundation.
 
 The Python MVP described above is retained as the offline evidence and persistence path; the two paths are intentionally kept separate while the service boundary is developed.
+
+## Java analysis validation
+
+The Java implementation and its validation suite cover source review, compiler-attributed dependencies, API migrations, debt comments, co-edit suggestions, and historical forecasts. See the [Java study and replay instructions](validation/ground_truth/java_study/README.md).

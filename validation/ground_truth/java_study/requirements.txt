@@ -1,0 +1,11 @@
+tree-sitter==0.25.2
+tree-sitter-java==0.23.5
+javalang==0.13.0
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.0.2
+scikit-learn==1.8.0
+sqlalchemy==2.1.10
+openpyxl==3.1.5
+pytest==9.0.2
+requests==2.32.5
