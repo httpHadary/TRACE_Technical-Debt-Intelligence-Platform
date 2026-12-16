@@ -12,7 +12,10 @@ from .identity import DESCRIPTORS
 from .schema import GRAPH_FEATURES, timestamp
 
 
-def extract_graph(repo, snapshot, identities, packages, definition, history_days=182):
+def extract_graph(repo, snapshot, identities, packages, definition, history_days=182, *,
+                  qualified_source=False):
+    from .java_references import qualified_classes
+
     path_modules = {p: name for name, rec in identities.items() for p in rec["paths"]}
     weights, unresolved = Counter(), []
     coverage = {name: {"parsed_files": 0, "total_files": len(rec["paths"]),
@@ -30,8 +33,11 @@ def extract_graph(repo, snapshot, identities, packages, definition, history_days
         classes = re.findall(r"\b(?:class|interface|enum|record)\s+(\w+)", text)
         for cls in classes:
             class_modules[(package + "." if package else "") + cls].add(name)
+    qualified_modules = defaultdict(set)
     for path, name in sorted(path_modules.items()):
-        text = java_text(repo.text(snapshot.commit, path))
+        raw = repo.text(snapshot.commit, path)
+        text = java_text(raw)
+        import_modules = set()
         for static, imported in re.findall(r"\bimport\s+(static\s+)?([\w.*]+)\s*;", text):
             coverage[name]["imports"] += 1
             candidates = set()
@@ -49,6 +55,25 @@ def extract_graph(repo, snapshot, identities, packages, definition, history_days
                                    "reason": "external_or_unresolved"})
             for other in sorted(candidates - {name}):
                 weights[(name, other, "source_dependency")] += 1
+                import_modules.add(other)
+        if qualified_source:
+            try:
+                qualified = qualified_classes(raw, class_modules.keys())
+            except ImportError:
+                qualified = None
+            if qualified is None:
+                unresolved.append({"module": name, "kind": "qualified_source", "path": path,
+                                   "reason": "java_parser_unavailable_or_failed"})
+            for reference in sorted(qualified or ()):
+                owners = class_modules[reference]
+                if len(owners) == 1:
+                    qualified_modules[path].update(owners - {name} - import_modules)
+                else:
+                    unresolved.append({"module": name, "kind": "qualified_source", "path": path,
+                                       "reference": reference, "reason": "ambiguous_type_owner"})
+    for path, targets in sorted(qualified_modules.items()):
+        for target in sorted(targets):
+            weights[(path_modules[path], target, "source_dependency")] += 1
     descriptors, artifacts = {}, defaultdict(set)
     for path in sorted(tree):
         if posixpath.basename(path) not in DESCRIPTORS:
@@ -166,7 +191,8 @@ def extract_graph(repo, snapshot, identities, packages, definition, history_days
             stats[kind + "_degree"] = len(neighbors)
             stats[kind + "_weight"] = sum(w for _, w in neighbors)
         statistics[name] = {**stats, **c, "graph_status": ("PARTIAL_BUILD_SOURCE_APPROXIMATION"
-                            if c["build_parsed"] < c["build_total"] else "OBSERVED_SOURCE_APPROXIMATION"),
+                            if c["build_parsed"] < c["build_total"] else "OBSERVED_QUALIFIED_SOURCE_APPROXIMATION"
+                            if qualified_source else "OBSERVED_SOURCE_APPROXIMATION"),
                             "commits_26w": len({e[0] for e in activity[name]}),
                             "authors_26w": len({e[1] for e in activity[name]}),
                             "churn_26w": sum(e[2] for e in activity[name])}
