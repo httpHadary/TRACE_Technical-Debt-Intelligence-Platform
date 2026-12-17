@@ -1,5 +1,10 @@
 package com.trace.github.api;
 
+import com.trace.auth.infrastructure.persistence.UserRepository;
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.catalog.infrastructure.persistence.RepositoryCatalogRepository;
+import com.trace.github.application.CompleteRepositorySnapshot;
+
 import java.time.Instant;
 import java.util.List;
 
@@ -30,6 +35,7 @@ import com.trace.github.application.GithubService;
                 "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
 @AutoConfigureMockMvc
+@MockitoBean(types = {UserRepository.class, AnalysisRepository.class, RepositoryCatalogRepository.class})
 class GithubControllerTest {
 
     @Autowired MockMvc mvc;
@@ -41,7 +47,8 @@ class GithubControllerTest {
         OAuth2AccessToken token = new OAuth2AccessToken(
                 OAuth2AccessToken.TokenType.BEARER, "alice-token",
                 Instant.now(), Instant.now().plusSeconds(3600));
-        when(githubService.fetchAllRepos("alice-token")).thenReturn(List.of(sampleRepo()));
+        when(githubService.fetchAllRepos("alice-token"))
+                .thenReturn(new CompleteRepositorySnapshot(List.of(sampleRepo())));
 
         mvc.perform(get("/api/repos")
                         .with(oauth2Login())

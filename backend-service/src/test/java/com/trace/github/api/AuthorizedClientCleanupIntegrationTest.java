@@ -1,5 +1,10 @@
 package com.trace.github.api;
 
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import com.trace.auth.infrastructure.persistence.UserRepository;
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.catalog.infrastructure.persistence.RepositoryCatalogRepository;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
                 "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration," +
                 "org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
 })
+@MockitoBean(types = {UserRepository.class, AnalysisRepository.class, RepositoryCatalogRepository.class})
 class AuthorizedClientCleanupIntegrationTest {
 
     @Autowired

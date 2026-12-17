@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
@@ -61,7 +62,7 @@ class GithubServiceTest {
         server.expect(requestTo(containsString("/user/repos")))
                 .andRespond(withSuccess("[" + repoJson(1) + "]", MediaType.APPLICATION_JSON));
 
-        List<GithubRepo> repos = service.fetchAllRepos("t");
+        List<GithubRepo> repos = service.fetchAllRepos("t").repositories();
 
         assertThat(repos).hasSize(1);
         GithubRepo repo = repos.get(0);
@@ -78,29 +79,29 @@ class GithubServiceTest {
         server.expect(requestTo(containsString("/user/repos")))
                 .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
 
-        assertThat(service.fetchAllRepos("t")).isEmpty();
+        assertThat(service.fetchAllRepos("t").repositories()).isEmpty();
     }
 
     @Test
-    void followsPaginationUntilShortPage() {
-        server.expect(requestTo(containsString("&page=1&")))
-                .andRespond(withSuccess(repoArray(1, 100), MediaType.APPLICATION_JSON));
-        server.expect(requestTo(containsString("&page=2&")))
-                .andRespond(withSuccess(repoArray(101, 102), MediaType.APPLICATION_JSON));
+    void followsNextLinkEvenWhenCurrentPageIsShort() {
+        server.expect(requestTo(containsString("page=1")))
+                .andRespond(withSuccess(repoArray(1, 10), MediaType.APPLICATION_JSON)
+                        .headers(linkHeader(2)));
 
-        assertThat(service.fetchAllRepos("t")).hasSize(102);
+        server.expect(requestTo(containsString("page=2")))
+                .andRespond(withSuccess(repoArray(11, 15), MediaType.APPLICATION_JSON));
 
-        server.verify(); // exactly two calls, no third one
+        assertThat(service.fetchAllRepos("t").repositories()).hasSize(15);
+
+        server.verify();
     }
 
     @Test
-    void stopsOnEmptyPageWhenTotalIsExactMultipleOfPageSize() {
-        server.expect(requestTo(containsString("&page=1&")))
+    void stopsOnFullPageWhenGithubDoesNotAdvertiseAnotherPage() {
+        server.expect(requestTo(containsString("page=1")))
                 .andRespond(withSuccess(repoArray(1, 100), MediaType.APPLICATION_JSON));
-        server.expect(requestTo(containsString("&page=2&")))
-                .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
 
-        assertThat(service.fetchAllRepos("t")).hasSize(100);
+        assertThat(service.fetchAllRepos("t").repositories()).hasSize(100);
 
         server.verify();
     }
@@ -117,31 +118,37 @@ class GithubServiceTest {
     // ---- pagination safety limit ----
 
     @Test
-    void failsInsteadOfFetchingForeverWhenEveryAllowedPageIsFull() {
+    void failsWhenNextPageExistsBeyondConfiguredLimit() {
         GithubService limited = new GithubService(client, 2);
-        server.expect(requestTo(containsString("&page=1&")))
-                .andRespond(withSuccess(repoArray(1, 100), MediaType.APPLICATION_JSON));
-        server.expect(requestTo(containsString("&page=2&")))
-                .andRespond(withSuccess(repoArray(101, 200), MediaType.APPLICATION_JSON));
-        // No third expectation: a request for page 3 makes MockRestServiceServer fail the test.
+
+        server.expect(requestTo(containsString("page=1")))
+                .andRespond(withSuccess(repoArray(1, 100), MediaType.APPLICATION_JSON)
+                        .headers(linkHeader(2)));
+
+        server.expect(requestTo(containsString("page=2")))
+                .andRespond(withSuccess(repoArray(101, 200), MediaType.APPLICATION_JSON)
+                        .headers(linkHeader(3)));
 
         assertThatThrownBy(() -> limited.fetchAllRepos("t"))
                 .isInstanceOf(RepositoryLimitExceededException.class)
                 .extracting(e -> ((RepositoryLimitExceededException) e).getLimit())
                 .isEqualTo(200);
 
-        server.verify(); // exactly maxPages requests were made
+        server.verify();
     }
 
     @Test
     void doesNotFailWhenTheLastAllowedPageIsShort() {
         GithubService limited = new GithubService(client, 2);
-        server.expect(requestTo(containsString("&page=1&")))
-                .andRespond(withSuccess(repoArray(1, 100), MediaType.APPLICATION_JSON));
-        server.expect(requestTo(containsString("&page=2&")))
+
+        server.expect(requestTo(containsString("page=1")))
+                .andRespond(withSuccess(repoArray(1, 100), MediaType.APPLICATION_JSON)
+                        .headers(linkHeader(2)));
+
+        server.expect(requestTo(containsString("page=2")))
                 .andRespond(withSuccess(repoArray(101, 105), MediaType.APPLICATION_JSON));
 
-        assertThat(limited.fetchAllRepos("t")).hasSize(105);
+        assertThat(limited.fetchAllRepos("t").repositories()).hasSize(105);
 
         server.verify();
     }
@@ -163,7 +170,7 @@ class GithubServiceTest {
                         containsString("organization_member"))))
                 .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
 
-        service.fetchAllRepos("t");
+        service.fetchAllRepos("t").repositories();
 
         server.verify();
     }
@@ -174,7 +181,7 @@ class GithubServiceTest {
         server.expect(requestTo(containsString("/user/repos")))
                 .andRespond(withSuccess(json, MediaType.APPLICATION_JSON));
 
-        List<GithubRepo> repos = service.fetchAllRepos("t");
+        List<GithubRepo> repos = service.fetchAllRepos("t").repositories();
 
         assertThat(repos).hasSize(3);
         assertThat(repos).filteredOn(GithubRepo::isPrivate).extracting(GithubRepo::id).containsExactly(2L);
@@ -184,15 +191,17 @@ class GithubServiceTest {
     @Test
     void paginationCollectsMixedPublicAndPrivateRepositoriesAcrossPages() {
         server.expect(requestTo(containsString("&page=1&")))
-                .andRespond(withSuccess(mixedArray(1, 100), MediaType.APPLICATION_JSON));
+                .andRespond(withSuccess(mixedArray(1, 100), MediaType.APPLICATION_JSON)
+                        .headers(linkHeader(2)));
+
         server.expect(requestTo(containsString("&page=2&")))
                 .andRespond(withSuccess(mixedArray(101, 110), MediaType.APPLICATION_JSON));
 
-        List<GithubRepo> repos = service.fetchAllRepos("t");
+        List<GithubRepo> repos = service.fetchAllRepos("t").repositories();
 
         assertThat(repos).hasSize(110);
-        // odd ids are private in mixedArray(): 55 of the 110
         assertThat(repos.stream().filter(GithubRepo::isPrivate).count()).isEqualTo(55);
+
         server.verify();
     }
 
@@ -204,7 +213,7 @@ class GithubServiceTest {
                 .andRespond(withSuccess("[" + repoJson(1, true) + "," + repoJson(2, false) + "]",
                         MediaType.APPLICATION_JSON));
 
-        List<GithubRepo> repos = service.fetchAllRepos("t");
+        List<GithubRepo> repos = service.fetchAllRepos("t").repositories();
 
         assertThat(repos).extracting(GithubRepo::id).containsExactly(1L, 2L);
         server.verify(); // exactly one request; MockRestServiceServer fails on any unexpected one
@@ -215,13 +224,83 @@ class GithubServiceTest {
         server.expect(requestTo(containsString("/user/repos")))
                 .andRespond(withSuccess("[{\"id\":7,\"name\":\"bare\"}]", MediaType.APPLICATION_JSON));
 
-        List<GithubRepo> repos = service.fetchAllRepos("t");
+        List<GithubRepo> repos = service.fetchAllRepos("t").repositories();
 
         assertThat(repos).hasSize(1);
         assertThat(repos.get(0).id()).isEqualTo(7);
         assertThat(repos.get(0).isPrivate()).isNull();
         assertThat(repos.get(0).stars()).isNull();
     }
+
+    @Test
+    void doesNotReturnPartialSnapshotWhenLaterPageFails() {
+        server.expect(requestTo(containsString("page=1")))
+                .andRespond(withSuccess(repoArray(1, 10), MediaType.APPLICATION_JSON)
+                        .headers(linkHeader(2)));
+
+        server.expect(requestTo(containsString("page=2")))
+                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
+
+        assertThatThrownBy(() -> service.fetchAllRepos("t"))
+                .isInstanceOf(HttpServerErrorException.class);
+
+        server.verify();
+    }
+
+
+    // ---- commit ancestry ----
+
+    @Test
+    void returnsTrueWhenCommitsAreIdentical() {
+        server.expect(requestTo(containsString(
+                        "/repos/octocat/repo/compare/base-sha...head-sha")))
+                .andRespond(withSuccess(
+                        """
+                        {"status":"identical","ahead_by":0,"behind_by":0}
+                        """,
+                        MediaType.APPLICATION_JSON));
+
+        assertThat(service.isAncestor(
+                "t", "octocat", "repo", "base-sha", "head-sha"
+        )).isTrue();
+
+        server.verify();
+    }
+
+    @Test
+    void returnsTrueWhenBaseIsAncestorOfHead() {
+        server.expect(requestTo(containsString(
+                        "/repos/octocat/repo/compare/base-sha...head-sha")))
+                .andRespond(withSuccess(
+                        """
+                        {"status":"ahead","ahead_by":5,"behind_by":0}
+                        """,
+                        MediaType.APPLICATION_JSON));
+
+        assertThat(service.isAncestor(
+                "t", "octocat", "repo", "base-sha", "head-sha"
+        )).isTrue();
+
+        server.verify();
+    }
+
+    @Test
+    void returnsFalseWhenBaseIsNotAncestorOfHead() {
+        server.expect(requestTo(containsString(
+                        "/repos/octocat/repo/compare/base-sha...head-sha")))
+                .andRespond(withSuccess(
+                        """
+                        {"status":"diverged","ahead_by":3,"behind_by":2}
+                        """,
+                        MediaType.APPLICATION_JSON));
+
+        assertThat(service.isAncestor(
+                "t", "octocat", "repo", "base-sha", "head-sha"
+        )).isFalse();
+
+        server.verify();
+    }
+
 
     // ---- helpers ----
 
@@ -249,5 +328,14 @@ class GithubServiceTest {
         return IntStream.rangeClosed(fromInclusive, toInclusive)
                 .mapToObj(id -> repoJson(id, id % 2 == 1))
                 .collect(Collectors.joining(",", "[", "]"));
+    }
+
+    private static HttpHeaders linkHeader(int nextPage) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(
+                HttpHeaders.LINK,
+                "<https://api.github.com/user/repos?per_page=100&page=" + nextPage + ">; rel=\"next\""
+        );
+        return headers;
     }
 }

@@ -1,6 +1,8 @@
 package com.trace.github.api;
 
 import com.trace.github.domain.exception.RepositoryLimitExceededException;
+import com.trace.auth.application.CredentialsService;
+import com.trace.auth.infrastructure.persistence.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
@@ -17,6 +19,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 
 import java.net.SocketTimeoutException;
 import java.net.http.HttpTimeoutException;
@@ -45,8 +49,17 @@ public class GithubExceptionHandler {
 
     private final OAuth2AuthorizedClientRepository authorizedClientRepository;
 
-    public GithubExceptionHandler(OAuth2AuthorizedClientRepository authorizedClientRepository) {
+    private final CredentialsService credentialsService;
+
+    private final UserRepository users;
+
+    public GithubExceptionHandler(
+            OAuth2AuthorizedClientRepository authorizedClientRepository,
+            CredentialsService credentialsService,
+            UserRepository users) {
         this.authorizedClientRepository = authorizedClientRepository;
+        this.credentialsService = credentialsService;
+        this.users = users;
     }
 
     /**
@@ -60,7 +73,11 @@ public class GithubExceptionHandler {
                                                HttpServletRequest request,
                                                HttpServletResponse response) {
         log.warn("GitHub rejected the access token (401)");
-        removeCurrentUsersAuthorizedClient(principal, request, response);
+
+        if (principal instanceof Authentication authentication) {
+            removeCurrentUsersAuthorizedClient(authentication, request, response);
+            invalidateCurrentUsersCredentials(authentication);
+        }
 
         ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED,
                 "Your GitHub connection is invalid or has been revoked. Please sign in with GitHub again.");
@@ -117,18 +134,39 @@ public class GithubExceptionHandler {
 
     // ---- cleanup ----
 
-    private void removeCurrentUsersAuthorizedClient(Principal principal,
-                                                    HttpServletRequest request,
-                                                    HttpServletResponse response) {
-        if (!(principal instanceof Authentication authentication)) {
-            return; // no authenticated user to clean up for
-        }
+    private void removeCurrentUsersAuthorizedClient(
+            Authentication authentication,
+            HttpServletRequest request,
+            HttpServletResponse response) {
         try {
-            // Scoped to this one user + the "github" registration: other users are never touched.
-            authorizedClientRepository.removeAuthorizedClient(REGISTRATION_ID, authentication, request, response);
+            authorizedClientRepository.removeAuthorizedClient(
+                    REGISTRATION_ID, authentication, request, response);
         } catch (RuntimeException e) {
-            // Never let cleanup failure change the response; log the type only (no tokens/messages).
-            log.warn("Could not remove the invalid GitHub authorized client ({})", e.getClass().getSimpleName());
+            log.warn("Could not remove the invalid GitHub authorized client ({})",
+                    e.getClass().getSimpleName());
+        }
+    }
+
+    private void invalidateCurrentUsersCredentials(Authentication authentication) {
+        if (!(authentication instanceof OAuth2AuthenticationToken oauth)
+                || !REGISTRATION_ID.equals(oauth.getAuthorizedClientRegistrationId())
+                || !(oauth.getPrincipal() instanceof OAuth2User githubUser)) {
+            return;
+        }
+
+        Object githubIdAttribute = githubUser.getAttributes().get("id");
+
+        if (!(githubIdAttribute instanceof Number githubId)) {
+            log.warn("Could not identify GitHub user for credential cleanup");
+            return;
+        }
+
+        try {
+            users.findUserId(githubId.longValue())
+                    .ifPresent(credentialsService::invalidate);
+        } catch (RuntimeException e) {
+            log.warn("Could not invalidate stored GitHub credentials ({})",
+                    e.getClass().getSimpleName());
         }
     }
 
