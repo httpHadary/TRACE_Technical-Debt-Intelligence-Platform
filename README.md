@@ -13,7 +13,25 @@ docker compose up --build
 
 The backend is available at `http://localhost:8080`. Compose connects it to the
 AI service at `http://ai-service:8000` on the private Docker network. The AI
-service accepts analysis triggers at `/internal/analyses`.
+service accepts analysis triggers at `/internal/analyses` and delegates TD mart
+and CodeCharta runs to the data service. Set `SONAR_URL` and `SONAR_TOKEN` in
+`.env`; Compose now starts SonarQube with a dedicated PostgreSQL database, and
+the data service reaches it at `http://sonarqube:9000`. On first start, open
+`http://localhost:9000`, sign in with `admin` / `admin`, change the password,
+and create a user token for analysis. Put that token in `SONAR_TOKEN`, then
+recreate the pipeline services with `docker compose up -d data-service ai-service backend-service`.
+Pipeline
+artifacts are stored in the `data_pipeline_results` Docker volume. This first
+data-service integration clones public GitHub URLs; private-repository access
+needs the backend-brokered GitHub App token flow before production use. Set
+`TD_PIPELINE_WEEKS=2` for a small smoke run; the default 150-week history can
+take a long time and requires substantially more resources.
+
+SonarQube uses a separate PostgreSQL container, credential, network, and data
+volume from TRACE. Its Elasticsearch indexes, extensions, and logs use
+additional persistent volumes. On Linux, SonarQube requires the host setting
+`vm.max_map_count` to be at least `524288` before startup. Production should
+use a separately managed database host for SonarQube as well.
 
 Compose waits for PostgreSQL and AI readiness before starting the backend. A
 one-shot `database-init` service creates or updates the least-privilege

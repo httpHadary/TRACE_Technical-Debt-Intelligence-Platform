@@ -1,16 +1,22 @@
-"""State shape for the connected explicit-input analysis result."""
+"""State passed between the LangGraph analysis phases."""
 from typing import Any, TypedDict
 
 
-class AnalysisState(TypedDict):
+class AnalysisState(TypedDict, total=False):
+    trigger: dict[str, Any]
     version: str
     analysis_id: str
     repository_id: str
     commit_sha: str
-    status: str
-    features: dict[str, Any]
+    columns: dict[str, Any]
+    profile: dict[str, Any]
+    observations: dict[str, Any]
     satd: dict[str, Any]
-    forecast: dict[str, Any]
     architecture: dict[str, Any]
+    features: dict[str, Any]
+    forecast: dict[str, Any]
     summary: dict[str, Any]
+    td_mart: dict[str, Any]
+    dependency_graph: dict[str, Any]
+    status: str
     errors: list[dict[str, Any]]

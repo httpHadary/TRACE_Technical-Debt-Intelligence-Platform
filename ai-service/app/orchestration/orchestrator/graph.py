@@ -1,14 +1,48 @@
-"""Compatibility invoke facade for the explicit-input MVP (no LangGraph needed)."""
-from .runner import run_analysis
+"""LangGraph connecting data collection phases and their database persistence."""
+
+from app.orchestration.orchestrator.state import AnalysisState
 
 
-class AnalysisGraph:
-    def invoke(self, request):
-        return run_analysis(request)
+def _route(state):
+    return "td_mart" if "trigger" in state else "offline"
+
+
+def _offline_analysis(state):
+    from app.orchestration.orchestrator.runner import run_analysis
+    return run_analysis(state)
 
 
 def build_graph():
-    return AnalysisGraph()
+    from langgraph.graph import END, START, StateGraph
+    from app.orchestration.orchestrator.nodes import (
+        collect_dependency_graph,
+        collect_td_mart,
+        finish_data_phases,
+    )
+
+    graph = StateGraph(AnalysisState)
+    graph.add_node("offline", _offline_analysis)
+    graph.add_node("td_mart", collect_td_mart)
+    graph.add_node("dependency_graph", collect_dependency_graph)
+    graph.add_node("finish", finish_data_phases)
+    graph.add_conditional_edges(START, _route, {"offline": "offline", "td_mart": "td_mart"})
+    graph.add_edge("offline", END)
+    graph.add_edge("td_mart", "dependency_graph")
+    graph.add_edge("dependency_graph", "finish")
+    graph.add_edge("finish", END)
+    return graph.compile()
 
 
-analysis_graph = build_graph()
+try:
+    analysis_graph = build_graph()
+except ModuleNotFoundError as exc:
+    if not exc.name or not exc.name.startswith("langgraph"):
+        raise
+
+    class _OfflineGraph:
+        def invoke(self, state):
+            if "trigger" in state:
+                raise RuntimeError("LangGraph is required for connected analysis runs")
+            return _offline_analysis(state)
+
+    analysis_graph = _OfflineGraph()

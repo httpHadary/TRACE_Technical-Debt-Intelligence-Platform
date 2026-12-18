@@ -18,13 +18,19 @@ import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.function.Supplier;
 
 @Service
 public class AnalysisService {
 
     private static final int MAX_KEY_LENGTH = 200;
+    private static final Logger log = LoggerFactory.getLogger(AnalysisService.class);
 
     private final GithubService github;
     private final UserService users;
@@ -60,12 +66,12 @@ public class AnalysisService {
         String key = normalizeKey(idempotencyKey);
         String token = client.getAccessToken().getTokenValue();
 
-        RepoDetails repo = github.fetchRepoDetails(token, owner, name);
-        String headSha = github.fetchBranchHeadSha(token, owner, name, branch);
-        CommitInfo commit = github.fetchCommit(token, owner, name, sha);
+        RepoDetails repo = githubStep("repository metadata", () -> github.fetchRepoDetails(token, owner, name));
+        String headSha = githubStep("branch head", () -> github.fetchBranchHeadSha(token, owner, name, branch));
+        CommitInfo commit = githubStep("selected commit", () -> github.fetchCommit(token, owner, name, sha));
 
         boolean onBranch = commit.sha().equalsIgnoreCase(headSha)
-                || github.isAncestor(token, owner, name, commit.sha(), headSha);
+                || githubStep("commit ancestry", () -> github.isAncestor(token, owner, name, commit.sha(), headSha));
         if (!onBranch) {
             throw new UnprocessableRequestException(
                     "Commit " + commit.sha().substring(0, 7) + " is not part of the history of the selected branch.");
@@ -80,10 +86,26 @@ public class AnalysisService {
             ai.trigger(id, repositoryId, owner + "/" + name, branch, commit.sha());
         } catch (RestClientException ex) {
             analyses.markFailed(id, "AI service is unavailable. Retry the analysis later.");
+            if (ex instanceof HttpClientErrorException httpError) {
+                log.warn("AI service rejected the analysis trigger (status {})", httpError.getStatusCode().value());
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                        "AI service rejected the analysis trigger.");
+            }
+            log.warn("Could not reach AI service while submitting analysis ({})", ex.getClass().getSimpleName());
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
-                    "AI service is unavailable. Retry the analysis later.", ex);
+                    "AI service is unavailable. Retry the analysis later.");
         }
         return view;
+    }
+
+    private <T> T githubStep(String step, Supplier<T> request) {
+        try {
+            return request.get();
+        } catch (HttpClientErrorException ex) {
+            // Log only the operation and status. Do not log GitHub's response body or credentials.
+            log.warn("GitHub request failed during analysis {} (status {})", step, ex.getStatusCode().value());
+            throw ex;
+        }
     }
 
     public AnalysisView get(OAuth2User principal, long analysisId) {
