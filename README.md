@@ -2,6 +2,32 @@
 # TRACE
 ### Technical Debt Intelligence
 
+## Run the backend and AI service
+
+Copy `.env.example` to `.env`, set the GitHub OAuth credentials and a
+Base64-encoded 32-byte `TRACE_TOKEN_ENCRYPTION_KEY`, then start the services:
+
+```bash
+docker compose up --build
+```
+
+The backend is available at `http://localhost:8080`. Compose connects it to the
+AI service at `http://ai-service:8000` on the private Docker network. The AI
+service accepts analysis triggers at `/internal/analyses`.
+
+Compose waits for PostgreSQL and AI readiness before starting the backend. A
+one-shot `database-init` service creates or updates the least-privilege
+application role, including on an existing Postgres volume. Re-run it after
+changing database credentials with `docker compose run --rm database-init`.
+The database volume is persistent, but backups and restore procedures must be
+configured separately before public production use.
+
+The Compose file is a local/single-host starting point, not a complete public
+production deployment. Production still needs an external secrets provider,
+off-host backups with tested restores, HTTPS through a reverse proxy, and
+measured resource limits. PostgreSQL remains bound to localhost for optional
+host administration; remove its `ports` mapping when host access is not needed.
+
 **Every problem leaves a trace.**
 
 Detect. Predict. Prioritize. Remediate.

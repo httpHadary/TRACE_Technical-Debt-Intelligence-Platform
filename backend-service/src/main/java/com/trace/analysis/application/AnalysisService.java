@@ -1,6 +1,7 @@
 package com.trace.analysis.application;
 
 import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.analysis.infrastructure.ai.AiAnalysisClient;
 import com.trace.analysis.api.dto.AnalysisRequest;
 import com.trace.analysis.api.dto.AnalysisView;
 import com.trace.auth.application.UserService;
@@ -15,7 +16,10 @@ import com.trace.github.application.GithubInputs;
 import com.trace.github.application.GithubService;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
 import org.springframework.security.oauth2.core.user.OAuth2User;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AnalysisService {
@@ -27,14 +31,16 @@ public class AnalysisService {
     private final CredentialsService credentials;
     private final RepositorySyncService sync;
     private final AnalysisRepository analyses;
+    private final AiAnalysisClient ai;
 
     public AnalysisService(GithubService github, UserService users, CredentialsService credentials,
-                           RepositorySyncService sync, AnalysisRepository analyses) {
+                           RepositorySyncService sync, AnalysisRepository analyses, AiAnalysisClient ai) {
         this.github = github;
         this.users = users;
         this.credentials = credentials;
         this.sync = sync;
         this.analyses = analyses;
+        this.ai = ai;
     }
 
     /**
@@ -69,7 +75,15 @@ public class AnalysisService {
         users.saveCredentials(userId, client); // keeps the stored token fresh for the background pipeline
         long repositoryId = sync.syncOne(userId, repo).repositoryId(); // repo row, access link, languages
         long id = analyses.create(userId, repositoryId, branch, commit.sha(), commit.date(), key);
-        return analyses.findById(id, userId).orElseThrow();
+        AnalysisView view = analyses.findById(id, userId).orElseThrow();
+        try {
+            ai.trigger(id, repositoryId, owner + "/" + name, branch, commit.sha());
+        } catch (RestClientException ex) {
+            analyses.markFailed(id, "AI service is unavailable. Retry the analysis later.");
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "AI service is unavailable. Retry the analysis later.", ex);
+        }
+        return view;
     }
 
     public AnalysisView get(OAuth2User principal, long analysisId) {

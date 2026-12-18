@@ -1,0 +1,11 @@
+/.git
+/.idea
+/.vscode
+/.env
+/.env.*
+/target
+/build
+/out
+*.log
+*.class
+*.jar

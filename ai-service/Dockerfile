@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.12-slim
+
+WORKDIR /srv/ai-service
+COPY requirements.txt ./requirements.txt
+# Install CPU-only PyTorch to avoid downloading CUDA/NVIDIA dependencies.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install \
+        --timeout=1000 \
+        --retries=10 \
+        --index-url https://download.pytorch.org/whl/cpu \
+        torch && \
+    pip install \
+        --timeout=1000 \
+        --retries=10 \
+        -r requirements.txt
+COPY . .
+
+RUN useradd --create-home --uid 10001 appuser
+USER 10001:10001
+ENV HOME=/home/appuser \
+    TMPDIR=/tmp \
+    HF_HOME=/tmp/huggingface \
+    TORCH_HOME=/tmp/torch
+
+EXPOSE 8000
+CMD ["uvicorn", "app.api:app", "--host", "0.0.0.0", "--port", "8000"]
