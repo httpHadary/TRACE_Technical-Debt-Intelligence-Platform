@@ -4,6 +4,7 @@ import csv
 import os
 import re
 from pathlib import Path
+from pathlib import PurePosixPath
 
 import psycopg
 
@@ -49,6 +50,10 @@ def stage_failed(analysis_id: int, stage: str, message: str):
         cur.execute("UPDATE analyses SET status='FAILED', error_message=%s, finished_at=now() "
                     "WHERE analysis_id=%s AND status IN ('QUEUED','RUNNING')",
                     (message[:1000], analysis_id))
+
+
+def stage_skipped(analysis_id: int, stage: str, reason: str):
+    _stage(analysis_id, stage, "SKIPPED", reason[:1000])
 
 
 def _number(value, kind):
@@ -246,8 +251,52 @@ def persist_dependencies(analysis_id: int, repository_id: int, csv_path: str):
     return len(dependencies)
 
 
+def persist_satd(analysis_id: int, repository_id: int, evidence: list[dict], model_version: str):
+    """Persist positive SATD evidence idempotently for one analysis."""
+    candidates = []
+    allowed_types = {"DESIGN", "REQUIREMENT", "DEFECT", "TEST", "DOCUMENTATION"}
+    for record in evidence:
+        classification = record.get("classification") or {}
+        if classification.get("label") != "SATD":
+            continue
+        path = str(record.get("file_path") or "").replace("\\", "/").strip()
+        if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
+            raise ValueError("SATD evidence contains an invalid repository file path")
+        satd_type = classification.get("category")
+        if satd_type not in allowed_types:
+            raise ValueError("SATD evidence contains an unsupported category")
+        candidates.append((path, record, classification, satd_type))
+
+    with _connect() as conn, conn.cursor() as cur:
+        # A retry replaces this run's detections atomically instead of duplicating them.
+        cur.execute("DELETE FROM satd_comments WHERE analysis_id=%s", (analysis_id,))
+        for path, record, classification, satd_type in candidates:
+            name = path.rsplit("/", 1)[-1]
+            extension = name.rsplit(".", 1)[-1].lower() if "." in name else None
+            cur.execute("""INSERT INTO analysis_files
+                (analysis_id, repository_id, path, file_name, file_extension, language,
+                 is_package_info)
+                VALUES (%s,%s,%s,%s,%s,'Java',%s)
+                ON CONFLICT (analysis_id,path) DO UPDATE SET path=EXCLUDED.path
+                RETURNING file_id""",
+                (analysis_id, repository_id, path, name, extension,
+                 name == "package-info.java"))
+            file_id = cur.fetchone()[0]
+            cur.execute("""INSERT INTO satd_comments
+                (analysis_id, analysis_file_id, line_start, line_end, comment_text,
+                 satd_type, confidence, model_version)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (analysis_id, file_id, record.get("line_start"), record.get("line_end"),
+                 record["comment"], satd_type, classification.get("score"), model_version))
+        cur.execute("""INSERT INTO analysis_summaries (analysis_id,total_satd,calculated_at)
+            VALUES (%s,%s,now()) ON CONFLICT (analysis_id) DO UPDATE SET
+            total_satd=EXCLUDED.total_satd,calculated_at=now()""",
+                    (analysis_id, len(candidates)))
+    return len(candidates)
+
+
 def analysis_completed(analysis_id: int):
-    skipped = ("SATD_DETECTION", "ARCHITECTURE_ANALYSIS", "TD_PREDICTION", "FINAL_ASSESSMENT")
+    skipped = ("ARCHITECTURE_ANALYSIS", "TD_PREDICTION", "FINAL_ASSESSMENT")
     with _connect() as conn, conn.cursor() as cur:
         for stage in skipped:
             cur.execute("UPDATE analysis_stages SET status='SKIPPED',finished_at=now(),"

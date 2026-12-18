@@ -108,6 +108,7 @@ credentials*.json
 
 checkpoints/
 model_cache/
+.models/
 
 historical_debt.csv
 git_history.csv

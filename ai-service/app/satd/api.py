@@ -56,6 +56,53 @@ def classify_comments(comments, *, repository_id, commit_sha, predictor=None,
                 model_source=getattr(predictor, 'model_source', 'INJECTED') if detector == 'codebert' else None)
 
 
+def classify_repository_snapshot(repo_path, *, repository_id, commit_sha,
+                                 snapshot_time_utc, model_path, model_version):
+    """Extract comments from the exact selected Git revision and classify them."""
+    from . import satd_service
+
+    import modules
+    from contracts import digest
+
+    decision = modules.detect_strategy(repo_path, commit_sha)
+    decision['repository_id'] = str(repository_id)
+    decision['mapping_id'] = digest({key: value for key, value in decision.items()
+                                     if key != 'mapping_id'})
+    mapper = modules.mapper_for_commit(repo_path, commit_sha, decision)
+    snapshot = satd_service.build_snapshot(
+        repo_path, commit_sha, repository_id, mapper,
+        snapshot_time_utc=snapshot_time_utc,
+    )
+    if snapshot['snapshot_status'] != 'OBSERVED':
+        return dict(
+            status='UNAVAILABLE', detector='codebert', evidence=[],
+            errors=[dict(code='EXTRACTION_UNAVAILABLE',
+                         failed_files=len(snapshot['extraction_failures']))],
+            snapshot_id=snapshot['snapshot_id'],
+            snapshot_sha256=snapshot['snapshot_sha256'],
+            comments_analyzed=0,
+            model_version=model_version,
+        )
+
+    comments = [
+        dict(text=comment['comment_text'], file_path=comment['file_path'],
+             language='Java', line_start=comment['start_line'],
+             line_end=comment['end_line'])
+        for comment in snapshot['comments']
+    ]
+    result = classify_comments(
+        comments, repository_id=repository_id, commit_sha=commit_sha,
+        model_path=model_path, detector='codebert',
+    )
+    result.update(
+        snapshot_id=snapshot['snapshot_id'],
+        snapshot_sha256=snapshot['snapshot_sha256'],
+        comments_analyzed=len(comments),
+        model_version=model_version,
+    )
+    return result
+
+
 class CodeBERTAdapter:
     """Bridge #296's snapshot interface to canonical #300 neural evidence.
 

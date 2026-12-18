@@ -39,7 +39,8 @@ def is_production_file(file_path):
 
 
 def _git(repo_path, args):
-    r = subprocess.run(["git", "-C", str(repo_path), *args], capture_output=True, text=True,
+    repo_path = Path(repo_path).resolve()
+    r = subprocess.run(["git", "-c", f"safe.directory={repo_path}", "-C", str(repo_path), *args], capture_output=True, text=True,
                        encoding="utf-8", errors="strict")
     if r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed:\n{r.stderr}")

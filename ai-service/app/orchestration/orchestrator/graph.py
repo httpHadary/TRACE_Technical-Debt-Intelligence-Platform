@@ -17,17 +17,20 @@ def build_graph():
     from app.orchestration.orchestrator.nodes import (
         collect_dependency_graph,
         collect_td_mart,
+        detect_satd,
         finish_data_phases,
     )
 
     graph = StateGraph(AnalysisState)
     graph.add_node("offline", _offline_analysis)
     graph.add_node("td_mart", collect_td_mart)
+    graph.add_node("satd", detect_satd)
     graph.add_node("dependency_graph", collect_dependency_graph)
     graph.add_node("finish", finish_data_phases)
     graph.add_conditional_edges(START, _route, {"offline": "offline", "td_mart": "td_mart"})
     graph.add_edge("offline", END)
-    graph.add_edge("td_mart", "dependency_graph")
+    graph.add_edge("td_mart", "satd")
+    graph.add_edge("satd", "dependency_graph")
     graph.add_edge("dependency_graph", "finish")
     graph.add_edge("finish", END)
     return graph.compile()

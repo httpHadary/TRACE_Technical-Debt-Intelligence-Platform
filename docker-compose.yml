@@ -136,10 +136,14 @@ services:
       DB_USER: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
       TRACE_DATA_SERVICE_URL: http://data-service:8001
+      TRACE_DATA_ROOT: /data
+      SATD_MODEL_PATH: ${SATD_MODEL_PATH:-/models/satd}
+      SATD_MODEL_VERSION: ${SATD_MODEL_VERSION:-codebert-satd-multiclass-v1}
     expose:
       - "8000"
     volumes:
       - data_pipeline_results:/data:ro
+      - ${SATD_MODEL_HOST_DIR:-./.models/satd}:/models/satd:ro
     networks:
       - application-network
       - data-network

@@ -1,6 +1,10 @@
 # syntax=docker/dockerfile:1.7
 FROM python:3.12-slim
 
+# SATD extracts source comments from the selected revision in the shared clone.
+RUN apt-get update && apt-get install -y --no-install-recommends git && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /srv/ai-service
 COPY requirements.txt ./requirements.txt
 # Install CPU-only PyTorch to avoid downloading CUDA/NVIDIA dependencies.
