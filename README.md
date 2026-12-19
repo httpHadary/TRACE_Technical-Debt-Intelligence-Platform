@@ -62,7 +62,12 @@ TRACE aims to transform technical debt management from a reactive maintenance ac
 
 ## Integrated MVP
 
-The current offline AI MVP connects explicit analysis columns, independent SATD evidence and persistence forecasts without a database, production scan or model download. Start with the [AI service index](documentations/ai-service/README.md) and [executable quick start](documentations/ai-service/MVP.md). Application code is under `ai-service/app/`, tests under `ai-service/tests/`, and new detailed guides under `documentations/ai-service/`.
+TRACE contains two related but distinct AI workstreams:
+
+- **Integrated analysis workflow:** the Spring Boot backend triggers the Python AI service, which orchestrates repository analysis stages and coordinates the data-service pipeline. Analysis progress and collected evidence are persisted for retrieval through the backend APIs.
+- **Offline forecasting MVP and research:** the standalone AI MVP connects explicit analysis columns, independent SATD evidence and persistence forecasts without requiring a production scan or model download. It remains a separate evidence and experimentation path; it should not be confused with a fully integrated predictive-model pipeline.
+
+For the integrated AI service, start with the [AI service index](documentations/ai-service/README.md) and [executable quick start](documentations/ai-service/MVP.md). Application code is under `ai-service/app/`, tests under `ai-service/tests/`, and detailed guides under `documentations/ai-service/`.
 
 See the [consolidation map](documentations/ai-service/MIGRATION.md) for current entry points and source PR provenance, and the [original migration guide](documentations/TECHDEBT360_MVP_MIGRATION.md) for its historical source revision. Older phase notes below retain historical paths; use the current index for runnable commands.
 
@@ -147,9 +152,10 @@ Collection remains blocked by explicit scope, live-domain, build/runtime and res
 
 ## TRACE service status
 
-The Java/Spring Boot backend provides the authentication and GitHub integration foundation for TRACE.
+The Java/Spring Boot backend provides authentication, GitHub integration, analysis lifecycle management, and REST APIs for the TRACE frontend. It communicates with the Python AI service, which orchestrates the analysis workflow and coordinates data collection through the data service.
 
-Current backend capabilities include:
+### Backend and GitHub integration
+
 - **GitHub OAuth2 authentication** with server-side session management.
 - **Secure credential handling**, keeping GitHub access tokens on the backend.
 - **Session security** with CSRF protection and configurable CORS for frontend integration.
@@ -157,6 +163,30 @@ Current backend capabilities include:
 - **Repository synchronization**, maintaining the local repository catalog and user access relationships.
 - **API error handling** for authentication failures, permissions, rate limits, and upstream GitHub errors.
 
-The frontend communicates with the backend through its REST APIs and authenticated session; it does not handle GitHub access tokens directly. Detailed endpoint contracts and frontend integration instructions are maintained separately in the backend integration guide.
+### Analysis workflow and orchestration
 
-The Python MVP described above is retained as the offline evidence and persistence path; the two paths are intentionally kept separate while the service boundary is developed.
+- **Analysis submission:** create an analysis for a selected repository, branch, and commit.
+- **Workflow orchestration:** trigger the Python AI service and coordinate the multi-stage analysis workflow.
+- **Stage tracking:** persist and expose analysis progress, stage status, and execution failures.
+- **Final assessment:** assemble and persist the assessment produced from the collected analysis evidence.
+- **Result retrieval:** expose analysis summaries, file-level results and metrics, individual file details, dependency graphs, SATD comments, and technical-debt trend/forecast data.
+- **Request reliability:** support idempotent analysis creation and validation of analysis ownership.
+
+### API and frontend integration
+
+The frontend communicates with the backend through authenticated REST APIs and a server-managed session; it does not handle GitHub access tokens directly. Analysis endpoints are scoped to the authenticated user and support pagination, sorting, or filtering where applicable. Detailed endpoint contracts and frontend integration instructions are maintained in the [backend integration guide](documentations/TRACE_Frontend_API_Integration_Guide_v1.md).
+
+### Current model-integration limitations
+
+The analysis workflow currently collects and persists evidence and produces a final assessment. However, the risk and prediction models are not yet fully integrated with the persisted analysis evidence; some risk priorities and debt forecasts are heuristic or persistence-based fallbacks rather than model-derived predictions. These outputs should be interpreted according to their reported model status and limitations.
+
+## Testing
+
+Run the backend test suite from the backend service directory:
+
+```bash
+cd backend-service
+./mvnw test
+```
+
+Run the AI service tests using the instructions in the [AI service quick start](documentations/ai-service/MVP.md).
