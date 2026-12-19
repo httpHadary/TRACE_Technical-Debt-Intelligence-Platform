@@ -116,6 +116,7 @@ services:
         max-file: "3"
 
   ai-service:
+    image: trace-ai-service:local
     build:
       context: ./ai-service
     restart: unless-stopped
@@ -124,6 +125,8 @@ services:
         condition: service_completed_successfully
       data-service:
         condition: service_healthy
+      td-forecast-volume-init:
+        condition: service_completed_successfully
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"
@@ -139,11 +142,21 @@ services:
       TRACE_DATA_ROOT: /data
       SATD_MODEL_PATH: ${SATD_MODEL_PATH:-/models/satd}
       SATD_MODEL_VERSION: ${SATD_MODEL_VERSION:-codebert-satd-multiclass-v1}
+      FILE_RISK_REGISTRY: /var/lib/trace/file-risk
+      TD_FORECAST_REGISTRY: /var/lib/trace/td-forecasts
+      TD_CHRONOS_ADAPTER_FACTORY: ${TD_CHRONOS_ADAPTER_FACTORY:-}
+      FILE_RISK_EXPERIMENTAL_AI: ${FILE_RISK_EXPERIMENTAL_AI:-false}
+      FILE_RISK_MODEL_ID: ${FILE_RISK_MODEL_ID:-}
+      FILE_RISK_MODEL_REVISION: ${FILE_RISK_MODEL_REVISION:-}
+      FILE_RISK_MODEL_PATH: ${FILE_RISK_MODEL_PATH:-/models/file-risk}
     expose:
       - "8000"
     volumes:
       - data_pipeline_results:/data:ro
       - ${SATD_MODEL_HOST_DIR:-./.models/satd}:/models/satd:ro
+      - ${FILE_RISK_MODEL_HOST_DIR:-./.models/file-risk}:/models/file-risk:ro
+      - file_risk_artifacts:/var/lib/trace/file-risk
+      - td_forecast_artifacts:/var/lib/trace/td-forecasts
     networks:
       - application-network
       - data-network
@@ -169,6 +182,17 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  td-forecast-volume-init:
+    image: trace-ai-service:local
+    user: "0:0"
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - "mkdir -p /artifacts && if [ \"$$(stat -c %u /artifacts)\" != \"10001\" ]; then chown -R 10001:10001 /artifacts; fi && chmod 0750 /artifacts"
+    volumes:
+      - td_forecast_artifacts:/artifacts
 
   data-service:
     build:
@@ -292,3 +316,5 @@ volumes:
   sonarqube_data:
   sonarqube_extensions:
   sonarqube_logs:
+  file_risk_artifacts:
+  td_forecast_artifacts:

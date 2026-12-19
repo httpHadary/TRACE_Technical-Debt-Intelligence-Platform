@@ -19,5 +19,7 @@ class AnalysisState(TypedDict, total=False):
     td_mart: dict[str, Any]
     satd: dict[str, Any]
     dependency_graph: dict[str, Any]
+    risk_calculation: dict[str, Any]
+    td_prediction: dict[str, Any]
     status: str
     errors: list[dict[str, Any]]

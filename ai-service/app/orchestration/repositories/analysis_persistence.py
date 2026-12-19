@@ -1,6 +1,7 @@
 """PostgreSQL persistence for analysis stages and their collected data."""
 
 import csv
+import json
 import os
 import re
 from pathlib import Path
@@ -47,6 +48,12 @@ def stage_completed(analysis_id: int, stage: str):
 def stage_failed(analysis_id: int, stage: str, message: str):
     _stage(analysis_id, stage, "FAILED", message[:1000])
     with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """UPDATE analysis_stages
+               SET status='SKIPPED', finished_at=now(), error_message=%s
+               WHERE analysis_id=%s AND status='PENDING'""",
+            (f"Not run because {stage} failed"[:1000], analysis_id),
+        )
         cur.execute("UPDATE analyses SET status='FAILED', error_message=%s, finished_at=now() "
                     "WHERE analysis_id=%s AND status IN ('QUEUED','RUNNING')",
                     (message[:1000], analysis_id))
@@ -188,6 +195,40 @@ def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, throug
     return len(rows)
 
 
+def load_project_td_history(analysis_id: int, repository_id: int, branch: str):
+    """Read complete per-analysis project totals from the TD findings view."""
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT a.analysis_id, a.commit_sha, a.commit_date,
+                      SUM(v.sqale_index), SUM(v.reliability_remediation_effort),
+                      SUM(v.security_remediation_effort), COUNT(v.sqale_index)
+               FROM analyses a
+               JOIN vw_td_mart_findings v ON v.analysis_id=a.analysis_id
+               WHERE a.repository_id=%s AND a.branch=%s AND a.analysis_id<=%s
+                 AND a.commit_date IS NOT NULL
+                 AND (a.status='COMPLETED' OR a.analysis_id=%s)
+               GROUP BY a.analysis_id, a.commit_sha, a.commit_date
+               HAVING COUNT(v.sqale_index)>0
+               ORDER BY a.commit_date, a.analysis_id""",
+            (repository_id, branch, analysis_id, analysis_id),
+        )
+        rows = cur.fetchall()
+    # Repeated analyses of one commit are not distinct revision steps. Prefer
+    # the latest run's persisted snapshot for that immutable revision.
+    by_revision = {}
+    for run_id, sha, committed, maintainability, reliability, security, measured_files in rows:
+        by_revision[str(sha).lower()] = {
+            "analysis_id": run_id, "revision": str(sha).lower(), "commit_date": committed,
+            "components": {
+                "maintainability": float(maintainability),
+                "reliability": float(reliability),
+                "security": float(security),
+            },
+            "measured_files": measured_files,
+        }
+    return sorted(by_revision.values(), key=lambda row: (row["commit_date"], row["analysis_id"]))
+
+
 def persist_dependencies(analysis_id: int, repository_id: int, csv_path: str):
     dependencies = []
     paths = set()
@@ -295,8 +336,58 @@ def persist_satd(analysis_id: int, repository_id: int, evidence: list[dict], mod
     return len(candidates)
 
 
+def persist_file_risk(analysis_id: int, repository_id: int, bundle: dict):
+    """Persist the immutable file-risk manifest and each evidence-bound file result."""
+    manifest = bundle["manifest"]
+    files = bundle["files"]
+    if manifest.get("schema_version") != "file-risk.v1" or manifest.get("status") != "COMPLETE":
+        raise ValueError("Invalid file-risk bundle manifest")
+    if manifest.get("file_count") != len(files):
+        raise ValueError("File-risk bundle file count does not match its manifest")
+    json.dumps(manifest, allow_nan=False)
+    json.dumps(bundle["source"], allow_nan=False)
+
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute("""INSERT INTO file_risk_bundles
+            (bundle_id,schema_version,heuristic_version,source,model,file_count)
+            VALUES (%s,%s,%s,%s::jsonb,%s::jsonb,%s)
+            ON CONFLICT (bundle_id) DO NOTHING""",
+            (manifest["bundle_id"], manifest["schema_version"], manifest["heuristic"],
+             json.dumps(bundle["source"], allow_nan=False),
+             json.dumps(manifest["model"], allow_nan=False), len(files)))
+        cur.execute("""INSERT INTO analysis_file_risk_runs (analysis_id,bundle_id,file_count)
+            VALUES (%s,%s,%s) ON CONFLICT (analysis_id) DO UPDATE SET
+            bundle_id=EXCLUDED.bundle_id,file_count=EXCLUDED.file_count,calculated_at=now()""",
+                    (analysis_id, manifest["bundle_id"], len(files)))
+        cur.execute("DELETE FROM analysis_file_risk WHERE analysis_id=%s", (analysis_id,))
+        for record in files:
+            path = record["path"]
+            name = path.rsplit("/", 1)[-1]
+            extension = name.rsplit(".", 1)[-1].lower() if "." in name else None
+            cur.execute("""INSERT INTO analysis_files
+                (analysis_id,repository_id,path,file_name,file_extension,language)
+                VALUES (%s,%s,%s,%s,%s,%s)
+                ON CONFLICT (analysis_id,path) DO UPDATE SET path=EXCLUDED.path
+                RETURNING file_id""",
+                (analysis_id, repository_id, path, name, extension, record.get("language")))
+            file_id = cur.fetchone()[0]
+            cur.execute("""INSERT INTO analysis_file_risk
+                (analysis_id,analysis_file_id,bundle_id,priority_level,priority_status,
+                 evidence_status,model_status,result)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s::jsonb)
+                ON CONFLICT (analysis_id,analysis_file_id) DO UPDATE SET
+                  bundle_id=EXCLUDED.bundle_id,priority_level=EXCLUDED.priority_level,
+                  priority_status=EXCLUDED.priority_status,evidence_status=EXCLUDED.evidence_status,
+                  model_status=EXCLUDED.model_status,result=EXCLUDED.result""",
+                (analysis_id, file_id, manifest["bundle_id"],
+                 record.get("priority", {}).get("level"), record.get("priority", {}).get("status"),
+                 record.get("evidence", {}).get("status"), record.get("ai", {}).get("status"),
+                 json.dumps(record, allow_nan=False)))
+        return len(files)
+
+
 def analysis_completed(analysis_id: int):
-    skipped = ("ARCHITECTURE_ANALYSIS", "TD_PREDICTION", "FINAL_ASSESSMENT")
+    skipped = ("ARCHITECTURE_ANALYSIS", "FINAL_ASSESSMENT")
     with _connect() as conn, conn.cursor() as cur:
         for stage in skipped:
             cur.execute("UPDATE analysis_stages SET status='SKIPPED',finished_at=now(),"
@@ -305,3 +396,42 @@ def analysis_completed(analysis_id: int):
                         (analysis_id, stage))
         cur.execute("UPDATE analyses SET status='COMPLETED',current_stage=NULL,error_message=NULL,finished_at=now() "
                     "WHERE analysis_id=%s", (analysis_id,))
+
+
+def persist_td_forecasts(analysis_id: int, repository_id: int, forecasts: list[dict],
+                         model_version: str, bundle_id: str):
+    """Persist repository-level TD stock forecasts produced by the MVP flow."""
+    with _connect() as conn, conn.cursor() as cur:
+        for forecast in forecasts:
+            cur.execute(
+                """INSERT INTO repository_td_forecasts
+                   (analysis_id, repository_id, bundle_id, forecast_key, model_version, target,
+                    origin_revision, origin_utc, origin_revision_index, horizon_unit, horizon,
+                    endpoint_revision_index, endpoint_utc, origin_stock_minutes,
+                    predicted_td_minutes, predicted_change_minutes, interval_lower,
+                    interval_upper, forecast_status, unavailable_reason, result)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s::timestamptz,%s,%s,%s,%s,%s::timestamptz,%s,
+                           %s,%s,%s,%s,%s,%s,%s::jsonb)
+                   ON CONFLICT (analysis_id, forecast_key) DO UPDATE SET
+                    bundle_id=EXCLUDED.bundle_id, model_version=EXCLUDED.model_version,
+                    target=EXCLUDED.target,
+                    origin_revision=EXCLUDED.origin_revision, origin_utc=EXCLUDED.origin_utc,
+                    origin_revision_index=EXCLUDED.origin_revision_index,
+                    horizon_unit=EXCLUDED.horizon_unit, horizon=EXCLUDED.horizon,
+                    endpoint_revision_index=EXCLUDED.endpoint_revision_index,
+                    endpoint_utc=EXCLUDED.endpoint_utc, origin_stock_minutes=EXCLUDED.origin_stock_minutes,
+                    predicted_td_minutes=EXCLUDED.predicted_td_minutes,
+                    predicted_change_minutes=EXCLUDED.predicted_change_minutes,
+                    interval_lower=EXCLUDED.interval_lower, interval_upper=EXCLUDED.interval_upper,
+                    forecast_status=EXCLUDED.forecast_status, unavailable_reason=EXCLUDED.unavailable_reason,
+                    result=EXCLUDED.result""",
+                (analysis_id, repository_id, bundle_id, forecast["forecast_id"],
+                 forecast.get("model_version", model_version),
+                 forecast["target"], forecast["origin_revision"], forecast["origin_utc"],
+                 forecast["origin_revision_index"], forecast["horizon_unit"], forecast["horizon"],
+                 forecast["endpoint_revision_index"], forecast["endpoint_utc"],
+                 forecast["origin_stock_minutes"], forecast["prediction_minutes"],
+                 forecast["predicted_change_minutes"], forecast["interval_lower"],
+                 forecast["interval_upper"], forecast["status"], forecast["unavailable_reason"],
+                 json.dumps(forecast, allow_nan=False)))
+    return len(forecasts)

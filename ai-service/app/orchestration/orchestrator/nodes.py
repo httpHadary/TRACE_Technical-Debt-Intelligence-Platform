@@ -1,10 +1,14 @@
 """LangGraph nodes for collection and persistence phases."""
 
 import hashlib
+import importlib
+import logging
 import json
 import os
 import re
+import shutil
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -12,14 +16,19 @@ from urllib.request import Request, urlopen
 from app.orchestration.orchestrator.state import AnalysisState
 from app.orchestration.repositories.analysis_persistence import (
     analysis_completed,
+    load_project_td_history,
     persist_dependencies,
+    persist_file_risk,
     persist_satd,
+    persist_td_forecasts,
     persist_td_mart,
     stage_completed,
     stage_failed,
     stage_skipped,
     stage_started,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _data_service_post(path: str, trigger: dict):
@@ -139,6 +148,199 @@ def detect_satd(state: AnalysisState):
         raise
 
 
+def calculate_file_risk(state: AnalysisState):
+    trigger = state["trigger"]
+    analysis_id = trigger["analysisId"]
+    stage = "RISK_CALCULATION"
+    stage_started(analysis_id, stage)
+    staging_dir = None
+    try:
+        from app.file_risk.core import build_bundle, verify_bundle
+
+        repo_path = _repository_clone_path(trigger)
+        if not (repo_path / ".git").exists():
+            raise FileNotFoundError("The data-service Git clone is unavailable to the AI service")
+
+        enabled_value = os.getenv("FILE_RISK_EXPERIMENTAL_AI", "false").strip().lower()
+        if enabled_value not in {"true", "false", "1", "0", "yes", "no"}:
+            raise ValueError("FILE_RISK_EXPERIMENTAL_AI must be a boolean")
+        experimental_ai = enabled_value in {"true", "1", "yes"}
+        model_id = os.getenv("FILE_RISK_MODEL_ID") or None
+        model_revision = os.getenv("FILE_RISK_MODEL_REVISION") or None
+        model_path = os.getenv("FILE_RISK_MODEL_PATH", "/models/file-risk")
+        if experimental_ai and (not model_id or not model_revision):
+            raise ValueError("Tesoro opt-in requires FILE_RISK_MODEL_ID and a pinned FILE_RISK_MODEL_REVISION")
+
+        registry = Path(os.getenv("FILE_RISK_REGISTRY", "/var/lib/trace/file-risk"))
+        registry.mkdir(parents=True, exist_ok=True)
+        staging_root = registry / ".staging"
+        staging_root.mkdir(exist_ok=True)
+        staging_dir = Path(tempfile.mkdtemp(prefix=f"analysis-{analysis_id}-", dir=staging_root))
+        manifest = build_bundle(
+            repo_path, trigger["commitSha"], staging_dir / "bundle",
+            model_id=model_id if experimental_ai else None,
+            model_revision=model_revision if experimental_ai else None,
+            experimental_ai=experimental_ai,
+            local_model_path=model_path if experimental_ai else None,
+            repository_id=trigger["repository"],
+        )
+        destination = registry / manifest["bundle_id"]
+        if destination.exists():
+            verified = verify_bundle(destination)
+            if verified["manifest"]["bundle_id"] != manifest["bundle_id"]:
+                raise RuntimeError("Existing file-risk bundle identity mismatch")
+            shutil.rmtree(staging_dir)
+            staging_dir = None
+        else:
+            try:
+                os.rename(staging_dir / "bundle", destination)
+            except OSError:
+                if not destination.is_dir():
+                    raise
+                verified = verify_bundle(destination)
+                if verified["manifest"]["bundle_id"] != manifest["bundle_id"]:
+                    raise RuntimeError("Concurrent file-risk bundle identity mismatch")
+            shutil.rmtree(staging_dir)
+            staging_dir = None
+            verified = verify_bundle(destination)
+
+        persisted = persist_file_risk(analysis_id, trigger["repositoryId"], verified)
+        counts = {}
+        for record in verified["files"]:
+            level = record["priority"]["level"]
+            counts[level] = counts.get(level, 0) + 1
+        stage_completed(analysis_id, stage)
+        return {"risk_calculation": {
+            "status": "COMPLETED", "bundleId": manifest["bundle_id"],
+            "fileCount": len(verified["files"]), "persistedFiles": persisted,
+            "priorityCounts": counts, "modelStatus": manifest["model"].get("status"),
+            "bundleFilesPath": f"/api/mvp/v1/file-risk/bundles/{manifest['bundle_id']}/files",
+        }}
+    except Exception as exc:
+        stage_failed(analysis_id, stage, str(exc))
+        raise
+    finally:
+        if staging_dir is not None and staging_dir.exists():
+            shutil.rmtree(staging_dir, ignore_errors=True)
+
+
+def _td_forecast_source(history: list[dict], trigger: dict) -> dict:
+    """Convert project totals from vw_td_mart_findings into the MVP contract."""
+    if not history:
+        raise ValueError("No historical project TD observations are persisted in the database")
+    if history[-1]["revision"] != trigger["commitSha"].lower():
+        raise ValueError("Latest TD mart snapshot does not match the requested analysis commit")
+    repository_id = str(trigger["repositoryId"])
+    observations = []
+    for index, row in enumerate(history):
+        committed = row["commit_date"]
+        if committed.tzinfo is None:
+            committed = committed.replace(tzinfo=timezone.utc)
+        observed = committed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        observations.append({
+            "observation_id": f"analysis{row['analysis_id']}-{row['revision']}",
+            "repository_id": repository_id,
+            "revision": row["revision"],
+            "revision_index": index,
+            "observed_utc": observed,
+            "domain_id": "sonarqube-project",
+            "scope_id": "trace-project-td-mart",
+            "components": row["components"],
+        })
+    return {
+        "version": "persistence.observations.v1",
+        "source": {
+            "source_id": f"trace-analysis-{trigger['analysisId']}",
+            "kind": "OPERATOR_PROVIDED",
+            "description": "Project-level TD observations generated by TRACE data-service and SonarQube.",
+            "permission": "The caller authorized repository analysis for this TRACE run.",
+            "provenance": "Project totals are aggregated from vw_td_mart_findings and bound to analysis commit SHA and timestamp.",
+        },
+        "horizons": {"revision_step": [3, 4, 12], "elapsed_day": [30, 60, 90]},
+        "observations": observations,
+    }
+
+
+def calculate_td_forecast(state: AnalysisState):
+    trigger = state["trigger"]
+    analysis_id = trigger["analysisId"]
+    stage = "TD_PREDICTION"
+    stage_started(analysis_id, stage)
+    staging = None
+    try:
+        from prediction.forecasting_mvp.persistence_flow import build, load_presentation
+
+        history = load_project_td_history(analysis_id, trigger["repositoryId"], trigger["branch"])
+        source = _td_forecast_source(history, trigger)
+        registry = Path(os.getenv("TD_FORECAST_REGISTRY", "/var/lib/trace/td-forecasts"))
+        registry.mkdir(parents=True, exist_ok=True)
+        staging_root = registry / ".staging"
+        staging_root.mkdir(exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=f"analysis-{analysis_id}-", dir=staging_root))
+        manifest = build(source, staging / "bundle")
+        destination = registry / manifest["bundle_id"]
+        if destination.exists():
+            existing = load_presentation(destination)
+            if existing["manifest"]["bundle_id"] != manifest["bundle_id"]:
+                raise RuntimeError("Existing TD forecast bundle identity mismatch")
+            shutil.rmtree(staging)
+            staging = None
+        else:
+            os.rename(staging / "bundle", destination)
+            shutil.rmtree(staging)
+            staging = None
+        bundle = load_presentation(destination)
+        forecasts = [dict(row) for row in bundle["forecasts"]
+                     if row["repository_id"] == str(trigger["repositoryId"])]
+        latest_stock = forecasts[0]["origin_stock_minutes"] if forecasts else None
+        routed = {}
+        if latest_stock is not None:
+            repository_slug = trigger["repository"].split("/", 1)[-1].lower().replace("_", "-")
+            request = {"repository_id": repository_slug,
+                       "past_values": [row["stock_minutes"] for row in bundle["history"]
+                                       if row["repository_id"] == str(trigger["repositoryId"])]}
+            adapter = None
+            factory_path = os.getenv("TD_CHRONOS_ADAPTER_FACTORY", "").strip()
+            if factory_path:
+                try:
+                    module_name, factory_name = factory_path.split(":", 1)
+                    adapter = getattr(importlib.import_module(module_name), factory_name)()
+                except Exception:
+                    logger.exception("Could not initialize configured Chronos adapter factory")
+            from app.benchmarks.router import forecast_origin
+            routed = forecast_origin(request, (3, 4, 12), chronos_adapter=adapter)
+        for row in forecasts:
+            row["model_version"] = "persistence-v1"
+            if row["horizon_unit"] == "revision_step" and row["horizon"] in routed:
+                choice = routed[row["horizon"]]
+                row["model"] = choice.method
+                row["model_version"] = choice.method + "-v1"
+                row["prediction_minutes"] = choice.prediction
+                row["predicted_change_minutes"] = choice.signed_delta
+                row["routing_policy_id"] = choice.policy_id
+                row["routing_status"] = choice.status
+                row["fallback_reason"] = choice.fallback_reason
+        persisted = persist_td_forecasts(analysis_id, trigger["repositoryId"], forecasts,
+                                         "persistence-v1", manifest["bundle_id"])
+        stage_completed(analysis_id, stage)
+        return {"td_prediction": {
+            "status": "COMPLETED", "model": "router", "currentAccuracy": "UNVALIDATED",
+            "bundleId": manifest["bundle_id"], "forecastCount": len(forecasts),
+            "persistedForecasts": persisted,
+            "forecastsPath": f"/api/mvp/v1/bundles/{manifest['bundle_id']}/repositories/{trigger['repositoryId']}/forecasts",
+        }}
+    except Exception as exc:
+        stage_failed(analysis_id, stage, str(exc))
+        raise
+    finally:
+        if staging is not None and staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
+
+
 def finish_data_phases(state: AnalysisState):
+    stage_skipped(state["trigger"]["analysisId"], "ARCHITECTURE_ANALYSIS",
+                  "Architecture-adjusted effort is not integrated yet")
+    stage_skipped(state["trigger"]["analysisId"], "FINAL_ASSESSMENT",
+                  "Final assessment is not integrated yet")
     analysis_completed(state["trigger"]["analysisId"])
     return {"status": "COMPLETED"}

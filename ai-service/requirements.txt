@@ -19,6 +19,7 @@ uvicorn[standard]
 torch
 transformers
 huggingface-hub
+javalang==0.13.0
 
 # Exact Java snapshot comment extraction
 tree-sitter==0.25.2

@@ -1,16 +1,25 @@
 """Internal HTTP entry point used by the backend to start an analysis."""
 import logging
+import sys
+from pathlib import Path
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, ValidationError
 
+# The existing forecasting MVP is a top-level package in this model directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "prediction-models"))
+
 from app.orchestration.orchestrator.graph import analysis_graph
+from app.file_risk.api import register_fastapi_routes
+from prediction.forecasting_mvp.api import register_fastapi_routes as register_forecast_routes
 
 
 logger = logging.getLogger(__name__)
 app = FastAPI(title="TRACE AI Service", docs_url=None, redoc_url=None)
+register_fastapi_routes(app)
+register_forecast_routes(app)
 
 
 @app.exception_handler(RequestValidationError)

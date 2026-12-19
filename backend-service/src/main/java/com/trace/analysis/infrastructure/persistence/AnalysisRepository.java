@@ -102,7 +102,7 @@ public class AnalysisRepository {
                                started_at, finished_at, error_message
                         FROM analysis_stages
                         WHERE analysis_id = :id
-                        ORDER BY stage_execution_id
+                        ORDER BY stage
                         """)
                 .param("id", analysisId)
                 .query((rs, n) -> new AnalysisView.StageView(
