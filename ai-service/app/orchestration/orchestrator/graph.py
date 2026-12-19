@@ -17,6 +17,7 @@ def build_graph():
     from app.orchestration.orchestrator.nodes import (
         collect_dependency_graph,
         collect_td_mart,
+        calculate_architecture_effort,
         calculate_file_risk,
         detect_satd,
         calculate_td_forecast,
@@ -28,6 +29,7 @@ def build_graph():
     graph.add_node("td_mart", collect_td_mart)
     graph.add_node("satd", detect_satd)
     graph.add_node("dependency_graph", collect_dependency_graph)
+    graph.add_node("architecture_analysis", calculate_architecture_effort)
     graph.add_node("risk_calculation", calculate_file_risk)
     graph.add_node("td_prediction", calculate_td_forecast)
     graph.add_node("finish", finish_data_phases)
@@ -37,7 +39,8 @@ def build_graph():
     graph.add_edge("satd", "dependency_graph")
     graph.add_edge("dependency_graph", "risk_calculation")
     graph.add_edge("risk_calculation", "td_prediction")
-    graph.add_edge("td_prediction", "finish")
+    graph.add_edge("td_prediction", "architecture_analysis")
+    graph.add_edge("architecture_analysis", "finish")
     graph.add_edge("finish", END)
     return graph.compile()
 

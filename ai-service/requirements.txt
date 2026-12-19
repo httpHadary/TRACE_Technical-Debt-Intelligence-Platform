@@ -4,6 +4,8 @@ langgraph
 # Database
 sqlalchemy
 psycopg[binary]
+numpy
+pandas
 
 # Data validation and schemas
 pydantic

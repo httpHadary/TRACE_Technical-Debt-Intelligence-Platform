@@ -17,6 +17,7 @@ from app.orchestration.orchestrator.state import AnalysisState
 from app.orchestration.repositories.analysis_persistence import (
     analysis_completed,
     load_project_td_history,
+    persist_dependency_cochange,
     persist_dependencies,
     persist_file_risk,
     persist_satd,
@@ -79,6 +80,54 @@ def collect_dependency_graph(state: AnalysisState):
         return {"dependency_graph": {**result, "persistedEdges": count}}
     except Exception as exc:
         stage_failed(analysis_id, "DEPENDENCY_GRAPH_GENERATION", str(exc))
+        raise
+
+
+def calculate_architecture_effort(state: AnalysisState):
+    trigger = state["trigger"]
+    analysis_id = trigger["analysisId"]
+    stage = "ARCHITECTURE_ANALYSIS"
+    unavailable_exc_type = ()
+    stage_started(analysis_id, stage)
+    try:
+        from sqlalchemy import URL, create_engine
+        from app.architecture.adjusted_remediation_effort import (
+            ArchitectureDataUnavailable,
+            calculate_and_persist,
+        )
+        unavailable_exc_type = ArchitectureDataUnavailable
+
+        repo_path = _repository_clone_path(trigger)
+        if not (repo_path / ".git").exists():
+            raise FileNotFoundError("The data-service Git clone is unavailable to the AI service")
+        window_days = int(os.getenv("ARCHITECTURE_COCHANGE_WINDOW_DAYS", "180"))
+        cochange = persist_dependency_cochange(
+            analysis_id, repo_path, trigger["commitSha"], window_days)
+
+        engine = create_engine(URL.create(
+            "postgresql+psycopg",
+            username=os.environ.get("DB_USER", "trace_app"),
+            password=os.environ["DB_PASSWORD"],
+            host=os.getenv("DB_HOST", "postgres"),
+            port=int(os.getenv("DB_PORT", "5432")),
+            database=os.getenv("DB_NAME", "trace_db"),
+        ), pool_pre_ping=True)
+        try:
+            result = calculate_and_persist(engine, analysis_id)
+        finally:
+            engine.dispose()
+        stage_completed(analysis_id, stage)
+        return {"architecture": {
+            "status": "COMPLETED", **result,
+            "cochangeFiles": cochange["files"],
+            "cochangeDependencyPairs": cochange["dependencyPairs"],
+            "cochangeWindowDays": cochange["windowDays"],
+        }}
+    except Exception as exc:
+        if unavailable_exc_type and isinstance(exc, unavailable_exc_type):
+            stage_skipped(analysis_id, stage, str(exc))
+            return {"architecture": {"status": "UNAVAILABLE", "reason": str(exc)}}
+        stage_failed(analysis_id, stage, str(exc))
         raise
 
 
@@ -338,8 +387,6 @@ def calculate_td_forecast(state: AnalysisState):
 
 
 def finish_data_phases(state: AnalysisState):
-    stage_skipped(state["trigger"]["analysisId"], "ARCHITECTURE_ANALYSIS",
-                  "Architecture-adjusted effort is not integrated yet")
     stage_skipped(state["trigger"]["analysisId"], "FINAL_ASSESSMENT",
                   "Final assessment is not integrated yet")
     analysis_completed(state["trigger"]["analysisId"])

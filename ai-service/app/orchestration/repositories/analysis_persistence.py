@@ -4,6 +4,8 @@ import csv
 import json
 import os
 import re
+import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from pathlib import PurePosixPath
 
@@ -76,7 +78,21 @@ def _number(value, kind):
 
 
 def _bool(value):
-    return str(value).strip().lower() in {"1", "true", "yes"}
+    if value is None:
+        return False
+
+    text = str(value).strip().lower()
+
+    if text in {"true", "yes", "y", "t"}:
+        return True
+
+    if text in {"false", "no", "n", "f", ""}:
+        return False
+
+    try:
+        return float(text) == 1.0
+    except (TypeError, ValueError, OverflowError):
+        return False
 
 
 def _path(row):
@@ -112,13 +128,55 @@ SONAR_FIELDS = {
     "duplicated_blocks": "int", "duplicated_lines": "int", "duplicated_lines_density": "float",
     "classes": "int", "functions": "int", "statements": "int",
 }
-CK_FIELDS = {name: kind for name, kind in {
-    "has_ck": "bool", "n_classes": "int", "wmc": "float", "dit": "float", "noc": "float",
-    "cbo": "float", "rfc": "float", "lcom": "float", "lcom3": "float", "ca": "float",
-    "ce": "float", "npm": "float", "loc": "float", "dam": "float", "moa": "float",
-    "mfa": "float", "cam": "float", "ic": "float", "cbm": "float", "amc": "float",
-    "max_cc": "float", "avg_cc": "float",
-}.items()}
+CK_FIELDS = {
+    "has_ck": "bool",
+    "n_classes": "int",
+    "wmc": "float",
+    "dit": "float",
+    "noc": "float",
+    "cbo": "float",
+    "rfc": "float",
+    "lcom": "float",
+    "lcom3": "float",
+    "ca": "float",
+    "ce": "float",
+    "npm": "float",
+    "loc": "float",
+    "dam": "float",
+    "moa": "float",
+    "mfa": "float",
+    "cam": "float",
+    "ic": "float",
+    "cbm": "float",
+    "amc": "float",
+    "max_cc": "float",
+    "avg_cc": "float",
+}
+
+CK_SOURCE_COLUMNS = {
+    "has_ck": "has_ck",
+    "n_classes": "ck_n_classes",
+    "wmc": "ck_WMC",
+    "dit": "ck_DIT",
+    "noc": "ck_NOC",
+    "cbo": "ck_CBO",
+    "rfc": "ck_RFC",
+    "lcom": "ck_LCOM",
+    "lcom3": "ck_LCOM3",
+    "ca": "ck_Ca",
+    "ce": "ck_Ce",
+    "npm": "ck_NPM",
+    "loc": "ck_LOC",
+    "dam": "ck_DAM",
+    "moa": "ck_MOA",
+    "mfa": "ck_MFA",
+    "cam": "ck_CAM",
+    "ic": "ck_IC",
+    "cbm": "ck_CBM",
+    "amc": "ck_AMC",
+    "max_cc": "ck_max_CC",
+    "avg_cc": "ck_avg_CC",
+}
 HALSTEAD_FIELDS = {name: ("bool" if name in {"has_halstead", "parse_ok"} else
                           "int" if name in {"n1", "n2", "big_n1", "big_n2", "vocabulary", "length",
                                             "fn_count", "fn_complexity_max", "fn_cx_dist_1", "fn_cx_dist_2",
@@ -128,6 +186,29 @@ HALSTEAD_FIELDS = {name: ("bool" if name in {"has_halstead", "parse_ok"} else
                                  "length", "volume", "difficulty", "effort", "fn_count", "fn_complexity_max",
                                  "fn_complexity_mean", "fn_cx_dist_1", "fn_cx_dist_2", "fn_cx_dist_4",
                                  "fn_cx_dist_6", "fn_cx_dist_8", "fn_cx_dist_10", "fn_cx_dist_12")}
+HALSTEAD_SOURCE_COLUMNS = {
+    "has_halstead": "has_halstead",
+    "parse_ok": "parse_ok",
+    "n1": "halstead_n1",
+    "n2": "halstead_n2",
+    "big_n1": "halstead_N1",
+    "big_n2": "halstead_N2",
+    "vocabulary": "halstead_vocabulary",
+    "length": "halstead_length",
+    "volume": "halstead_volume",
+    "difficulty": "halstead_difficulty",
+    "effort": "halstead_effort",
+    "fn_count": "fn_count",
+    "fn_complexity_max": "fn_complexity_max",
+    "fn_complexity_mean": "fn_complexity_mean",
+    "fn_cx_dist_1": "fn_complexity_dist_1",
+    "fn_cx_dist_2": "fn_complexity_dist_2",
+    "fn_cx_dist_4": "fn_complexity_dist_4",
+    "fn_cx_dist_6": "fn_complexity_dist_6",
+    "fn_cx_dist_8": "fn_complexity_dist_8",
+    "fn_cx_dist_10": "fn_complexity_dist_10",
+    "fn_cx_dist_12": "fn_complexity_dist_12",
+}
 GIT_FIELDS = {name: "int" if name in {"commit_count", "lines_added", "lines_deleted", "code_churn",
                                         "contributors_count", "window_days", "commits_21d", "commits_30d",
                                         "commits_90d", "commits_180d", "lines_churned_21d", "lines_churned_30d",
@@ -141,20 +222,37 @@ GIT_FIELDS = {name: "int" if name in {"commit_count", "lines_added", "lines_dele
                                          "churn_burstiness_180d", "knowledge_fragmentation_180d", "major_author_commits")}
 
 
-def _insert_metrics(cur, table, file_id, row, fields, prefix=""):
-    columns, values = ["analysis_file_id"], [file_id]
+def _insert_metrics(cur, table, file_id, row, fields, source_columns=None):
+    source_columns = source_columns or {}
+
+    columns = ["analysis_file_id"]
+    values = [file_id]
+
     for name, kind in fields.items():
-        raw = row.get(prefix + name)
-        value = _bool(raw) if kind == "bool" and raw != "" else _number(raw, kind)
-        if value is not None or (kind == "bool" and raw != ""):
+        source_name = source_columns.get(name, name)
+        raw = row.get(source_name)
+
+        if raw is None or raw == "":
+            continue
+
+        value = _bool(raw) if kind == "bool" else _number(raw, kind)
+
+        if value is not None:
             columns.append(name)
             values.append(value)
+
     names = ",".join(columns)
     placeholders = ",".join(["%s"] * len(values))
-    updates = ",".join(f"{column}=EXCLUDED.{column}" for column in columns[1:])
-    cur.execute(f"INSERT INTO {table} ({names}) VALUES ({placeholders}) "
-                f"ON CONFLICT (analysis_file_id) DO UPDATE SET {updates or 'analysis_file_id=EXCLUDED.analysis_file_id'}",
-                values)
+    updates = ",".join(
+        f"{column}=EXCLUDED.{column}" for column in columns[1:]
+    )
+
+    cur.execute(
+        f"INSERT INTO {table} ({names}) VALUES ({placeholders}) "
+        f"ON CONFLICT (analysis_file_id) DO UPDATE SET "
+        f"{updates or 'analysis_file_id=EXCLUDED.analysis_file_id'}",
+        values,
+    )
 
 
 def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, through: str):
@@ -181,10 +279,26 @@ def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, throug
                 (analysis_id, repository_id, path, name, extension, language, name == "package-info.java",
                  lineage, status, age))
             file_id = cur.fetchone()[0]
-            _insert_metrics(cur, "file_sonar_metrics", file_id, row, SONAR_FIELDS, "sonar_")
-            _insert_metrics(cur, "file_ck_metrics", file_id, row, CK_FIELDS, "ck_")
-            _insert_metrics(cur, "file_halstead_metrics", file_id, row, HALSTEAD_FIELDS, "halstead_")
-            _insert_metrics(cur, "file_git_metrics", file_id, row, GIT_FIELDS, "git_")
+            _insert_metrics(
+                cur, "file_sonar_metrics", file_id, row, SONAR_FIELDS, {
+                    name: f"sonar_{name}" for name in SONAR_FIELDS
+                }
+            )
+
+            _insert_metrics(
+                cur, "file_ck_metrics", file_id, row, CK_FIELDS, CK_SOURCE_COLUMNS
+            )
+
+            _insert_metrics(
+                cur, "file_halstead_metrics", file_id, row,
+                HALSTEAD_FIELDS, HALSTEAD_SOURCE_COLUMNS
+            )
+
+            _insert_metrics(
+                cur, "file_git_metrics", file_id, row, GIT_FIELDS, {
+                    name: f"git_{name}" for name in GIT_FIELDS
+                }
+            )
         cur.execute("""INSERT INTO analysis_summaries
              (analysis_id,total_files_analyzed,total_td_minutes,project_ncloc,calculated_at)
              SELECT %s, count(*), COALESCE(sum(s.total_principal),0), COALESCE(sum(s.ncloc),0), now()
@@ -292,6 +406,68 @@ def persist_dependencies(analysis_id: int, repository_id: int, csv_path: str):
     return len(dependencies)
 
 
+def persist_dependency_cochange(analysis_id: int, repo_path: Path, commit_sha: str,
+                                window_days: int = 180):
+    """Persist same-window Git commit and co-change counts for dependency edges."""
+    if window_days <= 0:
+        raise ValueError("Co-change window must be a positive number of days")
+    repo_path = repo_path.resolve()
+    committed = subprocess.run(
+        ["git", "-c", f"safe.directory={repo_path}", "-C", str(repo_path),
+         "show", "-s", "--format=%cI", commit_sha],
+        check=True, capture_output=True, text=True, timeout=30,
+    ).stdout.strip()
+    commit_time = datetime.fromisoformat(committed.replace("Z", "+00:00"))
+    cutoff = (commit_time.astimezone(timezone.utc) - timedelta(days=window_days)).isoformat()
+    log = subprocess.run(
+        ["git", "-c", "safe.directory=" + str(repo_path), "-c", "core.quotepath=false",
+         "-C", str(repo_path), "log", f"--since={cutoff}", f"--until={commit_time.isoformat()}",
+         "--format=%x1e", "--name-only", "-z", commit_sha],
+        check=True, capture_output=True, timeout=600,
+    ).stdout
+
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute("SELECT file_id,path FROM analysis_files WHERE analysis_id=%s", (analysis_id,))
+        file_ids = {path.replace("\\", "/"): file_id for file_id, path in cur.fetchall()}
+        cur.execute("SELECT from_file_id,to_file_id FROM file_dependencies WHERE analysis_id=%s",
+                    (analysis_id,))
+        adjacency = {}
+        for source, target in cur.fetchall():
+            adjacency.setdefault(source, set()).add(target)
+            adjacency.setdefault(target, set()).add(source)
+
+        counts = {file_id: 0 for file_id in file_ids.values()}
+        pair_counts = {}
+        # Each record starts with Git's record separator; NUL separates paths,
+        # so spaces and unusual path characters are preserved.
+        for record in log.split(b"\x1e"):
+            touched = set()
+            for raw_path in record.split(b"\0"):
+                path = raw_path.decode("utf-8", errors="surrogateescape").strip("\r\n")
+                if path in file_ids:
+                    touched.add(file_ids[path])
+            for file_id in touched:
+                counts[file_id] += 1
+            for source in touched:
+                for target in adjacency.get(source, ()):
+                    if target in touched and source < target:
+                        pair = (min(source, target), max(source, target))
+                        pair_counts[pair] = pair_counts.get(pair, 0) + 1
+
+        cur.execute("DELETE FROM file_cochange WHERE analysis_id=%s", (analysis_id,))
+        cur.execute("DELETE FROM file_commit_counts WHERE analysis_file_id IN "
+                    "(SELECT file_id FROM analysis_files WHERE analysis_id=%s)", (analysis_id,))
+        cur.executemany(
+            "INSERT INTO file_commit_counts (analysis_file_id,commits_in_window,window_days) VALUES (%s,%s,%s)",
+            [(file_id, count, window_days) for file_id, count in counts.items()],
+        )
+        cur.executemany(
+            "INSERT INTO file_cochange (analysis_id,file_a_id,file_b_id,cochange_count) VALUES (%s,%s,%s,%s)",
+            [(analysis_id, a, b, count) for (a, b), count in pair_counts.items() if count > 0],
+        )
+    return {"files": len(counts), "dependencyPairs": len(pair_counts), "windowDays": window_days}
+
+
 def persist_satd(analysis_id: int, repository_id: int, evidence: list[dict], model_version: str):
     """Persist positive SATD evidence idempotently for one analysis."""
     candidates = []
@@ -387,7 +563,7 @@ def persist_file_risk(analysis_id: int, repository_id: int, bundle: dict):
 
 
 def analysis_completed(analysis_id: int):
-    skipped = ("ARCHITECTURE_ANALYSIS", "FINAL_ASSESSMENT")
+    skipped = ("FINAL_ASSESSMENT",)
     with _connect() as conn, conn.cursor() as cur:
         for stage in skipped:
             cur.execute("UPDATE analysis_stages SET status='SKIPPED',finished_at=now(),"
