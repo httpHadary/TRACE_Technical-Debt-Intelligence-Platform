@@ -3,6 +3,7 @@ package com.trace.analysis.application;
 import com.trace.analysis.api.dto.AnalysisRequest;
 import com.trace.analysis.api.dto.AnalysisView;
 import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
+import com.trace.analysis.infrastructure.ai.AiAnalysisClient;
 import com.trace.auth.application.CredentialsService;
 import com.trace.auth.application.UserService;
 import com.trace.catalog.application.RepositorySyncService;
@@ -39,6 +40,7 @@ class AnalysisServiceTest {
     private RepositorySyncService sync;
     private CredentialsService credentials;
     private AnalysisService service;
+    private AiAnalysisClient ai;
     private final OAuth2User principal = mock(OAuth2User.class);
     private OAuth2AuthorizedClient client;
 
@@ -49,7 +51,8 @@ class AnalysisServiceTest {
         repo = mock(AnalysisRepository.class);
         sync = mock(RepositorySyncService.class);
         credentials = mock(CredentialsService.class);
-        service = new AnalysisService(github, users, credentials, sync, repo);
+        ai = mock(AiAnalysisClient.class);
+        service = new AnalysisService(github, users, credentials, sync, repo, ai);
         client = mock(OAuth2AuthorizedClient.class);
         when(client.getAccessToken()).thenReturn(new OAuth2AccessToken(
                 OAuth2AccessToken.TokenType.BEARER, "tok", Instant.now(), Instant.now().plusSeconds(60)));
@@ -74,6 +77,7 @@ class AnalysisServiceTest {
 
         assertThat(result.status()).isEqualTo("QUEUED");
         verify(users).saveCredentials(7L, client);
+        verify(ai).trigger(42L, 5L, "octocat/hello", "main", SHA);
     }
 
     @Test

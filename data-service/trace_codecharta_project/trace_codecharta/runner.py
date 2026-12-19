@@ -2,6 +2,7 @@
 
 import logging
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -27,6 +28,15 @@ def _find_tool(name: str) -> str:
 
 def _run(command: list[str], step: str, timeout_seconds: int) -> None:
     logger.info("Starting %s", step)
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    if step == "CodeCharta scan":
+        # CodeCharta extracts native Tree-sitter libraries to Java's temp dir.
+        # The general /tmp mount is noexec, so use the dedicated executable tmpfs.
+        native_tmp = os.environ.get("CODECHARTA_NATIVE_TMP", "/tmp/codecharta-native")
+        env["TMPDIR"] = native_tmp
+        env["JAVA_TOOL_OPTIONS"] = (
+            f"{env.get('JAVA_TOOL_OPTIONS', '')} -Djava.io.tmpdir={native_tmp}"
+        ).strip()
     try:
         result = subprocess.run(
             command,
@@ -37,7 +47,7 @@ def _run(command: list[str], step: str, timeout_seconds: int) -> None:
             timeout=timeout_seconds,
             stdin=subprocess.DEVNULL,
             # Fail instead of waiting for a username/password prompt.
-            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+            env=env,
         )
     except subprocess.TimeoutExpired as exc:
         raise PipelineError(f"{step} timed out after {timeout_seconds} s.") from exc
@@ -55,6 +65,7 @@ def clone_and_scan(
     output_json_path: Path,
     *,
     include_tests: bool = False,
+    commit_sha: str | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> Path:
     """
@@ -82,6 +93,16 @@ def clone_and_scan(
             "git clone",
             timeout_seconds,
         )
+
+        if commit_sha is not None:
+            if not re.fullmatch(r"[0-9a-fA-F]{40,64}", commit_sha):
+                raise ValueError("commit_sha must be a full Git SHA.")
+            # The selected commit may predate the shallow branch tip. Fetch it explicitly
+            # and detach so the graph is tied to the revision validated by the backend.
+            _run([git, "-C", str(repo_dir), "fetch", "--depth", "1", "origin", commit_sha],
+                 "fetch selected commit", timeout_seconds)
+            _run([git, "-C", str(repo_dir), "checkout", "--detach", "FETCH_HEAD"],
+                 "checkout selected commit", timeout_seconds)
 
         scan_command = [
             ccsh,

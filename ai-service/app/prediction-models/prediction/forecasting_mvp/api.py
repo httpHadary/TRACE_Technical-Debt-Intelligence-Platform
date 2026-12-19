@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from contracts import safe_id
@@ -213,3 +214,78 @@ def serve(registry, host='127.0.0.1', port=8765):
     finally:
         server.server_close()
     return {'status': 'PASS'}
+
+
+def register_fastapi_routes(app):
+    """Expose completed orchestration forecast bundles on the AI service API."""
+    from fastapi import HTTPException, Request
+    import os
+
+    def get_bundle(bundle_id):
+        if not re.fullmatch(r'[0-9a-f]{64}', bundle_id):
+            raise HTTPException(status_code=404, detail='Unknown forecast bundle')
+        root = Path(os.getenv('TD_FORECAST_REGISTRY', '/var/lib/trace/td-forecasts')).absolute()
+        if not root.is_dir() or root.is_symlink():
+            raise HTTPException(status_code=409, detail='Forecast bundle unavailable')
+        try:
+            return load_presentation(artifact_path(root, bundle_id))
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail='Unknown forecast bundle') from exc
+        except (ValueError, OSError, TypeError, KeyError) as exc:
+            raise HTTPException(status_code=409, detail='Corrupt or incomplete forecast bundle') from exc
+
+    @app.get(PREFIX + '/bundles')
+    def get_forecast_bundles(request: Request):
+        if request.url.query:
+            raise HTTPException(status_code=422, detail='Forecast bundle list takes no query')
+        root = Path(os.getenv('TD_FORECAST_REGISTRY', '/var/lib/trace/td-forecasts')).absolute()
+        try:
+            return [bundle['manifest'] for bundle in registry_bundles(root).values()]
+        except (ValueError, OSError, TypeError, KeyError) as exc:
+            raise HTTPException(status_code=409, detail='Forecast bundle registry unavailable') from exc
+
+    @app.get(PREFIX + '/bundles/{bundle_id}/repositories/{repository_id}/forecasts')
+    def get_repository_forecasts(bundle_id: str, repository_id: str, request: Request,
+                                 horizon: int, horizon_unit: str, model: str | None = None):
+        query_fields = set(request.query_params)
+        allowed_fields = {'horizon', 'horizon_unit'}
+        if 'model' in query_fields:
+            allowed_fields.add('model')
+        if query_fields != allowed_fields:
+            raise HTTPException(status_code=422, detail='Explicit horizon and horizon_unit required')
+        if (model not in (None, 'persistence', 'chronos_quality_activity') or
+                horizon_unit not in HORIZONS or horizon not in HORIZONS[horizon_unit]):
+            raise HTTPException(status_code=422, detail='Unsupported persistence forecast horizon')
+        try:
+            safe_id(repository_id)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail='Invalid repository identifier') from exc
+        bundle = get_bundle(bundle_id)
+        repositories = {row['repository_id'] for row in bundle['history']}
+        if repository_id not in repositories:
+            raise HTTPException(status_code=404, detail='Unknown repository in forecast bundle')
+        import psycopg
+        import os
+        try:
+            with psycopg.connect(
+                    host=os.getenv('DB_HOST', 'postgres'),
+                    port=int(os.getenv('DB_PORT', '5432')),
+                    dbname=os.getenv('DB_NAME', 'trace_db'),
+                    user=os.getenv('DB_USER', 'trace_app'),
+                    password=os.environ['DB_PASSWORD']) as conn, conn.cursor() as cur:
+                cur.execute(
+                    """SELECT result FROM repository_td_forecasts
+                       WHERE bundle_id=%s AND repository_id=%s AND horizon_unit=%s AND horizon=%s
+                       ORDER BY generated_at, forecast_key""",
+                    (bundle_id, int(repository_id), horizon_unit, horizon),
+                )
+                rows = [row[0] for row in cur.fetchall()]
+        except (psycopg.Error, KeyError, ValueError) as exc:
+            raise HTTPException(status_code=503, detail='Forecast results unavailable') from exc
+        if model is not None:
+            rows = [row for row in rows if row.get('model') == model]
+        if not rows:
+            return {'status': 'UNSUPPORTED_DATA', 'data': None,
+                    'reason': 'Horizon/unit unavailable for this target bundle',
+                    'horizon_unit': horizon_unit, 'horizon': horizon}
+        return rows

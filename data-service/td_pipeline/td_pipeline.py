@@ -330,8 +330,14 @@ class Sonar:
         for part in chunks(metrics):
             page = 1
             while True:
-                r = self.get("/api/measures/search_history", component=self.key,
-                             metrics=",".join(part), ps=1000, p=page)
+                try:
+                    r = self.get("/api/measures/search_history", component=self.key,
+                                 metrics=",".join(part), ps=1000, p=page)
+                except requests.HTTPError as exc:
+                    # A project without a successful scan has no history yet; this is an empty cross-check.
+                    if exc.response is not None and exc.response.status_code == 404:
+                        return {}
+                    raise
                 for m in r["measures"]:
                     for h in m["history"]:
                         hist.setdefault(h["date"][:10], {})[m["metric"]] = h.get("value")
@@ -549,12 +555,14 @@ def scan(repo, week, sha, a, logfile, attempt=0):
     shutil.rmtree(os.path.join(repo, ".scannerwork"), ignore_errors=True)
     props = {
         "sonar.host.url": a.sonar,
-        ("sonar.login" if getattr(sonar, "major", 99) < 10 else "sonar.token"): a.token,
         "sonar.projectKey": a.key, "sonar.projectName": a.key,
         "sonar.projectVersion": sha[:10], "sonar.projectDate": analysis_date(week, attempt),
         "sonar.sources": ",".join(srcs), "sonar.java.binaries": ",".join(bins),
         "sonar.java.libraries": lib_patterns(repo),
         "sonar.sourceEncoding": "UTF-8", "sonar.scm.disabled": "true",
+        # Use the platform Java runtime (currently 25) instead of SonarQube's
+        # auto-provisioned Java 21 runtime.
+        "sonar.scanner.skipJreProvisioning": "true",
         # Java only: old projects keep package.html etc. next to the code, and newer SonarQube
         # versions would count them in ncloc/files (the paper's data is Java only).
         "sonar.inclusions": "**/*.java",
@@ -571,7 +579,12 @@ def scan(repo, week, sha, a, logfile, attempt=0):
             props["sonar.java.test.binaries"] = ",".join(tbins)
             props["sonar.java.test.libraries"] = lib_patterns(repo)
     cmd = a.scanner + " " + " ".join(f'-D{k}="{v}"' for k, v in props.items())
-    if sh(cmd, repo, None, logfile).returncode != 0:
+    # Keep scanner runtime aligned with the platform's Java 25 runtime. Older
+    # repository snapshots still use their configured Java 8/17 build runtimes.
+    scanner_java_home = os.environ.get("SONAR_SCANNER_JAVA_HOME", "/opt/java/openjdk")
+    scanner_env = dict(os.environ, JAVA_HOME=scanner_java_home,
+                       PATH=f"{scanner_java_home}/bin:{os.environ['PATH']}")
+    if sh(cmd, repo, scanner_env, logfile).returncode != 0:
         return "SCAN_FAILED"
     return sonar.wait_task(os.path.join(repo, ".scannerwork", "report-task.txt"))
 
@@ -591,10 +604,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--sonar", default="http://localhost:9000")
     ap.add_argument("--token", default=os.environ.get("SONAR_TOKEN"))
-    ap.add_argument("--java8-home", default="/usr/lib/jvm/java-8-openjdk-amd64")
-    ap.add_argument("--java17", default="/usr/lib/jvm/java-17-openjdk-amd64/bin/java")
-    ap.add_argument("--mvn", default="/opt/maven-3.6.3/bin/mvn")
-    ap.add_argument("--scanner", default="/opt/sonar-scanner/bin/sonar-scanner")
+    ap.add_argument("--java8-home", default=os.environ.get("JAVA8_HOME", "/usr/lib/jvm/java-8-openjdk-amd64"))
+    ap.add_argument("--java17", default=os.environ.get("JAVA17_BIN", "/usr/lib/jvm/java-17-openjdk-amd64/bin/java"))
+    ap.add_argument("--mvn", default=os.environ.get("MAVEN_BIN", "/opt/maven-3.6.3/bin/mvn"))
+    ap.add_argument("--scanner", default=os.environ.get("SONAR_SCANNER", "/opt/sonar-scanner/bin/sonar-scanner"))
     ap.add_argument("--mvn-args", default="", help="extra Maven args, e.g. \"-pl '!samples'\"")
     ap.add_argument("--build-cmd", default=None, help="replace the Maven command (Gradle etc.)")
     ap.add_argument("--retries", type=int, default=5,
@@ -630,6 +643,8 @@ def main():
         sys.exit("--since must be YYYY-MM-DD")
     if not a.token:
         sys.exit("Set SONAR_TOKEN or pass --token")
+    # Let the scanner read credentials from its environment instead of logging them in its command line.
+    os.environ["SONAR_TOKEN"] = a.token
 
     os.makedirs(a.out, exist_ok=True)
     logfile = os.path.join(a.out, "build_and_scan.log")

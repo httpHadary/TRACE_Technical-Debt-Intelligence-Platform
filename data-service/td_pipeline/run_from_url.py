@@ -223,6 +223,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="TEST ONLY: just the first N weeks")
     ap.add_argument("--min-built-share", type=float, default=0.3,
                     help="share of commits that must build for status OK (old commits often cannot; default 0.3)")
+    ap.add_argument("--min-free-gb", type=float, default=15,
+                    help="stop before running when less free disk space remains than this (default: 15 GB)")
     ap.add_argument("--give-up-after", type=int, default=25,
                     help="give up when the first N build attempts all fail (default 25)")
     ap.add_argument("--work", default="~/td-work", help="where the git clones live")
@@ -268,7 +270,7 @@ def main(argv=None):
     cmd = [sys.executable, os.path.join(HERE, "run_repos.py"), "<one-row csv>", "--only", name, "--redo",
            "--no-mart", "--work", work, "--out-dir", out_dir, "--zenodo", zenodo,
            "--repo-marts", repo_marts, "--sonar", a.sonar, "--min-weeks-share", str(a.min_built_share),
-           "--give-up-after", str(a.give_up_after)]
+           "--give-up-after", str(a.give_up_after), "--min-free-gb", str(a.min_free_gb)]
     if extra:
         cmd.append("--pipeline-args=" + " ".join(extra))     # one token: the value itself starts with "--"
 

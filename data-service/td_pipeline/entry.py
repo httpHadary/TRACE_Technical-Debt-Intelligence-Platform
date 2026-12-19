@@ -33,8 +33,23 @@ class AnalysisFailed(AnalysisError):
     pass
 
 
+def _result_from_output(text):
+    """Read the final JSON result emitted by run_from_url, ignoring progress logs."""
+    lines = text.splitlines()
+    for start in range(len(lines) - 1, -1, -1):
+        if lines[start].strip() != "{":
+            continue
+        try:
+            result = json.loads("\n".join(lines[start:]))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(result, dict) and "status" in result:
+            return result
+    return {"message": text[-500:]}
+
+
 def run_analysis(url, branch, weeks=150, end=None, since=None, *, limit=0, force=False, update=False, out_dir=None,
-                 work=None, repo_marts=None, sonar=None, min_built_share=None):
+                 work=None, repo_marts=None, sonar=None, min_built_share=None, min_free_gb=15):
     """Run the pipeline on `branch` (one commit per week) and return the path of mart_all_levels.csv.
 
     weeks  number of weekly snapshots (default 150, like the paper; 0 = the whole history)
@@ -49,6 +64,8 @@ def run_analysis(url, branch, weeks=150, end=None, since=None, *, limit=0, force
         argv += ["--end", str(end)]
     if limit:
         argv += ["--limit", str(limit)]
+    if min_free_gb is not None:
+        argv += ["--min-free-gb", str(min_free_gb)]
     if force:
         argv.append("--force")
     if update:
@@ -61,10 +78,7 @@ def run_analysis(url, branch, weeks=150, end=None, since=None, *, limit=0, force
     with contextlib.redirect_stdout(buf):
         code = run_from_url.main(argv)
     text = buf.getvalue()
-    try:
-        res = json.loads(text[text.index("{"):text.rindex("}") + 1])
-    except ValueError:
-        res = {"message": text[-500:]}
+    res = _result_from_output(text)
     if code == 2:
         raise InvalidInput(res.get("message", "invalid input"), res)
     if code == 75:

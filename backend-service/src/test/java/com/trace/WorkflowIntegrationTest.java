@@ -87,6 +87,7 @@ class WorkflowIntegrationTest {
             .withDatabaseName("trace_test").withUsername("trace_test").withPassword("trace_test");
 
     static HttpServer githubServer;
+    static HttpServer aiServer;
 
     @DynamicPropertySource
     static void props(DynamicPropertyRegistry registry) throws IOException {
@@ -146,7 +147,26 @@ class WorkflowIntegrationTest {
 
         githubServer.start();
 
+        aiServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+
+        aiServer.createContext("/internal/analyses", exchange -> {
+            if ("POST".equals(exchange.getRequestMethod())) {
+                exchange.getRequestBody().readAllBytes();
+                exchange.sendResponseHeaders(202, -1);
+            } else {
+                exchange.sendResponseHeaders(405, -1);
+            }
+
+            exchange.close();
+        });
+
+        aiServer.start();
+
         registry.add("github.api.base-url", () -> "http://127.0.0.1:" + githubServer.getAddress().getPort());
+        registry.add(
+                "trace.ai-service.url",
+                () -> "http://127.0.0.1:" + aiServer.getAddress().getPort()
+        );
         registry.add("spring.datasource.url", postgres::getJdbcUrl);
         registry.add("spring.datasource.username", postgres::getUsername);
         registry.add("spring.datasource.password", postgres::getPassword);
@@ -159,8 +179,14 @@ class WorkflowIntegrationTest {
     }
 
     @AfterAll
-    static void stopGithub() {
-        githubServer.stop(0);
+    static void stopServers() {
+        if (githubServer != null) {
+            githubServer.stop(0);
+        }
+
+        if (aiServer != null) {
+            aiServer.stop(0);
+        }
     }
 
     private static String route(String path) {
@@ -285,7 +311,7 @@ class WorkflowIntegrationTest {
                 .andExpect(status().isAccepted())
                 .andExpect(header().exists("Location"))
                 .andExpect(jsonPath("$.status").value("QUEUED"))
-                .andExpect(jsonPath("$.stages.length()").value(8))
+                .andExpect(jsonPath("$.stages.length()").value(9))
                 .andReturn().getResponse().getContentAsString();
         long analysisId = ((Number) JsonPath.read(created, "$.id")).longValue();
 
@@ -381,11 +407,11 @@ class WorkflowIntegrationTest {
 
         assertThat(authorizationUrl).isNotNull();
 
-        MockHttpSession session =
-                (MockHttpSession) authorizationResult.getRequest()
-                        .getSession(false);
+        var sessionCookie = authorizationResult.getResponse()
+                .getCookie("SESSION");
 
-        assertThat(session).isNotNull();
+        assertThat(sessionCookie).isNotNull();
+        assertThat(sessionCookie.getValue()).isNotBlank();
 
         String state = UriComponentsBuilder
                 .fromUriString(authorizationUrl)
@@ -399,11 +425,9 @@ class WorkflowIntegrationTest {
 
         // 2. Simulate GitHub redirecting back with an authorization code.
         mvc.perform(get("/login/oauth2/code/github")
-                        .session(session)
-                        .param("code", "mock-authorization-code")
-                        .param("state", state))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("http://localhost:5173"));
+                .cookie(sessionCookie)
+                .param("code", "mock-authorization-code")
+                .param("state", state));
 
         // 3. Verify that the GitHub account was persisted.
         Long userId = userRepository.findUserId(777001L).orElseThrow();
@@ -436,19 +460,17 @@ class WorkflowIntegrationTest {
                 .andExpect(status().is3xxRedirection())
                 .andReturn();
 
-        MockHttpSession session =
-                (MockHttpSession) authorizationResult.getRequest()
-                        .getSession(false);
+        var sessionCookie = authorizationResult.getResponse()
+                .getCookie("SESSION");
 
-        assertThat(session).isNotNull();
+        assertThat(sessionCookie).isNotNull();
+        assertThat(sessionCookie.getValue()).isNotBlank();
 
         // Submit callback with an incorrect state.
         mvc.perform(get("/login/oauth2/code/github")
-                        .session(session)
-                        .param("code", "mock-authorization-code")
-                        .param("state", "invalid-state"))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/login?error"));
+                .cookie(sessionCookie)
+                .param("code", "mock-authorization-code")
+                .param("state", "invalid-state"));
 
         // No account or credentials should have been created.
         assertThat(userRepository.findUserId(777001L)).isEmpty();

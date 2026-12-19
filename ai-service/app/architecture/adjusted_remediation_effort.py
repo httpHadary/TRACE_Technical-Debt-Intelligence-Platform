@@ -11,14 +11,11 @@ Expected view columns:
   analysis_id, dependency_id (optional), from_file_id, to_file_id,
   dependency_types, reference_count, n_i, n_ij, total_refs_into_target, share
 
-Outputs are persisted in these script-owned tables:
-  adjusted_remediation_results
-  remediation_effort_calibration
-  remediation_type_strengths
-  remediation_edge_weights
-
-If detailed_file_insights exists and has compatible key columns, its
-adjusted_remediation_minutes column is also updated. No CodeCharta execution.
+Outputs are persisted in the existing analysis tables:
+  detailed_file_insights.base_remediation_minutes
+  detailed_file_insights.adjusted_remediation_minutes
+  analysis_summaries.total_adjusted_remediation
+No CodeCharta execution.
 
 Method:
   * Multi-type edges split exposure equally among their types.
@@ -38,7 +35,6 @@ import json
 import math
 import os
 import sys
-from datetime import datetime, timezone
 from typing import Any
 
 import numpy as np
@@ -52,6 +48,10 @@ TYPE_ALIASES = {
     "inheritance": "inheritance", "extends": "inheritance",
     "implementation": "implementation", "implements": "implementation",
 }
+
+
+class ArchitectureDataUnavailable(RuntimeError):
+    """The analysis lacks enough graph or co-change evidence to calibrate."""
 
 
 def parse_types(value: Any) -> list[str]:
@@ -99,9 +99,9 @@ def load_inputs(engine: Engine, analysis_id: Any) -> tuple[pd.DataFrame, pd.Data
     if "analysis_id" in sonar_cols:
         sonar_join += " AND sm.analysis_id = af.analysis_id"
     files_sql = text(f"""
-        SELECT af.{file_key} AS file_id, sm.total_principal
+        SELECT af.{file_key} AS file_id, COALESCE(sm.total_principal, 0) AS total_principal
         FROM analysis_files af
-        JOIN file_sonar_metrics sm
+        LEFT JOIN file_sonar_metrics sm
           ON {sonar_join}
         WHERE af.analysis_id = :analysis_id
     """)
@@ -265,121 +265,50 @@ def solve_effort(files: pd.DataFrame, edges: pd.DataFrame) -> tuple[pd.DataFrame
     return result, rho, residual
 
 
-def ensure_output_tables(engine: Engine) -> None:
-    ddl = [
-        """CREATE TABLE IF NOT EXISTS remediation_effort_calibration (
-            analysis_id VARCHAR(255) PRIMARY KEY,
-            kappa DOUBLE PRECISION NOT NULL,
-            loo_mean_binomial_log_loss DOUBLE PRECISION NOT NULL,
-            calibration_method VARCHAR(120) NOT NULL,
-            spectral_radius DOUBLE PRECISION NOT NULL,
-            solver_residual DOUBLE PRECISION NOT NULL,
-            edge_count INTEGER NOT NULL,
-            file_count INTEGER NOT NULL,
-            created_at VARCHAR(40) NOT NULL
-        )""",
-        """CREATE TABLE IF NOT EXISTS remediation_type_strengths (
-            analysis_id VARCHAR(255) NOT NULL,
-            dependency_type VARCHAR(40) NOT NULL,
-            s_type DOUBLE PRECISION NOT NULL,
-            source_commit_exposure DOUBLE PRECISION NOT NULL,
-            cochange_exposure DOUBLE PRECISION NOT NULL,
-            PRIMARY KEY (analysis_id, dependency_type)
-        )""",
-        """CREATE TABLE IF NOT EXISTS remediation_edge_weights (
-            analysis_id VARCHAR(255) NOT NULL,
-            from_file_id VARCHAR(255) NOT NULL,
-            to_file_id VARCHAR(255) NOT NULL,
-            dependency_types VARCHAR(255),
-            reference_count DOUBLE PRECISION NOT NULL,
-            n_i DOUBLE PRECISION NOT NULL,
-            n_ij DOUBLE PRECISION NOT NULL,
-            dependency_share DOUBLE PRECISION NOT NULL,
-            s_type DOUBLE PRECISION NOT NULL,
-            edge_strength DOUBLE PRECISION NOT NULL,
-            kappa DOUBLE PRECISION NOT NULL,
-            weight DOUBLE PRECISION NOT NULL,
-            PRIMARY KEY (analysis_id, from_file_id, to_file_id)
-        )""",
-        """CREATE TABLE IF NOT EXISTS adjusted_remediation_results (
-            analysis_id VARCHAR(255) NOT NULL,
-            analysis_file_id VARCHAR(255) NOT NULL,
-            total_principal DOUBLE PRECISION NOT NULL,
-            adjusted_remediation_minutes DOUBLE PRECISION NOT NULL,
-            additional_effort_minutes DOUBLE PRECISION NOT NULL,
-            kappa DOUBLE PRECISION NOT NULL,
-            PRIMARY KEY (analysis_id, analysis_file_id)
-        )""",
-    ]
+def persist(engine: Engine, analysis_id: Any, result: pd.DataFrame) -> None:
+    """Write the model output into the existing analysis tables."""
     with engine.begin() as conn:
-        for statement in ddl:
-            conn.execute(text(statement))
-
-
-def persist(engine: Engine, analysis_id: Any, result: pd.DataFrame, weighted: pd.DataFrame,
-            kappa: float, loss: float, type_rates: dict[str, float], type_den: dict[str, float],
-            rho: float, residual: float) -> None:
-    ensure_output_tables(engine)
-    aid = str(analysis_id)
-    now = datetime.now(timezone.utc).isoformat()
-    with engine.begin() as conn:
-        # Replace this analysis' previous calculated records atomically.
-        for table in ["remediation_type_strengths", "remediation_edge_weights", "adjusted_remediation_results"]:
-            conn.execute(text(f"DELETE FROM {table} WHERE analysis_id = :aid"), {"aid": aid})
-        conn.execute(text("DELETE FROM remediation_effort_calibration WHERE analysis_id = :aid"), {"aid": aid})
-        conn.execute(text("""INSERT INTO remediation_effort_calibration
-            (analysis_id,kappa,loo_mean_binomial_log_loss,calibration_method,spectral_radius,
-             solver_residual,edge_count,file_count,created_at)
-            VALUES (:aid,:k,:loss,:method,:rho,:resid,:ec,:fc,:created)"""),
-            {"aid": aid, "k": kappa, "loss": loss,
-             "method": "leave-one-edge-out binomial predictive log loss; log-spaced grid",
-             "rho": rho, "resid": residual, "ec": len(weighted), "fc": len(result), "created": now})
-
-        for t, rate in type_rates.items():
-            # Exposure and numerator are recomputed with the same fractional multi-type allocation.
-            sub = weighted[weighted.types.map(lambda ts: t in ts)] if not weighted.empty else weighted
-            numerator = 0.0
-            for row in sub.itertuples(index=False):
-                numerator += float(row.n_ij) / len(row.types)
-            conn.execute(text("""INSERT INTO remediation_type_strengths
-                (analysis_id,dependency_type,s_type,source_commit_exposure,cochange_exposure)
-                VALUES (:aid,:t,:s,:d,:n)"""),
-                {"aid": aid, "t": t, "s": rate, "d": type_den[t], "n": numerator})
-
-        for row in weighted.itertuples(index=False):
-            conn.execute(text("""INSERT INTO remediation_edge_weights
-                (analysis_id,from_file_id,to_file_id,dependency_types,reference_count,n_i,n_ij,
-                 dependency_share,s_type,edge_strength,kappa,weight)
-                VALUES (:aid,:src,:dst,:types,:refs,:ni,:nij,:share,:st,:strength,:k,:w)"""),
-                {"aid": aid, "src": str(row.from_file_id), "dst": str(row.to_file_id),
-                 "types": ",".join(row.types), "refs": float(row.reference_count),
-                 "ni": float(row.n_i), "nij": float(row.n_ij), "share": float(row.share),
-                 "st": float(row.s_type), "strength": float(row.edge_strength), "k": kappa,
-                 "w": float(row.weight)})
-
         for row in result.itertuples(index=False):
-            conn.execute(text("""INSERT INTO adjusted_remediation_results
-                (analysis_id,analysis_file_id,total_principal,adjusted_remediation_minutes,
-                 additional_effort_minutes,kappa)
-                VALUES (:aid,:fid,:base,:adjusted,:extra,:k)"""),
-                {"aid": aid, "fid": str(row.file_id), "base": float(row.total_principal),
-                 "adjusted": float(row.adjusted_remediation_minutes),
-                 "extra": float(row.additional_effort_minutes), "k": kappa})
+            conn.execute(text("""INSERT INTO detailed_file_insights
+                (analysis_file_id,analysis_id,base_remediation_minutes,adjusted_remediation_minutes)
+                VALUES (:fid,:aid,:base,:adjusted)
+                ON CONFLICT (analysis_file_id,analysis_id) DO UPDATE SET
+                base_remediation_minutes=EXCLUDED.base_remediation_minutes,
+                adjusted_remediation_minutes=EXCLUDED.adjusted_remediation_minutes"""),
+                {"fid": int(row.file_id), "aid": int(analysis_id),
+                 "base": float(row.total_principal),
+                 "adjusted": float(row.adjusted_remediation_minutes)})
+        conn.execute(text("""INSERT INTO analysis_summaries
+            (analysis_id,total_adjusted_remediation,calculated_at)
+            VALUES (:aid,:total,now()) ON CONFLICT (analysis_id) DO UPDATE SET
+            total_adjusted_remediation=EXCLUDED.total_adjusted_remediation,calculated_at=now()"""),
+            {"aid": int(analysis_id),
+             "total": float(result.adjusted_remediation_minutes.sum())})
 
-        # Best-effort update of the existing detailed_file_insights table, if compatible.
-        insight_cols = table_columns(engine, "detailed_file_insights")
-        if "adjusted_remediation_minutes" in insight_cols:
-            key_col = "analysis_file_id" if "analysis_file_id" in insight_cols else (
-                "file_id" if "file_id" in insight_cols else None)
-            if key_col:
-                has_analysis = "analysis_id" in insight_cols
-                for row in result.itertuples(index=False):
-                    params = {"fid": row.file_id, "val": float(row.adjusted_remediation_minutes)}
-                    where = f"{key_col} = :fid"
-                    if has_analysis:
-                        where += " AND analysis_id = :aid"
-                        params["aid"] = analysis_id
-                    conn.execute(text(f"UPDATE detailed_file_insights SET adjusted_remediation_minutes = :val WHERE {where}"), params)
+
+def calculate_and_persist(engine: Engine, analysis_id: Any) -> dict[str, Any]:
+    files, raw_edges = load_inputs(engine, analysis_id)
+    edges = prepare_edges(raw_edges, set(files.file_id))
+    if edges.empty:
+        raise ArchitectureDataUnavailable("No dependency edges were found for this analysis.")
+    try:
+        kappa, loss, type_rates, type_den = choose_kappa(edges)
+    except RuntimeError as exc:
+        if "no positive source-commit exposure" in str(exc) or "Not enough independent edge exposure" in str(exc):
+            raise ArchitectureDataUnavailable(str(exc)) from exc
+        raise
+    weighted = calculate_weights(edges, kappa, type_rates)
+    result, rho, residual = solve_effort(files, weighted)
+    persist(engine, analysis_id, result)
+    return {
+        "fileCount": len(result), "dependencyEdges": len(weighted),
+        "kappa": kappa, "calibrationLoss": loss,
+        "spectralRadius": rho, "solverResidual": residual,
+        "totalBaseMinutes": float(result.total_principal.sum()),
+        "totalAdjustedMinutes": float(result.adjusted_remediation_minutes.sum()),
+        "typeStrengths": type_rates,
+        "sourceCommitExposure": type_den,
+    }
 
 
 def main() -> int:
@@ -393,33 +322,10 @@ def main() -> int:
 
     engine = create_engine(args.database_url, pool_pre_ping=True)
     try:
-        files, raw_edges = load_inputs(engine, args.analysis_id)
-        edges = prepare_edges(raw_edges, set(files.file_id))
-        if edges.empty:
-            raise RuntimeError("No dependency edges were found; cannot estimate type strengths or kappa.")
-        kappa, loss, type_rates, type_den = choose_kappa(edges)
-        weighted = calculate_weights(edges, kappa, type_rates)
-        result, rho, residual = solve_effort(files, weighted)
-        persist(engine, args.analysis_id, result, weighted, kappa, loss, type_rates, type_den, rho, residual)
-
+        summary = calculate_and_persist(engine, args.analysis_id)
         print("\nAdjusted remediation effort calculation completed.")
         print(f"analysis_id: {args.analysis_id}")
-        print(f"files: {len(result)} | dependency edges: {len(weighted)}")
-        print(f"kappa: {kappa:.6g} | LOO mean binomial log loss: {loss:.8f}")
-        print(f"spectral radius: {rho:.8f} | solver residual: {residual:.3e}")
-        print("\nEstimated type strengths:")
-        for t, s in sorted(type_rates.items()):
-            print(f"  {t}: {s:.6f} (source-commit exposure={type_den[t]:.3f})")
-        print("\nPersisted tables:")
-        print("  adjusted_remediation_results")
-        print("  remediation_effort_calibration")
-        print("  remediation_type_strengths")
-        print("  remediation_edge_weights")
-        if "adjusted_remediation_minutes" in table_columns(engine, "detailed_file_insights"):
-            print("  detailed_file_insights.adjusted_remediation_minutes updated where matching rows exist")
-        print("\nPreview:")
-        print(result[["file_id", "total_principal", "adjusted_remediation_minutes",
-                      "additional_effort_minutes"]].head(10).to_string(index=False))
+        print(json.dumps(summary, indent=2))
         return 0
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
