@@ -563,15 +563,16 @@ def persist_file_risk(analysis_id: int, repository_id: int, bundle: dict):
 
 
 def analysis_completed(analysis_id: int):
-    skipped = ("FINAL_ASSESSMENT",)
     with _connect() as conn, conn.cursor() as cur:
-        for stage in skipped:
-            cur.execute("UPDATE analysis_stages SET status='SKIPPED',finished_at=now(),"
-                        "error_message='Not part of the data-pipeline integration yet' "
-                        "WHERE analysis_id=%s AND stage=%s::enum_analysis_stages AND status='PENDING'",
-                        (analysis_id, stage))
-        cur.execute("UPDATE analyses SET status='COMPLETED',current_stage=NULL,error_message=NULL,finished_at=now() "
-                    "WHERE analysis_id=%s", (analysis_id,))
+        cur.execute(
+            """UPDATE analyses
+               SET status='COMPLETED',
+                   current_stage=NULL,
+                   error_message=NULL,
+                   finished_at=now()
+               WHERE analysis_id=%s AND status='RUNNING'""",
+            (analysis_id,),
+        )
 
 
 def persist_td_forecasts(analysis_id: int, repository_id: int, forecasts: list[dict],
@@ -611,3 +612,416 @@ def persist_td_forecasts(analysis_id: int, repository_id: int, forecasts: list[d
                  forecast["interval_upper"], forecast["status"], forecast["unavailable_reason"],
                  json.dumps(forecast, allow_nan=False)))
     return len(forecasts)
+
+
+def persist_final_assessment(analysis_id: int, trigger: dict) -> dict:
+    """Build and persist the versioned, database-backed final assessment."""
+
+    with _connect() as conn, conn.cursor() as cur:
+        # 1. File population and metric coverage.
+        cur.execute("""
+            WITH population AS (
+                SELECT
+                    file_id,
+                    path,
+                    language,
+                    CASE
+                        WHEN path ~ '(^|/)src/main/java/'
+                          OR path ~ '(^|/)src/java/'
+                        THEN 'production'
+                        WHEN path ~ '(^|/)src/test/'
+                        THEN 'tests'
+                        WHEN path ~ '(^|/)src/main/example/'
+                        THEN 'examples'
+                        ELSE 'other'
+                    END AS scope
+                FROM analysis_files
+                WHERE analysis_id = %s
+            )
+            SELECT
+                COUNT(*) AS discovered,
+                COUNT(*) FILTER (WHERE scope = 'production') AS production,
+                COUNT(*) FILTER (WHERE scope = 'tests') AS tests,
+                COUNT(*) FILTER (WHERE scope = 'examples') AS examples,
+                COUNT(*) FILTER (WHERE scope = 'other') AS other,
+                COALESCE(
+                    jsonb_object_agg(language, language_count)
+                    FILTER (WHERE language IS NOT NULL),
+                    '{}'::jsonb
+                ) AS languages
+            FROM (
+                SELECT
+                    p.*,
+                    COUNT(*) OVER (PARTITION BY language) AS language_count
+                FROM population p
+            ) x
+        """, (analysis_id,))
+        scope_row = cur.fetchone()
+
+        discovered, production, tests, examples, other, languages = scope_row
+
+        # 2. Coverage across the production-file population.
+        cur.execute("""
+            WITH production AS (
+                SELECT file_id
+                FROM analysis_files
+                WHERE analysis_id = %s
+                  AND (
+                      path ~ '(^|/)src/main/java/'
+                      OR path ~ '(^|/)src/java/'
+                  )
+            )
+            SELECT
+                COUNT(*),
+                COUNT(s.analysis_file_id),
+                COUNT(c.analysis_file_id),
+                COUNT(c.analysis_file_id) FILTER (WHERE c.has_ck IS TRUE),
+                COUNT(h.analysis_file_id),
+                COUNT(h.analysis_file_id)
+                    FILTER (WHERE h.has_halstead IS TRUE AND h.parse_ok IS TRUE),
+                COUNT(g.analysis_file_id),
+                COUNT(a.analysis_file_id),
+                COUNT(d.analysis_file_id)
+            FROM production p
+            LEFT JOIN file_sonar_metrics s ON s.analysis_file_id = p.file_id
+            LEFT JOIN file_ck_metrics c ON c.analysis_file_id = p.file_id
+            LEFT JOIN file_halstead_metrics h ON h.analysis_file_id = p.file_id
+            LEFT JOIN file_git_metrics g ON g.analysis_file_id = p.file_id
+            LEFT JOIN file_architecture_metrics a ON a.analysis_file_id = p.file_id
+            LEFT JOIN detailed_file_insights d ON d.analysis_file_id = p.file_id
+        """, (analysis_id,))
+        (
+            production_total,
+            sonar_rows,
+            ck_rows,
+            ck_applicable,
+            halstead_rows,
+            halstead_valid,
+            git_rows,
+            architecture_rows,
+            adjusted_effort_rows,
+        ) = cur.fetchone()
+
+        # 3. Repository-wide debt and remediation aggregates.
+        cur.execute("""
+            SELECT
+                COALESCE(SUM(s.total_principal), 0),
+                COALESCE(SUM(s.ncloc), 0),
+                SUM(d.base_remediation_minutes),
+                SUM(d.adjusted_remediation_minutes),
+                COUNT(d.analysis_file_id)
+                    FILTER (WHERE d.adjusted_remediation_minutes IS NOT NULL)
+            FROM analysis_files f
+            LEFT JOIN file_sonar_metrics s ON s.analysis_file_id = f.file_id
+            LEFT JOIN detailed_file_insights d ON d.analysis_file_id = f.file_id
+            WHERE f.analysis_id = %s
+        """, (analysis_id,))
+        td_minutes, project_ncloc, base_minutes, adjusted_minutes, adjusted_count = cur.fetchone()
+
+        cur.execute("""
+            SELECT project_debt_ratio
+            FROM analysis_summaries
+            WHERE analysis_id = %s
+        """, (analysis_id,))
+        summary_row = cur.fetchone()
+        debt_ratio = summary_row[0] if summary_row else None
+
+        # 4. Risk/review-priority evidence.
+        cur.execute("""
+            SELECT
+                COUNT(*),
+                COALESCE(jsonb_object_agg(priority_level, priority_count)
+                    FILTER (WHERE priority_level IS NOT NULL), '{}'::jsonb),
+                COALESCE(jsonb_object_agg(evidence_status, evidence_count)
+                    FILTER (WHERE evidence_status IS NOT NULL), '{}'::jsonb),
+                COALESCE(jsonb_object_agg(model_status, model_count)
+                    FILTER (WHERE model_status IS NOT NULL), '{}'::jsonb)
+            FROM (
+                SELECT
+                    priority_level,
+                    evidence_status,
+                    model_status,
+                    COUNT(*) OVER (PARTITION BY priority_level) AS priority_count,
+                    COUNT(*) OVER (PARTITION BY evidence_status) AS evidence_count,
+                    COUNT(*) OVER (PARTITION BY model_status) AS model_count
+                FROM analysis_file_risk
+                WHERE analysis_id = %s
+            ) risk
+        """, (analysis_id,))
+        risk_count, priority_counts, evidence_counts, model_counts = cur.fetchone()
+
+        # 5. SATD evidence.
+        cur.execute("""
+            SELECT
+                COUNT(*),
+                COALESCE(
+                    (SELECT jsonb_object_agg(satd_type, type_count)
+                     FROM (
+                         SELECT satd_type, COUNT(*) AS type_count
+                         FROM satd_comments
+                         WHERE analysis_id = %s
+                         GROUP BY satd_type
+                     ) grouped),
+                    '{}'::jsonb
+                ),
+                AVG(confidence)
+            FROM satd_comments
+            WHERE analysis_id = %s
+        """, (analysis_id, analysis_id))
+        satd_count, satd_types, avg_confidence = cur.fetchone()
+
+
+        cur.execute("""
+            SELECT status::text
+            FROM analysis_stages
+            WHERE analysis_id = %s
+              AND stage = 'SATD_DETECTION'::enum_analysis_stages
+              AND attempt_number = 1
+        """, (analysis_id,))
+        satd_stage = cur.fetchone()
+        satd_stage_status = satd_stage[0] if satd_stage else "UNKNOWN"
+
+        # 6. Dependency graph and architecture evidence.
+        cur.execute("""
+            SELECT
+                COUNT(*),
+                COUNT(DISTINCT f.file_id)
+                    FILTER (WHERE d.is_cyclic_cc IS TRUE)
+            FROM file_dependencies d
+            JOIN analysis_files f
+              ON f.file_id = d.from_file_id
+            WHERE d.analysis_id = %s
+        """, (analysis_id,))
+        dependency_edges, files_in_cycles = cur.fetchone()
+
+        cur.execute("""
+            SELECT
+                COUNT(*) FILTER (WHERE adjusted_remediation_minutes IS NOT NULL),
+                SUM(base_remediation_minutes),
+                SUM(adjusted_remediation_minutes)
+            FROM detailed_file_insights
+            WHERE analysis_id = %s
+        """, (analysis_id,))
+        architecture_count, architecture_base, architecture_adjusted = cur.fetchone()
+
+        cur.execute("""
+            SELECT status::text
+            FROM analysis_stages
+            WHERE analysis_id = %s
+              AND stage = 'ARCHITECTURE_ANALYSIS'::enum_analysis_stages
+              AND attempt_number = 1
+        """, (analysis_id,))
+        architecture_stage = cur.fetchone()
+        architecture_stage_status = (
+            architecture_stage[0] if architecture_stage else "UNKNOWN"
+        )
+
+        # 7. Forecasts, retaining the original model and fallback metadata.
+        cur.execute("""
+            SELECT
+                forecast_key,
+                model_version,
+                target,
+                horizon_unit,
+                horizon,
+                forecast_status,
+                unavailable_reason,
+                result
+            FROM repository_td_forecasts
+            WHERE analysis_id = %s
+            ORDER BY horizon_unit, horizon, forecast_key
+        """, (analysis_id,))
+        forecast_rows = cur.fetchall()
+
+        forecasts = [
+            {
+                "forecastKey": row[0],
+                "modelVersion": row[1],
+                "target": row[2],
+                "horizonUnit": row[3],
+                "horizon": row[4],
+                "status": row[5],
+                "unavailableReason": row[6],
+                "result": row[7],
+            }
+            for row in forecast_rows
+        ]
+
+        # 8. Assessment completeness.
+        core_coverage_complete = (
+            production_total > 0
+            and sonar_rows == production_total
+            and git_rows == production_total
+        )
+
+        optional_evidence_complete = (
+            satd_stage_status == "COMPLETED"
+            and architecture_stage_status == "COMPLETED"
+            and bool(forecasts)
+        )
+
+        assessment_status = (
+            "COMPLETE"
+            if core_coverage_complete and optional_evidence_complete
+            else "PARTIAL"
+        )
+
+        limitations = []
+
+        if production_total == 0:
+            limitations.append("No eligible production files were discovered.")
+
+        if sonar_rows < production_total:
+            limitations.append("Sonar metric coverage is incomplete.")
+
+        if ck_applicable < production_total:
+            limitations.append(
+                "CK metrics are not applicable or unavailable for some production files."
+            )
+
+        if halstead_valid < production_total:
+            limitations.append("Valid Halstead metrics are unavailable for some production files.")
+
+        if git_rows < production_total:
+            limitations.append("Git metric coverage is incomplete.")
+
+        if satd_stage_status != "COMPLETED":
+            limitations.append(f"SATD detection stage status: {satd_stage_status}.")
+
+        if architecture_stage_status != "COMPLETED":
+            limitations.append(
+                f"Architecture analysis stage status: {architecture_stage_status}."
+            )
+
+        if not forecasts:
+            limitations.append("No repository TD forecasts were persisted.")
+
+        if not risk_count:
+            limitations.append("No file review-priority results were persisted.")
+
+        if model_counts.get("NOT_RUN", 0):
+            limitations.append(
+                "AI risk inference was not run; review priority is heuristic only."
+            )
+
+        result = {
+            "schemaVersion": "trace.final-assessment.v1",
+            "status": assessment_status,
+            "identity": {
+                "analysisId": analysis_id,
+                "repository": trigger.get("repository"),
+                "branch": trigger.get("branch"),
+                "commitSha": trigger.get("commitSha"),
+            },
+            "scope": {
+                "discoveredFiles": discovered,
+                "eligibleProductionFiles": production,
+                "excludedFiles": {
+                    "tests": tests,
+                    "examples": examples,
+                    "other": other,
+                },
+                "languages": languages,
+            },
+            "coverage": {
+                "sonar": {"covered": sonar_rows, "total": production_total},
+                "ck": {
+                    "rows": ck_rows,
+                    "applicable": ck_applicable,
+                    "total": production_total,
+                },
+                "halstead": {
+                    "rows": halstead_rows,
+                    "valid": halstead_valid,
+                    "total": production_total,
+                },
+                "git": {"covered": git_rows, "total": production_total},
+                "riskPriority": {"covered": risk_count, "total": discovered},
+                "architecture": {
+                    "metrics": architecture_rows,
+                    "adjustedRemediation": adjusted_effort_rows,
+                    "total": production_total,
+                },
+            },
+            "technicalDebt": {
+                "totalTdMinutes": td_minutes,
+                "projectNcloc": project_ncloc,
+                "projectDebtRatio": debt_ratio,
+                "baseRemediationMinutes": base_minutes,
+                "adjustedRemediationMinutes": adjusted_minutes,
+                "filesWithAdjustedRemediation": adjusted_count,
+            },
+            "riskAndPriority": {
+                "priorityCounts": priority_counts,
+                "evidenceStatusCounts": evidence_counts,
+                "modelStatusCounts": model_counts,
+                "interpretation": "HEURISTIC_REVIEW_PRIORITY",
+            },
+            "satd": {
+                "stageStatus": satd_stage_status,
+                "totalComments": satd_count,
+                "typeCounts": satd_types,
+                "averageConfidence": (
+                    float(avg_confidence) if avg_confidence is not None else None
+                ),
+            },
+            "architecture": {
+                "stageStatus": architecture_stage_status,
+                "dependencyEdges": dependency_edges,
+                "filesInCycles": files_in_cycles,
+                "filesWithAdjustedRemediation": architecture_count,
+                "baseRemediationMinutes": architecture_base,
+                "adjustedRemediationMinutes": architecture_adjusted,
+            },
+            "forecast": {
+                "status": (
+                    "UNAVAILABLE" if not forecasts
+                    else "AVAILABLE" if all(
+                        f["status"] == "AVAILABLE" for f in forecasts
+                    )
+                    else "PARTIAL"
+                ),
+                "count": len(forecasts),
+                "forecasts": forecasts,
+            },
+            "limitations": limitations,
+            "generatedAt": datetime.now(timezone.utc).isoformat(),
+        }
+
+        # psycopg returns Decimal values for numeric columns.
+        # Convert them before JSON serialization.
+        def normalize(value):
+            if isinstance(value, dict):
+                return {key: normalize(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [normalize(item) for item in value]
+            if hasattr(value, "isoformat"):
+                return value.isoformat()
+            if hasattr(value, "as_tuple"):
+                return float(value)
+            return value
+
+        result = normalize(result)
+        serialized = json.dumps(result, allow_nan=False)
+
+        cur.execute("""
+            INSERT INTO analysis_final_assessments (
+                analysis_id,
+                schema_version,
+                assessment_status,
+                result
+            )
+            VALUES (%s, %s, %s, %s::jsonb)
+            ON CONFLICT (analysis_id) DO UPDATE SET
+                schema_version = EXCLUDED.schema_version,
+                assessment_status = EXCLUDED.assessment_status,
+                result = EXCLUDED.result,
+                updated_at = now()
+        """, (
+            analysis_id,
+            "trace.final-assessment.v1",
+            assessment_status,
+            serialized,
+        ))
+
+    return result

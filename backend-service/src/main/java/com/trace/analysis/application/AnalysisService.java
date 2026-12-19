@@ -1,9 +1,8 @@
 package com.trace.analysis.application;
 
+import com.trace.analysis.api.dto.*;
 import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
 import com.trace.analysis.infrastructure.ai.AiAnalysisClient;
-import com.trace.analysis.api.dto.AnalysisRequest;
-import com.trace.analysis.api.dto.AnalysisView;
 import com.trace.auth.application.UserService;
 import com.trace.auth.application.CredentialsService;
 import com.trace.catalog.application.RepositorySyncService;
@@ -23,7 +22,10 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.trace.common.exception.ConflictException;
 
+import java.util.Locale;
+import java.util.Set;
 import java.util.function.Supplier;
 
 @Service
@@ -129,5 +131,143 @@ public class AnalysisService {
         credentials.invalidate(userId);
         analyses.markFailed(analysisId,
                 "GitHub access was revoked or expired. Sign in with GitHub again and re-run the analysis.");
+    }
+
+    public AnalysisResultView getResult(OAuth2User principal, long analysisId) {
+        long userId = users.currentUserId(principal);
+
+        // Distinguish a missing/unowned analysis from an assessment not ready yet.
+        if (analyses.findById(analysisId, userId).isEmpty()) {
+            throw new ResourceNotFoundException("Analysis not found.");
+        }
+
+        return analyses.findResult(analysisId, userId)
+                .orElseThrow(() -> new ConflictException(
+                        "Final assessment is not available yet."));
+    }
+
+    public AnalysisFilesView getFiles(
+            OAuth2User principal,
+            long analysisId,
+            int page,
+            int size,
+            String sort
+    ) {
+        long userId = users.currentUserId(principal);
+
+        if (page < 0) {
+            throw new IllegalArgumentException("Page must be zero or greater.");
+        }
+
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("Page size must be between 1 and 100.");
+        }
+
+        if (!analyses.findById(analysisId, userId).isPresent()) {
+            throw new ResourceNotFoundException("Analysis not found.");
+        }
+
+        return analyses.findFiles(analysisId, userId, page, size, sort);
+    }
+
+    public AnalysisFileDetailView getFileDetail(
+            OAuth2User principal,
+            long analysisId,
+            long fileId
+    ) {
+        long userId = users.currentUserId(principal);
+
+        if (analyses.findById(analysisId, userId).isEmpty()) {
+            throw new ResourceNotFoundException("Analysis not found.");
+        }
+
+        return analyses.findFileDetail(analysisId, fileId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("File not found."));
+    }
+
+    public AnalysisListView getAll(
+            OAuth2User principal,
+            int page,
+            int size
+    ) {
+        long userId = users.currentUserId(principal);
+
+        if (page < 0) {
+            throw new InvalidRequestException("Page must be zero or greater.");
+        }
+
+        if (size < 1 || size > 100) {
+            throw new InvalidRequestException(
+                    "Page size must be between 1 and 100."
+            );
+        }
+
+        return analyses.findAllByUser(userId, page, size);
+    }
+
+
+    public AnalysisDependenciesView getDependencies(
+            OAuth2User principal,
+            long analysisId
+    ) {
+        long userId = users.currentUserId(principal);
+
+        if (analyses.findById(analysisId, userId).isEmpty()) {
+            throw new ResourceNotFoundException("Analysis not found.");
+        }
+
+        return analyses.findDependencies(analysisId);
+    }
+
+    public AnalysisCommentsView getComments(
+            OAuth2User user,
+            long analysisId,
+            int page,
+            int size,
+            Long fileId,
+            String type
+    ) {
+        if (page < 0) {
+            throw new InvalidRequestException("Page must be zero or greater.");
+        }
+
+        if (size < 1 || size > 100) {
+            throw new InvalidRequestException("Size must be between 1 and 100.");
+        }
+
+        if (fileId != null && fileId <= 0) {
+            throw new InvalidRequestException("File ID must be positive.");
+        }
+
+        if (type != null) {
+            type = type.trim().toUpperCase(Locale.ROOT);
+
+            if (!Set.of("DESIGN", "REQUIREMENT", "DEFECT", "TEST", "DOCUMENTATION")
+                    .contains(type)) {
+                throw new InvalidRequestException("Unsupported SATD type: " + type);
+            }
+        }
+
+        long userId = users.currentUserId(user);
+
+        if (analyses.findById(analysisId, userId).isEmpty()) {
+            throw new ResourceNotFoundException("Analysis not found.");
+        }
+
+        return analyses.findComments(analysisId, userId, page, size, fileId, type);
+    }
+
+    public AnalysisDebtTrendView getDebtTrend(
+            OAuth2User principal,
+            long analysisId
+    ) {
+        long userId = users.currentUserId(principal);
+
+        if (analyses.findById(analysisId, userId).isEmpty()) {
+            throw new ResourceNotFoundException("Analysis not found.");
+        }
+
+        return analyses.findDebtTrend(analysisId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Analysis not found."));
     }
 }

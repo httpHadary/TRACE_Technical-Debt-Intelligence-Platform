@@ -20,6 +20,7 @@ from app.orchestration.repositories.analysis_persistence import (
     persist_dependency_cochange,
     persist_dependencies,
     persist_file_risk,
+    persist_final_assessment,  # NEW
     persist_satd,
     persist_td_forecasts,
     persist_td_mart,
@@ -386,8 +387,35 @@ def calculate_td_forecast(state: AnalysisState):
             shutil.rmtree(staging, ignore_errors=True)
 
 
-def finish_data_phases(state: AnalysisState):
-    stage_skipped(state["trigger"]["analysisId"], "FINAL_ASSESSMENT",
-                  "Final assessment is not integrated yet")
-    analysis_completed(state["trigger"]["analysisId"])
-    return {"status": "COMPLETED"}
+
+def final_assessment(state: AnalysisState):
+    trigger = state["trigger"]
+    analysis_id = trigger["analysisId"]
+    stage = "FINAL_ASSESSMENT"
+
+    stage_started(analysis_id, stage)
+
+    try:
+        result = persist_final_assessment(analysis_id, trigger)
+
+        stage_completed(analysis_id, stage)
+        analysis_completed(analysis_id)
+
+        logger.info(
+            "Final assessment persisted: analysis_id=%s status=%s",
+            analysis_id,
+            result["status"],
+        )
+
+        return {
+            "final_assessment": result,
+            "status": "COMPLETED",
+        }
+
+    except Exception as exc:
+        logger.exception(
+            "Final assessment failed for analysis_id=%s",
+            analysis_id,
+        )
+        stage_failed(analysis_id, stage, str(exc))
+        raise

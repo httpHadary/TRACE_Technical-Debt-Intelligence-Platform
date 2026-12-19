@@ -21,7 +21,7 @@ def build_graph():
         calculate_file_risk,
         detect_satd,
         calculate_td_forecast,
-        finish_data_phases,
+        final_assessment,
     )
 
     graph = StateGraph(AnalysisState)
@@ -32,7 +32,7 @@ def build_graph():
     graph.add_node("architecture_analysis", calculate_architecture_effort)
     graph.add_node("risk_calculation", calculate_file_risk)
     graph.add_node("td_prediction", calculate_td_forecast)
-    graph.add_node("finish", finish_data_phases)
+    graph.add_node("final_assessment", final_assessment)
     graph.add_conditional_edges(START, _route, {"offline": "offline", "td_mart": "td_mart"})
     graph.add_edge("offline", END)
     graph.add_edge("td_mart", "satd")
@@ -40,8 +40,8 @@ def build_graph():
     graph.add_edge("dependency_graph", "risk_calculation")
     graph.add_edge("risk_calculation", "td_prediction")
     graph.add_edge("td_prediction", "architecture_analysis")
-    graph.add_edge("architecture_analysis", "finish")
-    graph.add_edge("finish", END)
+    graph.add_edge("architecture_analysis", "final_assessment")
+    graph.add_edge("final_assessment", END)
     return graph.compile()
 
 
