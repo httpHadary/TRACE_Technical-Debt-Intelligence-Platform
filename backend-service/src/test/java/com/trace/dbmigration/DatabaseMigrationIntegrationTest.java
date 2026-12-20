@@ -1,6 +1,7 @@
 
 package com.trace.dbmigration;
 
+import com.trace.analysis.infrastructure.persistence.AnalysisRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -11,8 +12,12 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 @Testcontainers
@@ -44,6 +49,9 @@ class DatabaseMigrationIntegrationTest {
 
     @Autowired
     private JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private AnalysisRepository analysisRepository;
 
     @Test
     void shouldConnectToPostgreSQL() {
@@ -95,5 +103,63 @@ class DatabaseMigrationIntegrationTest {
     @Test
     void shouldLoadJdbcTemplateBean() {
         assertNotNull(jdbcTemplate);
+    }
+
+    @Test
+    void shouldReturnForecastsForTheIndividualFiles() {
+        long userId = jdbcTemplate.queryForObject("""
+                INSERT INTO users(github_id, github_username)
+                VALUES (9001, 'forecast-user') RETURNING user_id
+                """, Long.class);
+        long repositoryId = jdbcTemplate.queryForObject("""
+                INSERT INTO repositories(github_repository_id, owner_github_id, owner_github_username,
+                    owner_type, repo_name, full_name, repo_url, clone_url)
+                VALUES (9002, 9001, 'forecast-user', 'User', 'repo', 'forecast-user/repo', 'repo', 'repo')
+                RETURNING repository_id
+                """, Long.class);
+        long analysisId = jdbcTemplate.queryForObject("""
+                INSERT INTO analyses(repository_id, requested_by, branch, commit_sha, commit_date)
+                VALUES (?, ?, 'main', ?, '2026-12-08T12:00:00Z') RETURNING analysis_id
+                """, Long.class, repositoryId, userId, "a".repeat(40));
+        long fileA = insertFile(analysisId, repositoryId, "A.java");
+        long fileB = insertFile(analysisId, repositoryId, "B.java");
+        long fileC = insertFile(analysisId, repositoryId, "Dependency.java");
+
+        jdbcTemplate.update("""
+                INSERT INTO td_forecasts(analysis_id, analysis_file_id, ai_model_version,
+                    horizon_unit, horizon, predicted_td_minutes, predicted_change_minutes, forecast_status)
+                VALUES (?, ?, 'persistence-v1', 'revision_step', 3, 10, 0, 'AVAILABLE'),
+                       (?, ?, 'persistence-v1', 'revision_step', 3, 90, 0, 'AVAILABLE')
+                """, analysisId, fileA, analysisId, fileB);
+        jdbcTemplate.update("""
+                INSERT INTO td_forecasts(analysis_id, analysis_file_id, ai_model_version,
+                    horizon_unit, horizon, forecast_status, unavailable_reason)
+                VALUES (?, ?, 'persistence-v1', 'revision_step', 3, 'UNAVAILABLE', 'MISSING_FILE_TD_MEASUREMENT')
+                """, analysisId, fileC);
+        jdbcTemplate.update("""
+                INSERT INTO td_forecasts(analysis_id, analysis_file_id, ai_model_version, predicted_td_minutes)
+                VALUES (?, ?, 'legacy-chronos', 100)
+                """, analysisId, fileA);
+
+        var files = analysisRepository.findFiles(analysisId, userId, 0, 10, "path").items();
+        assertEquals(3, files.size());
+        assertEquals(new BigDecimal("10"), files.get(0).forecasts().points().get(0).predictedValue());
+        assertEquals(new BigDecimal("90"), files.get(1).forecasts().points().get(0).predictedValue());
+        assertEquals("UNAVAILABLE", files.get(2).forecasts().status());
+        assertNull(files.get(2).forecasts().points().get(0).predictedValue());
+        assertEquals(1, files.get(0).forecasts().points().size());
+
+        var detail = analysisRepository.findFileDetail(analysisId, fileB, userId).orElseThrow();
+        assertEquals(files.get(1).forecasts(), detail.file().forecasts());
+        var page = analysisRepository.findFiles(analysisId, userId, 1, 1, "path").items();
+        assertEquals(files.get(1).forecasts(), page.get(0).forecasts());
+        assertTrue(analysisRepository.findFileDetail(analysisId, fileB, userId + 1).isEmpty());
+    }
+
+    private long insertFile(long analysisId, long repositoryId, String path) {
+        return jdbcTemplate.queryForObject("""
+                INSERT INTO analysis_files(analysis_id, repository_id, path, file_name)
+                VALUES (?, ?, ?, ?) RETURNING file_id
+                """, Long.class, analysisId, repositoryId, path, path);
     }
 }

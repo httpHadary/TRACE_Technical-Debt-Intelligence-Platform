@@ -18,8 +18,15 @@ public record AnalysisFilesView(
             String language,
             RiskView risk,
             RemediationView remediation,
-            MetricsView metrics
-    ) {}
+            MetricsView metrics,
+            AnalysisDebtTrendView.ForecastView forecasts
+    ) {
+        public FileView(long fileId, String path, String fileName, String language,
+                        RiskView risk, RemediationView remediation, MetricsView metrics) {
+            this(fileId, path, fileName, language, risk, remediation, metrics,
+                    new AnalysisDebtTrendView.ForecastView("UNAVAILABLE", List.of()));
+        }
+    }
 
     public record RiskView(
             String priority,

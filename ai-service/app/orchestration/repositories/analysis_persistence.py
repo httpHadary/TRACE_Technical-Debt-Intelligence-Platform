@@ -28,10 +28,12 @@ def _stage(analysis_id: int, stage: str, status: str, message=None):
             """UPDATE analysis_stages
                SET status = %s::stage_status,
                    started_at = CASE WHEN %s = 'RUNNING' THEN now() ELSE started_at END,
-                   finished_at = CASE WHEN %s IN ('COMPLETED','FAILED','SKIPPED') THEN now() ELSE finished_at END,
+                   finished_at = CASE WHEN %s = 'RUNNING' THEN NULL
+                                      WHEN %s IN ('COMPLETED','FAILED','SKIPPED') THEN now()
+                                      ELSE finished_at END,
                    error_message = %s
                WHERE analysis_id = %s AND stage = %s::enum_analysis_stages AND attempt_number = 1""",
-            (status, status, status, message, analysis_id, stage),
+            (status, status, status, status, message, analysis_id, stage),
         )
         if status == "RUNNING":
             cur.execute("""UPDATE analyses SET status='RUNNING', current_stage=%s::enum_analysis_stages,
@@ -577,7 +579,8 @@ def analysis_completed(analysis_id: int):
 
 def persist_td_forecasts(analysis_id: int, repository_id: int, forecasts: list[dict],
                          model_version: str, bundle_id: str):
-    """Persist repository-level TD stock forecasts produced by the MVP flow."""
+    """Persist repository forecasts and the corresponding file persistence baselines."""
+    file_forecast_count = 0
     with _connect() as conn, conn.cursor() as cur:
         for forecast in forecasts:
             cur.execute(
@@ -611,7 +614,35 @@ def persist_td_forecasts(analysis_id: int, repository_id: int, forecasts: list[d
                  forecast["predicted_change_minutes"], forecast["interval_lower"],
                  forecast["interval_upper"], forecast["status"], forecast["unavailable_reason"],
                  json.dumps(forecast, allow_nan=False)))
-    return len(forecasts)
+            # Reuse the forecast clock, but each file has its own measured stock.
+            # Missing Sonar measurements (e.g. dependency-only files) stay unknown.
+            cur.execute(
+                """INSERT INTO td_forecasts
+                   (analysis_id, analysis_file_id, ai_model_version, horizon_unit, horizon,
+                    endpoint_revision_index, endpoint_utc, origin_stock_minutes,
+                    predicted_td_minutes, predicted_change_minutes, forecast_status,
+                    unavailable_reason)
+                   SELECT f.analysis_id, f.file_id, 'persistence-v1', %s, %s, %s, %s,
+                          CASE WHEN s.total_principal >= 0 THEN s.total_principal END,
+                          CASE WHEN s.total_principal >= 0 THEN s.total_principal END,
+                          CASE WHEN s.total_principal >= 0 THEN 0 END,
+                          CASE WHEN s.total_principal >= 0 THEN 'AVAILABLE' ELSE 'UNAVAILABLE' END,
+                          CASE WHEN s.total_principal IS NULL THEN 'MISSING_FILE_TD_MEASUREMENT'
+                               WHEN s.total_principal < 0 THEN 'INVALID_FILE_TD_MEASUREMENT' END
+                   FROM analysis_files f
+                   LEFT JOIN file_sonar_metrics s ON s.analysis_file_id = f.file_id
+                   WHERE f.analysis_id = %s AND f.repository_id = %s
+                   ON CONFLICT (analysis_id, analysis_file_id, ai_model_version, horizon_unit, horizon)
+                   DO UPDATE SET endpoint_revision_index=EXCLUDED.endpoint_revision_index,
+                    endpoint_utc=EXCLUDED.endpoint_utc, origin_stock_minutes=EXCLUDED.origin_stock_minutes,
+                    predicted_td_minutes=EXCLUDED.predicted_td_minutes,
+                    predicted_change_minutes=EXCLUDED.predicted_change_minutes,
+                    forecast_status=EXCLUDED.forecast_status, unavailable_reason=EXCLUDED.unavailable_reason,
+                    generated_at=now()""",
+                (forecast["horizon_unit"], forecast["horizon"], forecast["endpoint_revision_index"],
+                 forecast["endpoint_utc"], analysis_id, repository_id))
+            file_forecast_count += cur.rowcount
+    return len(forecasts), file_forecast_count
 
 
 def persist_final_assessment(analysis_id: int, trigger: dict) -> dict:
