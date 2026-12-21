@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Pipeline outputs and working copies (can be many GB; recreated by the pipeline)
+td-out*/
+td-work/
+td-marts/
+td-mart/
+zenodo/
+.scannerwork/
+.sonar/
+raw_*.csv
+*.bak
+*.log
+repos_status.csv
+run_params.json
+result.json
+.run_repos.lock
+
+# Built or downloaded tools (built from JavaDriller.java / obtained separately)
+ckjm_ext.jar
+lib/
+driller/
+*.class
+
+# Secrets, packages
+.env
+*.token
+*.zip

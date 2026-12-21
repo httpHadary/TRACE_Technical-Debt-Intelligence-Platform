@@ -1,0 +1,209 @@
+
+name: Close Story Subtasks
+
+on:
+  schedule:
+    # Check every 5 minutes
+    - cron: "*/5 * * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: close-story-subtasks
+  cancel-in-progress: false
+
+jobs:
+  close-subtasks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Find completed User Stories and close subtasks
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.PROJECTS_TOKEN }}
+          script: |
+            const OWNER = "httpHadary";
+            const PROJECT_NUMBER = 3;
+            const STATUS_FIELD = "Status";
+            const DONE_VALUE = "Done";
+            const STORY_LABEL = "type: story";
+
+            const log = (message) => core.info(message);
+
+            // Fetch Project V2 items, including their Status.
+            const projectQuery = `
+              query($owner: String!, $number: Int!, $after: String) {
+                user(login: $owner) {
+                  projectV2(number: $number) {
+                    items(first: 100, after: $after) {
+                      pageInfo {
+                        hasNextPage
+                        endCursor
+                      }
+                      nodes {
+                        fieldValues(first: 50) {
+                          nodes {
+                            ... on ProjectV2ItemFieldSingleSelectValue {
+                              name
+                              field {
+                                ... on ProjectV2FieldCommon {
+                                  name
+                                }
+                              }
+                            }
+                          }
+                        }
+                        content {
+                          ... on Issue {
+                            id
+                            number
+                            title
+                            state
+                            labels(first: 30) {
+                              nodes {
+                                name
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            `;
+
+            // Fetch all child issues of a User Story.
+            const childrenQuery = `
+              query($id: ID!, $after: String) {
+                node(id: $id) {
+                  ... on Issue {
+                    subIssues(first: 100, after: $after) {
+                      pageInfo {
+                        hasNextPage
+                        endCursor
+                      }
+                      nodes {
+                        id
+                        number
+                        title
+                        state
+                      }
+                    }
+                  }
+                }
+              }
+            `;
+
+            // Close an issue without modifying its Project fields.
+            const closeMutation = `
+              mutation($id: ID!) {
+                closeIssue(input: { issueId: $id }) {
+                  issue {
+                    number
+                    state
+                  }
+                }
+              }
+            `;
+
+            const stories = [];
+            let projectCursor = null;
+
+            // Paginate through the entire Project.
+            do {
+              const result = await github.graphql(projectQuery, {
+                owner: OWNER,
+                number: PROJECT_NUMBER,
+                after: projectCursor
+              });
+
+              const project = result.user?.projectV2;
+
+              if (!project) {
+                throw new Error(
+                  "Project not found. Check OWNER and PROJECT_NUMBER."
+                );
+              }
+
+              for (const item of project.items.nodes) {
+                const issue = item.content;
+
+                if (!issue) continue;
+
+                const status = item.fieldValues.nodes.find(
+                  field => field.field?.name === STATUS_FIELD
+                )?.name;
+
+                const labels = issue.labels.nodes.map(
+                  label => label.name.toLowerCase()
+                );
+
+                const isUserStory = labels.includes("type: story");
+
+                if (
+                  isUserStory &&
+                  status === DONE_VALUE
+                ) {
+                  stories.push(issue);
+                }
+              }
+
+              projectCursor = project.items.pageInfo.hasNextPage
+                ? project.items.pageInfo.endCursor
+                : null;
+
+            } while (projectCursor);
+
+            log(`Found ${stories.length} completed User Stories.`);
+
+            let closedCount = 0;
+
+            for (const story of stories) {
+              log(`Processing #${story.number}: ${story.title}`);
+
+              let childCursor = null;
+              let storyClosedCount = 0;
+
+              // Paginate through child issues.
+              do {
+                const result = await github.graphql(childrenQuery, {
+                  id: story.id,
+                  after: childCursor
+                });
+
+                const children = result.node.subIssues;
+
+                for (const child of children.nodes) {
+                  // Never reopen or modify an already closed issue.
+                  if (child.state === "CLOSED") {
+                    log(`Skipping #${child.number}: already closed.`);
+                    continue;
+                  }
+
+                  await github.graphql(closeMutation, {
+                    id: child.id
+                  });
+
+                  log(`Closed #${child.number}: ${child.title}`);
+
+                  closedCount++;
+                  storyClosedCount++;
+                }
+
+                childCursor = children.pageInfo.hasNextPage
+                  ? children.pageInfo.endCursor
+                  : null;
+
+              } while (childCursor);
+
+              log(
+                `Story #${story.number}: closed ${storyClosedCount} subtasks.`
+              );
+            }
+
+            log(`Finished. Total subtasks closed: ${closedCount}.`);

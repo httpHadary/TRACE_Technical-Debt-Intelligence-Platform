@@ -1,0 +1,28 @@
+# Workflow orchestration
+langgraph
+
+# Database
+sqlalchemy
+psycopg[binary]
+numpy
+pandas
+
+# Data validation and schemas
+pydantic
+
+# Environment configuration
+python-dotenv
+
+# API
+fastapi
+uvicorn[standard]
+
+# SATD detection (explicit local assets in the offline MVP)
+torch
+transformers
+huggingface-hub
+javalang==0.13.0
+
+# Exact Java snapshot comment extraction
+tree-sitter==0.25.2
+tree-sitter-java==0.23.5

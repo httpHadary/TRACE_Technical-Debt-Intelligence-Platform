@@ -1,0 +1,320 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: trace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # no ports: block, reachable only from data-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'PGPASSWORD="$${POSTGRES_PASSWORD}" psql -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}" -tAc "SELECT 1" | grep -q 1'
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  database-init:
+    image: postgres:17-alpine
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+    command:
+      - psql
+      - -h
+      - postgres
+      - -U
+      - ${POSTGRES_USER}
+      - -d
+      - ${POSTGRES_DB}
+      - -v
+      - ON_ERROR_STOP=1
+      - -f
+      - /init/01-init-app-user.sql
+    volumes:
+      - ./docker/postgres/01-init-app-user.sql:/init/01-init-app-user.sql:ro
+    networks:
+      - data-network
+
+  sonar-postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SONAR_DB_NAME:-sonar}
+      POSTGRES_USER: ${SONAR_DB_USER:-sonar}
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD}
+    volumes:
+      - sonar_postgres_data:/var/lib/postgresql/data
+    networks:
+      - sonar-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  sonarqube:
+    image: sonarqube:community
+    restart: unless-stopped
+    depends_on:
+      sonar-postgres:
+        condition: service_healthy
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonar-postgres:5432/${SONAR_DB_NAME:-sonar}
+      SONAR_JDBC_USERNAME: ${SONAR_DB_USER:-sonar}
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    networks:
+      - application-network
+      - sonar-network
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+      nproc: 4096
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "curl -fsS http://127.0.0.1:9000/api/system/status | grep -q '\"status\":\"UP\"'"
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  ai-service:
+    image: trace-ai-service:local
+    build:
+      context: ./ai-service
+    restart: unless-stopped
+    depends_on:
+      database-init:
+        condition: service_completed_successfully
+      data-service:
+        condition: service_healthy
+      td-forecast-volume-init:
+        condition: service_completed_successfully
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      TMPDIR: /tmp
+      HF_HOME: /tmp/huggingface
+      TORCH_HOME: /tmp/torch
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TRACE_DATA_SERVICE_URL: http://data-service:8001
+      TRACE_DATA_ROOT: /data
+      SATD_MODEL_PATH: ${SATD_MODEL_PATH:-/models/satd}
+      SATD_MODEL_VERSION: ${SATD_MODEL_VERSION:-codebert-satd-multiclass-v1}
+      FILE_RISK_REGISTRY: /var/lib/trace/file-risk
+      TD_FORECAST_REGISTRY: /var/lib/trace/td-forecasts
+      TD_CHRONOS_ADAPTER_FACTORY: ${TD_CHRONOS_ADAPTER_FACTORY:-}
+      FILE_RISK_EXPERIMENTAL_AI: ${FILE_RISK_EXPERIMENTAL_AI:-false}
+      FILE_RISK_MODEL_ID: ${FILE_RISK_MODEL_ID:-}
+      FILE_RISK_MODEL_REVISION: ${FILE_RISK_MODEL_REVISION:-}
+      FILE_RISK_MODEL_PATH: ${FILE_RISK_MODEL_PATH:-/models/file-risk}
+    expose:
+      - "8000"
+    volumes:
+      - data_pipeline_results:/data:ro
+      - ${SATD_MODEL_HOST_DIR:-./.models/satd}:/models/satd:ro
+      - ${FILE_RISK_MODEL_HOST_DIR:-./.models/file-risk}:/models/file-risk:ro
+      - file_risk_artifacts:/var/lib/trace/file-risk
+      - td_forecast_artifacts:/var/lib/trace/td-forecasts
+    networks:
+      - application-network
+      - data-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1g
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  td-forecast-volume-init:
+    image: trace-ai-service:local
+    user: "0:0"
+    restart: "no"
+    command:
+      - sh
+      - -c
+      - "mkdir -p /artifacts && if [ \"$$(stat -c %u /artifacts)\" != \"10001\" ]; then chown -R 10001:10001 /artifacts; fi && chmod 0750 /artifacts"
+    volumes:
+      - td_forecast_artifacts:/artifacts
+
+  data-service:
+    build:
+      context: ./data-service
+    restart: unless-stopped
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      HOME: /tmp
+      TMPDIR: /tmp
+      MAVEN_OPTS: "-Dmaven.repo.local=/data/maven-repository"
+      SONAR_USER_HOME: /data/sonar-cache
+      SONAR_URL: ${SONAR_URL:-http://sonarqube:9000}
+      SONAR_TOKEN: ${SONAR_TOKEN:-}
+      TD_PIPELINE_WEEKS: ${TD_PIPELINE_WEEKS:-150}
+      TD_PIPELINE_MIN_FREE_GB: ${TD_PIPELINE_MIN_FREE_GB:-15}
+      TRACE_DATA_ROOT: /data
+    depends_on:
+      sonarqube:
+        condition: service_healthy
+    expose:
+      - "8001"
+    volumes:
+      - data_pipeline_results:/data
+    networks:
+      - application-network
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1g
+      - /tmp/codecharta-native:rw,exec,nosuid,size=256m,uid=10002,gid=10002,mode=1777
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend-service:
+    build:
+      context: ./backend-service
+    restart: unless-stopped
+    depends_on:
+      database-init:
+        condition: service_completed_successfully
+      ai-service:
+        condition: service_healthy
+    environment:
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET}
+      GITHUB_OAUTH_SCOPE: ${GITHUB_OAUTH_SCOPE:-read:user,repo}
+      TRACE_TOKEN_ENCRYPTION_KEY: ${TRACE_TOKEN_ENCRYPTION_KEY}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TRACE_AI_SERVICE_URL: http://ai-service:8000
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    networks:
+      - application-network
+      - data-network
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    profiles: ["frontend"]   # remove this line once the Dockerfile exists
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend-service
+    ports:
+      - "127.0.0.1:5173:80"
+    networks:
+      - application-network
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+      - /var/cache/nginx:rw,noexec,nosuid,size=16m
+      - /var/run:rw,noexec,nosuid,size=1m
+
+networks:
+  application-network:
+  data-network:
+    internal: true
+  sonar-network:
+    internal: true
+
+volumes:
+  postgres_data:
+  data_pipeline_results:
+  sonar_postgres_data:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
+  file_risk_artifacts:
+  td_forecast_artifacts:

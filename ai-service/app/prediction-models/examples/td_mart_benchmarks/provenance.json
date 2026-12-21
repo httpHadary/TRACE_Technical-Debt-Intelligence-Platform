@@ -1,0 +1,91 @@
+{
+  "eligibility": {
+    "activity_features": [
+      "git_commits_30d",
+      "git_lines_churned_30d",
+      "git_commits_90d",
+      "git_lines_churned_90d"
+    ],
+    "aggregation": "pooled row metrics and equal-repository macro metrics",
+    "clock": "distinct measured Git revisions; not calendar days",
+    "eligible_population": "all supplied origin requests; exact future target joins by forecast_id",
+    "horizons_revision_steps": [
+      3,
+      4,
+      12
+    ],
+    "missing_covariates": "native NaN; no forward fill or future fields",
+    "prediction_failure": "record explicit failure; no outcome-based fallback or retry; native whole-path crossing uses typed persistence fallback with missing intervals as in the actual adapter",
+    "quality_features": [
+      "sonar_ncloc",
+      "sonar_complexity",
+      "sonar_duplicated_blocks",
+      "sonar_bugs",
+      "sonar_code_smells",
+      "ck_Ca",
+      "ck_Ce"
+    ],
+    "scenarios": {
+      "all_increases_12": "actual_delta > 0 at horizon 12",
+      "java_websocket": "repository_id == Java-WebSocket at horizons 3 and 4",
+      "large_increase": "actual_delta >= 0.10 * max(1 minute, origin-known historical mean)"
+    },
+    "source": "prepared TD Mart total-principal E2 requests and targets",
+    "subgroups": "assigned only after prediction seal and target decode"
+  },
+  "excluded": [
+    "raw requests",
+    "targets",
+    "row-level predictions",
+    "general per-repository score breakdowns",
+    "model weights",
+    "private review evidence",
+    "local filesystem paths",
+    "bootstrap interval fields"
+  ],
+  "fresh_prediction_started_utc": "2026-12-06T02:01:49.696519+00:00",
+  "model": {
+    "batch_size": 1,
+    "cross_learning": false,
+    "device": "cpu",
+    "dtype": "float32",
+    "fine_tune": false,
+    "id": "amazon/chronos-2",
+    "point": "native q50 clipped at zero",
+    "prediction_length_real_revision_steps": 12,
+    "prediction_length_synthetic_days": 90,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "seed": 42,
+    "selection": false,
+    "variants": [
+      "chronos_history",
+      "chronos_quality",
+      "chronos_quality_activity"
+    ]
+  },
+  "original_declared_registration_utc": "2026-12-06T01:53:14Z",
+  "original_run_id": "chronos2-blind-tsoukalas-e2-synthetic-2026-12-06",
+  "publication_kind": "aggregate-only derivative; not the original sealed artifact",
+  "requests_sha256": "f4d34397ae5a22495b8c0b998c9f42e45884e14bbe286f8055c9cfd904c86069",
+  "router_execution_started_utc": "2026-12-06T20:49:26.451706+00:00",
+  "schema": "td-mart-publication-provenance-v1",
+  "source_file_sha256": {
+    "benchmark_results.json": "738c7c4c4c11432e8521b7e7d37c1dd3701d2afc72a5967adefa3cb3efa21c7f",
+    "predictions_sealed.json": "847d98321661ca8a23e530f4769863e620b047db9c23fde454d2c559da0efeb9",
+    "registration.json": "53b74ad527bdb5628c60bddbaaa0fa036fd847e033fb44082ba1d3f7ef676324",
+    "route_predictions_sealed.json": "a5e36d806fa061b88833c84b205d2de1277e2c0d6fcc44732a6ad4126d5ead90",
+    "route_test_registration.json": "38b1de006a2f8ceda0a675f4eadcae6135b7d43fd29b477d16dd2b84f26db831",
+    "route_test_results.json": "865768e9ea4a56aef3e1bd85fa8786bfdfef52c137debcaef6a436181f5c76b7",
+    "router.py": "8cbe1911be4c60552d66f242692d46cd39133efb472aca1565bce0b63de7aabb",
+    "test_router.py": "3d87c55c6470d2884ec07c9d6ea23cc07dd52d1ebe06356b1df7482a7c9fd459"
+  },
+  "targets_sha256": "1cbddb0ffd08077933a5bb83b863c31fe431252d297993aaab6703a15febd3ba",
+  "timestamp_note": "Registration timestamps are declarations in local files, not independently timestamped attestations. The router policy was selected after the benchmark outcomes were inspected.",
+  "verification": "Recomputed point, direction, F1 and native-interval metrics for 36 real scenario/model records and 12 synthetic pattern/model records from sealed outputs; recomputed routed and baseline pooled/macro MAE at all horizons. No inference rerun.",
+  "verified_record_count": 48
+}

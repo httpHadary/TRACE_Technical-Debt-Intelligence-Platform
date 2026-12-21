@@ -1,0 +1,2 @@
+# Optional Java parser only; install in a separate operator-approved environment.
+javalang==0.13.0

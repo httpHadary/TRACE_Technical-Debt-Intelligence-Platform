@@ -1,0 +1,29 @@
+{
+  "version": "trace.analysis.v1",
+  "analysis_id": "offline-example",
+  "repository_id": "example",
+  "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "columns": {"ncloc_t0": 100, "complexity_t0": 12, "sqale_index_t0": 60},
+  "satd": {"detector": "rules", "comments": [{"text": "// TODO simplify this", "file_path": "A.java", "line_start": 2, "line_end": 2}]},
+  "observations": {
+    "version": "persistence.observations.v1",
+    "source": {
+      "source_id": "example-source",
+      "kind": "SYNTHETIC",
+      "description": "Authored offline MVP example",
+      "permission": "Synthetic demonstration only",
+      "provenance": "No production or private data"
+    },
+    "horizons": {"revision_step": [3, 4, 12]},
+    "observations": [{
+      "observation_id": "example-origin",
+      "repository_id": "example",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revision_index": 0,
+      "observed_utc": "2026-12-01T00:00:00Z",
+      "domain_id": "example-analyzer-v1",
+      "scope_id": "production-java",
+      "components": {"maintainability": 60, "reliability": 30, "security": 10}
+    }]
+  }
+}
