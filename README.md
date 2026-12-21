@@ -40,3 +40,15 @@ TRACE covers the technical debt lifecycle through the following capabilities:
 - **Explainable AI:** Provide transparent explanations of machine learning predictions and prioritization decisions.
 
 - **Analytics and Visualization:** Present technical debt insights, risk assessments, architectural dependencies, and remediation progress through interactive dashboards.
+
+## Frontend development
+
+The React/Vite application is in `frontend/`. From the repository root, install its locked dependencies and start the development server with:
+
+```powershell
+cd frontend
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
+Use Node.js 22 and the pnpm version declared in `frontend/package.json`. Run `corepack pnpm typecheck` and `corepack pnpm build` from `frontend/` to validate the application.
