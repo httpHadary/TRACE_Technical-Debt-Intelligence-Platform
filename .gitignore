@@ -209,3 +209,9 @@ tmp/
 
 Thumbs.db
 Desktop.ini
+
+# Frontend (React/Vite/Node)
+node_modules/
+.vite/
+.pnpm-store/
+*.tsbuildinfo
