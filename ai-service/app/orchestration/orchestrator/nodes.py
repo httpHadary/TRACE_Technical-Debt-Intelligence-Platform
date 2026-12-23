@@ -370,13 +370,14 @@ def calculate_td_forecast(state: AnalysisState):
                 row["routing_policy_id"] = choice.policy_id
                 row["routing_status"] = choice.status
                 row["fallback_reason"] = choice.fallback_reason
-        persisted = persist_td_forecasts(analysis_id, trigger["repositoryId"], forecasts,
-                                         "persistence-v1", manifest["bundle_id"])
+        persisted, file_forecast_count = persist_td_forecasts(
+            analysis_id, trigger["repositoryId"], forecasts, "persistence-v1", manifest["bundle_id"])
         stage_completed(analysis_id, stage)
         return {"td_prediction": {
             "status": "COMPLETED", "model": "router", "currentAccuracy": "UNVALIDATED",
             "bundleId": manifest["bundle_id"], "forecastCount": len(forecasts),
             "persistedForecasts": persisted,
+            "persistedFileForecasts": file_forecast_count,
             "forecastsPath": f"/api/mvp/v1/bundles/{manifest['bundle_id']}/repositories/{trigger['repositoryId']}/forecasts",
         }}
     except Exception as exc:
