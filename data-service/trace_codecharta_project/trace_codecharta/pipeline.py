@@ -32,6 +32,7 @@ def run_codecharta_pipeline(
     base_results_dir: str | Path = "results",
     *,
     include_tests: bool = False,
+    commit_sha: str | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> str:
     """
@@ -40,6 +41,7 @@ def run_codecharta_pipeline(
     Args:
         repo_url: Git clone URL (HTTPS or SSH) or local repository path.
         branch: Branch (or tag) to analyse.
+        commit_sha: Optional full SHA to pin the scan to the backend-selected commit.
         base_results_dir: Root output folder. A relative path is resolved
             against the current working directory.
         include_tests: Also analyse test files (CodeCharta skips them by default).
@@ -78,6 +80,7 @@ def run_codecharta_pipeline(
             branch,
             staged_json,
             include_tests=include_tests,
+            commit_sha=commit_sha,
             timeout_seconds=timeout_seconds,
         )
         try:

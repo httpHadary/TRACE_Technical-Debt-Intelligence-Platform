@@ -53,8 +53,9 @@ def forecast_one(request: dict[str, Any], horizon_revision_steps: int, chronos_a
 
     ``chronos_adapter`` must expose the existing principal adapter's ``predict``
     method. Persistence is constant-time and does not require model loading.
-    If the selected Chronos call fails, persistence is used as a typed safety
-    fallback; persistence is never called as a comparison calculation.
+    If the selected Chronos adapter is unavailable, the call fails, or its
+    output is invalid, persistence is used as a typed safety fallback.
+    Persistence is never called as a comparison calculation.
     """
     return forecast_origin(request, (horizon_revision_steps,), chronos_adapter, chronos_forecast_fn)[horizon_revision_steps]
 
@@ -75,7 +76,12 @@ def forecast_origin(request: dict[str, Any], horizons: tuple[int, ...], chronos_
     if not neural_horizons:
         return result
     if chronos_adapter is None:
-        raise ValueError('Chronos adapter required for selected route')
+        for horizon in neural_horizons:
+            result[horizon] = RoutedForecast(
+                'persistence', current, current, 0.0, 'ROUTER_PERSISTENCE_FALLBACK',
+                fallback_reason='CHRONOS_ADAPTER_UNAVAILABLE',
+            )
+        return result
     try:
         if chronos_forecast_fn is None:
             from td360_chronos2_principal.model import forecast as chronos_forecast_fn

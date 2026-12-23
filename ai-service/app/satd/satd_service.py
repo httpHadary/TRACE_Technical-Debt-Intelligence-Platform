@@ -74,8 +74,9 @@ class ModelAdapter:
 
 
 def _git(repo, *args, binary=False):
+    repo = Path(repo).resolve()
     completed = subprocess.run(
-        ["git", "-C", str(repo), *args],
+        ["git", "-c", f"safe.directory={repo}", "-C", str(repo), *args],
         check=False,
         capture_output=True,
         text=not binary,

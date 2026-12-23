@@ -1,13 +1,44 @@
 """Risk-only upstream read API, isolated from legacy CFamily/persistence routes."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
+import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .core import verify_bundle
 
 FILE_RISK_PREFIX = '/api/mvp/v1/file-risk'
 STATIC = Path(__file__).parent / 'static'
+
+
+def filter_files(rows, query):
+    if set(query) - {'repository', 'language', 'priority', 'sort', 'order'}:
+        raise ValueError('Unknown file-risk filter')
+    for key in ('repository', 'language', 'priority'):
+        if key in query:
+            value = query[key][0]
+            field = 'repository_id' if key == 'repository' else key
+            rows = [r for r in rows if (r['priority']['level'] if key == 'priority' else r[field]).lower() == value.lower()]
+    sort, order = query.get('sort', ['path'])[0], query.get('order', ['asc'])[0]
+    if sort not in ('path', 'debt', 'activity') or order not in ('asc', 'desc'):
+        raise ValueError('Unsupported file-risk sort/order')
+    if sort == 'path':
+        return sorted(rows, key=lambda r: r['path'], reverse=order == 'desc')
+
+    def value(row):
+        return row['sonar']['maintainability_debt_minutes']['value'] if sort == 'debt' else row['git'].get('commits_90d')
+    # Missing evidence stays last for either direction.
+    return sorted([r for r in rows if value(r) is not None], key=value, reverse=order == 'desc') + [r for r in rows if value(r) is None]
+
+
+def file_risk_files(registry, bundle_id, query):
+    if not re.fullmatch(r'[0-9a-f]{64}', bundle_id):
+        raise KeyError('Unknown file-risk bundle')
+    bundles = file_risk_bundles(registry)
+    if bundle_id not in bundles:
+        raise KeyError('Unknown file-risk bundle')
+    return filter_files(bundles[bundle_id]['files'], query)
 
 
 def file_risk_bundles(registry):
@@ -136,3 +167,47 @@ def create_server(registry, host='127.0.0.1', port=8765):
         do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = do_TRACE = do_CONNECT = mutation
 
     return ThreadingHTTPServer((host, port), Handler)
+
+
+def register_fastapi_routes(app):
+    """Expose the same read-only bundle endpoint through the existing AI service."""
+    from fastapi import HTTPException, Request
+
+    def load_registry():
+        try:
+            return file_risk_bundles(os.getenv('FILE_RISK_REGISTRY', '/var/lib/trace/file-risk'))
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            raise HTTPException(status_code=409, detail='File-risk bundle unavailable') from exc
+
+    @app.get(FILE_RISK_PREFIX + '/bundles')
+    def get_file_risk_bundles(request: Request):
+        if request.url.query:
+            raise HTTPException(status_code=422, detail='File-risk bundle list takes no query')
+        return [bundle['manifest'] for bundle in load_registry().values()]
+
+    @app.get(FILE_RISK_PREFIX + '/bundles/{bundle_id}')
+    def get_file_risk_bundle(bundle_id: str, request: Request):
+        if request.url.query:
+            raise HTTPException(status_code=422, detail='File-risk bundle metadata takes no query')
+        if not re.fullmatch(r'[0-9a-f]{64}', bundle_id):
+            raise HTTPException(status_code=404, detail='Unknown file-risk bundle')
+        bundle = load_registry().get(bundle_id)
+        if bundle is None:
+            raise HTTPException(status_code=404, detail='Unknown file-risk bundle')
+        return bundle['manifest']
+
+    @app.get(FILE_RISK_PREFIX + '/bundles/{bundle_id}/files')
+    def get_file_risk_bundle_files(bundle_id: str, request: Request):
+        if not re.fullmatch(r'[0-9a-f]{64}', bundle_id):
+            raise HTTPException(status_code=404, detail='Unknown file-risk bundle')
+        bundle = load_registry().get(bundle_id)
+        if bundle is None:
+            raise HTTPException(status_code=404, detail='Unknown file-risk bundle')
+        try:
+            query = parse_qs(request.url.query, keep_blank_values=True,
+                             strict_parsing=True, max_num_fields=8)
+            if any(len(values) != 1 for values in query.values()):
+                raise ValueError('Duplicate query parameter')
+            return filter_files(bundle['files'], query)
+        except (ValueError, TypeError, IndexError):
+            raise HTTPException(status_code=422, detail='Invalid file-risk request')

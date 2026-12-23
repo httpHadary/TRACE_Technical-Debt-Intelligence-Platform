@@ -167,7 +167,8 @@ def load_sonar_issues(path):
 
 
 def _git(repo, args, check=True):
-    result = subprocess.run(["git", "-C", str(repo), *args], text=True,
+    repo = Path(repo).resolve()
+    result = subprocess.run(["git", "-c", f"safe.directory={repo}", "-C", str(repo), *args], text=True,
                             encoding="utf-8", errors="strict", capture_output=True, timeout=120)
     if check and result.returncode:
         raise FileRiskError(f"Git command failed: {' '.join(args)}: {result.stderr.strip()}")
@@ -395,7 +396,7 @@ def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
     if not repo.is_dir() or repo.is_symlink():
         raise FileRiskError("Existing real Git repository required")
     revision = _revision(repo, revision)
-    repository_id = repo.name
+    repository_id = repository_id or repo.name
     cutoff, cutoff_epoch = _commit_date(repo, revision)
     measures, issues = load_sonar_measures(sonar_measures), load_sonar_issues(sonar_issues)
     if (model_id or local_model_path) and not experimental_ai:

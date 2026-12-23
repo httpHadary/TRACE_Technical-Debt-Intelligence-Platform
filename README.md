@@ -2,6 +2,50 @@
 # TRACE
 ### Technical Debt Intelligence
 
+## Run the backend and AI service
+
+Copy `.env.example` to `.env`, set the GitHub OAuth credentials and a
+Base64-encoded 32-byte `TRACE_TOKEN_ENCRYPTION_KEY`, then start the services:
+
+```bash
+docker compose up --build
+```
+
+The backend is available at `http://localhost:8080`. Compose connects it to the
+AI service at `http://ai-service:8000` on the private Docker network. The AI
+service accepts analysis triggers at `/internal/analyses` and delegates TD mart
+and CodeCharta runs to the data service. Set `SONAR_URL` and `SONAR_TOKEN` in
+`.env`; Compose now starts SonarQube with a dedicated PostgreSQL database, and
+the data service reaches it at `http://sonarqube:9000`. On first start, open
+`http://localhost:9000`, sign in with `admin` / `admin`, change the password,
+and create a user token for analysis. Put that token in `SONAR_TOKEN`, then
+recreate the pipeline services with `docker compose up -d data-service ai-service backend-service`.
+Pipeline
+artifacts are stored in the `data_pipeline_results` Docker volume. This first
+data-service integration clones public GitHub URLs; private-repository access
+needs the backend-brokered GitHub App token flow before production use. Set
+`TD_PIPELINE_WEEKS=2` for a small smoke run; the default 150-week history can
+take a long time and requires substantially more resources.
+
+SonarQube uses a separate PostgreSQL container, credential, network, and data
+volume from TRACE. Its Elasticsearch indexes, extensions, and logs use
+additional persistent volumes. On Linux, SonarQube requires the host setting
+`vm.max_map_count` to be at least `524288` before startup. Production should
+use a separately managed database host for SonarQube as well.
+
+Compose waits for PostgreSQL and AI readiness before starting the backend. A
+one-shot `database-init` service creates or updates the least-privilege
+application role, including on an existing Postgres volume. Re-run it after
+changing database credentials with `docker compose run --rm database-init`.
+The database volume is persistent, but backups and restore procedures must be
+configured separately before public production use.
+
+The Compose file is a local/single-host starting point, not a complete public
+production deployment. Production still needs an external secrets provider,
+off-host backups with tested restores, HTTPS through a reverse proxy, and
+measured resource limits. PostgreSQL remains bound to localhost for optional
+host administration; remove its `ports` mapping when host access is not needed.
+
 **Every problem leaves a trace.**
 
 Detect. Predict. Prioritize. Remediate.
@@ -18,7 +62,12 @@ TRACE aims to transform technical debt management from a reactive maintenance ac
 
 ## Integrated MVP
 
-The current offline AI MVP connects explicit analysis columns, independent SATD evidence and persistence forecasts without a database, production scan or model download. Start with the [AI service index](documentations/ai-service/README.md) and [executable quick start](documentations/ai-service/MVP.md). Application code is under `ai-service/app/`, tests under `ai-service/tests/`, and new detailed guides under `documentations/ai-service/`.
+TRACE contains two related but distinct AI workstreams:
+
+- **Integrated analysis workflow:** the Spring Boot backend triggers the Python AI service, which orchestrates repository analysis stages and coordinates the data-service pipeline. Analysis progress and collected evidence are persisted for retrieval through the backend APIs.
+- **Offline forecasting MVP and research:** the standalone AI MVP connects explicit analysis columns, independent SATD evidence and persistence forecasts without requiring a production scan or model download. It remains a separate evidence and experimentation path; it should not be confused with a fully integrated predictive-model pipeline.
+
+For the integrated AI service, start with the [AI service index](documentations/ai-service/README.md) and [executable quick start](documentations/ai-service/MVP.md). Application code is under `ai-service/app/`, tests under `ai-service/tests/`, and detailed guides under `documentations/ai-service/`.
 
 See the [consolidation map](documentations/ai-service/MIGRATION.md) for current entry points and source PR provenance, and the [original migration guide](documentations/TECHDEBT360_MVP_MIGRATION.md) for its historical source revision. Older phase notes below retain historical paths; use the current index for runnable commands.
 
@@ -37,6 +86,29 @@ TRACE covers the technical debt lifecycle through the following capabilities:
 - **Return on Investment Estimation:** Estimate the expected benefits and effort associated with resolving individual debt items.
 - **Explainable AI:** Provide transparent explanations of machine learning predictions and prioritization decisions.
 - **Analytics and Visualization:** Present technical debt insights, risk assessments, architectural dependencies, and remediation progress through interactive dashboards.
+
+## Frontend development
+
+The canonical React/Vite application is in `frontend-service/`. Compose builds this directory and proxies browser API, OAuth, callback, and logout paths to the backend. Keep server credentials in the ignored root `.env`; only non-sensitive configuration may use `VITE_` variables. For local GitHub OAuth, register `http://localhost:8080/login/oauth2/code/github` as the GitHub OAuth App callback URL and keep `FRONTEND_URL=http://localhost:5173`. See [frontend API integration](frontend-service/INTEGRATION.md) for the session, CSRF, endpoint, and deployment contract.
+
+From the repository root, start the backend and its required dependencies first:
+
+```powershell
+docker compose up -d backend-service
+docker compose ps
+```
+
+Then install and start the frontend from a second PowerShell window:
+
+```powershell
+cd frontend-service
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev --host localhost
+```
+
+Open `http://localhost:5173/` so the browser host matches the OAuth session origin.
+
+Use Node.js 22 and the pnpm version declared in `frontend-service/package.json`. Run `corepack pnpm typecheck` and `corepack pnpm build` from `frontend-service/`. Run `docker compose build` and `docker compose up` from the repository root for the Compose stack.
 
 ## TechDebt360 MVP: current implementation
 
@@ -103,10 +175,46 @@ Collection remains blocked by explicit scope, live-domain, build/runtime and res
 
 ## TRACE service status
 
-The Java/Spring Boot GitHub integration service remains part of TRACE. It provides GitHub OAuth, repository discovery, pagination, session handling, and the initial analysis-service foundation.
+The Java/Spring Boot backend provides authentication, GitHub integration, analysis lifecycle management, and REST APIs for the TRACE frontend. It communicates with the Python AI service, which orchestrates the analysis workflow and coordinates data collection through the data service.
+
+### Backend and GitHub integration
+
+- **GitHub OAuth2 authentication** with server-side session management.
+- **Secure credential handling**, keeping GitHub access tokens on the backend.
+- **Session security** with CSRF protection and configurable CORS for frontend integration.
+- **GitHub data access**, including repositories, organizations, repository details, languages, branches, and commits.
+- **Repository synchronization**, maintaining the local repository catalog and user access relationships.
+- **API error handling** for authentication failures, permissions, rate limits, and upstream GitHub errors.
+
+### Analysis workflow and orchestration
+
+- **Analysis submission:** create an analysis for a selected repository, branch, and commit.
+- **Workflow orchestration:** trigger the Python AI service and coordinate the multi-stage analysis workflow.
+- **Stage tracking:** persist and expose analysis progress, stage status, and execution failures.
+- **Final assessment:** assemble and persist the assessment produced from the collected analysis evidence.
+- **Result retrieval:** expose analysis summaries, file-level results and metrics, individual file details, dependency graphs, SATD comments, and technical-debt trend/forecast data.
+- **Request reliability:** support idempotent analysis creation and validation of analysis ownership.
+
+### API and frontend integration
+
+The frontend communicates with the backend through authenticated REST APIs and a server-managed session; it does not handle GitHub access tokens directly. Analysis endpoints are scoped to the authenticated user and support pagination, sorting, or filtering where applicable. Detailed endpoint contracts and frontend integration instructions are maintained in the [backend integration guide](documentations/TRACE_Frontend_API_Integration_Guide_v1.md).
+
+### Current model-integration limitations
+
+The analysis workflow currently collects and persists evidence and produces a final assessment. However, the risk and prediction models are not yet fully integrated with the persisted analysis evidence; some risk priorities and debt forecasts are heuristic or persistence-based fallbacks rather than model-derived predictions. These outputs should be interpreted according to their reported model status and limitations.
+
+## Testing
+
+Run the backend test suite from the backend service directory:
+
+```bash
+cd backend-service
+./mvnw test
+```
 
 The Python MVP described above is retained as the offline evidence and persistence path; the two paths are intentionally kept separate while the service boundary is developed.
 
 ## Java analysis validation
 
 The Java implementation and its validation suite cover source review, compiler-attributed dependencies, API migrations, debt comments, co-edit suggestions, and historical forecasts. See the [Java study and replay instructions](validation/ground_truth/java_study/README.md).
+Run the AI service tests using the instructions in the [AI service quick start](documentations/ai-service/MVP.md).

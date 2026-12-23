@@ -5,6 +5,13 @@ and validated persistence observations. It does not scan production, query a
 database, train a risk/remediation model, adjust effort using architecture, or
 download neural weights.
 
+The connected backend entry point is `POST /internal/analyses`. It runs the
+LangGraph in `app/orchestration/orchestrator/graph.py`: TD mart collection and
+file metrics are persisted first, followed by CodeCharta edges and graph counts.
+The PostgreSQL writes use the normalized tables in the backend `V1__baseline`
+migration. Model, SATD, architecture adjustment, and final assessment stages
+are explicitly marked `SKIPPED` until their graph nodes are connected.
+
 - [MVP quick start and request/result contract](MVP.md)
 - [Preprocessing profiles and missingness](PREPROCESSING.md)
 - [SATD extraction, CodeBERT and weekly integration](SATD.md)

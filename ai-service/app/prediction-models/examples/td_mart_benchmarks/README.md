@@ -49,8 +49,9 @@ Java-WebSocket horizons 3/4 select Chronos quality+activity; all other cases
 select persistence without importing or invoking Chronos. The selected adapter
 generates its registered 12-step path, but its horizon-12 endpoint is not used by
 the router. Exceptions during the selected forecast call or output parsing use
-typed persistence fallback. A missing adapter is a caller error (`ValueError`),
-not an execution fallback. These tests check routing, not native model accuracy.
+typed persistence fallback. The orchestration integration also records an explicit
+persistence fallback when no Chronos adapter is configured. These tests check
+routing, not native model accuracy.
 
 The policy was chosen after inspecting benchmark outcomes. The actual adapter
 execution is same-population research evidence, not prospective validation.
