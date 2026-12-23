@@ -1,5 +1,6 @@
 const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "")
 const stateChangingMethods = new Set(["POST", "PUT", "PATCH", "DELETE"])
+const pendingRequests = new Set<AbortController>()
 
 export class ApiError extends Error {
   constructor(
@@ -49,12 +50,16 @@ function safeReauthorizationUrl(value: string) {
   return undefined
 }
 
-function safeMessage(status: number) {
+function safeMessage(status: number, path: string) {
   switch (status) {
     case 400: return "The request is invalid. Review the repository details and try again."
     case 401: return "Your GitHub session is missing or expired. Sign in again."
     case 403: return "GitHub denied access to this repository or operation."
-    case 404: return "The requested repository resource was not found."
+    case 404: return path === "/logout"
+      ? "The backend logout endpoint was not found. Check the same-origin proxy configuration."
+      : path.startsWith("/api/repos")
+        ? "The requested repository resource was not found."
+        : "The requested resource was not found."
     case 409: return "The repository changed while this request was running. Refresh and try again."
     case 422: return "GitHub returned too many repositories to list. Narrow the owner filter and try again."
     case 429: return "GitHub rate limit reached. Wait before trying again."
@@ -75,8 +80,9 @@ async function parseBody(response: Response): Promise<unknown> {
   }
 }
 
-export async function apiRequest<T>(path: string, init: RequestInit = {}, options: { allowEmpty?: boolean } = {}): Promise<T> {
+export async function apiRequest<T>(path: string, init: RequestInit = {}, options: { allowEmpty?: boolean; allowRedirect?: boolean } = {}): Promise<T> {
   const method = (init.method ?? "GET").toUpperCase()
+  const requestPath = path.startsWith("/") ? path : `/${path}`
   const headers = new Headers(init.headers)
   headers.set("Accept", "application/json")
   if (init.body !== undefined && init.body !== null && !headers.has("Content-Type"))
@@ -89,17 +95,33 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, option
   }
 
   let response: Response
+  const controller = new AbortController()
+  const upstreamSignal = init.signal
+  const abortFromUpstream = () => controller.abort(upstreamSignal?.reason)
+  if (upstreamSignal?.aborted) abortFromUpstream()
+  else upstreamSignal?.addEventListener("abort", abortFromUpstream, { once: true })
+  pendingRequests.add(controller)
   try {
-    response = await fetch(`${apiBaseUrl}${path.startsWith("/") ? path : `/${path}`}`, {
+    response = await fetch(`${apiBaseUrl}${requestPath}`, {
       ...init,
       method,
       headers,
+      signal: controller.signal,
       credentials: "include",
+      redirect: options.allowRedirect ? "manual" : init.redirect,
     })
   } catch (failure) {
     if (failure instanceof DOMException && failure.name === "AbortError") throw failure
     throw new ApiError("TRACE could not reach the backend. Check the connection and try again.", 0)
+  } finally {
+    pendingRequests.delete(controller)
+    upstreamSignal?.removeEventListener("abort", abortFromUpstream)
   }
+
+  const redirected = options.allowRedirect && (
+    response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400)
+  )
+  if (redirected) return undefined as T
 
   const body = await parseBody(response)
   if (!response.ok) {
@@ -112,8 +134,8 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, option
     const retryAfter = retryAfterSeconds(response.headers.get("Retry-After"))
     throw new ApiError(
       response.status === 429 && retryAfter !== undefined
-        ? `${safeMessage(response.status)} Retry in about ${retryAfter} seconds.`
-        : safeMessage(response.status),
+        ? `${safeMessage(response.status, requestPath)} Retry in about ${retryAfter} seconds.`
+        : safeMessage(response.status, requestPath),
       response.status,
       retryAfter,
       reauthorizeUrl,
@@ -124,8 +146,36 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}, option
   return body as T
 }
 
+export function abortPendingApiRequests() {
+  pendingRequests.forEach((controller) => controller.abort())
+  pendingRequests.clear()
+}
+
+export function isRequestAborted(failure: unknown) {
+  return failure instanceof DOMException && failure.name === "AbortError"
+}
+
 export function startGitHubLogin() {
   window.location.assign(`${apiBaseUrl}/oauth2/authorization/github`)
+}
+
+export async function refreshCsrfToken(signal?: AbortSignal) {
+  try {
+    const response = await fetch(`${apiBaseUrl}/api/me`, {
+      headers: { Accept: "application/json" },
+      credentials: "include",
+      cache: "no-store",
+      signal,
+    })
+    if (response.status >= 500)
+      throw new ApiError("The backend could not prepare a secure logout. Try again.", response.status)
+  } catch (failure) {
+    if (failure instanceof DOMException && failure.name === "AbortError") throw failure
+    if (failure instanceof ApiError) throw failure
+    throw new ApiError("TRACE could not reach the backend to log out. Check the connection and try again.", 0)
+  }
+  if (!csrfToken())
+    throw new ApiError("The security token is unavailable. Refresh the page and try again.", 403)
 }
 
 export function apiBase() {

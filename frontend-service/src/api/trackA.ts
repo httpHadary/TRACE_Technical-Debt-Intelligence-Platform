@@ -1,4 +1,4 @@
-import { apiRequest } from "./client"
+import { abortPendingApiRequests, apiBase, apiRequest, ApiError, refreshCsrfToken } from "./client"
 
 export type CurrentUser = {
   id: number | null
@@ -118,13 +118,53 @@ export type SyncRepositoryResult = {
   languages: string[]
 }
 
+type RepositoryPayload = Partial<GitHubRepository> & Record<string, unknown>
+
+function normalizeRepository(value: unknown): GitHubRepository {
+  if (!value || typeof value !== "object")
+    throw new Error("The backend returned an invalid repository response.")
+
+  const payload = value as RepositoryPayload
+  const owner = payload.owner && typeof payload.owner === "object"
+    ? payload.owner as Record<string, unknown>
+    : null
+  const repository = {
+    ...payload,
+    fullName: payload.fullName ?? payload.full_name,
+    htmlUrl: payload.htmlUrl ?? payload.html_url,
+    cloneUrl: payload.cloneUrl ?? payload.clone_url,
+    sshUrl: payload.sshUrl ?? payload.ssh_url,
+    isPrivate: payload.isPrivate ?? payload.private,
+    stars: payload.stars ?? payload.stargazers_count,
+    forks: payload.forks ?? payload.forks_count,
+    openIssues: payload.openIssues ?? payload.open_issues_count,
+    defaultBranch: payload.defaultBranch ?? payload.default_branch,
+    createdAt: payload.createdAt ?? payload.created_at,
+    updatedAt: payload.updatedAt ?? payload.updated_at,
+    pushedAt: payload.pushedAt ?? payload.pushed_at,
+    owner: owner ? {
+      ...owner,
+      htmlUrl: owner.htmlUrl ?? owner.html_url,
+    } : null,
+  }
+
+  if (typeof repository.id !== "number" || typeof repository.name !== "string" ||
+      typeof repository.fullName !== "string")
+    throw new Error("The backend returned an incomplete repository response.")
+
+  return repository as GitHubRepository
+}
+
 export async function getCurrentUser(signal?: AbortSignal) {
   return apiRequest<CurrentUser>("/api/me", { signal })
 }
 
 export async function getRepositories(owner?: string, signal?: AbortSignal) {
   const query = owner ? `?${new URLSearchParams({ owner })}` : ""
-  return apiRequest<GitHubRepository[]>(`/api/repos${query}`, { signal })
+  const repositories = await apiRequest<unknown>(`/api/repos${query}`, { signal })
+  if (!Array.isArray(repositories))
+    throw new Error("The backend returned an invalid repository list.")
+  return repositories.map(normalizeRepository)
 }
 
 export async function getOrganizations(signal?: AbortSignal) {
@@ -132,7 +172,11 @@ export async function getOrganizations(signal?: AbortSignal) {
 }
 
 export async function getRepository(owner: string, repo: string, signal?: AbortSignal) {
-  return apiRequest<RepositoryDetails>(`/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, { signal })
+  const details = await apiRequest<unknown>(`/api/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, { signal })
+  if (!details || typeof details !== "object" || !("repo" in details))
+    throw new Error("The backend returned invalid repository details.")
+  const payload = details as { repo: unknown; languages?: Record<string, number> | null }
+  return { repo: normalizeRepository(payload.repo), languages: payload.languages ?? null } satisfies RepositoryDetails
 }
 
 export async function getBranches(owner: string, repo: string, page = 1, perPage = 30, signal?: AbortSignal) {
@@ -163,5 +207,30 @@ export async function syncRepository(owner: string, repo: string, signal?: Abort
 }
 
 export async function logoutSession(signal?: AbortSignal) {
-  await apiRequest<void>("/logout", { method: "POST", signal }, { allowEmpty: true })
+  abortPendingApiRequests()
+  if (!document.cookie.split(";").some((cookie) => cookie.trim().startsWith("XSRF-TOKEN=")))
+    await refreshCsrfToken(signal)
+  try {
+    await apiRequest<void>("/logout", { method: "POST", signal }, { allowEmpty: true, allowRedirect: true })
+  } catch (failure) {
+    if (!(failure instanceof ApiError) || failure.status !== 403) throw failure
+    await refreshCsrfToken(signal)
+    await apiRequest<void>("/logout", { method: "POST", signal }, { allowEmpty: true, allowRedirect: true })
+  }
+
+  let sessionResponse: Response
+  try {
+    sessionResponse = await fetch(`${apiBase()}/api/me`, {
+      headers: { Accept: "application/json" },
+      credentials: "include",
+      cache: "no-store",
+      signal,
+    })
+  } catch (failure) {
+    if (failure instanceof DOMException && failure.name === "AbortError") throw failure
+    throw new ApiError("Logout was sent, but TRACE could not verify that the session ended. Retry.", 0)
+  }
+  if (sessionResponse.status !== 401)
+    throw new ApiError("The backend did not confirm that the GitHub session ended. Retry logout.", sessionResponse.status)
+  abortPendingApiRequests()
 }

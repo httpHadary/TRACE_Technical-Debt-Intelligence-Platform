@@ -45,7 +45,7 @@ import { ToastProvider, cx, SrcChip, Dialog, Button, Empty } from "./ui"
 import { debts, snapshots, type repos as repositoryRecords } from "./data"
 import { PrototypeProvider, usePrototype } from "./Prototype"
 import { AssistantEntry } from "./Assistant"
-import { requestService } from "./integration"
+import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "./integration"
 import { ConnectionState, LogoutAction } from "./PrototypeControls"
 
 const ThemeCtx = createContext<{
@@ -87,6 +87,7 @@ export function Root() {
 const main = [
   { to: "overview", l: "Overview", i: LayoutDashboard },
   { to: "repositories", l: "Repositories", i: FolderGit2 },
+  { to: "monitor", l: "Analysis", i: Activity, disabled: !isAnalysisIntegrationAvailable },
   { to: "backlog", l: "Debt Backlog", i: ListChecks },
   { to: "remediation", l: "Remediation", i: ShieldCheck },
   { to: "assistant", l: "AI Assistant", i: Sparkles },
@@ -257,33 +258,52 @@ function Nav({
     store.analysis.target,
     repos,
   )
-  const link = (n: typeof main[number]) => (
-    <NavLink
-      key={n.to}
-      to={`/app/${n.to}`}
-      title={collapsed ? n.l : undefined}
-      aria-label={collapsed ? n.l : undefined}
-      onClick={onNav}
-      className={({ isActive }) =>
-        cx(
-          "flex items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition-colors",
-          collapsed && "justify-center",
-          isActive || sectionFor(location.pathname) === n.to
-            ? "selection-active"
-            : "text-fg2 hover:bg-surface2 hover:text-fg",
-        )
-      }
-    >
-      <n.i size={17} className="shrink-0" />
-      {!collapsed && n.l}
-    </NavLink>
-  )
+  const link = (n: typeof main[number]) => {
+    if (n.disabled)
+      return (
+        <button
+          key={n.to}
+          type="button"
+          disabled
+          title="Analysis APIs are not integrated yet"
+          aria-label={`${n.l}, coming soon`}
+          className={cx(
+            "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13.5px] font-medium text-fg3 opacity-70",
+            collapsed && "justify-center",
+          )}
+        >
+          <n.i size={17} className="shrink-0" />
+          {!collapsed && <>{n.l}<span className="ml-auto text-[10px]">Soon</span></>}
+        </button>
+      )
+    return (
+      <NavLink
+        key={n.to}
+        to={`/app/${n.to}`}
+        title={collapsed ? n.l : undefined}
+        aria-label={collapsed ? n.l : undefined}
+        onClick={onNav}
+        className={({ isActive }) =>
+          cx(
+            "flex items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition-colors",
+            collapsed && "justify-center",
+            isActive || sectionFor(location.pathname) === n.to
+              ? "selection-active"
+              : "text-fg2 hover:bg-surface2 hover:text-fg",
+          )
+        }
+      >
+        <n.i size={17} className="shrink-0" />
+        {!collapsed && n.l}
+      </NavLink>
+    )
+  }
   return (
     <div className="flex h-full flex-col gap-1 p-4">
       <Link to="/" aria-label="TRACE home" className="mb-4 px-2">
         <Logo compact={collapsed} />
       </Link>
-      {!collapsed && (
+      {!collapsed && repository && (
         <div className="s1 mb-3 !rounded-xl p-1">
           <button
             type="button"
@@ -340,6 +360,17 @@ function Nav({
                 ))}
             </div>
           )}
+        </div>
+      )}
+      {!collapsed && !repository && hasServiceConnection && (
+        <div className="s1 mb-3 !rounded-xl p-3">
+          <div className="eyebrow mb-1">GitHub account</div>
+          <div className="truncate text-xs font-semibold">
+            {store.currentUser?.login ?? store.user ?? "Authenticated user"}
+          </div>
+          <div className="mt-1 text-[11px] text-fg3">
+            Select a repository to view its GitHub metadata.
+          </div>
         </div>
       )}
       <nav className="flex flex-col gap-1" aria-label="Primary">
@@ -443,8 +474,10 @@ export function AppShell() {
         desc="Checking your GitHub session."
       />
     )
-  if (!store.authenticated) return <Navigate to="/login" replace />
-  if (!repository)
+  if (!store.authenticated) return <Navigate to="/" replace />
+  const liveRepositoryDirectory =
+    hasServiceConnection && loc.pathname === "/app/repositories"
+  if (!repository && !liveRepositoryDirectory)
     return (
       <Empty
         icon={<FolderGit2 />}
@@ -476,7 +509,7 @@ export function AppShell() {
     !store.removed.includes(store.analysis.target)
   if (hasRepository && evidenceRepository.name !== store.analysis.target &&
       !["/app/repositories", "/app/settings", "/app/cli", "/app/states", "/app/monitor"].includes(loc.pathname))
-    return <Empty icon={<FolderGit2 />} title="Repository evidence required" desc={`${repository.name} has no loaded evidence snapshot. Run an analysis or return to your repositories.`} cta={<><Button to="/app/monitor?run=1">Run analysis</Button><Button variant="secondary" to="/app/repositories">Repositories</Button></>} />
+    return <Empty icon={<FolderGit2 />} title="Repository evidence required" desc={`${repository.name} has no loaded evidence snapshot. Analysis APIs are not integrated yet.`} cta={<><Button disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/monitor?run=1">Run analysis</Button><Button variant="secondary" to="/app/repositories">Repositories</Button></>} />
   if ((loc.pathname.startsWith("/app/repositories/") || new URLSearchParams(loc.search).has("repository")) && repository.name !== store.analysis.target && !store.removed.includes(repository.name))
     return <Empty icon={<FolderGit2 />} title="Opening repository" desc={`${repository.name} · loading repository context`} />
   return (
@@ -530,7 +563,8 @@ export function AppShell() {
           >
             {open ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
           </button>
-          <div className="hidden items-center gap-2 md:flex">
+          {repository ? (
+            <div className="hidden items-center gap-2 md:flex">
             <select
               aria-label="Repository context"
               className={sel}
@@ -585,7 +619,12 @@ export function AppShell() {
                 {repository.snapshot} · summary only
               </span>
             )}
-          </div>
+            </div>
+          ) : (
+            <span className="hidden text-xs text-fg2 md:inline">
+              {store.currentUser?.login ?? store.user}
+            </span>
+          )}
           <button
             onClick={() => setPal(true)}
             className="ml-auto flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-deep px-3 text-left text-fg3 hover:border-linestrong md:max-w-xs md:flex-none md:flex-1"

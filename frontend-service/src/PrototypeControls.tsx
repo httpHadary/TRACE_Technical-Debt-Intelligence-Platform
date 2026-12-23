@@ -5,12 +5,13 @@ import { Button, Dialog } from "./ui"
 import { usePrototype } from "./Prototype"
 import { logoutSession } from "./api/trackA"
 import { useRepositoryData } from "./RepositoryData"
+import { hasServiceConnection } from "./integration"
 
 export function LogoutAction({ compact = false }: { compact?: boolean }) {
   const [confirm, setConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
-  const { logout, store } = usePrototype()
+  const { logout } = usePrototype()
   const navigate = useNavigate()
   return (
     <>
@@ -18,7 +19,10 @@ export function LogoutAction({ compact = false }: { compact?: boolean }) {
         size="sm"
         variant="tertiary"
         className={compact ? undefined : "w-full justify-start"}
-        onClick={() => setConfirm(true)}
+        onClick={() => {
+          setError("")
+          setConfirm(true)
+        }}
       >
         <LogOut size={16} />
         <span className={compact ? "sr-only" : undefined}>Logout</span>
@@ -41,15 +45,17 @@ export function LogoutAction({ compact = false }: { compact?: boolean }) {
               size="sm"
               loading={busy}
               onClick={async () => {
+                setError("")
                 setBusy(true)
                 try {
-                  if (store.authenticated) await logoutSession()
+                  if (hasServiceConnection) await logoutSession()
                   logout()
+                  setConfirm(false)
                   navigate("/", { replace: true })
-                } catch {
-                  setError(
-                    "Logout unavailable. Retry to securely end your session.",
-                  )
+                } catch (failure) {
+                  setError(failure instanceof Error
+                    ? failure.message
+                    : "Logout unavailable. Retry to securely end your session.")
                 } finally {
                   setBusy(false)
                 }

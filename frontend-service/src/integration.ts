@@ -80,6 +80,8 @@ function serviceFailure(path: string) {
 export const hasServiceConnection =
   import.meta.env.VITE_SERVICE_ENABLED !== "false"
 
+export const isAnalysisIntegrationAvailable = false
+
 export function startGitHubSignIn() {
   startGitHubLogin()
 }
