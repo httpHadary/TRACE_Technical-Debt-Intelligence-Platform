@@ -100,8 +100,8 @@ function Section({
 
 export function Landing() {
   const { theme, toggle } = useTheme()
-  const { store } = usePrototype()
-  const navigate = useNavigate()
+const { store, checkingSession } = usePrototype()
+const navigate = useNavigate()
   const [stage, setStage] = useState<number | undefined>()
   const [information, setInformation] = useState<string | null>(null)
   useEffect(() => {
