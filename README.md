@@ -89,15 +89,26 @@ TRACE covers the technical debt lifecycle through the following capabilities:
 
 ## Frontend development
 
-The React/Vite application is in `frontend/`. From the repository root, install its locked dependencies and start the development server with:
+The canonical React/Vite application is in `frontend-service/`. Compose builds this directory and proxies browser API, OAuth, callback, and logout paths to the backend. Keep server credentials in the ignored root `.env`; only non-sensitive configuration may use `VITE_` variables. For local GitHub OAuth, register `http://localhost:8080/login/oauth2/code/github` as the GitHub OAuth App callback URL and keep `FRONTEND_URL=http://localhost:5173`. See [frontend API integration](frontend-service/INTEGRATION.md) for the session, CSRF, endpoint, and deployment contract.
+
+From the repository root, start the backend and its required dependencies first:
 
 ```powershell
-cd frontend
-corepack pnpm install --frozen-lockfile
-corepack pnpm dev
+docker compose up -d backend-service
+docker compose ps
 ```
 
-Use Node.js 22 and the pnpm version declared in `frontend/package.json`. Run `corepack pnpm typecheck` and `corepack pnpm build` from `frontend/` to validate the application.
+Then install and start the frontend from a second PowerShell window:
+
+```powershell
+cd frontend-service
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev --host localhost
+```
+
+Open `http://localhost:5173/` so the browser host matches the OAuth session origin.
+
+Use Node.js 22 and the pnpm version declared in `frontend-service/package.json`. Run `corepack pnpm typecheck` and `corepack pnpm build` from `frontend-service/`. Run `docker compose build` and `docker compose up` from the repository root for the Compose stack.
 
 ## TechDebt360 MVP: current implementation
 

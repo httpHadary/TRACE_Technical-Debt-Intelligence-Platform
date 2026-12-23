@@ -74,7 +74,7 @@ class SecurityConfigTest {
                 .contains("client_id=test-id")
                 .contains("state=")
                 .contains("scope=")
-                .contains("redirect_uri=http://localhost/login/oauth2/code/github");
+                .contains("redirect_uri=http://localhost:8080/login/oauth2/code/github");
     }
 
     @Test
