@@ -100,6 +100,15 @@ function Section({
 
 export function Landing() {
   const { theme, toggle } = useTheme()
+  const { store, checkingSession } = usePrototype()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!checkingSession && store.authenticated) {
+      navigate("/app/repositories", { replace: true })
+    }
+  }, [checkingSession, store.authenticated, navigate])
+
   const [stage, setStage] = useState<number | undefined>()
   const [information, setInformation] = useState<string | null>(null)
   const flow = [
