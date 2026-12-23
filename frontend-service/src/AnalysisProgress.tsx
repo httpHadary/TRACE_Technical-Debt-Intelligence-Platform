@@ -1,8 +1,9 @@
 import { Check, Circle, GitBranch, Loader2, RotateCcw } from "lucide-react"
-import { Card, CardTitle, Button, Meter, Stat, ErrorState } from "./ui"
+import { Card, CardTitle, Button, Meter, Stat, ErrorState, Info2 } from "./ui"
 import { usePrototype } from "./Prototype"
 import { useRepositoryData } from "./RepositoryData"
 import { stagesFor } from "./analysisPipeline"
+import { isAnalysisIntegrationAvailable } from "./integration"
 
 export default function AnalysisProgress() {
   const { store, startAnalysis } = usePrototype()
@@ -15,6 +16,8 @@ export default function AnalysisProgress() {
   const percent = complete ? 100 : run ? Math.round(run.completed / Math.max(1, run.total) * 100) : 0
   const count = complete ? stages.length : Math.floor(percent / 100 * stages.length)
   const summary = run?.summary ?? latest
+  if (!isAnalysisIntegrationAvailable)
+    return <Info2>Analysis APIs are not integrated yet. No analysis has been submitted and no sample result is shown as live data.</Info2>
   return (
     <div className="space-y-4">
       <Card level={3}>

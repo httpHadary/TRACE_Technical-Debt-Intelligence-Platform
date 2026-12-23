@@ -100,8 +100,13 @@ function Section({
 
 export function Landing() {
   const { theme, toggle } = useTheme()
+  const { store } = usePrototype()
+  const navigate = useNavigate()
   const [stage, setStage] = useState<number | undefined>()
   const [information, setInformation] = useState<string | null>(null)
+  useEffect(() => {
+    if (store.authenticated) navigate("/app/repositories", { replace: true })
+  }, [store.authenticated, navigate])
   const flow = [
     "Observation",
     "Evidence",

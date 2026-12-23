@@ -52,6 +52,7 @@ import { PrototypeNotice } from "../ui"
 import { OutlookPanel } from "../Intelligence"
 import { ArchitecturePreview } from "../ArchitectureScene"
 import { usePrototype } from "../Prototype"
+import { isAnalysisIntegrationAvailable } from "../integration"
 
 /* ------------------------ OVERVIEW ------------------------ */
 export function Overview() {
@@ -75,14 +76,14 @@ export function Overview() {
         desc="What is wrong, where it is, why it matters, and what to investigate first"
         actions={
           <>
-            <Button size="md" variant="secondary" to="/app/configure">
+            <Button size="md" variant="secondary" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/configure">
               Configure analysis
             </Button>
             <Button size="md" variant="secondary" to="/app/compare">
               <GitCompare size={16} />
               Compare
             </Button>
-            <Button size="md" to="/app/monitor?run=1">
+            <Button size="md" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/monitor?run=1">
               <Play size={16} />
               Re-analyze
             </Button>
