@@ -1,61 +1,97 @@
-import { Check, Circle, GitBranch, Loader2, RotateCcw } from "lucide-react"
-import { Card, CardTitle, Button, Meter, Stat, ErrorState, Info2 } from "./ui"
-import { usePrototype } from "./Prototype"
-import { useRepositoryData } from "./RepositoryData"
-import { stagesFor } from "./analysisPipeline"
-import { isAnalysisIntegrationAvailable } from "./integration"
+import { useEffect, useState } from "react"
+import { Check, Circle, GitBranch, Loader2, X } from "lucide-react"
+import { ApiError } from "./api/client"
+import { getAnalysis, type AnalysisView } from "./api/analysis"
+import { useSelectedAnalysisId } from "./selectedAnalysis"
+import { Card, CardTitle, Button, Meter, ErrorState, Info2, Empty } from "./ui"
+
+const pollInterval = 5000
+
+function stageLabel(stage: string) {
+  return stage.toLowerCase().split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")
+}
 
 export default function AnalysisProgress() {
-  const { store, startAnalysis } = usePrototype()
-  const { repository, snapshots } = useRepositoryData()
-  const run = store.runs.find((item) => item.id === store.latestRun)
-  const latest = snapshots[snapshots.length - 1]
-  const stages = stagesFor(run?.satd ?? store.analysis.satd)
-  const active = !!run && ["Queued", "Running"].includes(run.status)
-  const complete = run?.status === "Completed"
-  const percent = complete ? 100 : run ? Math.round(run.completed / Math.max(1, run.total) * 100) : 0
-  const count = complete ? stages.length : Math.floor(percent / 100 * stages.length)
-  const summary = run?.summary ?? latest
-  if (!isAnalysisIntegrationAvailable)
-    return <Info2>Analysis APIs are not integrated yet. No analysis has been submitted and no sample result is shown as live data.</Info2>
-  return (
-    <div className="space-y-4">
-      <Card level={3}>
-        <CardTitle title={complete ? "Analysis completed" : active ? "Analysis in progress" : run?.status === "Failed" ? "Analysis failed" : "Ready to analyze"} q={`${repository.owner}/${repository.name}`} right={<span className="mono flex items-center gap-2 text-xs text-fg2"><GitBranch size={14} />{run?.branch ?? store.analysis.branch}</span>} />
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4" role="status" aria-live="polite">
-          <div>
-            <div className="text-xl font-bold">{complete ? "Backlog and insights are ready" : run?.stage ?? "Review configuration, then run analysis"}</div>
-            <div className="mt-1 text-sm text-fg3">{run?.scope ?? store.analysis.scope} · {complete ? "Completed" : active ? run?.status : "Awaiting analysis"}</div>
+  const id = useSelectedAnalysisId()
+  const [analysis, setAnalysis] = useState<AnalysisView | null>(null)
+  const [error, setError] = useState("")
+  const [retrying, setRetrying] = useState(false)
+  const [revision, setRevision] = useState(0)
+
+  useEffect(() => {
+    setAnalysis(null)
+    setError("")
+    setRetrying(false)
+    if (id === null) return
+    const controller = new AbortController()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const schedule = () => { timer = setTimeout(() => void poll(), pollInterval) }
+    async function poll() {
+      try {
+        const result = await getAnalysis(id!, controller.signal)
+        if (controller.signal.aborted) return
+        setAnalysis(result)
+        setError("")
+        setRetrying(false)
+        if (result.status !== "COMPLETED" && result.status !== "FAILED") schedule()
+      } catch (failure) {
+        if (controller.signal.aborted) return
+        const transient = failure instanceof ApiError && [0, 502, 503, 504].includes(failure.status)
+        setError(failure instanceof Error ? failure.message : "Analysis progress could not be loaded.")
+        setRetrying(transient)
+        if (transient) schedule()
+      }
+    }
+    void poll()
+    return () => {
+      controller.abort()
+      if (timer !== undefined) clearTimeout(timer)
+    }
+  }, [id, revision])
+
+  if (id === null) return <Empty icon={<Circle size={24} />} title="No analysis selected"
+    desc="Choose an analysis in History or create one from Repositories."
+    cta={<Button to="/app/history">Open analysis history</Button>} />
+
+  const stages = analysis?.stages ?? []
+  const finished = stages.filter((stage) => ["COMPLETED", "SKIPPED"].includes(stage.status)).length
+  const percent = stages.length ? Math.round(finished / stages.length * 100) : null
+  const terminal = analysis?.status === "COMPLETED" || analysis?.status === "FAILED"
+  return <div className="space-y-4">
+    {error && <ErrorState title="Progress could not be refreshed" desc={error + (retrying ? " Retrying automatically." : "")}
+      actions={<Button size="sm" onClick={() => setRevision((value) => value + 1)}>Retry</Button>} />}
+    {!analysis && !error && <p role="status" className="text-sm text-fg2">Loading analysis #{id}…</p>}
+    {analysis && <Card level={3}>
+      <CardTitle title={analysis.status === "COMPLETED" ? "Analysis completed" : analysis.status === "FAILED" ? "Analysis failed" : "Analysis progress"}
+        q={`Analysis #${analysis.id} · ${analysis.repository}`}
+        right={<span className="mono flex items-center gap-2 text-xs text-fg2"><GitBranch size={14} />{analysis.branch}</span>} />
+      <div className="mb-4" role="status" aria-live="polite">
+        <div className="text-xl font-bold">{analysis.status}</div>
+        <div className="mt-1 text-sm text-fg3">Commit · {analysis.commitSha?.slice(0, 12) ?? "Unavailable"}</div>
+        {analysis.currentStage && <div className="mt-1 text-sm text-fg2">Current stage · {stageLabel(analysis.currentStage)}</div>}
+      </div>
+      {percent !== null && <div className="mb-4" role="progressbar" aria-label="Finished stages"
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+        <div className="mb-2 text-xs text-fg3">{finished} of {stages.length} stages completed or skipped</div>
+        <Meter v={percent} />
+      </div>}
+      {stages.length ? <div className="grid gap-2 md:grid-cols-2">
+        {stages.map((stage) => <div key={`${stage.stage}-${stage.attempt}`} className={`flex items-start gap-3 rounded-xl border p-3 ${stage.status === "RUNNING" ? "selection-active" : "border-line"}`}>
+          {stage.status === "COMPLETED" ? <Check size={18} className="text-ok" /> :
+            stage.status === "RUNNING" ? <Loader2 size={18} className="animate-spin text-accent" /> :
+            stage.status === "FAILED" ? <X size={18} className="text-med" /> : <Circle size={18} className="text-fg3" />}
+          <div><div className="text-sm font-semibold">{stageLabel(stage.stage)}</div>
+            <div className="text-xs text-fg3">{stage.status} · Attempt {stage.attempt}</div>
+            {stage.errorMessage && <p className="mt-1 text-xs text-med">{stage.errorMessage}</p>}
           </div>
-          <div className="mono text-4xl font-bold">{percent}%</div>
-        </div>
-        <div role="progressbar" aria-label="Repository analysis progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-valuetext={`${percent}% · ${run?.stage ?? "Ready"}`}>
-          <Meter v={percent} />
-        </div>
-        <div className="mt-5 grid gap-2 md:grid-cols-2">
-          {stages.map((stage, index) => {
-            const done = index < count
-            const current = active && index === count
-            return <div key={stage.name} className={`flex items-start gap-3 rounded-xl border p-3 ${current ? "selection-active" : "border-line"}`}>
-              {done ? <Check size={18} className="mt-1 shrink-0 text-ok" /> : current ? <Loader2 size={18} className="mt-1 shrink-0 animate-spin text-accent" /> : <Circle size={18} className="mt-1 shrink-0 text-fg3" />}
-              <div><div className="text-sm font-semibold">{stage.name} <span className="ml-2 text-xs text-fg3">{done ? "Completed" : current ? "Active" : "Remaining"}</span></div><div className="mt-1 text-xs text-fg3">{stage.detail}</div></div>
-            </div>
-          })}
-        </div>
-        {!active && <div className="mt-5 flex flex-wrap gap-2">
-          {complete && <Button to="/app/overview">Continue to analysis results</Button>}
-          <Button variant="secondary" onClick={() => void startAnalysis()}><RotateCcw size={15} />{complete ? "Run new analysis" : "Run analysis"}</Button>
-          <Button variant="tertiary" to="/app/configure">Configure analysis</Button>
-        </div>}
-      </Card>
-      {run?.status === "Failed" && <ErrorState title="Analysis could not be completed" desc={run.error ?? "Review configuration and retry the analysis."} actions={<Button size="sm" onClick={() => void startAnalysis()}>Retry analysis</Button>} />}
-      {complete && <Card>
-        <CardTitle title="Final assessment" q={`Source snapshot ${run.snapshot ?? latest.id} · ${run.commit ?? latest.commit}`} />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          <Stat label="Debt candidates" value={summary.debt} /><Stat label="High risk" value={summary.high} /><Stat label="Architecture cycles" value={summary.cycles} /><Stat label="Estimated effort" value={`${summary.effort}h`} />
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2"><Button size="sm" variant="secondary" to="/app/backlog">Open prioritized backlog</Button><Button size="sm" variant="secondary" to="/app/compare">Compare before / after</Button></div>
-      </Card>}
-    </div>
-  )
+        </div>)}
+      </div> : <Info2>Stage details are not available yet.</Info2>}
+      {analysis.status === "FAILED" && <ErrorState title="Analysis failed"
+        desc={analysis.errorMessage ?? "The backend did not provide a failure reason."}
+        actions={<Button size="sm" to="/app/repositories">Create a new analysis</Button>} />}
+      {analysis.status === "COMPLETED" && <Info2>The final assessment screen will be connected in Task 4.</Info2>}
+      {!terminal && !error && <Info2>Progress refreshes automatically every 5 seconds.</Info2>}
+    </Card>}
+    <Button variant="secondary" to={analysis ? `/app/history?repo=${encodeURIComponent(analysis.repository)}` : "/app/history"}>Analysis history</Button>
+  </div>
 }

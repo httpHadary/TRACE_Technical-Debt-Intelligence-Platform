@@ -84,11 +84,10 @@ export function Root() {
   )
 }
 
-const main = [
+const main: { to: string; l: string; i: typeof History; disabled?: boolean }[] = [
   { to: "overview", l: "Overview", i: LayoutDashboard },
   { to: "repositories", l: "Repositories", i: FolderGit2 },
   { to: "history", l: "Analysis history", i: History },
-  { to: "monitor", l: "Analysis", i: Activity, disabled: !isAnalysisIntegrationAvailable },
   { to: "backlog", l: "Debt Backlog", i: ListChecks },
   { to: "remediation", l: "Remediation", i: ShieldCheck },
   { to: "assistant", l: "AI Assistant", i: Sparkles },
@@ -106,7 +105,8 @@ const more = [
 function sectionFor(pathname: string) {
   if (pathname.startsWith("/app/debt/")) return "backlog"
   if (/^\/app\/(history\/|ai\/)/.test(pathname)) return "history"
-  if (/^\/app\/(repositories\/|configure|monitor)/.test(pathname))
+  if (pathname === "/app/monitor") return "history"
+  if (/^\/app\/(repositories\/|configure)/.test(pathname))
     return "repositories"
   if (pathname === "/app/files") return "architecture"
   return null
@@ -478,7 +478,8 @@ export function AppShell() {
   const liveRepositoryDirectory =
     hasServiceConnection && loc.pathname === "/app/repositories"
   const analysisHistory = loc.pathname === "/app/history"
-  if (!repository && !liveRepositoryDirectory && !analysisHistory)
+  const analysisProgress = loc.pathname === "/app/monitor"
+  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress)
     return (
       <Empty
         icon={<FolderGit2 />}
@@ -657,7 +658,7 @@ export function AppShell() {
             className="fade-up mx-auto w-full max-w-[1440px] px-4 py-6 md:px-8 lg:px-12"
           >
             <BackBar pathname={loc.pathname} />
-            {!repositoryPage && !analysisHistory &&
+            {!repositoryPage && !analysisHistory && !analysisProgress &&
             !hasRepository ? (
               <Empty
                 icon={<FolderGit2 />}

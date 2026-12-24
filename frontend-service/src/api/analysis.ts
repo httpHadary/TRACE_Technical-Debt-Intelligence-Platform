@@ -40,6 +40,30 @@ export function getAnalyses(page = 0, size = 20, signal?: AbortSignal) {
   return apiRequest<AnalysisPage>(`/api/analyses?${query}`, { signal })
 }
 
+// The API has no repository filter. Collect matching records across its pages.
+export async function getRepositoryAnalyses(repository: string, page: number, size: number, signal?: AbortSignal): Promise<AnalysisPage> {
+  const matches: AnalysisView[] = []
+  let sourcePage = 0
+  let totalPages = 1
+  do {
+    const result = await getAnalyses(sourcePage, 100, signal)
+    matches.push(...result.items.filter((item) => item.repository?.toLowerCase() === repository.toLowerCase()))
+    totalPages = result.totalPages
+    sourcePage += 1
+  } while (sourcePage < totalPages)
+  return {
+    page,
+    size,
+    totalElements: matches.length,
+    totalPages: Math.ceil(matches.length / size),
+    items: matches.slice(page * size, (page + 1) * size),
+  }
+}
+
+export function getAnalysis(id: number, signal?: AbortSignal) {
+  return apiRequest<AnalysisView>(`/api/analyses/${id}`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",

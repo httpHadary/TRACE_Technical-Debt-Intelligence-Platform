@@ -44,6 +44,7 @@ import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } 
 import { isRequestAborted } from "../api/client"
 import { Overview } from "./Insight"
 import CreateAnalysisDialog from "../CreateAnalysisDialog"
+import AnalysisProgress from "../AnalysisProgress"
 import {
   getBranch,
   getBranches,
@@ -422,6 +423,7 @@ export function Repositories() {
               </div>
               <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-4">
                 <Button size="sm" variant="secondary" onClick={() => setSelected(repository)}>Browse details</Button>
+                <Button size="sm" variant="tertiary" to={`/app/history?repo=${encodeURIComponent(repository.fullName)}`}>Analysis history</Button>
                 <Button size="sm" onClick={() => setAnalysisRepository(repository)}>Create analysis</Button>
                 <Button size="sm" variant="tertiary" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Analysis</Button>
                 <a className="button button-tertiary !h-8 !px-3 text-xs" href={repository.htmlUrl} target="_blank" rel="noreferrer">Open GitHub</a>
@@ -1068,7 +1070,7 @@ const stColor: Record<string, string> = {
 }
 export function Monitor() {
   return <>
-    <PageHeader eyebrow="Repository analysis" title="Analysis" desc="Run and monitor technical debt analysis for an authorized repository." />
-    <Info2>Analysis APIs are not integrated yet. This feature is coming soon; TRACE will not submit an analysis or display sample results as live data.</Info2>
+    <PageHeader eyebrow="Repository analysis" title="Analysis progress" desc="Monitor the selected analysis and its stages." />
+    <AnalysisProgress />
   </>
 }

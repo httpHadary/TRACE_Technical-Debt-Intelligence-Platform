@@ -16,7 +16,7 @@ import { RemediationWorkspace } from "../Intelligence"
 import { PrototypeNotice } from "../ui"
 import { usePrototype, type Proposal } from "../Prototype"
 import { OutlookPanel } from "../Intelligence"
-import { getAnalyses, type AnalysisPage } from "../api/analysis"
+import { getAnalyses, getRepositoryAnalyses, type AnalysisPage } from "../api/analysis"
 import { selectAnalysis, useSelectedAnalysisId } from "../selectedAnalysis"
 import {
   Button,
@@ -295,7 +295,7 @@ function lifecycleSummary(proposal: Proposal) {
   return `Revision ${proposal.revision} · from ${proposal.snapshot} · decision: ${decision} · ${apply} · ${analysis} · ${result}`
 }
 
-function SnapshotHistory() {
+function SnapshotHistory({ repository }: { repository: string | null }) {
   const selectedId = useSelectedAnalysisId()
   const [page, setPage] = useState(0)
   const [data, setData] = useState<AnalysisPage | null>(null)
@@ -308,7 +308,8 @@ function SnapshotHistory() {
     setLoading(true)
     setError("")
     setData(null)
-    getAnalyses(page, 20, controller.signal).then((result) => {
+    const request = repository ? getRepositoryAnalyses(repository, page, 20, controller.signal) : getAnalyses(page, 20, controller.signal)
+    request.then((result) => {
       if (controller.signal.aborted) return
       if (result.totalPages > 0 && page >= result.totalPages) {
         setPage(result.totalPages - 1)
@@ -320,14 +321,15 @@ function SnapshotHistory() {
         setError(failure instanceof Error ? failure.message : "Analysis history could not be loaded.")
     }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [page, revision])
+  }, [page, revision, repository])
 
   return <div className="space-y-4">
     <Card>
-      <CardTitle title="Analyses" q="Repository analyses, newest first" right={
+      <CardTitle title="Analyses" q={repository ? `Repository: ${repository}` : "All repositories, newest first"} right={
         <Button size="sm" variant="secondary" disabled={loading} onClick={() => setRevision((value) => value + 1)}>Refresh</Button>
       } />
       {selectedId !== null && <Info2>Selected analysis · #{selectedId}</Info2>}
+      {repository && <Button size="sm" variant="tertiary" to="/app/history">All analysis history</Button>}
     </Card>
     {loading ? <div role="status" className="text-sm text-fg2">Loading analysis history…</div> : error ? (
       <ErrorState title="Analysis history unavailable" desc={error} actions={
@@ -349,8 +351,11 @@ function SnapshotHistory() {
               {analysis.errorMessage ?? "The backend did not provide a failure reason."}
             </p>}
           </td>
-          <td>{selectedId === analysis.id ? <span className="text-xs font-semibold text-accent">Selected</span> :
-            <Button size="sm" variant="secondary" onClick={() => selectAnalysis(analysis.id)}>Select</Button>}</td>
+          <td><div className="flex flex-wrap items-center gap-2">
+            {selectedId === analysis.id ? <span className="text-xs font-semibold text-accent">Selected</span> :
+              <Button size="sm" variant="secondary" onClick={() => selectAnalysis(analysis.id)}>Select</Button>}
+            <Button size="sm" variant="tertiary" to="/app/monitor" onClick={() => selectAnalysis(analysis.id)}>Progress</Button>
+          </div></td>
         </tr>)}</tbody>
       </table>
     </div>}
@@ -369,7 +374,7 @@ function SnapshotHistory() {
         <div><div className="eyebrow">Branch</div>{item.branch}</div>
       </div>
       {item.errorMessage && <p className="mt-3 text-sm text-med">{item.errorMessage}</p>}
-      <Info2>Use Refresh to check the latest status. Live polling and result screens are planned for later tasks.</Info2>
+      <Info2>Open Progress to follow stage updates automatically.</Info2>
     </Card>)}
   </div>
 }
@@ -986,8 +991,9 @@ const historyViews = {
 type HistoryView = keyof typeof historyViews
 export function History() {
   const [params, setParams] = useSearchParams()
+  const repository = params.get("repo")
   const view =
-    (Object.keys(historyViews) as HistoryView[]).find(
+    repository ? "Snapshots" : (Object.keys(historyViews) as HistoryView[]).find(
       (key) => historyViews[key] === params.get("view"),
     ) ?? "Snapshots"
   return (
@@ -996,7 +1002,7 @@ export function History() {
         eyebrow="Evidence archive"
         title="Analysis history"
         desc="Every analysis is an immutable record of repository evidence and assessment"
-        actions={
+        actions={!repository && (
           <Tabs
             items={Object.keys(historyViews) as HistoryView[]}
             value={view}
@@ -1007,10 +1013,10 @@ export function History() {
               )
             }
           />
-        }
+        )}
       />
       {view === "Snapshots" ? (
-        <SnapshotHistory />
+        <SnapshotHistory key={repository ?? "all"} repository={repository} />
       ) : view === "AI Analysis" ? (
         <AiHistory />
       ) : (

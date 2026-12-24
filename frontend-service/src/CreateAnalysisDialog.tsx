@@ -115,7 +115,7 @@ export default function CreateAnalysisDialog({ repository, onClose }: {
       <p>Analysis #{created.id} was accepted. It is now the selected analysis.</p>
       <p className="text-sm text-fg3">Status · {created.status}</p>
       <div className="flex flex-wrap gap-2">
-        <Button to="/app/history" onClick={onClose}>Open analysis history</Button>
+        <Button to={`/app/history?repo=${encodeURIComponent(repository.fullName)}`} onClick={onClose}>Open analysis history</Button>
         <Button variant="secondary" onClick={onClose}>Done</Button>
       </div>
     </div> : <div className="space-y-4">
