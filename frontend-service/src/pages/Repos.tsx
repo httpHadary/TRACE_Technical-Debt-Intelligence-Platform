@@ -43,6 +43,7 @@ import { usePrototype } from "../Prototype"
 import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "../integration"
 import { isRequestAborted } from "../api/client"
 import { Overview } from "./Insight"
+import CreateAnalysisDialog from "../CreateAnalysisDialog"
 import {
   getBranch,
   getBranches,
@@ -309,6 +310,7 @@ export function Repositories() {
   const [syncing, setSyncing] = useState(false)
   const [syncMessage, setSyncMessage] = useState("")
   const [selected, setSelected] = useState<GitHubRepository | null>(null)
+  const [analysisRepository, setAnalysisRepository] = useState<GitHubRepository | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -420,7 +422,7 @@ export function Repositories() {
               </div>
               <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-4">
                 <Button size="sm" variant="secondary" onClick={() => setSelected(repository)}>Browse details</Button>
-                <Button size="sm" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Configure Analysis</Button>
+                <Button size="sm" onClick={() => setAnalysisRepository(repository)}>Create analysis</Button>
                 <Button size="sm" variant="tertiary" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Analysis</Button>
                 <a className="button button-tertiary !h-8 !px-3 text-xs" href={repository.htmlUrl} target="_blank" rel="noreferrer">Open GitHub</a>
               </div>
@@ -429,6 +431,7 @@ export function Repositories() {
         </div>
       )}
       {selected && <GitHubRepositoryDetails repository={selected} onClose={() => setSelected(null)} onSynced={async () => { await refreshRepositories() }} />}
+      {analysisRepository && <CreateAnalysisDialog repository={analysisRepository} onClose={() => setAnalysisRepository(null)} />}
     </>
   )
 }
