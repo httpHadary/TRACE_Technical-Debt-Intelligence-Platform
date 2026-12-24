@@ -27,6 +27,19 @@ export type AnalysisView = AnalysisRequest & {
   stages: AnalysisStage[]
 }
 
+export type AnalysisPage = {
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+  items: AnalysisView[]
+}
+
+export function getAnalyses(page = 0, size = 20, signal?: AbortSignal) {
+  const query = new URLSearchParams({ page: String(page), size: String(size) })
+  return apiRequest<AnalysisPage>(`/api/analyses?${query}`, { signal })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",

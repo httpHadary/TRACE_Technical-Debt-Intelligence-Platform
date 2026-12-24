@@ -367,7 +367,7 @@ export function Repositories() {
         eyebrow="Workspace"
         title="Repositories"
         desc="GitHub repositories available to your authenticated account. Analysis results appear only after an analysis is integrated and completed."
-        actions={<Button size="md" loading={syncing} disabled={syncing} onClick={syncAll}><RefreshCw size={16} />Synchronize all</Button>}
+        actions={<><Button size="md" variant="secondary" to="/app/history">Analysis history</Button><Button size="md" loading={syncing} disabled={syncing} onClick={syncAll}><RefreshCw size={16} />Synchronize all</Button></>}
       />
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <SearchBox value={query} onChange={setQuery} placeholder="Search repositories" />

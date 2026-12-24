@@ -114,7 +114,10 @@ export default function CreateAnalysisDialog({ repository, onClose }: {
     {created ? <div className="space-y-4" role="status">
       <p>Analysis #{created.id} was accepted. It is now the selected analysis.</p>
       <p className="text-sm text-fg3">Status · {created.status}</p>
-      <Button onClick={onClose}>Done</Button>
+      <div className="flex flex-wrap gap-2">
+        <Button to="/app/history" onClick={onClose}>Open analysis history</Button>
+        <Button variant="secondary" onClick={onClose}>Done</Button>
+      </div>
     </div> : <div className="space-y-4">
       <label className="control-label">Branch
         <select className="input mono" value={branch} disabled={loadingBranches || submitting || loadingMore} onChange={(event) => setBranch(event.target.value)}>
