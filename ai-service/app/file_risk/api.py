@@ -129,7 +129,26 @@ def create_server(registry, host='127.0.0.1', port=8765):
                     return self.respond(404, {'error': 'Unknown file-risk route'})
                 rows = bundle['files']
                 if len(route) == 3:
-                    return self.respond(200, filter_files(rows, query))
+                    if set(query) - {'repository', 'language', 'priority', 'sort', 'order'}:
+                        raise ValueError('Unknown file-risk filter')
+                    for key in ('repository', 'language', 'priority'):
+                        if key in query:
+                            value = query[key][0]
+                            field = 'repository_id' if key == 'repository' else key
+                            rows = [r for r in rows if (r['priority']['level'] if key == 'priority' else r[field]).lower() == value.lower()]
+                    sort, order = query.get('sort', ['path'])[0], query.get('order', ['asc'])[0]
+                    if sort not in ('path', 'debt', 'activity', 'review') or order not in ('asc', 'desc'):
+                        raise ValueError('Unsupported file-risk sort/order')
+                    if sort == 'path':
+                        rows = sorted(rows, key=lambda r: r['path'], reverse=order == 'desc')
+                    else:
+                        def value(row):
+                            if sort == 'review':
+                                return row['priority'].get('score')
+                            return row['sonar']['maintainability_debt_minutes']['value'] if sort == 'debt' else row['git'].get('commits_90d')
+                        # Missing evidence stays last for either direction.
+                        rows = sorted([r for r in rows if value(r) is not None], key=value, reverse=order == 'desc') + [r for r in rows if value(r) is None]
+                    return self.respond(200, rows)
                 if len(route) == 4:
                     if query:
                         raise ValueError('File details take no query')

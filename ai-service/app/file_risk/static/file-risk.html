@@ -7,7 +7,7 @@
 <main><section class="controls">
 <label>Evidence bundle<select id="bundle"></select></label><label>Repository<select id="repository"><option value="">All repositories</option></select></label>
 <label>Language<select id="language"><option value="">All languages</option></select></label><label>Priority<select id="priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option><option>Unknown</option></select></label>
-<label>Sort<select id="sort"><option value="path">File path</option><option value="debt">Measured debt</option><option value="activity">Recent activity</option></select></label></section>
+<label>Sort<select id="sort"><option value="path">File path</option><option value="debt">Measured debt</option><option value="activity">Recent activity</option><option value="review">Source review priority</option></select></label></section>
 <p id="status" role="status">Loading verified file-risk bundles…</p><section class="panel"><h2>Files</h2><div class="scroll"><table><thead><tr><th>File</th><th>Language</th><th>Debt</th><th>Priority</th><th>Commits / 90d</th></tr></thead><tbody id="files"></tbody></table></div></section>
 <section id="details" class="panel"><h2>File details</h2><p>Select a file to inspect its evidence.</p></section>
 <footer>Read-only local evidence. Missing, unsupported, and incomplete measurements remain explicit; no repository-level totals are distributed to files.</footer></main></body></html>

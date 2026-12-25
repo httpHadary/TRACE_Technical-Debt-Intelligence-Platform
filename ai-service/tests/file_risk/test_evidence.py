@@ -146,10 +146,22 @@ def test_mocked_neural_boundary_is_offline_and_safetensors_only(tmp_path, monkey
 def test_mocked_neural_prediction_bounds_and_separate_priority(monkeypatch):
     from contextlib import nullcontext
     inference = TesoroInference(revision='a'*40, max_methods=1)
-    inference._model = lambda **kwargs: SimpleNamespace(logits=[[1, 2, 3, 4]])
+    class Logits(list):
+        shape = (1, 4)
+
+    logits = Logits([[1, 2, 3, 4]])
+    inference._model = lambda **kwargs: SimpleNamespace(logits=logits)
     inference._tokenizer = lambda *args, **kwargs: {}
-    monkeypatch.setitem(sys.modules, 'torch', SimpleNamespace(no_grad=nullcontext,
-        sigmoid=lambda logits: SimpleNamespace(tolist=lambda: [.8, .2, .1, .9])))
+
+    def isfinite(value):
+        assert value is logits
+        return SimpleNamespace(all=lambda: SimpleNamespace(item=lambda: True))
+
+    def sigmoid(value):
+        assert value == logits[0]
+        return SimpleNamespace(tolist=lambda: [.8, .2, .1, .9])
+
+    monkeypatch.setitem(sys.modules, 'torch', SimpleNamespace(no_grad=nullcontext, isfinite=isfinite, sigmoid=sigmoid))
     method = dict(method_id='a'*64, name='charge', start_line=1, end_line=2, source='void charge() {}')
     rows, failures = inference.predict([method, {**method, 'method_id': 'b'*64}])
     assert rows[0]['predicted_labels'] == ['DESIGN', 'TEST']
@@ -215,8 +227,50 @@ import sys
 for name in ('numpy', 'sklearn', 'torch', 'transformers', 'javalang'):
     sys.modules[name] = None
 from app.file_risk import build_bundle
-from app.satd_removal import predict_batch
 from app.risk import run
-assert predict_batch([])['status'] == 'NOT_CONFIGURED'
+assert callable(build_bundle) and callable(run)
 '''
     subprocess.run([sys.executable, '-c', script], check=True, cwd=Path(__file__).parents[2])
+
+
+def test_java_method_spans_isolate_overloads_and_brace_literals():
+    from app.file_risk.core import extract_java_methods
+
+    source = 'class A { int size() { /* } */ return 0; } int size(char c) { return c == \'}\' ? 1 : 2; } }'
+    first, second = extract_java_methods(source, 'A.java')
+    assert first['source'] == 'int size() { /* } */ return 0; }'
+    assert second['source'] == "int size(char c) { return c == '}' ? 1 : 2; }"
+    assert first['method_id'] != second['method_id']
+
+
+def test_java_source_review_bundle_preserves_evidence(tmp_path):
+    repo, _ = repo_at(tmp_path)
+    (repo / 'A.java').write_text(
+        'class A {\n'
+        '    private static final int RATE = 5;\n'
+        '    static int charge(int n) { return n * RATE; }\n'
+        '    static int store(int n) { return n * 5; }\n'
+        '}\n'
+    )
+    git(repo, 'add', 'A.java')
+    git(repo, 'commit', '-qm', 'Add Java policy copies')
+    revision = git(repo, 'rev-parse', 'HEAD')
+    out = tmp_path / 'bundle'
+    build_bundle(repo, revision, out, actionable=True)
+    rows = {row["path"]: row for row in verify_bundle(out)['files']}
+    finding, = rows['A.java']['actionable']['findings']
+    assert (finding['rule'], finding['start'], finding['related_line']) == ('COPIED_LOCAL_POLICY', 4, 3)
+    assert rows['a.py']['actionable']['status'] == 'UNSUPPORTED'
+    assert rows['a.py']['priority']['level'] == 'Unknown'
+
+
+def test_java_file_risk_handoff_with_removed_satd_model(monkeypatch):
+    from app.risk import run
+
+    monkeypatch.setitem(sys.modules, 'app.satd_removal', None)
+    request = dict(version='risk.handoff.v1', repository_id='java', revision='a' * 40,
+                   file_risk_bundle=None, removal_inputs=[{'comment_id': 'a' * 64}], forecast_source=None)
+    result = run(request)
+    assert result['status'] == 'COMPLETE'
+    assert result['removal']['reason'] == 'SATD_REMOVAL_UNAVAILABLE'
+    assert run(dict(request, removal_inputs=None))['removal']['status'] == 'NOT_CONFIGURED'

@@ -82,7 +82,10 @@ class TesoroInference:
                     raise FileRiskError("METHOD_SOURCE_LIMIT_EXCEEDED")
                 encoded = self._tokenizer(method["source"], return_tensors="pt", truncation=True, max_length=self.max_length)
                 with torch.no_grad():
-                    scores = torch.sigmoid(self._model(**encoded).logits[0]).tolist()
+                    logits = self._model(**encoded).logits
+                    if tuple(logits.shape) != (1, 4) or not torch.isfinite(logits).all().item():
+                        raise FileRiskError("INVALID_MODEL_LOGITS")
+                    scores = torch.sigmoid(logits[0]).tolist()
                 if len(scores) != 4 or any(not math.isfinite(v) or not 0 <= v <= 1 for v in scores):
                     raise FileRiskError("INVALID_MODEL_SCORES")
                 output.append({"method_id": method["method_id"], "input_sha256": hashlib.sha256(method["source"].encode()).hexdigest(),

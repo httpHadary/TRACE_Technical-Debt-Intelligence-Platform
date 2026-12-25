@@ -1,0 +1,990 @@
+{
+  "compiler_max_rss_kib": 161804,
+  "pooled": {
+    "pairs": 18,
+    "scores": {
+      "compiler": {
+        "accuracy_if_covered": 1.0,
+        "correct_over_all": 1.0,
+        "coverage": 1.0,
+        "covered": 36,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 36,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 18,
+        "tp": 18
+      },
+      "constructor_filter": {
+        "accuracy_if_covered": 1.0,
+        "correct_over_all": 1.0,
+        "coverage": 1.0,
+        "covered": 36,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 36,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 18,
+        "tp": 18
+      },
+      "name_only": {
+        "accuracy_if_covered": 1.0,
+        "correct_over_all": 1.0,
+        "coverage": 1.0,
+        "covered": 36,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 36,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 18,
+        "tp": 18
+      }
+    },
+    "traps": 0,
+    "unresolved": 0,
+    "verified_transition": 18
+  },
+  "projects": {
+    "HotswapProjects/HotswapAgent": {
+      "pairs": 3,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 3
+    },
+    "apache/turbine-fulcrum-parser": {
+      "pairs": 3,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 6,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 6,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 3,
+          "tp": 3
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 3
+    },
+    "jpcap/jpcap": {
+      "pairs": 12,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        },
+        "name_only": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 24,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 24,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 12,
+          "tp": 12
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 12
+    }
+  },
+  "results": [
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 1269,
+          "errors": 316,
+          "files": 1,
+          "unresolved": 1168
+        },
+        "edges": 0,
+        "seconds": 0.9371053830000164,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 206,
+            "name_only": false,
+            "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 206,
+                "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 207,
+            "name_only": false,
+            "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 207,
+                "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 212,
+            "name_only": false,
+            "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 212,
+                "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          }
+        ],
+        "source": "161ef8952c5bbb4b53054449a2e0ef4b8c0f24f63db1d2d304840819474579aa",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "5d80f81da3ad4631fd392c30710533f70abe1fa6",
+      "before": {
+        "all_deprecations": 17,
+        "coverage": {
+          "calls": 1269,
+          "errors": 305,
+          "files": 1,
+          "unresolved": 1168
+        },
+        "edges": 0,
+        "seconds": 0.9388037730004726,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 202,
+            "name_only": true,
+            "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 202,
+                "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 203,
+            "name_only": true,
+            "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 203,
+                "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 208,
+            "name_only": true,
+            "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 208,
+                "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          }
+        ],
+        "source": "793dda200b3aaacef5533fa7613e77e7f897674942df54ae30711af145209701",
+        "specific": 17,
+        "traps": []
+      },
+      "partition": "development",
+      "project": "apache/turbine-fulcrum-parser"
+    },
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 2885,
+          "errors": 1441,
+          "files": 4,
+          "unresolved": 0
+        },
+        "edges": 0,
+        "seconds": 1.3353593720003119,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 35,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 35,
+                "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 36,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 36,
+                "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 35,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 35,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 36,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 36,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 27,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 27,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 38,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 38,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 35,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 35,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 36,
+            "name_only": false,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 36,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          }
+        ],
+        "source": "e466728eb29595b70dc4e374fa184d147fe2c3ad55f1b5223961b060c28f9fb6",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "7169d1176ccfe688c4670782699520571af4c4ef",
+      "before": {
+        "all_deprecations": 1437,
+        "coverage": {
+          "calls": 2885,
+          "errors": 1441,
+          "files": 4,
+          "unresolved": 0
+        },
+        "edges": 0,
+        "seconds": 0.9704644320008811,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 35,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 35,
+                "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 36,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 36,
+                "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 35,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 35,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 36,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 36,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 27,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 27,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 38,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 38,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 22,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 22,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 35,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 35,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 36,
+            "name_only": true,
+            "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 36,
+                "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          }
+        ],
+        "source": "9e80e69a557e1115482c98b82ab0b1c39dc5e50b3192d106042bfef509e5b8b7",
+        "specific": 1437,
+        "traps": []
+      },
+      "partition": "validation",
+      "project": "jpcap/jpcap"
+    },
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 502,
+          "errors": 0,
+          "files": 1,
+          "unresolved": 0
+        },
+        "edges": 0,
+        "seconds": 0.9394128959993395,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1597,
+            "name_only": false,
+            "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 1597,
+                "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Integer.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1604,
+            "name_only": false,
+            "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 1604,
+                "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Float.valueOf"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1717,
+            "name_only": false,
+            "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 1717,
+                "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.Short.valueOf"
+              }
+            ]
+          }
+        ],
+        "source": "2c8e0fd163df2bd6b96a718fe3983f912b0836499893b9dc5a76e765fcaffcf7",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "56b668a911ee7946024a2163d0072f955cfc83a3",
+      "before": {
+        "all_deprecations": 4,
+        "coverage": {
+          "calls": 502,
+          "errors": 0,
+          "files": 1,
+          "unresolved": 0
+        },
+        "edges": 0,
+        "seconds": 0.9183496390014625,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1597,
+            "name_only": true,
+            "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 1597,
+                "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Integer.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1604,
+            "name_only": true,
+            "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 1604,
+                "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Float.<init>"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1717,
+            "name_only": true,
+            "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 1717,
+                "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+                "status": "REMOVAL",
+                "symbol": "java.lang.Short.<init>"
+              }
+            ]
+          }
+        ],
+        "source": "7072faf1f208572d4aa5ce10275cbb4a379dfcc4c38ea9736b2eefbece7710f5",
+        "specific": 4,
+        "traps": []
+      },
+      "partition": "development",
+      "project": "HotswapProjects/HotswapAgent"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ The original review-priority-v1 policy is not a calibrated risk prediction.
 from __future__ import annotations
 
 import csv
+from bisect import bisect_left
 import hashlib
 import json
 import math
@@ -257,34 +258,56 @@ def extract_java_methods(source, file_path):
         import javalang
     except ImportError as exc:
         raise FileRiskError("Java method extraction requires optional javalang") from exc
+    # javalang reports positions after Java's Unicode-escape preprocessing.
+    # Raw source slicing cannot use those transformed offsets.
+    if re.search(r"\\u+[0-9a-fA-F]{4}", source):
+        raise FileRiskError("JAVA_UNICODE_ESCAPE_SPANS_UNAVAILABLE")
     try:
-        tree = javalang.parse.parse(source)
+        tokens = list(javalang.tokenizer.tokenize(source))
+        tree = javalang.parser.Parser(tokens).parse()
     except Exception as exc:
         raise FileRiskError(f"Java parse failed for {file_path}: {exc}") from exc
-    lines = source.splitlines()
+    offsets = [0]
+    for line in source.splitlines(keepends=True):
+        offsets.append(offsets[-1] + len(line))
+    positions = [token.position for token in tokens]
     methods = []
     for declaration in (javalang.tree.MethodDeclaration, javalang.tree.ConstructorDeclaration):
         for _, node in tree.filter(declaration):
             if not node.position:
                 continue
-            start_line, start_col = node.position.line, node.position.column
-            end_line = _balanced_end(lines, start_line - 1)
-            methods.append({"method_id": _digest({"file": file_path, "line": start_line, "name": node.name}),
-                            "name": node.name, "start_line": start_line, "start_column": start_col,
-                            "end_line": end_line, "source": "\n".join(lines[start_line - 1:end_line])})
+            start_line, start_col = node.position
+            index = bisect_left(positions, node.position)
+            closing = _method_terminator(tokens, index, javalang.tokenizer.Separator)
+            end_line, end_col = closing.position
+            first = offsets[start_line - 1] + start_col - 1
+            last = offsets[end_line - 1] + end_col
+            identity = {"file": file_path, "line": start_line, "column": start_col, "name": node.name}
+            methods.append({"method_id": _digest(identity), "name": node.name, "start_line": start_line,
+                            "start_column": start_col, "end_line": end_line, "source": source[first:last]})
     return methods
 
 
-def _balanced_end(lines, start):
-    depth = 0
-    seen = False
-    for index in range(start, len(lines)):
-        line = re.sub(r'"(?:\\.|[^"\\])*"|//.*', "", lines[index])
-        depth += line.count("{") - line.count("}")
-        seen = seen or "{" in line
-        if seen and depth <= 0:
-            return index + 1
-    return min(len(lines), start + 1)
+def _method_terminator(tokens, start, separator_type):
+    parentheses = braces = 0
+    for index in range(start, len(tokens)):
+        token = tokens[index]
+        if not isinstance(token, separator_type):
+            continue
+        match token.value:
+            case "(":
+                parentheses += 1
+            case ")":
+                parentheses -= 1
+            case "{" if not parentheses:
+                braces += 1
+            case "}" if braces and not parentheses:
+                braces -= 1
+                if braces == 0:
+                    return token
+            case ";" if not parentheses and braces == 0:
+                return token
+    raise FileRiskError("JAVA_METHOD_TERMINATOR_UNAVAILABLE")
 
 
 def _ai_for_file(path, source, inference):
@@ -336,6 +359,25 @@ def _source_text(repo, revision, path):
     return _git(repo, ["show", f"{revision}:{path}"]).stdout
 
 
+def _review_file(repo, revision, path):
+    from . import actionable as source_review
+
+    unsupported = dict(status="UNSUPPORTED", findings=[], acknowledgments=[])
+    if Path(path).suffix not in source_review.EXTENSIONS:
+        return unsupported
+    object_name = f"{revision}:{path}"
+    empty = dict(status="PARTIAL", findings=[], acknowledgments=[])
+    try:
+        if int(_git(repo, ["cat-file", "-s", object_name]).stdout) > source_review.LIMIT:
+            return dict(empty, reason="SOURCE_LIMIT")
+        raw = subprocess.run(["git", "-C", str(repo), "cat-file", "blob", object_name], capture_output=True,
+                             check=True, timeout=30).stdout
+        record = source_review.analyze(path, raw.decode("utf-8"))
+        return dict(record, source_sha256=hashlib.sha256(raw).hexdigest())
+    except (FileRiskError, UnicodeError, OSError, subprocess.SubprocessError):
+        return dict(empty, reason="SOURCE_UNAVAILABLE")
+
+
 def _binding(source, repository_id, revision):
     if source.get("source_revision") != revision:
         return "SOURCE_REVISION_MISSING_OR_MISMATCH"
@@ -346,9 +388,10 @@ def _binding(source, repository_id, revision):
 
 def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
                  model_id=None, model_revision=None, max_methods=200, experimental_ai=False,
-                 local_model_path=None, repository_id=None):
+                 local_model_path=None, actionable=False):
     """Build a new immutable bundle; no scans, downloads or model fitting."""
     from .tesoro import TesoroInference
+    from . import actionable as source_review
     repo = Path(repo).absolute()
     if not repo.is_dir() or repo.is_symlink():
         raise FileRiskError("Existing real Git repository required")
@@ -361,6 +404,7 @@ def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
     if local_model_path and not model_id:
         raise FileRiskError("Local model assets require an explicit Tesoro model_id")
     inference = TesoroInference(model_id, model_revision, max_methods, local_path=local_model_path) if model_id and experimental_ai else None
+    policy = source_review.POLICY if actionable else HEURISTIC_VERSION
     files = {}
     selected_files = set(_files_at(repo, revision))
     rejected_paths = sorted((set(measures) | set(issues)) - selected_files)
@@ -394,7 +438,12 @@ def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
         row = {"file_id": _digest({"repository": repository_id, "revision": revision, "path": path}),
                "repository_id": repository_id, "revision": revision, "path": path, "language": language,
                "sonar": {**sonar, "issues": accepted_issues, "rejected_issues": rejected_issues}, "git": git, "ai": ai}
-        row["priority"] = _priority(row["sonar"], git)
+        if actionable:
+            evidence = _review_file(repo, revision, path)
+            row["actionable"] = evidence
+            row["priority"] = source_review.priority(evidence)
+        else:
+            row["priority"] = _priority(row["sonar"], git)
         row["evidence"] = {"status": "OBSERVED" if row["sonar"]["maintainability_debt_minutes"]["status"] == "OBSERVED" or git["status"] == "OBSERVED" else "INSUFFICIENT",
                            "cutoff_utc": cutoff.isoformat().replace("+00:00", "Z")}
         files[path] = row
@@ -403,11 +452,12 @@ def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
               "sonar_measures": {"name": Path(sonar_measures).name, "sha256": _sha256(sonar_measures)} if sonar_measures else None,
               "sonar_issues": {"name": Path(sonar_issues).name, "sha256": _sha256(sonar_issues)} if sonar_issues else None}
     model = inference.provenance() if inference else {"status": "NOT_REQUESTED", "experimental": True,
-              "language_scope": ["Java"], "warning": "Experimental Tesoro inference is disabled; priority uses SonarQube and Git only."}
+              "language_scope": ["Java"], "warning": ("Tesoro is disabled. Review priority uses actionable source evidence." if actionable else
+                          "Experimental Tesoro inference is disabled; priority uses SonarQube and Git only.")}
     payload = {"schema_version": SCHEMA_VERSION, "files": [files[key] for key in sorted(files)],
-               "source": source, "model": model, "heuristic": HEURISTIC_VERSION}
+               "source": source, "model": model, "heuristic": policy}
     manifest = {"schema_version": SCHEMA_VERSION, "status": "COMPLETE", "bundle_id": _digest(payload),
-                "file_count": len(files), "source": source, "model": model, "heuristic": HEURISTIC_VERSION,
+                "file_count": len(files), "source": source, "model": model, "heuristic": policy,
                 "artifacts": {"files.json": _digest(payload["files"]), "source.json": _digest(source)}}
     out = Path(out).absolute()
     if out.exists() or out.is_symlink():
@@ -429,6 +479,8 @@ def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
 
 
 def verify_bundle(root):
+    from . import actionable as source_review
+
     root = Path(root).absolute()
     if root.is_symlink() or not root.is_dir():
         raise FileRiskError("Real bundle directory required")
@@ -440,7 +492,8 @@ def verify_bundle(root):
         raise FileRiskError("Invalid file-risk manifest")
     if not isinstance(source, dict) or not isinstance(files, list) or any(not isinstance(r, dict) for r in files):
         raise FileRiskError("Invalid file-risk data")
-    if manifest.get("source") != source or manifest.get("heuristic") != HEURISTIC_VERSION:
+    policy = manifest.get("heuristic")
+    if manifest.get("source") != source or policy not in (HEURISTIC_VERSION, source_review.POLICY):
         raise FileRiskError("File-risk source/policy mismatch")
     if len({r.get("file_id") for r in files}) != len(files) or len({r.get("path") for r in files}) != len(files):
         raise FileRiskError("Invalid file-risk file identities")
@@ -449,7 +502,12 @@ def verify_bundle(root):
         expected_id = _digest({"repository": source["repository_id"], "revision": source["revision"], "path": path})
         if row.get("file_id") != expected_id or row.get("revision") != source["revision"] or row.get("repository_id") != source["repository_id"]:
             raise FileRiskError("File-risk selected identity mismatch")
-        if row.get("priority") != _priority(row["sonar"], row["git"]):
+        if policy == source_review.POLICY and row["actionable"]["status"] == "OBSERVED" and not re.fullmatch(
+                r"[0-9a-f]{64}", row["actionable"].get("source_sha256", "")):
+            raise FileRiskError("Source review blob hash missing")
+        expected_priority = (source_review.priority(row["actionable"]) if policy == source_review.POLICY
+                             else _priority(row["sonar"], row["git"]))
+        if row.get("priority") != expected_priority:
             raise FileRiskError("File-risk priority policy mismatch")
         debt = row["sonar"]["maintainability_debt_minutes"]
         if debt.get("status") == "OBSERVED":

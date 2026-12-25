@@ -212,4 +212,9 @@ cd backend-service
 ./mvnw test
 ```
 
+The Python MVP described above is retained as the offline evidence and persistence path; the two paths are intentionally kept separate while the service boundary is developed.
+
+## Java analysis validation
+
+The Java implementation and its validation suite cover source review, compiler-attributed dependencies, API migrations, debt comments, co-edit suggestions, and historical forecasts. See the [Java study and replay instructions](validation/ground_truth/java_study/README.md).
 Run the AI service tests using the instructions in the [AI service quick start](documentations/ai-service/MVP.md).
