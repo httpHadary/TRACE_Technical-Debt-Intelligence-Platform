@@ -64,6 +64,65 @@ export function getAnalysis(id: number, signal?: AbortSignal) {
   return apiRequest<AnalysisView>(`/api/analyses/${id}`, { signal, cache: "no-store" })
 }
 
+type NullableNumber = number | null
+type Counts = Record<string, NullableNumber>
+
+export type FinalAssessment = {
+  schemaVersion: string
+  status: string
+  identity: { analysisId: number; repository: string | null; branch: string | null; commitSha: string | null }
+  scope: { discoveredFiles: NullableNumber; eligibleProductionFiles: NullableNumber }
+  coverage: Record<string, Record<string, NullableNumber> | null>
+  technicalDebt: {
+    totalTdMinutes: NullableNumber
+    projectNcloc: NullableNumber
+    projectDebtRatio: NullableNumber
+    baseRemediationMinutes: NullableNumber
+    adjustedRemediationMinutes: NullableNumber
+    filesWithAdjustedRemediation: NullableNumber
+  }
+  riskAndPriority: {
+    priorityCounts: Counts | null
+    evidenceStatusCounts: Counts | null
+    modelStatusCounts: Counts | null
+    interpretation: string | null
+  }
+  satd: {
+    stageStatus: string | null
+    totalComments: NullableNumber
+    typeCounts: Counts | null
+    averageConfidence: NullableNumber
+  }
+  architecture: {
+    stageStatus: string | null
+    dependencyEdges: NullableNumber
+    filesInCycles: NullableNumber
+    filesWithAdjustedRemediation: NullableNumber
+    baseRemediationMinutes: NullableNumber
+    adjustedRemediationMinutes: NullableNumber
+  }
+  forecast: {
+    status: string | null
+    count: NullableNumber
+    forecasts: { modelVersion: string | null; status: string | null; horizon: NullableNumber; horizonUnit: string | null; unavailableReason: string | null }[] | null
+  }
+  limitations: string[] | null
+  generatedAt: string | null
+}
+
+export type AnalysisResult = {
+  analysis: AnalysisView
+  schemaVersion: string | null
+  assessmentStatus: string | null
+  assessment: FinalAssessment | null
+  createdAt: string | null
+  updatedAt: string | null
+}
+
+export function getAnalysisResult(id: number, signal?: AbortSignal) {
+  return apiRequest<AnalysisResult>(`/api/analyses/${id}/result`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",

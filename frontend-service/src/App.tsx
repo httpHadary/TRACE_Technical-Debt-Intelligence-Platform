@@ -72,7 +72,7 @@ const router = createHashRouter([
           { path: "settings", Component: SettingsPage },
           { path: "cli", Component: CliPage },
           { path: "states", Component: States },
-          { path: "*", element: <Navigate to="/app/overview" replace /> },
+          { path: "*", element: <Navigate to="/app/repositories" replace /> },
         ],
       },
       { path: "*", element: <Navigate to="/" replace /> },

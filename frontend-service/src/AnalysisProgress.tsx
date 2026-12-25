@@ -89,7 +89,7 @@ export default function AnalysisProgress() {
       {analysis.status === "FAILED" && <ErrorState title="Analysis failed"
         desc={analysis.errorMessage ?? "The backend did not provide a failure reason."}
         actions={<Button size="sm" to="/app/repositories">Create a new analysis</Button>} />}
-      {analysis.status === "COMPLETED" && <Info2>The final assessment screen will be connected in Task 4.</Info2>}
+      {analysis.status === "COMPLETED" && <Button to="/app/overview">View results</Button>}
       {!terminal && !error && <Info2>Progress refreshes automatically every 5 seconds.</Info2>}
     </Card>}
     <Button variant="secondary" to={analysis ? `/app/history?repo=${encodeURIComponent(analysis.repository)}` : "/app/history"}>Analysis history</Button>

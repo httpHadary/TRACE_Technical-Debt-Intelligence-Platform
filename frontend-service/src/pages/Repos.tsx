@@ -42,7 +42,6 @@ import { Dialog, PrototypeNotice } from "../ui"
 import { usePrototype } from "../Prototype"
 import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "../integration"
 import { isRequestAborted } from "../api/client"
-import { Overview } from "./Insight"
 import CreateAnalysisDialog from "../CreateAnalysisDialog"
 import AnalysisProgress from "../AnalysisProgress"
 import {
@@ -586,7 +585,6 @@ export function RepoDetail() {
         }
       />
     )
-  if (repositoryCatalog[r.name]) return <Overview />
   return (
     <>
       <PageHeader

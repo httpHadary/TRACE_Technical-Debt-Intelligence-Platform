@@ -298,6 +298,7 @@ function lifecycleSummary(proposal: Proposal) {
 function SnapshotHistory({ repository }: { repository: string | null }) {
   const selectedId = useSelectedAnalysisId()
   const [page, setPage] = useState(0)
+  const [pageSize, setPageSize] = useState(20)
   const [data, setData] = useState<AnalysisPage | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -308,7 +309,7 @@ function SnapshotHistory({ repository }: { repository: string | null }) {
     setLoading(true)
     setError("")
     setData(null)
-    const request = repository ? getRepositoryAnalyses(repository, page, 20, controller.signal) : getAnalyses(page, 20, controller.signal)
+    const request = repository ? getRepositoryAnalyses(repository, page, pageSize, controller.signal) : getAnalyses(page, pageSize, controller.signal)
     request.then((result) => {
       if (controller.signal.aborted) return
       if (result.totalPages > 0 && page >= result.totalPages) {
@@ -321,7 +322,7 @@ function SnapshotHistory({ repository }: { repository: string | null }) {
         setError(failure instanceof Error ? failure.message : "Analysis history could not be loaded.")
     }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [page, revision, repository])
+  }, [page, pageSize, revision, repository])
 
   return <div className="space-y-4">
     <Card>
@@ -361,7 +362,15 @@ function SnapshotHistory({ repository }: { repository: string | null }) {
     </div>}
     {!loading && !error && data && data.totalPages > 0 && <div className="flex flex-wrap items-center justify-between gap-3">
       <span className="text-xs text-fg3">Page {data.page + 1} of {data.totalPages} · {data.totalElements} analyses</span>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-2 text-xs text-fg3">Per page
+          <select className="input !h-9 !w-auto" value={pageSize} onChange={(event) => {
+            setPage(0)
+            setPageSize(Number(event.target.value))
+          }}>
+            {[1, 5, 10, 20].map((size) => <option key={size} value={size}>{size}</option>)}
+          </select>
+        </label>
         <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((value) => value - 1)}>Previous</Button>
         <Button size="sm" variant="secondary" disabled={page + 1 >= data.totalPages} onClick={() => setPage((value) => value + 1)}>Next</Button>
       </div>
