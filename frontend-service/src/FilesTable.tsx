@@ -1,28 +1,41 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router"
+import { Link, useSearchParams } from "react-router"
 import { FileText } from "lucide-react"
 import { getAnalysisFiles, type AnalysisFilesPage, type FileSort } from "./api/analysis"
 import { useSelectedAnalysisId } from "./selectedAnalysis"
-import { Button, Empty, ErrorState, Info2, PageHeader } from "./ui"
+import { Button, Empty, ErrorState, Info2, PageHeader, Tabs } from "./ui"
 
 function metric(value: number | null | undefined, unit = "") {
   return typeof value === "number" && Number.isFinite(value) ? `${value.toLocaleString()}${unit}` : "Unavailable"
 }
 
+const views = {
+  Hotspots: { key: "hotspots", sort: "priority", description: "Review files ranked by the backend's review priority. Priority may be heuristic." },
+  "Debt Backlog": { key: "backlog", sort: "remediation", description: "Read-only file estimates, sorted by adjusted remediation effort." },
+  Evidence: { key: "evidence", sort: "path", description: "Open a file to inspect its Git, Sonar, architecture and SATD evidence." },
+} as const
+type FileView = keyof typeof views
+
 export default function FilesTable() {
   const id = useSelectedAnalysisId()
+  const [params, setParams] = useSearchParams()
+  const view = (Object.keys(views) as FileView[]).find((name) => views[name].key === params.get("view")) ?? "Evidence"
+  const config = views[view]
   return <>
-    <PageHeader eyebrow="Analysis results" title="Files" desc={id === null ? "Choose an analysis to view its files." : `Files in analysis #${id}`}
+    <PageHeader eyebrow="Analysis results / Files" title={view} desc={config.description}
       actions={id !== null ? <Button variant="secondary" to="/app/overview">Back to results</Button> : undefined} />
+    <div className="mb-4"><Tabs items={Object.keys(views) as FileView[]} value={view}
+      onChange={(next) => setParams({ view: views[next].key })} /></div>
+    {view === "Debt Backlog" && <div className="mb-4"><Info2>Assignment and completion tracking are unavailable for this file-based backlog.</Info2></div>}
     {id === null ? <Empty icon={<FileText size={24} />} title="No analysis selected" desc="Select an analysis from History."
-      cta={<Button to="/app/history">Open analysis history</Button>} /> : <FilesForAnalysis key={id} id={id} />}
+      cta={<Button to="/app/history">Open analysis history</Button>} /> : <FilesForAnalysis key={`${id}-${view}`} id={id} initialSort={config.sort} viewKey={config.key} />}
   </>
 }
 
-function FilesForAnalysis({ id }: { id: number }) {
+function FilesForAnalysis({ id, initialSort, viewKey }: { id: number; initialSort: FileSort; viewKey: string }) {
   const [page, setPage] = useState(0)
   const [size, setSize] = useState(20)
-  const [sort, setSort] = useState<FileSort>("priority")
+  const [sort, setSort] = useState<FileSort>(initialSort)
   const [revision, setRevision] = useState(0)
   const [data, setData] = useState<AnalysisFilesPage | null>(null)
   const [loading, setLoading] = useState(true)
@@ -74,7 +87,7 @@ function FilesForAnalysis({ id }: { id: number }) {
         <table className="tbl min-w-[900px]">
           <thead><tr><th>File path</th><th>Language</th><th>Review priority</th><th>Risk score</th><th>Adjusted effort</th><th>Complexity</th><th>Code smells</th><th>Commits · 90d</th></tr></thead>
           <tbody>{data.items.map((file) => <tr key={file.fileId}>
-            <td className="mono break-all text-xs font-semibold text-fg"><Link className="text-accent underline decoration-transparent hover:decoration-current" to={`/app/files/${file.fileId}`}>{file.path}</Link></td>
+            <td className="mono break-all text-xs font-semibold text-fg"><Link className="text-accent underline decoration-transparent hover:decoration-current" to={`/app/files/${file.fileId}?view=${viewKey}`}>{file.path}</Link></td>
             <td className="text-xs">{file.language ?? "Unavailable"}</td>
             <td><div>{file.risk?.priority ?? "Unavailable"}</div>
               {file.risk?.priorityStatus && <div className="text-xs text-fg3">{file.risk.priorityStatus === "HEURISTIC" ? "Heuristic" : file.risk.priorityStatus}</div>}

@@ -4,22 +4,16 @@ import { Landing, Login } from "./pages/Public"
 import { Repositories, RepoDetail, Configure, Monitor } from "./pages/Repos"
 import {
   Overview,
-  Hotspots,
-  Backlog,
-  DebtDetail,
-  Evidence,
 } from "./pages/Insight"
 import Architecture from "./LiveArchitecture"
 import FilesTable from "./FilesTable"
 import FileDetails from "./FileDetails"
 import SatdComments from "./SatdComments"
 import DebtTrend from "./DebtTrend"
+import { AnalysisRecord, CompareAnalyses, PrototypeWorkspace, UnavailableFeature } from "./LiveResultViews"
 import {
-  Compare,
   Remediation,
   History,
-  SnapshotDetail,
-  AiDetail,
 } from "./pages/History"
 import {
   SettingsPage,
@@ -29,7 +23,6 @@ import {
   States,
 } from "./pages/Misc"
 import Assistant from "./Assistant"
-import FutureOutlook from "./Intelligence"
 
 const router = createHashRouter([
   {
@@ -50,26 +43,26 @@ const router = createHashRouter([
           { path: "configure", Component: Configure },
           { path: "monitor", Component: Monitor },
           { path: "overview", Component: Overview },
-          { path: "hotspots", Component: Hotspots },
-          { path: "backlog", Component: Backlog },
-          { path: "debt/:id", Component: DebtDetail },
-          { path: "evidence", Component: Evidence },
+          { path: "hotspots", element: <Navigate to="/app/files?view=hotspots" replace /> },
+          { path: "backlog", element: <Navigate to="/app/files?view=backlog" replace /> },
+          { path: "debt/:id", element: <UnavailableFeature title="Debt item unavailable">Individual backlog items are not available from the analysis API. Open file evidence from the backlog.</UnavailableFeature> },
+          { path: "evidence", element: <Navigate to="/app/files?view=evidence" replace /> },
           { path: "architecture", element: <Architecture /> },
           { path: "files", Component: FilesTable },
           { path: "files/:fileId", Component: FileDetails },
           { path: "satd", Component: SatdComments },
           { path: "evolution", Component: DebtTrend },
-          { path: "outlook", Component: FutureOutlook },
-          { path: "compare", Component: Compare },
-          { path: "assistant", Component: Assistant },
-          { path: "remediation", Component: Remediation },
+          { path: "outlook", element: <Navigate to="/app/evolution" replace /> },
+          { path: "compare", Component: CompareAnalyses },
+          { path: "assistant", element: <PrototypeWorkspace><Assistant /></PrototypeWorkspace> },
+          { path: "remediation", element: <PrototypeWorkspace><Remediation /></PrototypeWorkspace> },
           { path: "history", Component: History },
-          { path: "history/:id", Component: SnapshotDetail },
+          { path: "history/:id", Component: AnalysisRecord },
           {
             path: "ai",
             element: <Navigate to="/app/history?view=ai" replace />,
           },
-          { path: "ai/:id", Component: AiDetail },
+          { path: "ai/:id", element: <UnavailableFeature title="AI analysis record unavailable">The analysis API does not expose archived AI records.</UnavailableFeature> },
           {
             path: "activity",
             element: <Navigate to="/app/history?view=activity" replace />,

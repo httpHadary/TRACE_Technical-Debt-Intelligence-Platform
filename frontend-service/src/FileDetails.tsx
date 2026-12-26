@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router"
+import { useParams, useSearchParams } from "react-router"
 import { FileText } from "lucide-react"
 import { getAnalysisFile, type AnalysisFileDetail } from "./api/analysis"
 import { useSelectedAnalysisId } from "./selectedAnalysis"
@@ -18,17 +18,20 @@ function Metrics({ items }: { items: [string, string][] }) {
 export default function FileDetails() {
   const id = useSelectedAnalysisId()
   const { fileId: rawFileId } = useParams()
+  const [params] = useSearchParams()
+  const view = params.get("view")
+  const backToFiles = view && ["hotspots", "backlog", "evidence"].includes(view) ? `/app/files?view=${view}` : "/app/files"
   const fileId = Number(rawFileId)
   if (id === null) return <Empty icon={<FileText size={24} />} title="No analysis selected"
     desc="Select an analysis from History to view file details."
     cta={<Button to="/app/history">Open analysis history</Button>} />
   if (!rawFileId || !/^\d+$/.test(rawFileId) || !Number.isSafeInteger(fileId) || fileId <= 0)
     return <Empty icon={<FileText size={24} />} title="Invalid file ID" desc="Return to the files table to select a file."
-      cta={<Button to="/app/files">Back to files</Button>} />
-  return <FileForAnalysis key={`${id}-${fileId}`} id={id} fileId={fileId} />
+      cta={<Button to={backToFiles}>Back to files</Button>} />
+  return <FileForAnalysis key={`${id}-${fileId}`} id={id} fileId={fileId} backToFiles={backToFiles} />
 }
 
-function FileForAnalysis({ id, fileId }: { id: number; fileId: number }) {
+function FileForAnalysis({ id, fileId, backToFiles }: { id: number; fileId: number; backToFiles: string }) {
   const [data, setData] = useState<AnalysisFileDetail | null>(null)
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(true)
@@ -48,7 +51,7 @@ function FileForAnalysis({ id, fileId }: { id: number; fileId: number }) {
 
   return <>
     <PageHeader eyebrow={`Analysis #${id} · File details`} title={data?.file.path ?? "File details"}
-      desc={data?.file.language ?? undefined} actions={<Button variant="secondary" to="/app/files">Back to files</Button>} />
+      desc={data?.file.language ?? undefined} actions={<Button variant="secondary" to={backToFiles}>Back to files</Button>} />
     {loading ? <p role="status" className="text-sm text-fg2">Loading file details…</p> :
       error ? <ErrorState title="File details unavailable" desc={error}
         actions={<Button size="sm" onClick={() => setRevision((value) => value + 1)}>Retry</Button>} /> :

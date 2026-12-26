@@ -1,4 +1,4 @@
-import { useRepositoryData } from "./RepositoryData"
+import { useSelectedAnalysisId } from "./selectedAnalysis"
 import { createContext, useContext, useEffect, useState } from "react"
 import {
   NavLink,
@@ -42,7 +42,7 @@ import {
 } from "lucide-react"
 import { Logo } from "./pages/Public"
 import { ToastProvider, cx, SrcChip, Dialog, Button, Empty } from "./ui"
-import { debts, snapshots, type repos as repositoryRecords } from "./data"
+import { type repos as repositoryRecords } from "./data"
 import { PrototypeProvider, usePrototype } from "./Prototype"
 import { AssistantEntry } from "./Assistant"
 import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "./integration"
@@ -89,16 +89,13 @@ const main: { to: string; l: string; i: typeof History; disabled?: boolean }[] =
   { to: "repositories", l: "Repositories", i: FolderGit2 },
   { to: "history", l: "Analysis history", i: History },
   { to: "monitor", l: "Analysis progress", i: Activity },
-  { to: "backlog", l: "Debt Backlog", i: ListChecks },
   { to: "remediation", l: "Remediation", i: ShieldCheck },
   { to: "assistant", l: "AI Assistant", i: Sparkles },
-  { to: "hotspots", l: "Hotspots", i: Flame },
   { to: "architecture", l: "Architecture", i: Network },
   { to: "satd", l: "SATD Comments", i: FileText },
   { to: "evolution", l: "Evolution", i: TrendingUp },
 ]
 const more = [
-  { to: "evidence", l: "Evidence", i: Fingerprint },
   { to: "compare", l: "Compare", i: GitCompare },
   { to: "outlook", l: "Future outlook", i: TrendingUp },
 ]
@@ -158,7 +155,6 @@ function repositoryContext(
 }
 
 function Palette({ onClose }: { onClose: () => void }) {
-  const { debts, snapshots, archNodes } = useRepositoryData()
   const { store, selectRepository } = usePrototype()
   const repos = store.repositories
   const [q, setQ] = useState("")
@@ -169,27 +165,13 @@ function Palette({ onClose }: { onClose: () => void }) {
       n: r.name,
       to: `/app/repositories/${r.name}`,
     })),
-    ...debts.map((d) => ({
-      t: "Debt item",
-      n: `${d.id} · ${d.file}`,
-      to: `/app/debt/${d.id}`,
-    })),
-    ...debts.map((d) => ({ t: "File", n: d.file, to: "/app/files" })),
-    ...[...new Set(archNodes.map((node) => node.cl))].map((m) => ({
-      t: "Module",
-      n: m,
-      to: "/app/architecture",
-    })),
-    {
-      t: "Evidence",
-      n: `Cognitive complexity · ${debts[0].file}`,
-      to: "/app/evidence",
-    },
-    ...snapshots.map((s) => ({
-      t: "Snapshot",
-      n: `#${s.id} · ${s.commit}`,
-      to: `/app/history/${s.id}`,
-    })),
+    ...main.map((item) => ({ t: "Page", n: item.l, to: `/app/${item.to}` })),
+    { t: "Page", n: "Files", to: "/app/files" },
+    { t: "Page", n: "SATD Comments", to: "/app/satd" },
+    { t: "Page", n: "File evidence", to: "/app/files?view=evidence" },
+    { t: "Page", n: "Hotspots", to: "/app/files?view=hotspots" },
+    { t: "Page", n: "Debt Backlog", to: "/app/files?view=backlog" },
+    { t: "Page", n: "Compare analyses", to: "/app/compare" },
   ]
     .filter(
       (x) =>
@@ -197,7 +179,7 @@ function Palette({ onClose }: { onClose: () => void }) {
     )
     .slice(0, 9)
   return (
-    <Dialog title="Search repository evidence" onClose={onClose}>
+    <Dialog title="Search repositories and pages" onClose={onClose}>
       <div className="w-full overflow-hidden">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search size={16} className="text-fg3" />
@@ -206,7 +188,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && onClose()}
-            placeholder="Search repositories, files, debt items, modules, evidence, snapshots"
+            placeholder="Search repositories and pages"
             className="h-14 w-full bg-transparent outline-none placeholder:text-fg3"
           />
         </div>
@@ -316,16 +298,7 @@ function Nav({
               <div className="mono break-all text-xs font-semibold">
                 {repository.name}
               </div>
-              <div className="mt-1 text-[11px] text-fg3">
-                Viewing project data for this repository
-              </div>
-              <div className="mono mt-1 flex items-center gap-1.5 text-[11px] text-fg3">
-                <GitBranch size={11} />
-                {location.pathname === "/app/monitor"
-                  ? store.analysis.branch
-                  : repository.branch}{" "}
-                · {repository.snapshot}
-              </div>
+              <div className="mt-1 text-[11px] text-fg3">Choose a repository</div>
             </div>
             <ChevronDown
               size={16}
@@ -416,7 +389,7 @@ function Nav({
 }
 
 export function AppShell() {
-  const { snapshots, repository: evidenceRepository } = useRepositoryData()
+  const selectedAnalysis = useSelectedAnalysisId()
   const [open, setOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [pal, setPal] = useState(false)
@@ -477,14 +450,15 @@ export function AppShell() {
   if (!store.authenticated) return <Navigate to="/" replace />
   const liveRepositoryDirectory =
     hasServiceConnection && loc.pathname === "/app/repositories"
-  const analysisHistory = loc.pathname === "/app/history"
+  const analysisHistory = loc.pathname === "/app/history" || loc.pathname.startsWith("/app/history/")
   const analysisProgress = loc.pathname === "/app/monitor"
   const analysisOverview = loc.pathname === "/app/overview"
   const analysisFiles = loc.pathname === "/app/files" || loc.pathname.startsWith("/app/files/")
   const analysisArchitecture = loc.pathname === "/app/architecture"
   const analysisComments = loc.pathname === "/app/satd"
   const analysisTrend = loc.pathname === "/app/evolution"
-  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles && !analysisArchitecture && !analysisComments && !analysisTrend)
+  const analysisAuxiliary = /^\/app\/(hotspots|backlog|evidence|compare|debt\/[^/]+)(\/|$)/.test(loc.pathname)
+  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles && !analysisArchitecture && !analysisComments && !analysisTrend && !analysisAuxiliary)
     return (
       <Empty
         icon={<FolderGit2 />}
@@ -514,9 +488,6 @@ export function AppShell() {
   const hasRepository =
     repos.some((item) => item.name === store.analysis.target) &&
     !store.removed.includes(store.analysis.target)
-  if (hasRepository && !analysisFiles && !analysisArchitecture && !analysisComments && !analysisTrend && evidenceRepository.name !== store.analysis.target &&
-      !["/app/repositories", "/app/settings", "/app/cli", "/app/states", "/app/monitor", "/app/history", "/app/overview", "/app/files"].includes(loc.pathname))
-    return <Empty icon={<FolderGit2 />} title="Repository evidence required" desc={`${repository.name} has no loaded evidence snapshot. Analysis APIs are not integrated yet.`} cta={<><Button disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/monitor?run=1">Run analysis</Button><Button variant="secondary" to="/app/repositories">Repositories</Button></>} />
   if ((loc.pathname.startsWith("/app/repositories/") || new URLSearchParams(loc.search).has("repository")) && repository.name !== store.analysis.target && !store.removed.includes(repository.name))
     return <Empty icon={<FolderGit2 />} title="Opening repository" desc={`${repository.name} · loading repository context`} />
   return (
@@ -602,30 +573,9 @@ export function AppShell() {
                 ? store.analysis.branch
                 : repository.branch}
             </span>
-            {snapshots.length ? (
-              <select
-                aria-label="Inspect analysis snapshot"
-                className={sel}
-                value={
-                  loc.pathname.startsWith("/app/history/")
-                    ? loc.pathname.split("/").pop()
-                    : repository.snapshot
-                }
-                onChange={(event) =>
-                  navigate(`/app/history/${event.target.value}`)
-                }
-              >
-                {[...snapshots].reverse().map((s) => (
-                  <option key={s.id} value={s.id}>
-                    #{s.id} · {s.date}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <span className="mono text-xs text-fg3">
-                {repository.snapshot} · summary only
-              </span>
-            )}
+            <Link className="mono text-xs text-accent" to="/app/history">
+              {selectedAnalysis === null ? "Select analysis" : `Analysis #${selectedAnalysis}`}
+            </Link>
             </div>
           ) : (
             <span className="hidden text-xs text-fg2 md:inline">
@@ -663,7 +613,7 @@ export function AppShell() {
             className="fade-up mx-auto w-full max-w-[1440px] px-4 py-6 md:px-8 lg:px-12"
           >
             <BackBar pathname={loc.pathname} />
-              {!repositoryPage && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles && !analysisArchitecture && !analysisComments && !analysisTrend &&
+              {!repositoryPage && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles && !analysisArchitecture && !analysisComments && !analysisTrend && !analysisAuxiliary &&
             !hasRepository ? (
               <Empty
                 icon={<FolderGit2 />}

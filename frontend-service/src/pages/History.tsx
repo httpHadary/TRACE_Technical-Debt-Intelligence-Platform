@@ -18,6 +18,7 @@ import { usePrototype, type Proposal } from "../Prototype"
 import { OutlookPanel } from "../Intelligence"
 import { getAnalyses, getRepositoryAnalyses, type AnalysisPage } from "../api/analysis"
 import { selectAnalysis, useSelectedAnalysisId } from "../selectedAnalysis"
+import { UnavailableFeature } from "../LiveResultViews"
 import {
   Button,
   Card,
@@ -1026,11 +1027,11 @@ export function History() {
       />
       {view === "Snapshots" ? (
         <SnapshotHistory key={repository ?? "all"} repository={repository} />
-      ) : view === "AI Analysis" ? (
-        <AiHistory />
-      ) : (
-        <Activity />
-      )}
+        ) : view === "AI Analysis" ? (
+          <UnavailableFeature title="AI analysis history unavailable">Archived AI analyses are outside the current analysis API.</UnavailableFeature>
+        ) : (
+          <UnavailableFeature title="Activity log unavailable">The analysis API does not provide an activity log.</UnavailableFeature>
+        )}
     </>
   )
 }
