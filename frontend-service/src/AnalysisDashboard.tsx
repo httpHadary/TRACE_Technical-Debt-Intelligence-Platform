@@ -133,7 +133,8 @@ function Assessment({ id }: { id: number }) {
     </Card>}
     <div className="flex flex-wrap gap-2">
       <Button to="/app/files">View files</Button>
-        <Button variant="secondary" to="/app/architecture">View dependency graph</Button>
+      <Button variant="secondary" to="/app/architecture">View dependency graph</Button>
+      <Button variant="secondary" to="/app/satd">View SATD comments</Button>
       <Button variant="secondary" to="/app/monitor">View analysis progress</Button>
     </div>
   </div>

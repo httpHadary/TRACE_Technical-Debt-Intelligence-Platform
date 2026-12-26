@@ -246,6 +246,35 @@ export function getAnalysisDependencies(id: number, signal?: AbortSignal) {
   return apiRequest<AnalysisDependencies>(`/api/analyses/${id}/dependencies`, { signal, cache: "no-store" })
 }
 
+export const satdTypes = ["DESIGN", "REQUIREMENT", "DEFECT", "TEST", "DOCUMENTATION"] as const
+
+export type AnalysisCommentsPage = {
+  analysisId: number
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+  items: {
+    commentId: number
+    fileId: number
+    path: string
+    fileName: string | null
+    lineStart: number | null
+    lineEnd: number | null
+    commentText: string | null
+    satdType: string | null
+    confidence: number | null
+    modelVersion: string | null
+  }[]
+}
+
+export function getAnalysisComments(id: number, page: number, size: number, fileId: number | null, type: string, signal?: AbortSignal) {
+  const query = new URLSearchParams({ page: String(page), size: String(size) })
+  if (fileId !== null) query.set("fileId", String(fileId))
+  if (type) query.set("type", type)
+  return apiRequest<AnalysisCommentsPage>(`/api/analyses/${id}/comments?${query}`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",

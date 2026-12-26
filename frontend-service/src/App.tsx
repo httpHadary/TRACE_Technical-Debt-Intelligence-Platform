@@ -12,6 +12,7 @@ import {
 import Architecture from "./LiveArchitecture"
 import FilesTable from "./FilesTable"
 import FileDetails from "./FileDetails"
+import SatdComments from "./SatdComments"
 import {
   Evolution,
   Compare,
@@ -56,6 +57,7 @@ const router = createHashRouter([
           { path: "architecture", element: <Architecture /> },
           { path: "files", Component: FilesTable },
           { path: "files/:fileId", Component: FileDetails },
+          { path: "satd", Component: SatdComments },
           { path: "evolution", Component: Evolution },
           { path: "outlook", Component: FutureOutlook },
           { path: "compare", Component: Compare },
