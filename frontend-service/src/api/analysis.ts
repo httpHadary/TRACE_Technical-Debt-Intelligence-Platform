@@ -214,6 +214,38 @@ export function getAnalysisFile(id: number, fileId: number, signal?: AbortSignal
   return apiRequest<AnalysisFileDetail>(`/api/analyses/${id}/files/${fileId}`, { signal, cache: "no-store" })
 }
 
+export type AnalysisDependencies = {
+  analysisId: number
+  totalNodes: number
+  totalEdges: number
+  nodes: {
+    fileId: number
+    path: string
+    fileName: string | null
+    language: string | null
+    sccId: number | null
+    sccSize: number | null
+  }[]
+  edges: {
+    dependencyId: number
+    sourceFileId: number
+    targetFileId: number
+    dependencyCount: number
+    dependencyTypes: string[] | null
+    weight: number | null
+    cyclic: boolean | null
+    pointingUpwards: boolean | null
+    sourceDeclarations: string[] | null
+    targetDeclarations: string[] | null
+    sourceKinds: string[] | null
+    targetKinds: string[] | null
+  }[]
+}
+
+export function getAnalysisDependencies(id: number, signal?: AbortSignal) {
+  return apiRequest<AnalysisDependencies>(`/api/analyses/${id}/dependencies`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",

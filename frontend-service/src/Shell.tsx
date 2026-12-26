@@ -85,8 +85,10 @@ export function Root() {
 }
 
 const main: { to: string; l: string; i: typeof History; disabled?: boolean }[] = [
+  { to: "overview", l: "Overview", i: LayoutDashboard },
   { to: "repositories", l: "Repositories", i: FolderGit2 },
   { to: "history", l: "Analysis history", i: History },
+  { to: "monitor", l: "Analysis progress", i: Activity },
   { to: "backlog", l: "Debt Backlog", i: ListChecks },
   { to: "remediation", l: "Remediation", i: ShieldCheck },
   { to: "assistant", l: "AI Assistant", i: Sparkles },
@@ -104,7 +106,6 @@ const more = [
 function sectionFor(pathname: string) {
   if (pathname.startsWith("/app/debt/")) return "backlog"
   if (/^\/app\/(history\/|ai\/)/.test(pathname)) return "history"
-  if (pathname === "/app/monitor") return "history"
   if (/^\/app\/(repositories\/|configure)/.test(pathname))
     return "repositories"
   return null
@@ -479,7 +480,8 @@ export function AppShell() {
   const analysisProgress = loc.pathname === "/app/monitor"
   const analysisOverview = loc.pathname === "/app/overview"
   const analysisFiles = loc.pathname === "/app/files" || loc.pathname.startsWith("/app/files/")
-  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles)
+  const analysisArchitecture = loc.pathname === "/app/architecture"
+  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles && !analysisArchitecture)
     return (
       <Empty
         icon={<FolderGit2 />}
@@ -509,7 +511,7 @@ export function AppShell() {
   const hasRepository =
     repos.some((item) => item.name === store.analysis.target) &&
     !store.removed.includes(store.analysis.target)
-  if (hasRepository && !analysisFiles && evidenceRepository.name !== store.analysis.target &&
+  if (hasRepository && !analysisFiles && !analysisArchitecture && evidenceRepository.name !== store.analysis.target &&
       !["/app/repositories", "/app/settings", "/app/cli", "/app/states", "/app/monitor", "/app/history", "/app/overview", "/app/files"].includes(loc.pathname))
     return <Empty icon={<FolderGit2 />} title="Repository evidence required" desc={`${repository.name} has no loaded evidence snapshot. Analysis APIs are not integrated yet.`} cta={<><Button disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/monitor?run=1">Run analysis</Button><Button variant="secondary" to="/app/repositories">Repositories</Button></>} />
   if ((loc.pathname.startsWith("/app/repositories/") || new URLSearchParams(loc.search).has("repository")) && repository.name !== store.analysis.target && !store.removed.includes(repository.name))
@@ -658,7 +660,7 @@ export function AppShell() {
             className="fade-up mx-auto w-full max-w-[1440px] px-4 py-6 md:px-8 lg:px-12"
           >
             <BackBar pathname={loc.pathname} />
-            {!repositoryPage && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles &&
+            {!repositoryPage && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles && !analysisArchitecture &&
             !hasRepository ? (
               <Empty
                 icon={<FolderGit2 />}

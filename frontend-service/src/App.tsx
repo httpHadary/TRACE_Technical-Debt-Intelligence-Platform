@@ -9,7 +9,7 @@ import {
   DebtDetail,
   Evidence,
 } from "./pages/Insight"
-import { Architecture } from "./pages/Arch"
+import Architecture from "./LiveArchitecture"
 import FilesTable from "./FilesTable"
 import FileDetails from "./FileDetails"
 import {
