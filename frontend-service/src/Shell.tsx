@@ -478,7 +478,7 @@ export function AppShell() {
   const analysisHistory = loc.pathname === "/app/history"
   const analysisProgress = loc.pathname === "/app/monitor"
   const analysisOverview = loc.pathname === "/app/overview"
-  const analysisFiles = loc.pathname === "/app/files"
+  const analysisFiles = loc.pathname === "/app/files" || loc.pathname.startsWith("/app/files/")
   if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles)
     return (
       <Empty
@@ -509,7 +509,7 @@ export function AppShell() {
   const hasRepository =
     repos.some((item) => item.name === store.analysis.target) &&
     !store.removed.includes(store.analysis.target)
-  if (hasRepository && evidenceRepository.name !== store.analysis.target &&
+  if (hasRepository && !analysisFiles && evidenceRepository.name !== store.analysis.target &&
       !["/app/repositories", "/app/settings", "/app/cli", "/app/states", "/app/monitor", "/app/history", "/app/overview", "/app/files"].includes(loc.pathname))
     return <Empty icon={<FolderGit2 />} title="Repository evidence required" desc={`${repository.name} has no loaded evidence snapshot. Analysis APIs are not integrated yet.`} cta={<><Button disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/monitor?run=1">Run analysis</Button><Button variant="secondary" to="/app/repositories">Repositories</Button></>} />
   if ((loc.pathname.startsWith("/app/repositories/") || new URLSearchParams(loc.search).has("repository")) && repository.name !== store.analysis.target && !store.removed.includes(repository.name))

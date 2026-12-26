@@ -165,6 +165,55 @@ export function getAnalysisFiles(id: number, page: number, size: number, sort: F
   return apiRequest<AnalysisFilesPage>(`/api/analyses/${id}/files?${query}`, { signal, cache: "no-store" })
 }
 
+export type AnalysisFileDetail = {
+  analysisId: number
+  file: AnalysisFile
+  gitDetails: {
+    commitCount: number | null
+    linesAdded: number | null
+    linesDeleted: number | null
+    codeChurn: number | null
+    contributorsCount: number | null
+    windowDays: number | null
+    commits21d: number | null
+    commits30d: number | null
+    commits90d: number | null
+    commits180d: number | null
+  } | null
+  sonarDetails: {
+    bugs: number | null
+    codeSmells: number | null
+    violations: number | null
+    sqaleIndex: number | null
+    technicalDebtDensity: number | null
+    ncloc: number | null
+    lines: number | null
+    commentLines: number | null
+    complexity: number | null
+    cognitiveComplexity: number | null
+    duplicatedLinesDensity: number | null
+  } | null
+  architectureDetails: {
+    incomingDependencies: number | null
+    outgoingDependencies: number | null
+    sccId: number | null
+    sccSize: number | null
+  } | null
+  satdComments: {
+    commentId: number
+    lineStart: number | null
+    lineEnd: number | null
+    commentText: string | null
+    satdType: string | null
+    confidence: number | null
+    modelVersion: string | null
+  }[] | null
+}
+
+export function getAnalysisFile(id: number, fileId: number, signal?: AbortSignal) {
+  return apiRequest<AnalysisFileDetail>(`/api/analyses/${id}/files/${fileId}`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",

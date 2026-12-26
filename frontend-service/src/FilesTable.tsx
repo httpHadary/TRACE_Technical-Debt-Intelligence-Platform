@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router"
 import { FileText } from "lucide-react"
 import { getAnalysisFiles, type AnalysisFilesPage, type FileSort } from "./api/analysis"
 import { useSelectedAnalysisId } from "./selectedAnalysis"
@@ -73,7 +74,7 @@ function FilesForAnalysis({ id }: { id: number }) {
         <table className="tbl min-w-[900px]">
           <thead><tr><th>File path</th><th>Language</th><th>Review priority</th><th>Risk score</th><th>Adjusted effort</th><th>Complexity</th><th>Code smells</th><th>Commits · 90d</th></tr></thead>
           <tbody>{data.items.map((file) => <tr key={file.fileId}>
-            <td className="mono break-all text-xs font-semibold text-fg">{file.path}</td>
+            <td className="mono break-all text-xs font-semibold text-fg"><Link className="text-accent underline decoration-transparent hover:decoration-current" to={`/app/files/${file.fileId}`}>{file.path}</Link></td>
             <td className="text-xs">{file.language ?? "Unavailable"}</td>
             <td><div>{file.risk?.priority ?? "Unavailable"}</div>
               {file.risk?.priorityStatus && <div className="text-xs text-fg3">{file.risk.priorityStatus === "HEURISTIC" ? "Heuristic" : file.risk.priorityStatus}</div>}
