@@ -10,6 +10,7 @@ import {
   Evidence,
 } from "./pages/Insight"
 import { Architecture } from "./pages/Arch"
+import FilesTable from "./FilesTable"
 import {
   Evolution,
   Compare,
@@ -52,7 +53,7 @@ const router = createHashRouter([
           { path: "debt/:id", Component: DebtDetail },
           { path: "evidence", Component: Evidence },
           { path: "architecture", element: <Architecture /> },
-          { path: "files", element: <Architecture files /> },
+          { path: "files", Component: FilesTable },
           { path: "evolution", Component: Evolution },
           { path: "outlook", Component: FutureOutlook },
           { path: "compare", Component: Compare },

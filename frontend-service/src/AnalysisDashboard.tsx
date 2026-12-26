@@ -131,6 +131,9 @@ function Assessment({ id }: { id: number }) {
       <CardTitle title="Assessment limitations" />
       <ul className="list-disc space-y-1 pl-5 text-sm text-fg2">{assessment.limitations.map((item) => <li key={item}>{item}</li>)}</ul>
     </Card>}
-    <Button variant="secondary" to="/app/monitor">View analysis progress</Button>
+    <div className="flex flex-wrap gap-2">
+      <Button to="/app/files">View files</Button>
+      <Button variant="secondary" to="/app/monitor">View analysis progress</Button>
+    </div>
   </div>
 }

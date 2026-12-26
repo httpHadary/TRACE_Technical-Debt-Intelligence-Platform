@@ -107,7 +107,6 @@ function sectionFor(pathname: string) {
   if (pathname === "/app/monitor") return "history"
   if (/^\/app\/(repositories\/|configure)/.test(pathname))
     return "repositories"
-  if (pathname === "/app/files") return "architecture"
   return null
 }
 
@@ -479,7 +478,8 @@ export function AppShell() {
   const analysisHistory = loc.pathname === "/app/history"
   const analysisProgress = loc.pathname === "/app/monitor"
   const analysisOverview = loc.pathname === "/app/overview"
-  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview)
+  const analysisFiles = loc.pathname === "/app/files"
+  if (!repository && !liveRepositoryDirectory && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles)
     return (
       <Empty
         icon={<FolderGit2 />}
@@ -510,7 +510,7 @@ export function AppShell() {
     repos.some((item) => item.name === store.analysis.target) &&
     !store.removed.includes(store.analysis.target)
   if (hasRepository && evidenceRepository.name !== store.analysis.target &&
-      !["/app/repositories", "/app/settings", "/app/cli", "/app/states", "/app/monitor", "/app/history", "/app/overview"].includes(loc.pathname))
+      !["/app/repositories", "/app/settings", "/app/cli", "/app/states", "/app/monitor", "/app/history", "/app/overview", "/app/files"].includes(loc.pathname))
     return <Empty icon={<FolderGit2 />} title="Repository evidence required" desc={`${repository.name} has no loaded evidence snapshot. Analysis APIs are not integrated yet.`} cta={<><Button disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to="/app/monitor?run=1">Run analysis</Button><Button variant="secondary" to="/app/repositories">Repositories</Button></>} />
   if ((loc.pathname.startsWith("/app/repositories/") || new URLSearchParams(loc.search).has("repository")) && repository.name !== store.analysis.target && !store.removed.includes(repository.name))
     return <Empty icon={<FolderGit2 />} title="Opening repository" desc={`${repository.name} · loading repository context`} />
@@ -658,7 +658,7 @@ export function AppShell() {
             className="fade-up mx-auto w-full max-w-[1440px] px-4 py-6 md:px-8 lg:px-12"
           >
             <BackBar pathname={loc.pathname} />
-            {!repositoryPage && !analysisHistory && !analysisProgress && !analysisOverview &&
+            {!repositoryPage && !analysisHistory && !analysisProgress && !analysisOverview && !analysisFiles &&
             !hasRepository ? (
               <Empty
                 icon={<FolderGit2 />}

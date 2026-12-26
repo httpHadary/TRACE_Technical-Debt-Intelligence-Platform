@@ -123,6 +123,48 @@ export function getAnalysisResult(id: number, signal?: AbortSignal) {
   return apiRequest<AnalysisResult>(`/api/analyses/${id}/result`, { signal, cache: "no-store" })
 }
 
+export type FileSort = "priority" | "remediation" | "path"
+
+export type AnalysisFile = {
+  fileId: number
+  path: string
+  fileName: string | null
+  language: string | null
+  risk: {
+    priority: string | null
+    priorityStatus: string | null
+    evidenceStatus: string | null
+    modelStatus: string | null
+    riskScore: number | null
+    riskLevel: string | null
+    priorityScore: number | null
+    priorityRank: number | null
+    modelVersion: string | null
+    reason: string | null
+  } | null
+  remediation: { baseMinutes: number | null; adjustedMinutes: number | null } | null
+  metrics: {
+    git: { commits90d: number | null; linesAdded: number | null; linesDeleted: number | null; codeChurn: number | null; contributorsCount: number | null } | null
+    sonar: { bugs: number | null; vulnerabilities: number | null; codeSmells: number | null; violations: number | null; sqaleIndex: number | null; ncloc: number | null; complexity: number | null; cognitiveComplexity: number | null; duplicatedLinesDensity: number | null } | null
+    architecture: { incomingDependencies: number | null; outgoingDependencies: number | null; sccId: number | null; sccSize: number | null } | null
+  } | null
+}
+
+export type AnalysisFilesPage = {
+  analysisId: number
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+  sort: FileSort
+  items: AnalysisFile[]
+}
+
+export function getAnalysisFiles(id: number, page: number, size: number, sort: FileSort, signal?: AbortSignal) {
+  const query = new URLSearchParams({ page: String(page), size: String(size), sort })
+  return apiRequest<AnalysisFilesPage>(`/api/analyses/${id}/files?${query}`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",
