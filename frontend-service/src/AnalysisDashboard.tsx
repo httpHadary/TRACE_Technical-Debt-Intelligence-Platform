@@ -135,6 +135,7 @@ function Assessment({ id }: { id: number }) {
       <Button to="/app/files">View files</Button>
       <Button variant="secondary" to="/app/architecture">View dependency graph</Button>
       <Button variant="secondary" to="/app/satd">View SATD comments</Button>
+      <Button variant="secondary" to="/app/evolution">View debt trend</Button>
       <Button variant="secondary" to="/app/monitor">View analysis progress</Button>
     </div>
   </div>

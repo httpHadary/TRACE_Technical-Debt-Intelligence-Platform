@@ -275,6 +275,36 @@ export function getAnalysisComments(id: number, page: number, size: number, file
   return apiRequest<AnalysisCommentsPage>(`/api/analyses/${id}/comments?${query}`, { signal, cache: "no-store" })
 }
 
+export type AnalysisDebtTrend = {
+  analysisId: number
+  unit: string | null
+  currentSnapshot: { value: number | null; measuredAt: string | null; revision: string | null } | null
+  historical: {
+    status: string | null
+    points: { analysisId: number; value: number | null; measuredAt: string | null; revision: string | null; revisionIndex: number | null }[] | null
+  } | null
+  forecasts: {
+    status: string | null
+    points: {
+      horizonUnit: string | null
+      horizon: number
+      endpointRevisionIndex: number | null
+      endpointUtc: string | null
+      predictedValue: number | null
+      predictedChange: number | null
+      intervalLower: number | null
+      intervalUpper: number | null
+      status: string | null
+      unavailableReason: string | null
+      modelVersion: string | null
+    }[] | null
+  } | null
+}
+
+export function getAnalysisDebtTrend(id: number, signal?: AbortSignal) {
+  return apiRequest<AnalysisDebtTrend>(`/api/analyses/${id}/debt-trend`, { signal, cache: "no-store" })
+}
+
 export function createAnalysis(request: AnalysisRequest, idempotencyKey: string, signal?: AbortSignal) {
   return apiRequest<AnalysisView>("/api/analyses", {
     method: "POST",
