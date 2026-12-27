@@ -1,0 +1,409 @@
+{
+  "selection": [
+    {
+      "project": "alibaba/canal"
+    },
+    {
+      "project": "alibaba/java-dns-cache-manipulator"
+    },
+    {
+      "project": "alibaba/jstorm"
+    },
+    {
+      "project": "amzn/amazon-pay-sdk-java"
+    },
+    {
+      "project": "amzn/exoplayer-amazon-port"
+    },
+    {
+      "project": "apache/ant-ivy"
+    },
+    {
+      "project": "apache/archiva"
+    },
+    {
+      "project": "apache/aries-jpa"
+    },
+    {
+      "project": "apache/atlas"
+    },
+    {
+      "project": "apache/attic-polygene-java"
+    },
+    {
+      "project": "apache/aurora"
+    },
+    {
+      "project": "apache/avro"
+    },
+    {
+      "project": "apache/axis1-java"
+    },
+    {
+      "project": "apache/bookkeeper"
+    },
+    {
+      "project": "apache/brooklyn-library"
+    },
+    {
+      "project": "apache/calcite"
+    },
+    {
+      "project": "apache/chemistry-opencmis"
+    },
+    {
+      "project": "apache/chukwa"
+    },
+    {
+      "project": "apache/commons-bsf"
+    },
+    {
+      "project": "apache/commons-compress"
+    },
+    {
+      "project": "apache/commons-imaging"
+    },
+    {
+      "project": "apache/commons-jelly"
+    },
+    {
+      "project": "apache/crunch"
+    },
+    {
+      "project": "apache/cxf-fediz"
+    },
+    {
+      "project": "apache/directory-kerby"
+    },
+    {
+      "project": "apache/fineract"
+    },
+    {
+      "project": "apache/fineract-cn-portfolio"
+    },
+    {
+      "project": "apache/fluo"
+    },
+    {
+      "project": "apache/freemarker"
+    },
+    {
+      "project": "apache/hadoop-hdfs"
+    },
+    {
+      "project": "apache/hadoop-mapreduce"
+    },
+    {
+      "project": "apache/hama"
+    },
+    {
+      "project": "apache/incubator-ambari"
+    },
+    {
+      "project": "apache/incubator-atlas"
+    },
+    {
+      "project": "apache/incubator-edgent"
+    },
+    {
+      "project": "apache/incubator-netbeans-html4j"
+    },
+    {
+      "project": "apache/incubator-plc4x"
+    },
+    {
+      "project": "apache/incubator-taverna-engine"
+    },
+    {
+      "project": "apache/incubator-taverna-workbench"
+    },
+    {
+      "project": "apache/incubator-tez"
+    },
+    {
+      "project": "apache/jclouds"
+    },
+    {
+      "project": "apache/jena"
+    },
+    {
+      "project": "apache/joshua"
+    },
+    {
+      "project": "apache/kafka"
+    },
+    {
+      "project": "apache/marmotta"
+    },
+    {
+      "project": "apache/maven-indexer"
+    },
+    {
+      "project": "apache/maven-surefire"
+    },
+    {
+      "project": "apache/metron"
+    },
+    {
+      "project": "apache/mina"
+    },
+    {
+      "project": "apache/mina-sshd"
+    },
+    {
+      "project": "apache/ode"
+    },
+    {
+      "project": "apache/openejb"
+    },
+    {
+      "project": "apache/opennlp-sandbox"
+    },
+    {
+      "project": "apache/openwebbeans"
+    },
+    {
+      "project": "apache/portals-pluto"
+    },
+    {
+      "project": "apache/ranger"
+    },
+    {
+      "project": "apache/santuario-java"
+    },
+    {
+      "project": "apache/sentry"
+    },
+    {
+      "project": "apache/streams"
+    },
+    {
+      "project": "apache/struts1"
+    },
+    {
+      "project": "apache/syncope"
+    },
+    {
+      "project": "apache/tajo"
+    },
+    {
+      "project": "apache/tapestry-5"
+    },
+    {
+      "project": "apache/tika"
+    },
+    {
+      "project": "apache/uima-ruta"
+    },
+    {
+      "project": "apache/usergrid"
+    },
+    {
+      "project": "apache/wss4j"
+    },
+    {
+      "project": "aws/aws-sdk-java-v2"
+    },
+    {
+      "project": "aws/aws-toolkit-eclipse"
+    },
+    {
+      "project": "baidu/jprotobuf-rpc-socket"
+    },
+    {
+      "project": "cloudfoundry/uaa"
+    },
+    {
+      "project": "eclipse/buildship"
+    },
+    {
+      "project": "eclipse/dawnsci"
+    },
+    {
+      "project": "eclipse/ditto"
+    },
+    {
+      "project": "eclipse/eavp"
+    },
+    {
+      "project": "eclipse/eclipse-collections"
+    },
+    {
+      "project": "eclipse/egit-github"
+    },
+    {
+      "project": "eclipse/gef"
+    },
+    {
+      "project": "eclipse/hono"
+    },
+    {
+      "project": "eclipse/jnosql"
+    },
+    {
+      "project": "eclipse/leshan"
+    },
+    {
+      "project": "eclipse/m2e-core"
+    },
+    {
+      "project": "eclipse/rdf4j"
+    },
+    {
+      "project": "eclipse/texlipse"
+    },
+    {
+      "project": "eclipse/triquetrum"
+    },
+    {
+      "project": "eclipse/vorto"
+    },
+    {
+      "project": "epam/dlab"
+    },
+    {
+      "project": "esri/geoportal-server-harvester"
+    },
+    {
+      "project": "facebook/facebook-android-sdk"
+    },
+    {
+      "project": "facebook/facebook-java-business-sdk"
+    },
+    {
+      "project": "google/agera"
+    },
+    {
+      "project": "google/gdata-java-client"
+    },
+    {
+      "project": "google/google-java-format"
+    },
+    {
+      "project": "google/physical-web"
+    },
+    {
+      "project": "ibm/ibm-cos-sdk-java"
+    },
+    {
+      "project": "linkedin/pygradle"
+    },
+    {
+      "project": "linkedin/rest.li"
+    },
+    {
+      "project": "microsoft/azure-maven-plugins"
+    },
+    {
+      "project": "microsoft/azure-tools-for-java"
+    },
+    {
+      "project": "microsoft/malmo"
+    },
+    {
+      "project": "microsoft/mssql-jdbc"
+    },
+    {
+      "project": "microsoft/project-rome"
+    },
+    {
+      "project": "microsoft/vso-httpclient-java"
+    },
+    {
+      "project": "oracle/fastr"
+    },
+    {
+      "project": "oracle/opengrok"
+    },
+    {
+      "project": "oracle/visualvm"
+    },
+    {
+      "project": "oracle/weblogic-monitoring-exporter"
+    },
+    {
+      "project": "reactor/reactor-core"
+    },
+    {
+      "project": "sap/cf-java-client-sap"
+    },
+    {
+      "project": "sap/cloud-espm-v2"
+    },
+    {
+      "project": "sap/iot-starterkit"
+    },
+    {
+      "project": "spring-projects/eclipse-integration-tcserver"
+    },
+    {
+      "project": "spring-projects/greenhouse"
+    },
+    {
+      "project": "spring-projects/spring-batch-admin"
+    },
+    {
+      "project": "spring-projects/spring-boot"
+    },
+    {
+      "project": "spring-projects/spring-data-book"
+    },
+    {
+      "project": "spring-projects/spring-data-couchbase"
+    },
+    {
+      "project": "spring-projects/spring-data-examples"
+    },
+    {
+      "project": "spring-projects/spring-data-graph"
+    },
+    {
+      "project": "spring-projects/spring-data-jdbc"
+    },
+    {
+      "project": "spring-projects/spring-data-redis"
+    },
+    {
+      "project": "spring-projects/spring-data-solr"
+    },
+    {
+      "project": "spring-projects/spring-hadoop"
+    },
+    {
+      "project": "spring-projects/spring-hateoas"
+    },
+    {
+      "project": "spring-projects/spring-ldap"
+    },
+    {
+      "project": "spring-projects/spring-roo"
+    },
+    {
+      "project": "spring-projects/spring-security-saml"
+    },
+    {
+      "project": "spring-projects/spring-session"
+    },
+    {
+      "project": "spring-projects/spring-social"
+    },
+    {
+      "project": "spring-projects/spring-social-github"
+    },
+    {
+      "project": "spring-projects/spring-statemachine"
+    },
+    {
+      "project": "spring-projects/spring-vault"
+    },
+    {
+      "project": "spring-projects/spring-xd"
+    },
+    {
+      "project": "spring-projects/sts4"
+    },
+    {
+      "project": "vmware/admiral"
+    }
+  ]
+}

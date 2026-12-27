@@ -1,0 +1,171 @@
+[
+  {
+    "coverage": {
+      "calls": 2067,
+      "errors": 10,
+      "files": 49,
+      "unresolved": 5
+    },
+    "edges": 70,
+    "end": "c326e5e98362a633b6da3d5d388731f8cb1160c3",
+    "graph_at": "3478447f1fc0714c8eb756d2b6c11b1d104fe93d",
+    "kept": 0,
+    "project": "apache/commons-pool",
+    "status": "ALL_PATHS_TURNED_OVER",
+    "test_start": "ed1604dcb6cdde39b743fd1f7d191b0c4562df76",
+    "validation_start": "1003a9f9a35cf8702b1cc2451c4f3bc5bc55b090"
+  },
+  {
+    "coverage": {
+      "calls": 9993,
+      "errors": 0,
+      "files": 359,
+      "unresolved": 0
+    },
+    "edges": 785,
+    "end": "634fbbb798ca6937f6288ada71428ede5b1a11dc",
+    "evidence": "ea6fc2e190632203f35dcaf1abed2d63a4b8a9cb9e0417d98b79c94046356f05",
+    "fit": [
+      7724,
+      2653
+    ],
+    "graph_at": "dbf599d62866a28f7d6ca7d054575b68beaaf55c",
+    "history": 606,
+    "kept": 785,
+    "prediction_digest": "a0c2598059e133fa4cd763e98f1ba257d373348d658e8277b4ffa8a7f7ffafbd",
+    "project": "apache/commons-collections",
+    "scores": {
+      "pooled": {
+        "brier": 0.28182490157155565,
+        "mean_prediction": 0.3434748834800623
+      },
+      "temporal": {
+        "brier": 0.2787216458640627,
+        "mean_prediction": 0.34060990616254444
+      },
+      "unit": {
+        "brier": 0.2628835933161735,
+        "mean_prediction": 0.3813587529542831
+      },
+      "upstream": {
+        "brier": 0.2661478516178024,
+        "mean_prediction": 0.39657073262943837
+      }
+    },
+    "temporal_k": 105.92537251772897,
+    "test": [
+      2778,
+      1454
+    ],
+    "test_start": "772843b66840da84edb796a158cecf92c81bd0fe",
+    "upstream_k": 0.0001,
+    "validation": [
+      210,
+      0
+    ],
+    "validation_start": "c119c75f6ae460ec152ea30ed2d1cffa09bfe738",
+    "wall_seconds": 7.275024708000046
+  },
+  {
+    "coverage": {
+      "calls": 868,
+      "errors": 0,
+      "files": 50,
+      "unresolved": 0
+    },
+    "edges": 26,
+    "end": "82cf435ce225096c10ce0e00ba83f6b82e9ffd35",
+    "evidence": "cb649b85cfa753a1133ef8ebada430db3eb3bf4f2567f69794bfc59e79a34c88",
+    "fit": [
+      442,
+      100
+    ],
+    "graph_at": "c442515990f431cd33afdfedcb1bcc327967c1d0",
+    "history": 243,
+    "kept": 25,
+    "prediction_digest": "dbc08b97f7b7ea8a4d6e2c89152aa271864ebd0acc58f8b545c492a009e493d6",
+    "project": "apache/commons-dbutils",
+    "scores": {
+      "pooled": {
+        "brier": 0.29982696144332044,
+        "mean_prediction": 0.2262443438914028
+      },
+      "temporal": {
+        "brier": 0.285649320561287,
+        "mean_prediction": 0.2300599559505527
+      },
+      "unit": {
+        "brier": 0.2814283455564457,
+        "mean_prediction": 0.2501822312596718
+      },
+      "upstream": {
+        "brier": 0.2810093176402025,
+        "mean_prediction": 0.25659048668590984
+      }
+    },
+    "temporal_k": 14.125375446227554,
+    "test": [
+      218,
+      99
+    ],
+    "test_start": "7683dec152040f4bff66df62f1bb35aa22b65945",
+    "upstream_k": 0.0001,
+    "validation": [
+      104,
+      14
+    ],
+    "validation_start": "50e785f9d10ebcbc1d25e3615b24f85dc335f982",
+    "wall_seconds": 2.4061461270000564
+  },
+  {
+    "coverage": {
+      "calls": 8555,
+      "errors": 727,
+      "files": 261,
+      "unresolved": 429
+    },
+    "edges": 624,
+    "end": "0698bb2d7ccfa4114712bfd2d55348b9c2be2335",
+    "evidence": "c3c05c26e36d8263329a1609dee018b46517747ae3398f799417d0197e75ce1f",
+    "fit": [
+      6417,
+      1998
+    ],
+    "graph_at": "ee373e960098c6b43434342ca1d5f8054488c053",
+    "history": 396,
+    "kept": 624,
+    "prediction_digest": "719f762965f045efd8b05ecba1f8e63378c7feffe80c9d14fa7051fb6feb4738",
+    "project": "apache/commons-configuration",
+    "scores": {
+      "pooled": {
+        "brier": 0.31098720904722615,
+        "mean_prediction": 0.31136044880785413
+      },
+      "temporal": {
+        "brier": 0.27777858147968326,
+        "mean_prediction": 0.35069596162086886
+      },
+      "unit": {
+        "brier": 0.2779388853671699,
+        "mean_prediction": 0.34715489194226334
+      },
+      "upstream": {
+        "brier": 0.28007026295864285,
+        "mean_prediction": 0.36560827400995854
+      }
+    },
+    "temporal_k": 0.7498942093324559,
+    "test": [
+      4671,
+      2650
+    ],
+    "test_start": "06a51ea5c4a95958e62a6252a6f47723a2f8b37c",
+    "upstream_k": 0.0001,
+    "validation": [
+      1269,
+      514
+    ],
+    "validation_start": "4d6d4b95b3678a34bd58d23a7f6a44d594f8e149",
+    "wall_seconds": 6.5247189770000205
+  }
+]

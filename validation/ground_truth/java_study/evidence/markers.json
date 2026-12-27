@@ -1,0 +1,113 @@
+{
+  "Hive": {
+    "context": {
+      "CANDIDATE": {
+        "negative": 79,
+        "positive": 146
+      },
+      "MARKER_ONLY": {
+        "negative": 277,
+        "positive": 644
+      },
+      "NO_MARKER": {
+        "negative": 26704,
+        "positive": 239
+      }
+    },
+    "marker_predictions": "d7ebf5cbf21bf93830434485491f07d44278132af3d00c9d26887697d5adf4c0",
+    "only_broader_rules": {
+      "NOT_IMPLEMENTED": {
+        "negative": 3,
+        "positive": 2
+      },
+      "TEMPORARY": {
+        "negative": 133,
+        "positive": 2
+      },
+      "WORKAROUND": {
+        "negative": 6,
+        "positive": 8
+      },
+      "WORKAROUND+TEMPORARY": {
+        "negative": 1
+      }
+    }
+  },
+  "Poi": {
+    "context": {
+      "CANDIDATE": {
+        "negative": 41,
+        "positive": 163
+      },
+      "MARKER_ONLY": {
+        "negative": 94,
+        "positive": 367
+      },
+      "NO_MARKER": {
+        "negative": 13424,
+        "positive": 75
+      }
+    },
+    "marker_predictions": "cc0313bf02d81bb669958ebe4bbd54f1e7c529467e7b85fc97d052f60c0bc497",
+    "only_broader_rules": {
+      "NOT_IMPLEMENTED": {
+        "negative": 5,
+        "positive": 5
+      },
+      "TEMPORARY": {
+        "negative": 39
+      },
+      "WORKAROUND": {
+        "negative": 4,
+        "positive": 10
+      }
+    }
+  },
+  "Storm": {
+    "context": {
+      "CANDIDATE": {
+        "negative": 4,
+        "positive": 13
+      },
+      "MARKER_ONLY": {
+        "negative": 9,
+        "positive": 43
+      },
+      "NO_MARKER": {
+        "negative": 3303,
+        "positive": 34
+      }
+    },
+    "marker_predictions": "8849d78277a64580d381fe934d77f709542f46755d2e82f0d6eb546ce0e4afd9",
+    "only_broader_rules": {
+      "TEMPORARY": {
+        "negative": 3
+      },
+      "WORKAROUND": {
+        "negative": 1
+      }
+    }
+  },
+  "Zookeeper": {
+    "context": {
+      "CANDIDATE": {
+        "negative": 3,
+        "positive": 11
+      },
+      "MARKER_ONLY": {
+        "negative": 11,
+        "positive": 23
+      },
+      "NO_MARKER": {
+        "negative": 2441,
+        "positive": 29
+      }
+    },
+    "marker_predictions": "14801173dedc05cd5ecc592ab70517d6175b6f8cc6c58a4e6085c7a5bc43e0d0",
+    "only_broader_rules": {
+      "TEMPORARY": {
+        "negative": 3
+      }
+    }
+  }
+}

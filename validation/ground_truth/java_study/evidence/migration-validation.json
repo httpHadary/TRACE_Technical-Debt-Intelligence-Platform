@@ -1,0 +1,502 @@
+{
+  "compiler_max_rss_kib": 465012,
+  "pooled": {
+    "pairs": 4,
+    "scores": {
+      "compiler": {
+        "accuracy_if_covered": 1.0,
+        "correct_over_all": 1.0,
+        "coverage": 1.0,
+        "covered": 9,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "n": 9,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 5,
+        "tp": 4
+      },
+      "constructor_filter": {
+        "accuracy_if_covered": 0.8888888888888888,
+        "correct_over_all": 0.8888888888888888,
+        "coverage": 1.0,
+        "covered": 9,
+        "f1": 0.8888888888888888,
+        "fn": 0,
+        "fp": 1,
+        "n": 9,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "tn": 4,
+        "tp": 4
+      },
+      "name_only": {
+        "accuracy_if_covered": 0.4444444444444444,
+        "correct_over_all": 0.4444444444444444,
+        "coverage": 1.0,
+        "covered": 9,
+        "f1": 0.6153846153846154,
+        "fn": 0,
+        "fp": 5,
+        "n": 9,
+        "negative_abstentions": 0,
+        "positive_abstentions": 0,
+        "precision": 0.4444444444444444,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 4
+      }
+    },
+    "traps": 1,
+    "unresolved": 0,
+    "verified_transition": 4
+  },
+  "projects": {
+    "apache/db-jdo": {
+      "pairs": 1,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 3,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 3,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 2,
+          "tp": 1
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 0.6666666666666666,
+          "correct_over_all": 0.6666666666666666,
+          "coverage": 1.0,
+          "covered": 3,
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fp": 1,
+          "n": 3,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "tn": 1,
+          "tp": 1
+        },
+        "name_only": {
+          "accuracy_if_covered": 0.3333333333333333,
+          "correct_over_all": 0.3333333333333333,
+          "coverage": 1.0,
+          "covered": 3,
+          "f1": 0.5,
+          "fn": 0,
+          "fp": 2,
+          "n": 3,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 1
+        }
+      },
+      "traps": 1,
+      "unresolved": 0,
+      "verified_transition": 1
+    },
+    "datafaker-net/datafaker": {
+      "pairs": 1,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 2,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 2,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 1,
+          "tp": 1
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 2,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 2,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 1,
+          "tp": 1
+        },
+        "name_only": {
+          "accuracy_if_covered": 0.5,
+          "correct_over_all": 0.5,
+          "coverage": 1.0,
+          "covered": 2,
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fp": 1,
+          "n": 2,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 1
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 1
+    },
+    "moqui/bitronix": {
+      "pairs": 2,
+      "scores": {
+        "compiler": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 4,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 4,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 2,
+          "tp": 2
+        },
+        "constructor_filter": {
+          "accuracy_if_covered": 1.0,
+          "correct_over_all": 1.0,
+          "coverage": 1.0,
+          "covered": 4,
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "n": 4,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tn": 2,
+          "tp": 2
+        },
+        "name_only": {
+          "accuracy_if_covered": 0.5,
+          "correct_over_all": 0.5,
+          "coverage": 1.0,
+          "covered": 4,
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fp": 2,
+          "n": 4,
+          "negative_abstentions": 0,
+          "positive_abstentions": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "tn": 0,
+          "tp": 2
+        }
+      },
+      "traps": 0,
+      "unresolved": 0,
+      "verified_transition": 2
+    }
+  },
+  "results": [
+    {
+      "after": {
+        "all_deprecations": 9,
+        "coverage": {
+          "calls": 44145,
+          "errors": 5461,
+          "files": 1066,
+          "unresolved": 2071
+        },
+        "edges": 3248,
+        "seconds": 7.753938742000173,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1593,
+            "name_only": true,
+            "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 1593,
+                "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.reflect.Constructor.newInstance"
+              }
+            ]
+          }
+        ],
+        "source": "f105011abbb3fcb508d38e24ea4d2af977760f5c6e8440d21c4a647bd9756221",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "fd6d4ca454ed2c9d23726a8bd3033f59bbd52b1d",
+      "before": {
+        "all_deprecations": 10,
+        "coverage": {
+          "calls": 44144,
+          "errors": 5461,
+          "files": 1066,
+          "unresolved": 2071
+        },
+        "edges": 3248,
+        "seconds": 6.453484074998414,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 1593,
+            "name_only": true,
+            "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 1593,
+                "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+                "status": "DEPRECATED",
+                "symbol": "java.lang.Class.newInstance"
+              }
+            ]
+          }
+        ],
+        "source": "8c891ab7b5f89af2c9a0eb0bb83ff68c92a150823c43d58ae3c065d8ed8e4390",
+        "specific": 1,
+        "traps": [
+          {
+            "compiler": false,
+            "constructor_filter": true,
+            "line": 1146,
+            "name_only": true,
+            "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+            "symbols": [
+              {
+                "line": 1146,
+                "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+                "status": "CURRENT",
+                "symbol": "javax.xml.parsers.DocumentBuilderFactory.newInstance"
+              }
+            ]
+          }
+        ]
+      },
+      "partition": "development",
+      "project": "apache/db-jdo"
+    },
+    {
+      "after": {
+        "all_deprecations": 0,
+        "coverage": {
+          "calls": 4972,
+          "errors": 6,
+          "files": 291,
+          "unresolved": 5
+        },
+        "edges": 726,
+        "seconds": 1.9744768950004072,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 21,
+            "name_only": true,
+            "path": "src/main/java/net/datafaker/transformations/JavaObjectTransformer.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 21,
+                "path": "src/main/java/net/datafaker/transformations/JavaObjectTransformer.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.reflect.Constructor.newInstance"
+              }
+            ]
+          }
+        ],
+        "source": "a428f3cec1d7d409a933c3649df4c07136aee7e86183a4f672b563b9d3ee8f9c",
+        "specific": 0,
+        "traps": []
+      },
+      "after_id": "e5b204b24488d818e87e9e800c69a32117917bfe",
+      "before": {
+        "all_deprecations": 1,
+        "coverage": {
+          "calls": 4973,
+          "errors": 6,
+          "files": 291,
+          "unresolved": 5
+        },
+        "edges": 726,
+        "seconds": 1.9625261720011622,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 20,
+            "name_only": true,
+            "path": "src/main/java/net/datafaker/transformations/JavaObjectTransformer.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 20,
+                "path": "src/main/java/net/datafaker/transformations/JavaObjectTransformer.java",
+                "status": "DEPRECATED",
+                "symbol": "java.lang.Class.newInstance"
+              }
+            ]
+          }
+        ],
+        "source": "9d609307b853d945fd24da5a4f737a667ab27ab46c68a51d01f8c2f30aa885c6",
+        "specific": 1,
+        "traps": []
+      },
+      "partition": "development",
+      "project": "datafaker-net/datafaker"
+    },
+    {
+      "after": {
+        "all_deprecations": 2,
+        "coverage": {
+          "calls": 5728,
+          "errors": 1281,
+          "files": 155,
+          "unresolved": 1239
+        },
+        "edges": 439,
+        "seconds": 1.9150684910000564,
+        "sites": [
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 131,
+            "name_only": true,
+            "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 131,
+                "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.reflect.Constructor.newInstance"
+              }
+            ]
+          },
+          {
+            "compiler": false,
+            "constructor_filter": false,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 137,
+            "name_only": true,
+            "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+            "replacement": true,
+            "symbols": [
+              {
+                "line": 137,
+                "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+                "status": "CURRENT",
+                "symbol": "java.lang.reflect.Constructor.newInstance"
+              }
+            ]
+          }
+        ],
+        "source": "1320eef23c2911ed0f65407411d032b2a6f589dc8c6d11f6f0e929ae306cfe9a",
+        "specific": 2,
+        "traps": []
+      },
+      "after_id": "1937d8dd8f7a1db46dad44691c89dd707d06f893",
+      "before": {
+        "all_deprecations": 4,
+        "coverage": {
+          "calls": 5723,
+          "errors": 1281,
+          "files": 155,
+          "unresolved": 1239
+        },
+        "edges": 439,
+        "seconds": 1.89835953399961,
+        "sites": [
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 122,
+            "name_only": true,
+            "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 122,
+                "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+                "status": "DEPRECATED",
+                "symbol": "java.lang.Class.newInstance"
+              }
+            ]
+          },
+          {
+            "compiler": true,
+            "constructor_filter": true,
+            "legacy_at_line": [],
+            "legacy_status": "OBSERVED",
+            "line": 125,
+            "name_only": true,
+            "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+            "replacement": false,
+            "symbols": [
+              {
+                "line": 125,
+                "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+                "status": "DEPRECATED",
+                "symbol": "java.lang.Class.newInstance"
+              }
+            ]
+          }
+        ],
+        "source": "6bad5a8e7c5f1fbec1a0a16417e210e5a8da08585e2ef4b60ae3f6b812eb3267",
+        "specific": 4,
+        "traps": []
+      },
+      "partition": "validation",
+      "project": "moqui/bitronix"
+    }
+  ]
+}

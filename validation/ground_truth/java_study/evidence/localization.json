@@ -1,0 +1,665 @@
+[
+  {
+    "exact_pair": true,
+    "partition": "development",
+    "project": "elki-project/elki",
+    "sites": [
+      {
+        "changed": [
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146
+        ],
+        "closest": {
+          "declaration": 138,
+          "end": 146,
+          "marker_line": null,
+          "method": "computeROCAUC",
+          "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+          "start": 139
+        },
+        "end": 146,
+        "exact": true,
+        "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/EvaluateRankingQuality.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 139
+      },
+      {
+        "changed": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123
+        ],
+        "closest": {
+          "declaration": 115,
+          "end": 123,
+          "marker_line": 114,
+          "method": "computeROCAUC",
+          "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+          "start": 116
+        },
+        "end": 123,
+        "exact": true,
+        "path": "src/de/lmu/ifi/dbs/elki/algorithm/statistics/RankingQualityHistogram.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 116
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "development",
+    "project": "apache/commons-text",
+    "sites": [
+      {
+        "changed": [
+          807,
+          808
+        ],
+        "closest": {
+          "declaration": 771,
+          "end": 808,
+          "marker_line": null,
+          "method": "readWithQuotes",
+          "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+          "start": 807
+        },
+        "end": 808,
+        "exact": true,
+        "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 807
+      },
+      {
+        "changed": [
+          846,
+          847
+        ],
+        "closest": {
+          "declaration": 771,
+          "end": 847,
+          "marker_line": null,
+          "method": "readWithQuotes",
+          "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+          "start": 846
+        },
+        "end": 847,
+        "exact": true,
+        "path": "src/main/java/org/apache/commons/text/StrTokenizer.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 846
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "development",
+    "project": "junit-team/junit4",
+    "sites": [
+      {
+        "changed": [
+          52,
+          53
+        ],
+        "closest": {
+          "declaration": 51,
+          "end": 53,
+          "marker_line": null,
+          "method": "trace",
+          "path": "src/main/java/junit/framework/TestFailure.java",
+          "start": 52
+        },
+        "end": 53,
+        "exact": true,
+        "path": "src/main/java/junit/framework/TestFailure.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 52
+      },
+      {
+        "changed": [
+          106,
+          107
+        ],
+        "closest": {
+          "declaration": 105,
+          "end": 107,
+          "marker_line": null,
+          "method": "exceptionToString",
+          "path": "src/main/java/junit/framework/TestSuite.java",
+          "start": 106
+        },
+        "end": 107,
+        "exact": true,
+        "path": "src/main/java/junit/framework/TestSuite.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 106
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "development",
+    "project": "apache/commons-codec",
+    "sites": [
+      {
+        "changed": [
+          69,
+          70,
+          71,
+          72
+        ],
+        "closest": {
+          "declaration": 68,
+          "end": 72,
+          "marker_line": null,
+          "method": "getLittleEndianInt",
+          "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+          "start": 69
+        },
+        "end": 72,
+        "exact": true,
+        "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash2.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 69
+      },
+      {
+        "changed": [
+          382,
+          383,
+          384,
+          385
+        ],
+        "closest": {
+          "declaration": 380,
+          "end": 385,
+          "marker_line": null,
+          "method": "getLittleEndianInt",
+          "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+          "start": 382
+        },
+        "end": 385,
+        "exact": true,
+        "path": "src/main/java/org/apache/commons/codec/digest/MurmurHash3.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 382
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "validation",
+    "project": "jhy/jsoup",
+    "sites": [
+      {
+        "changed": [
+          315,
+          316,
+          317,
+          318,
+          319,
+          320
+        ],
+        "closest": {
+          "declaration": 314,
+          "end": 320,
+          "marker_line": null,
+          "method": "read",
+          "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+          "start": 315
+        },
+        "end": 320,
+        "exact": true,
+        "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 315
+      },
+      {
+        "changed": [
+          384,
+          385,
+          386,
+          387,
+          388,
+          389
+        ],
+        "closest": {
+          "declaration": 383,
+          "end": 389,
+          "marker_line": null,
+          "method": "read",
+          "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+          "start": 384
+        },
+        "end": 389,
+        "exact": true,
+        "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 384
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "validation",
+    "project": "apache/commons-csv",
+    "sites": [
+      {
+        "changed": [
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360
+        ],
+        "closest": {
+          "declaration": 311,
+          "end": 360,
+          "marker_line": null,
+          "method": "parseEncapsulatedToken",
+          "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+          "start": 351
+        },
+        "end": 360,
+        "exact": true,
+        "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 351
+      },
+      {
+        "changed": [
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421,
+          422,
+          423,
+          424
+        ],
+        "closest": {
+          "declaration": 397,
+          "end": 424,
+          "marker_line": null,
+          "method": "parseSimpleToken",
+          "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+          "start": 415
+        },
+        "end": 424,
+        "exact": true,
+        "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 415
+      }
+    ]
+  },
+  {
+    "exact_pair": false,
+    "partition": "validation",
+    "project": "google/gson",
+    "sites": [
+      {
+        "changed": [],
+        "closest": null,
+        "end": 1215,
+        "exact": false,
+        "path": "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 1214
+      },
+      {
+        "changed": [
+          1349,
+          1350
+        ],
+        "closest": null,
+        "end": 1350,
+        "exact": false,
+        "path": "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 1349
+      }
+    ]
+  },
+  {
+    "exact_pair": false,
+    "partition": "evaluation",
+    "project": "square/javapoet",
+    "sites": [
+      {
+        "changed": [
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "closest": {
+          "declaration": 63,
+          "end": 71,
+          "marker_line": null,
+          "method": "write",
+          "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+          "start": 64
+        },
+        "end": 70,
+        "exact": false,
+        "path": "src/main/java/com/squareup/javawriter/EnumWriter.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 64
+      },
+      {
+        "changed": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "closest": {
+          "declaration": 45,
+          "end": 53,
+          "marker_line": null,
+          "method": "write",
+          "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+          "start": 46
+        },
+        "end": 52,
+        "exact": false,
+        "path": "src/main/java/com/squareup/javawriter/InterfaceWriter.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 46
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "evaluation",
+    "project": "h2database/h2database",
+    "sites": [
+      {
+        "changed": [
+          661,
+          662,
+          663,
+          664
+        ],
+        "closest": {
+          "declaration": 660,
+          "end": 664,
+          "marker_line": null,
+          "method": "commit",
+          "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+          "start": 661
+        },
+        "end": 664,
+        "exact": true,
+        "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 661
+      },
+      {
+        "changed": [
+          798,
+          799,
+          800
+        ],
+        "closest": {
+          "declaration": 797,
+          "end": 800,
+          "marker_line": null,
+          "method": "rollback",
+          "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+          "start": 798
+        },
+        "end": 800,
+        "exact": true,
+        "path": "h2/src/main/org/h2/engine/SessionLocal.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 798
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "evaluation",
+    "project": "mybatis/mybatis-3",
+    "sites": [
+      {
+        "changed": [
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "closest": {
+          "declaration": 45,
+          "end": 57,
+          "marker_line": null,
+          "method": "invoke",
+          "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+          "start": 52
+        },
+        "end": 57,
+        "exact": true,
+        "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 52
+      },
+      {
+        "changed": [],
+        "closest": {
+          "declaration": 45,
+          "end": 64,
+          "marker_line": null,
+          "method": "invoke",
+          "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+          "start": 59
+        },
+        "end": 64,
+        "exact": true,
+        "path": "src/main/java/org/apache/ibatis/logging/jdbc/ConnectionLogger.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 59
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "evaluation",
+    "project": "javaparser/javaparser",
+    "sites": [
+      {
+        "changed": [
+          153,
+          154,
+          155,
+          156
+        ],
+        "closest": {
+          "declaration": 152,
+          "end": 156,
+          "marker_line": null,
+          "method": "tryToSolveType",
+          "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+          "start": 153
+        },
+        "end": 156,
+        "exact": true,
+        "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 153
+      },
+      {
+        "changed": [],
+        "closest": {
+          "declaration": 187,
+          "end": 194,
+          "marker_line": null,
+          "method": "tryToSolveTypeInModule",
+          "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+          "start": 191
+        },
+        "end": 194,
+        "exact": true,
+        "path": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/resolution/typesolvers/CombinedTypeSolver.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": true,
+        "start": 191
+      }
+    ]
+  },
+  {
+    "exact_pair": false,
+    "partition": "evaluation",
+    "project": "checkstyle/checkstyle",
+    "sites": [
+      {
+        "changed": [
+          71,
+          72,
+          73,
+          74
+        ],
+        "closest": {
+          "declaration": 59,
+          "end": 74,
+          "marker_line": null,
+          "method": "process",
+          "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+          "start": 70
+        },
+        "end": 74,
+        "exact": false,
+        "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/PackageHtmlCheck.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 71
+      },
+      {
+        "changed": [
+          192,
+          193,
+          194,
+          195
+        ],
+        "closest": {
+          "declaration": 172,
+          "end": 195,
+          "marker_line": null,
+          "method": "compareKeySets",
+          "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+          "start": 191
+        },
+        "end": 195,
+        "exact": false,
+        "path": "src/checkstyle/com/puppycrawl/tools/checkstyle/checks/TranslationCheck.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 192
+      }
+    ]
+  },
+  {
+    "exact_pair": true,
+    "partition": "evaluation",
+    "project": "jgrapht/jgrapht",
+    "sites": [
+      {
+        "changed": [
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "closest": {
+          "declaration": 108,
+          "end": 119,
+          "marker_line": null,
+          "method": "CSVImporter",
+          "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+          "start": 112
+        },
+        "end": 119,
+        "exact": true,
+        "path": "jgrapht-io/src/main/java/org/jgrapht/io/CSVImporter.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 112
+      },
+      {
+        "changed": [
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "closest": {
+          "declaration": 86,
+          "end": 96,
+          "marker_line": null,
+          "method": "DIMACSImporter",
+          "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+          "start": 89
+        },
+        "end": 96,
+        "exact": true,
+        "path": "jgrapht-io/src/main/java/org/jgrapht/io/DIMACSImporter.java",
+        "path_exists": true,
+        "same_lines_anywhere_in_path": false,
+        "start": 89
+      }
+    ]
+  }
+]

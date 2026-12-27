@@ -1,0 +1,275 @@
+[
+  {
+    "before": "5b8300eca9f8c8746c7c69d28b9fff3944d424d5",
+    "after": "f280e9dc400510ce244a0cc65dbe597553568388",
+    "project": "elki-project/elki",
+    "partition": "development",
+    "reason": "ROC initialization before divergent tie handling",
+    "sites": [
+      [
+        "EvaluateRankingQuality",
+        139,
+        146
+      ],
+      [
+        "RankingQualityHistogram",
+        116,
+        123
+      ]
+    ],
+    "after_evidence": "",
+    "scope": "src/de/lmu/ifi/dbs/elki/"
+  },
+  {
+    "project": "apache/commons-text",
+    "before": "9e2a25527518325fdf75642ddc9a8c40989fd228",
+    "after": "f646dccc4d7ea9f3f228f63487b5fb1079c99717",
+    "partition": "development",
+    "reason": "Append and update trim position inside and outside quotes",
+    "sites": [
+      [
+        "StrTokenizer",
+        807,
+        808
+      ],
+      [
+        "StrTokenizer",
+        846,
+        847
+      ]
+    ],
+    "after_evidence": "workArea.append(srcChars[pos++])",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "junit-team/junit4",
+    "before": "b2d7fce66be7904246dc2870a7575340acf3d110",
+    "after": "7f2569fb5d16fdc35e632cf41dc10050655295b2",
+    "partition": "development",
+    "reason": "Stack trace capture using two writers",
+    "sites": [
+      [
+        "TestFailure",
+        52,
+        53
+      ],
+      [
+        "TestSuite",
+        106,
+        107
+      ]
+    ],
+    "after_evidence": "Throwables.getStacktrace(",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "apache/commons-codec",
+    "before": "6d6456ca94448ba8ea105e697e3f89a67f3cb7c1",
+    "after": "d6d4b824539b0d4794200d05286fd3de1ff2f236",
+    "partition": "development",
+    "reason": "Little endian 32-bit decoding",
+    "sites": [
+      [
+        "MurmurHash2",
+        69,
+        72
+      ],
+      [
+        "MurmurHash3",
+        382,
+        385
+      ]
+    ],
+    "after_evidence": "MurmurHash.getLittleEndianInt",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "jhy/jsoup",
+    "before": "73f0278e5b5e938ffaef897a565a94db95df70b6",
+    "after": "07df0dea236d2fce4980dc3878bdb42920faf8b9",
+    "partition": "validation",
+    "reason": "Data end tag letter processing in two states",
+    "sites": [
+      [
+        "TokeniserState",
+        315,
+        320
+      ],
+      [
+        "TokeniserState",
+        384,
+        389
+      ]
+    ],
+    "after_evidence": "handleDataEndTag(t, r,",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "apache/commons-csv",
+    "before": "0ed6d4854db98386432ebac4e597794a95d51300",
+    "after": "63da95a9d9f897dea6addf46341ffb3d01f6c95b",
+    "partition": "validation",
+    "reason": "Escaped delimiter handling in both lexer paths",
+    "sites": [
+      [
+        "Lexer",
+        351,
+        360
+      ],
+      [
+        "Lexer",
+        415,
+        424
+      ]
+    ],
+    "after_evidence": "appendNextEscapedCharacterToToken(token)",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "google/gson",
+    "before": "d9b5079eaa4567219771bba6d04289cf45c7589b",
+    "after": "7dd33831246abf6e1d3ed568474b6571380d4762",
+    "partition": "validation",
+    "reason": "Quoted string buffer cursors for reading and skipping",
+    "sites": [
+      [
+        "JsonReader",
+        1214,
+        1215
+      ],
+      [
+        "JsonReader",
+        1349,
+        1350
+      ]
+    ],
+    "after_evidence": "JsonStringConsumer<T> consumer",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "square/javapoet",
+    "before": "0572bbf2ebbac0958b871c56a7d4877db05d06ba",
+    "after": "ed4da020b6bd7b741c6f0ac3d9498fffba5a99fb",
+    "partition": "evaluation",
+    "reason": "Create nested type context across writers",
+    "sites": [
+      [
+        "EnumWriter",
+        64,
+        70
+      ],
+      [
+        "InterfaceWriter",
+        46,
+        52
+      ]
+    ],
+    "after_evidence": "context = createSubcontext(context)",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "h2database/h2database",
+    "before": "293c5bf5e7147d8fbe145b84dc3d8d5b6134c49d",
+    "after": "3f2e1e8223a443c17bad2d364887c1324da0924d",
+    "partition": "evaluation",
+    "reason": "Transaction state reset on commit and rollback",
+    "sites": [
+      [
+        "SessionLocal",
+        661,
+        664
+      ],
+      [
+        "SessionLocal",
+        798,
+        800
+      ]
+    ],
+    "after_evidence": "beforeCommitOrRollback();",
+    "scope": "h2/src/main/"
+  },
+  {
+    "project": "mybatis/mybatis-3",
+    "before": "c7f926ae4400d9323b17d0d25f71df0d74542118",
+    "after": "cd4a0c2f5e45e5229c934440e0b5837ed3e009bd",
+    "partition": "evaluation",
+    "reason": "Prepare and log callable and normal statements",
+    "sites": [
+      [
+        "ConnectionLogger",
+        52,
+        57
+      ],
+      [
+        "ConnectionLogger",
+        59,
+        64
+      ]
+    ],
+    "after_evidence": "\"prepareStatement\".equals(method.getName()) || \"prepareCall\"",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "javaparser/javaparser",
+    "before": "98c8b8c43e7a2e6a83e744aa54f245716e0f349c",
+    "after": "bff3eed67465e354905d7835acb8d7dddfc8f89d",
+    "partition": "evaluation",
+    "reason": "Cache lookup and short circuit by type key",
+    "sites": [
+      [
+        "CombinedTypeSolver",
+        153,
+        156
+      ],
+      [
+        "CombinedTypeSolver",
+        191,
+        194
+      ]
+    ],
+    "after_evidence": "return solveWithCache(",
+    "scope": "/src/main/java/"
+  },
+  {
+    "project": "checkstyle/checkstyle",
+    "before": "060b37614b0f8c882cc5b633ad87e55d143fb81b",
+    "after": "3aa99fde8e937ab19b8e0e31f6ce52f6ced58bf1",
+    "partition": "evaluation",
+    "reason": "Construct localized message bundle name",
+    "sites": [
+      [
+        "PackageHtmlCheck",
+        71,
+        74
+      ],
+      [
+        "TranslationCheck",
+        192,
+        195
+      ]
+    ],
+    "after_evidence": "String bundle = getMessageBundle();",
+    "scope": "src/checkstyle/"
+  },
+  {
+    "project": "jgrapht/jgrapht",
+    "before": "f48a5e79007d1ae262275cdca8f6b1214c9a78b2",
+    "after": "6ec98809ada10db8a59d5c25c7e90179b4c5183e",
+    "partition": "evaluation",
+    "reason": "Importer vertex and edge provider checks",
+    "sites": [
+      [
+        "io/CSVImporter",
+        112,
+        119
+      ],
+      [
+        "io/DIMACSImporter",
+        89,
+        96
+      ]
+    ],
+    "after_evidence": "super(vertexProvider, edgeProvider);",
+    "scope": "/src/main/java/"
+  }
+]

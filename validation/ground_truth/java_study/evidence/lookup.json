@@ -1,0 +1,109 @@
+{
+  "max_rss_kib": 354840,
+  "results": [
+    {
+      "build_seconds": 1.4914243380003427,
+      "direct_seconds": 0.12898014800020974,
+      "evidence": "32ae0b96bb7c06814d26a127f2df6da156daa49f4a506a4093544b65ee9accfc",
+      "indexed_seconds": 0.0030482339998343377,
+      "project": "elki-project/elki",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.25864874600029,
+      "direct_seconds": 0.03021677600008843,
+      "evidence": "bae0a6140884b59b8ee70eb7423c516370925cb7fdc97ef3f56f59ec4e88caed",
+      "indexed_seconds": 0.009737183999732224,
+      "project": "apache/commons-text",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.18449836099989625,
+      "direct_seconds": 0.0063206969998645945,
+      "evidence": "1ce2f3bd7ef0d6d64f5896af2ddd34c93618462fbdb06c405bc19605d283eee5",
+      "indexed_seconds": 0.0004883220003648603,
+      "project": "junit-team/junit4",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.24368829000013648,
+      "direct_seconds": 0.015910458999769617,
+      "evidence": "92574e179e6bd3657649ccefbe1a265c6fcef7d105769c5990f17016bae00476",
+      "indexed_seconds": 0.0015604390000589774,
+      "project": "apache/commons-codec",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.2432067219997407,
+      "direct_seconds": 0.019504519999827608,
+      "evidence": "31bc06ac52e1f4c6bf496efb929c5af7b01c451616e456896bc09de7922b9a50",
+      "indexed_seconds": 0.0064860740003496176,
+      "project": "jhy/jsoup",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.04682793200026936,
+      "direct_seconds": 0.0011353329996381945,
+      "evidence": "7e468e067468c40215796b6e0f464cbce22929987a3743a20a6a65a971976785",
+      "indexed_seconds": 0.0006540750000567641,
+      "project": "apache/commons-csv",
+      "queries": 82
+    },
+    {
+      "build_seconds": 0.30929098799970234,
+      "direct_seconds": 0.01661682399981146,
+      "evidence": "065f35ecc26b9ff41fa4b49968b349164c7a76426e4896960484393d458e38d9",
+      "indexed_seconds": 0.0013769550000688469,
+      "project": "google/gson",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.04044936999980564,
+      "direct_seconds": 0.0015322479998758354,
+      "evidence": "10a8df90cf753d4526598548d51fe2416b86077ddbe7dc4d53e70a7d4e8893e8",
+      "indexed_seconds": 0.00044217699996806914,
+      "project": "square/javapoet",
+      "queries": 106
+    },
+    {
+      "build_seconds": 5.178443914000127,
+      "direct_seconds": 0.3056748509998215,
+      "evidence": "cafd0f277c2ca46ee31595c55bd198a74c04591c9a9034507e30d3ffec98c78b",
+      "indexed_seconds": 0.006409139999959734,
+      "project": "h2database/h2database",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.611001338999813,
+      "direct_seconds": 0.028399844999967172,
+      "evidence": "b9ba79d052a4afc17406d60ee981d04204165dbefb59448439c175a8930ad48f",
+      "indexed_seconds": 0.0013803870001538598,
+      "project": "mybatis/mybatis-3",
+      "queries": 200
+    },
+    {
+      "build_seconds": 2.237348132000079,
+      "direct_seconds": 0.21025962899966544,
+      "evidence": "5846014974a4e3b2941bf13cc9d3c79a13900cf48149faba7765220f329ec134",
+      "indexed_seconds": 0.011436007000156678,
+      "project": "javaparser/javaparser",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.1305762820002201,
+      "direct_seconds": 0.006089980000069772,
+      "evidence": "73ed5ea1d4a03ba854ae3220c56f786e821472c1dcf6150675e858b316887562",
+      "indexed_seconds": 0.0006483479996859387,
+      "project": "checkstyle/checkstyle",
+      "queries": 200
+    },
+    {
+      "build_seconds": 0.6666806130001532,
+      "direct_seconds": 0.06761334099974192,
+      "evidence": "e8825dbfa7d68ef2147764dc8c5ab33ea84941c28b676bded65800619de7cf9d",
+      "indexed_seconds": 0.0019211909998375631,
+      "project": "jgrapht/jgrapht",
+      "queries": 200
+    }
+  ]
+}

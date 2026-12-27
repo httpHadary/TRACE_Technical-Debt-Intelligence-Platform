@@ -1,0 +1,271 @@
+[
+  {
+    "project": "apache/db-jdo",
+    "before": "6581d82f1a808b8c9e2e823dfdea129cfabbd558",
+    "after": "fd6d4ca454ed2c9d23726a8bd3033f59bbd52b1d",
+    "partition": "development",
+    "scope": "/src/main/java/",
+    "sites": [
+      {
+        "path": "api/src/main/java/javax/jdo/JDOHelper.java",
+        "before": 1593,
+        "after": 1593
+      }
+    ]
+  },
+  {
+    "project": "datafaker-net/datafaker",
+    "before": "8edbed3da62d0464c680532b830720abc7b2d345",
+    "after": "e5b204b24488d818e87e9e800c69a32117917bfe",
+    "partition": "development",
+    "scope": "/src/main/java/",
+    "sites": [
+      {
+        "path": "src/main/java/net/datafaker/transformations/JavaObjectTransformer.java",
+        "before": 20,
+        "after": 21
+      }
+    ]
+  },
+  {
+    "project": "moqui/bitronix",
+    "before": "d40a6bb7243878cdb992886f78ca4ba9710c1301",
+    "after": "1937d8dd8f7a1db46dad44691c89dd707d06f893",
+    "partition": "validation",
+    "scope": "/src/main/java/",
+    "sites": [
+      {
+        "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+        "before": 122,
+        "after": 131
+      },
+      {
+        "path": "btm/src/main/java/bitronix/tm/resource/ResourceLoader.java",
+        "before": 125,
+        "after": 137
+      }
+    ]
+  },
+  {
+    "project": "LINBIT/linstor-server",
+    "before": "cfb4a80e8f0296bb0d45bd20ab113f8e946d62ae",
+    "after": "d622c5ee5440e75931c4c55efb596098e5970c81",
+    "partition": "evaluation",
+    "scope": "/src/main/java/",
+    "sites": [
+      {
+        "path": "controller/src/main/java/com/linbit/linstor/dbcp/GenerateSql.java",
+        "before": 111,
+        "after": 111
+      },
+      {
+        "path": "controller/src/main/java/com/linbit/linstor/dbcp/k8s/crd/DbK8sCrd.java",
+        "before": 254,
+        "after": 254
+      }
+    ]
+  },
+  {
+    "project": "apache/parquet-java",
+    "before": "18f66d8c37368bb39feb4900c60c6223aef07b68",
+    "after": "831760d7081d7b93d89d242a76af248adc84ebd1",
+    "partition": "evaluation",
+    "scope": "/src/main/java/",
+    "sites": [
+      {
+        "path": "parquet-column/src/main/java/org/apache/parquet/filter2/predicate/Operators.java",
+        "before": 665,
+        "after": 665
+      },
+      {
+        "path": "parquet-format-structures/src/main/java/org/apache/parquet/format/event/Consumers.java",
+        "before": 189,
+        "after": 189
+      },
+      {
+        "path": "parquet-hadoop/src/main/java/org/apache/parquet/crypto/DecryptionPropertiesFactory.java",
+        "before": 69,
+        "after": 70
+      },
+      {
+        "path": "parquet-hadoop/src/main/java/org/apache/parquet/crypto/EncryptionPropertiesFactory.java",
+        "before": 86,
+        "after": 87
+      },
+      {
+        "path": "parquet-hadoop/src/main/java/org/apache/parquet/crypto/keytools/KeyToolkit.java",
+        "before": 565,
+        "after": 565
+      },
+      {
+        "path": "parquet-hadoop/src/main/java/org/apache/parquet/hadoop/ParquetInputFormat.java",
+        "before": 213,
+        "after": 213
+      },
+      {
+        "path": "parquet-hadoop/src/main/java/org/apache/parquet/hadoop/ParquetInputFormat.java",
+        "before": 335,
+        "after": 335
+      },
+      {
+        "path": "parquet-thrift/src/main/java/org/apache/parquet/hadoop/thrift/ThriftBytesWriteSupport.java",
+        "before": 157,
+        "after": 159
+      },
+      {
+        "path": "parquet-thrift/src/main/java/org/apache/parquet/thrift/TBaseRecordConverter.java",
+        "before": 62,
+        "after": 63
+      }
+    ]
+  },
+  {
+    "project": "NationalSecurityAgency/datawave",
+    "before": "7ec933cfefaa268fa87e393658ac1fb73468e563",
+    "after": "778473c648af8fc005f671f65360788dc7693184",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "microservices/starters/datawave/src/main/java/datawave/microservice/config/metrics/DatawaveMetricsConfig.java",
+        "before": 32,
+        "after": 32
+      },
+      {
+        "path": "microservices/starters/datawave/src/main/java/datawave/microservice/http/converter/protostuff/ProtostuffHttpMessageConverter.java",
+        "before": 58,
+        "after": 58
+      },
+      {
+        "path": "warehouse/ingest-core/src/main/java/datawave/ingest/mapreduce/job/reduce/AggregatingReducer.java",
+        "before": 442,
+        "after": 442
+      },
+      {
+        "path": "warehouse/ingest-core/src/main/java/datawave/ingest/mapreduce/job/reduce/BulkIngestKeyAggregatingReducer.java",
+        "before": 66,
+        "after": 66
+      },
+      {
+        "path": "warehouse/query-core/src/main/java/datawave/mr/bulk/RecordIterator.java",
+        "before": 482,
+        "after": 483
+      },
+      {
+        "path": "warehouse/query-core/src/main/java/datawave/query/attributes/Content.java",
+        "before": 90,
+        "after": 90
+      },
+      {
+        "path": "warehouse/query-core/src/main/java/datawave/query/iterator/QueryIterator.java",
+        "before": 1481,
+        "after": 1483
+      },
+      {
+        "path": "warehouse/query-core/src/main/java/datawave/query/tld/TLDQueryIterator.java",
+        "before": 196,
+        "after": 197
+      }
+    ]
+  },
+  {
+    "project": "quarkiverse/quarkus-freemarker",
+    "before": "c33b5143a0f1704ea70ecb986777720b0e32e4c6",
+    "after": "5ef9ad057187c2c96ffc21df0f3bd24e2fde67e2",
+    "partition": "evaluation",
+    "scope": "/src/main/java/",
+    "sites": [
+      {
+        "path": "runtime/src/main/java/io/quarkiverse/freemarker/runtime/FreemarkerConfigurationProducer.java",
+        "before": 69,
+        "after": 94
+      }
+    ]
+  },
+  {
+    "project": "Starlink/starjava",
+    "before": "5c4906853f3270f353d968c55ba3142e985059ed",
+    "after": "7e5704d4c2511c2dab0939bae88fab5f3c99e860",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "topcat/src/main/uk/ac/starlink/topcat/ControlWindow.java",
+        "before": 2044,
+        "after": 2044
+      },
+      {
+        "path": "topcat/src/main/uk/ac/starlink/topcat/activate/ActivationWindow.java",
+        "before": 1409,
+        "after": 1411
+      }
+    ]
+  },
+  {
+    "project": "Starlink/starjava",
+    "before": "bec16d2d6c492d33a696bf8b96a48bc08fafd050",
+    "after": "5c4906853f3270f353d968c55ba3142e985059ed",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "ttools/src/main/uk/ac/starlink/ttools/task/TableFactoryParameter.java",
+        "before": 139,
+        "after": 141
+      }
+    ]
+  },
+  {
+    "project": "Starlink/starjava",
+    "before": "0a1737f1014df674aec24bb99d1c565396e52ead",
+    "after": "bec16d2d6c492d33a696bf8b96a48bc08fafd050",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "table/src/main/uk/ac/starlink/table/ClassTableScheme.java",
+        "before": 83,
+        "after": 83
+      },
+      {
+        "path": "table/src/main/uk/ac/starlink/table/StarTableFactory.java",
+        "before": 1120,
+        "after": 1120
+      },
+      {
+        "path": "table/src/main/uk/ac/starlink/table/StarTableFactory.java",
+        "before": 1415,
+        "after": 1415
+      },
+      {
+        "path": "table/src/main/uk/ac/starlink/table/StarTableOutput.java",
+        "before": 122,
+        "after": 123
+      },
+      {
+        "path": "table/src/main/uk/ac/starlink/table/StarTableOutput.java",
+        "before": 509,
+        "after": 510
+      },
+      {
+        "path": "table/src/main/uk/ac/starlink/table/StarTableOutput.java",
+        "before": 534,
+        "after": 535
+      }
+    ]
+  },
+  {
+    "project": "Starlink/starjava",
+    "before": "544d235a9a04a7f6d0814edf37b2e993df64df23",
+    "after": "0a1737f1014df674aec24bb99d1c565396e52ead",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "xdoc/src/main/uk/ac/starlink/xdoc/fig/FigureIcon.java",
+        "before": 330,
+        "after": 331
+      }
+    ]
+  }
+]

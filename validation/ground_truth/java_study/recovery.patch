@@ -1,0 +1,61 @@
+--- a/ai-service/app/file_risk/java_migrations.py
++++ b/ai-service/app/file_risk/java_migrations.py
+@@ -3,6 +3,8 @@
+ import argparse
+ import json
+ import subprocess
++import shutil
++from tempfile import TemporaryDirectory
+ from collections import defaultdict
+ from pathlib import Path
+
+@@ -14,7 +16,14 @@
+ def scan(root, compiled=None):
+     command = ["java", "-Xmx1024m"]
+     command += ["-cp", str(compiled), "JavaCalls"] if compiled else ["--source", "17", str(SCANNER)]
+-    output = subprocess.run([*command, str(root)], text=True, capture_output=True, check=True, timeout=180)
++    try:
++        output = subprocess.run(
++            [*command, str(root)], text=True, capture_output=True, check=True, timeout=180
++        )
++    except subprocess.CalledProcessError as error:
++        if "jdk.compiler/com.sun.tools.javac.api.JavacTaskImpl.analyze" not in error.stderr:
++            raise
++        return isolate_failure(Path(root), compiled)
+     calls, edges = [], defaultdict(int)
+     coverage = None
+     for row in output.stdout.splitlines():
+@@ -35,6 +44,33 @@
+     return coverage, calls, edges
+
+
++def isolate_failure(root, compiled):
++    """Bisect javac attribution failures. Preserve paths, report all incomplete binding contexts."""
++    paths = sorted(
++        p.relative_to(root)
++        for p in root.rglob("*.java")
++        if p.is_file() and not p.is_symlink() and p.name != "module-info.java"
++    )
++    counts = dict(files=0, calls=0, unresolved=0, errors=0, compiler_failures=1, skipped=[])
++    if len(paths) <= 128:
++        counts["skipped"] = [str(path) for path in paths]
++        return counts, [], {}
++    calls, edges = [], {}
++    middle = len(paths) // 2
++    for batch in (paths[:middle], paths[middle:]):
++        with TemporaryDirectory() as directory:
++            for relative in batch:
++                target = Path(directory) / relative
++                target.parent.mkdir(parents=True, exist_ok=True)
++                shutil.copyfile(root / relative, target)
++            stats, facts, links = scan(directory, compiled)
++            for key, value in stats.items():
++                counts[key] += value
++            calls.extend(facts)
++            edges.update(links)
++    return counts, calls, edges
++
++
+ def findings(calls):
+     for call in calls:
+         if call["status"] == "CURRENT":

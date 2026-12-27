@@ -1,0 +1,1165 @@
+{
+  "max_rss_kib": 54308,
+  "results": [
+    {
+      "arms": {
+        "coverage": {
+          "count": 437,
+          "match": {
+            "id": "27b0c78104f7821d2a9225c772d717fa1ca1621ffdf792f5fb0b11a842090e34",
+            "locations": [
+              {
+                "body_tokens": 157,
+                "end": 345,
+                "id": "src/main/java/org/jsoup/parser/TokeniserState.java:314:read",
+                "name": "read",
+                "occurrence": "src/main/java/org/jsoup/parser/TokeniserState.java:314:read@0",
+                "owner": "",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "span_end": 343,
+                "span_start": 314,
+                "start": 314
+              },
+              {
+                "body_tokens": 159,
+                "end": 415,
+                "id": "src/main/java/org/jsoup/parser/TokeniserState.java:383:read",
+                "name": "read",
+                "occurrence": "src/main/java/org/jsoup/parser/TokeniserState.java:383:read@0",
+                "owner": "",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "span_end": 412,
+                "span_start": 383,
+                "start": 383
+              }
+            ],
+            "tokens": 149,
+            "verified_pairs": [
+              [
+                "src/main/java/org/jsoup/parser/TokeniserState.java:314:read@0",
+                "src/main/java/org/jsoup/parser/TokeniserState.java:383:read@0"
+              ]
+            ]
+          },
+          "order": "4e7cc14b5529311f5fef0eb7f12ddb0bfa1df1363d32f4b3c8b2ed84706488ec",
+          "rank": 9
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "623cf10bea3a82d1e37741abc27c4eee913bf747bc60b87b188486b756005dbf",
+            "information": 176.7874,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 246,
+                "end": 252,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 247
+              },
+              {
+                "declaration": 314,
+                "end": 320,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 315
+              },
+              {
+                "declaration": 383,
+                "end": 389,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 384
+              },
+              {
+                "declaration": 558,
+                "end": 564,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 559
+              }
+            ],
+            "tokens": 43
+          },
+          "order": "de30d60e14aeeb3c6ea7abf1636e825014d1ea352faeec74dab0ca8b2cf38c2a",
+          "rank": 1,
+          "same_group_after": true
+        },
+        "information": {
+          "count": 216,
+          "match": {
+            "id": "623cf10bea3a82d1e37741abc27c4eee913bf747bc60b87b188486b756005dbf",
+            "information": 176.7874,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 246,
+                "end": 252,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 247
+              },
+              {
+                "declaration": 314,
+                "end": 320,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 315
+              },
+              {
+                "declaration": 383,
+                "end": 389,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 384
+              },
+              {
+                "declaration": 558,
+                "end": 564,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 559
+              }
+            ],
+            "tokens": 43
+          },
+          "order": "b8bf6e2933123cec34aed9d98f5a04993d187f4e62cb2a0b6fa780b301c579f8",
+          "rank": 11,
+          "same_group_after": true
+        },
+        "length": {
+          "count": 437,
+          "match": {
+            "id": "27b0c78104f7821d2a9225c772d717fa1ca1621ffdf792f5fb0b11a842090e34",
+            "locations": [
+              {
+                "body_tokens": 157,
+                "end": 345,
+                "id": "src/main/java/org/jsoup/parser/TokeniserState.java:314:read",
+                "name": "read",
+                "occurrence": "src/main/java/org/jsoup/parser/TokeniserState.java:314:read@0",
+                "owner": "",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "span_end": 343,
+                "span_start": 314,
+                "start": 314
+              },
+              {
+                "body_tokens": 159,
+                "end": 415,
+                "id": "src/main/java/org/jsoup/parser/TokeniserState.java:383:read",
+                "name": "read",
+                "occurrence": "src/main/java/org/jsoup/parser/TokeniserState.java:383:read@0",
+                "owner": "",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "span_end": 412,
+                "span_start": 383,
+                "start": 383
+              }
+            ],
+            "tokens": 149,
+            "verified_pairs": [
+              [
+                "src/main/java/org/jsoup/parser/TokeniserState.java:314:read@0",
+                "src/main/java/org/jsoup/parser/TokeniserState.java:383:read@0"
+              ]
+            ]
+          },
+          "order": "a26c71180bddb741e7a76ab9ee2f04f88ed59ed57fdf7a8fc832bf8bae00cdf5",
+          "rank": 1
+        },
+        "lexical_cursor": {
+          "count": 4,
+          "match": {
+            "id": "27b0c78104f7821d2a9225c772d717fa1ca1621ffdf792f5fb0b11a842090e34",
+            "locations": [
+              {
+                "body_tokens": 157,
+                "end": 345,
+                "id": "src/main/java/org/jsoup/parser/TokeniserState.java:314:read",
+                "name": "read",
+                "occurrence": "src/main/java/org/jsoup/parser/TokeniserState.java:314:read@0",
+                "owner": "",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "span_end": 343,
+                "span_start": 314,
+                "start": 314
+              },
+              {
+                "body_tokens": 159,
+                "end": 415,
+                "id": "src/main/java/org/jsoup/parser/TokeniserState.java:383:read",
+                "name": "read",
+                "occurrence": "src/main/java/org/jsoup/parser/TokeniserState.java:383:read@0",
+                "owner": "",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "span_end": 412,
+                "span_start": 383,
+                "start": 383
+              }
+            ],
+            "tokens": 149,
+            "verified_pairs": [
+              [
+                "src/main/java/org/jsoup/parser/TokeniserState.java:314:read@0",
+                "src/main/java/org/jsoup/parser/TokeniserState.java:383:read@0"
+              ]
+            ]
+          },
+          "order": "2c629517de8d60120a201a124939201bb19f215ccbb5d0a8bf6e74348196d26f",
+          "rank": 1
+        },
+        "markers": {
+          "count": 216,
+          "match": {
+            "id": "623cf10bea3a82d1e37741abc27c4eee913bf747bc60b87b188486b756005dbf",
+            "information": 176.7874,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 246,
+                "end": 252,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 247
+              },
+              {
+                "declaration": 314,
+                "end": 320,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 315
+              },
+              {
+                "declaration": 383,
+                "end": 389,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 384
+              },
+              {
+                "declaration": 558,
+                "end": 564,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 559
+              }
+            ],
+            "tokens": 43
+          },
+          "order": "0ae21356abb084a071689eebc2a23ca95315fc3f31052130ed37cd6f66705d8f",
+          "rank": 30,
+          "same_group_after": true
+        },
+        "savings": {
+          "count": 216,
+          "match": {
+            "id": "623cf10bea3a82d1e37741abc27c4eee913bf747bc60b87b188486b756005dbf",
+            "information": 176.7874,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 246,
+                "end": 252,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 247
+              },
+              {
+                "declaration": 314,
+                "end": 320,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 315
+              },
+              {
+                "declaration": 383,
+                "end": 389,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 384
+              },
+              {
+                "declaration": 558,
+                "end": 564,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 559
+              }
+            ],
+            "tokens": 43
+          },
+          "order": "93d149f83bf5148c706702fbb632562603e5e20fbad51ff64f709eaadd378887",
+          "rank": 25,
+          "same_group_after": true
+        },
+        "statements": {
+          "count": 216,
+          "match": {
+            "id": "623cf10bea3a82d1e37741abc27c4eee913bf747bc60b87b188486b756005dbf",
+            "information": 176.7874,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 246,
+                "end": 252,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 247
+              },
+              {
+                "declaration": 314,
+                "end": 320,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 315
+              },
+              {
+                "declaration": 383,
+                "end": 389,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 384
+              },
+              {
+                "declaration": 558,
+                "end": 564,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 559
+              }
+            ],
+            "tokens": 43
+          },
+          "order": "c652ca06dacccdd3767cf6ee27c9017c66d58641e9809b2ea654807a055797ec",
+          "rank": 9,
+          "same_group_after": true
+        },
+        "within": {
+          "count": 216,
+          "match": {
+            "id": "623cf10bea3a82d1e37741abc27c4eee913bf747bc60b87b188486b756005dbf",
+            "information": 176.7874,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 246,
+                "end": 252,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 247
+              },
+              {
+                "declaration": 314,
+                "end": 320,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 315
+              },
+              {
+                "declaration": 383,
+                "end": 389,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 384
+              },
+              {
+                "declaration": 558,
+                "end": 564,
+                "marker_line": null,
+                "method": "read",
+                "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+                "start": 559
+              }
+            ],
+            "tokens": 43
+          },
+          "order": "87ea1e75844cd839ef462b421f6ca15fd24327fb4b71cbfadde398a37579c745",
+          "rank": 84,
+          "same_group_after": true
+        }
+      },
+      "expected": [
+        {
+          "end": 320,
+          "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+          "sha256": "088ae327efff75f78a00331120c338dbe0114326d53c9f598a81dfb6903487f5",
+          "start": 315
+        },
+        {
+          "end": 389,
+          "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+          "sha256": "088ae327efff75f78a00331120c338dbe0114326d53c9f598a81dfb6903487f5",
+          "start": 384
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 52
+        },
+        "token_limit_reached": 1,
+        "units": 737
+      },
+      "partition": "validation",
+      "project": "jhy/jsoup",
+      "seconds": {
+        "after": 0.3936692450006376,
+        "before": 0.39594187900002,
+        "lexical": 0.605787174001307
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 1996,
+          "candidates": 213,
+          "files": 52,
+          "files_with_parse_errors": 0,
+          "methods": 1131,
+          "saturated_shapes": 8,
+          "source_manifest": "7e49237cdb924359982f21728a990f1ec5ae3c6e99e12e2b66f13217283f62b5"
+        },
+        "before": {
+          "blocks": 2010,
+          "candidates": 216,
+          "files": 52,
+          "files_with_parse_errors": 0,
+          "methods": 1133,
+          "saturated_shapes": 8,
+          "source_manifest": "d2ce3457a239e53144b9e53b197b196cfc3310f3ab55860f9936ca0d36391281"
+        }
+      },
+      "top": [
+        {
+          "id": "cd57eaccc6fbe7b72aa2dd75d29510555e072afedea8f8a2bbd7d3043d417c23",
+          "information": 686.54,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 1442,
+              "end": 1475,
+              "marker_line": null,
+              "method": "read",
+              "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+              "start": 1443
+            },
+            {
+              "declaration": 1650,
+              "end": 1683,
+              "marker_line": null,
+              "method": "read",
+              "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+              "start": 1651
+            }
+          ],
+          "tokens": 146
+        },
+        {
+          "id": "8c4e5e5a2187fa72228fab116e3c0159815477283e90f3fcc7e334948dcdf50e",
+          "information": 603.8634,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 599,
+              "end": 625,
+              "marker_line": null,
+              "method": "read",
+              "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+              "start": 600
+            },
+            {
+              "declaration": 724,
+              "end": 750,
+              "marker_line": null,
+              "method": "read",
+              "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+              "start": 725
+            }
+          ],
+          "tokens": 131
+        },
+        {
+          "id": "7b6d8127e06307053cac814acaebaa29b5194e57a21c1fb2ad136657e2c96dd2",
+          "information": 509.2629,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 1121,
+              "end": 1145,
+              "marker_line": null,
+              "method": "read",
+              "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+              "start": 1122
+            },
+            {
+              "declaration": 1149,
+              "end": 1173,
+              "marker_line": null,
+              "method": "read",
+              "path": "src/main/java/org/jsoup/parser/TokeniserState.java",
+              "start": 1150
+            }
+          ],
+          "tokens": 127
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 29,
+          "match": null,
+          "order": "436628154704f92df8dc47b226277bb562ed808e705ee7bcae99efe22b1a32b3",
+          "rank": null
+        },
+        "cursor": {
+          "count": 1,
+          "match": {
+            "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+            "information": 299.6868,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 311,
+                "end": 360,
+                "marker_line": null,
+                "method": "parseEncapsulatedToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 351
+              },
+              {
+                "declaration": 397,
+                "end": 424,
+                "marker_line": null,
+                "method": "parseSimpleToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 415
+              }
+            ],
+            "tokens": 75
+          },
+          "order": "551ecec92d804e447ad5e9af376ca1a53941721576fcc9aeb7a7b0e81e5db645",
+          "rank": 1,
+          "same_group_after": false
+        },
+        "information": {
+          "count": 37,
+          "match": {
+            "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+            "information": 299.6868,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 311,
+                "end": 360,
+                "marker_line": null,
+                "method": "parseEncapsulatedToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 351
+              },
+              {
+                "declaration": 397,
+                "end": 424,
+                "marker_line": null,
+                "method": "parseSimpleToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 415
+              }
+            ],
+            "tokens": 75
+          },
+          "order": "d98c818f9b98029c54f3eb442c9254f05b9c276a87183c27e7e311f21f655646",
+          "rank": 2,
+          "same_group_after": false
+        },
+        "length": {
+          "count": 29,
+          "match": null,
+          "order": "931528b0047c01dbe18c17f4e0a60efecc5e06022c3cb904c550fbd08040d3b8",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 1,
+          "match": null,
+          "order": "1dd2443329b05b2853efad5e07e2a19124df3354b609efe610a6b4bb71d3f93b",
+          "rank": null
+        },
+        "markers": {
+          "count": 37,
+          "match": {
+            "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+            "information": 299.6868,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 311,
+                "end": 360,
+                "marker_line": null,
+                "method": "parseEncapsulatedToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 351
+              },
+              {
+                "declaration": 397,
+                "end": 424,
+                "marker_line": null,
+                "method": "parseSimpleToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 415
+              }
+            ],
+            "tokens": 75
+          },
+          "order": "7aaf65cee0d1832b9d3d7e21980e2f58a0209740a8e4beb786b31313a0c49461",
+          "rank": 2,
+          "same_group_after": false
+        },
+        "savings": {
+          "count": 37,
+          "match": {
+            "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+            "information": 299.6868,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 311,
+                "end": 360,
+                "marker_line": null,
+                "method": "parseEncapsulatedToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 351
+              },
+              {
+                "declaration": 397,
+                "end": 424,
+                "marker_line": null,
+                "method": "parseSimpleToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 415
+              }
+            ],
+            "tokens": 75
+          },
+          "order": "7aaf65cee0d1832b9d3d7e21980e2f58a0209740a8e4beb786b31313a0c49461",
+          "rank": 2,
+          "same_group_after": false
+        },
+        "statements": {
+          "count": 37,
+          "match": {
+            "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+            "information": 299.6868,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 311,
+                "end": 360,
+                "marker_line": null,
+                "method": "parseEncapsulatedToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 351
+              },
+              {
+                "declaration": 397,
+                "end": 424,
+                "marker_line": null,
+                "method": "parseSimpleToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 415
+              }
+            ],
+            "tokens": 75
+          },
+          "order": "e0987f7fa25999a7daa036a243a6f59012308a1791c5e62ec0d14dfffa9f35e9",
+          "rank": 2,
+          "same_group_after": false
+        },
+        "within": {
+          "count": 37,
+          "match": {
+            "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+            "information": 299.6868,
+            "reason": "Repeated Java statements with consistent identifier substitution",
+            "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+            "sites": [
+              {
+                "declaration": 311,
+                "end": 360,
+                "marker_line": null,
+                "method": "parseEncapsulatedToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 351
+              },
+              {
+                "declaration": 397,
+                "end": 424,
+                "marker_line": null,
+                "method": "parseSimpleToken",
+                "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+                "start": 415
+              }
+            ],
+            "tokens": 75
+          },
+          "order": "3760d3580e7ba0f8388a1bd284b949c5bb3b78de74f4c10df3fa91b96da0c8f6",
+          "rank": 15,
+          "same_group_after": false
+        }
+      },
+      "expected": [
+        {
+          "end": 360,
+          "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+          "sha256": "4c3a99e64440a763020a7bb247ce4b7fdc81244c43ed24b9e1bc8cb93f08df1a",
+          "start": 351
+        },
+        {
+          "end": 424,
+          "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+          "sha256": "6d42935b7bdc6b6d73a9ec84e21c6e491d5fa14e893b5212aaafe4d4416a0592",
+          "start": 415
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 11
+        },
+        "token_limit_reached": 0,
+        "units": 162
+      },
+      "partition": "validation",
+      "project": "apache/commons-csv",
+      "seconds": {
+        "after": 0.0942097469996952,
+        "before": 0.09185242099920288,
+        "lexical": 0.09880550500020036
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 493,
+          "candidates": 34,
+          "files": 11,
+          "files_with_parse_errors": 0,
+          "methods": 251,
+          "saturated_shapes": 1,
+          "source_manifest": "2d02857cb9523d606ff3157dab0103102da2ff5a532e2173d654e481f8a1e055"
+        },
+        "before": {
+          "blocks": 496,
+          "candidates": 37,
+          "files": 11,
+          "files_with_parse_errors": 0,
+          "methods": 250,
+          "saturated_shapes": 1,
+          "source_manifest": "496889dab10e4075b8db00863e9d1e093fcf75bb2f135698ae2e46956a749678"
+        }
+      },
+      "top": [
+        {
+          "id": "ef794447422f209add5cd28a7a4a5f1a91ac57616307363678d7e5b2aebb356b",
+          "information": 882.8366,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 250,
+              "end": 271,
+              "marker_line": null,
+              "method": "Builder",
+              "path": "src/main/java/org/apache/commons/csv/CSVFormat.java",
+              "start": 251
+            },
+            {
+              "declaration": 1497,
+              "end": 1518,
+              "marker_line": null,
+              "method": "CSVFormat",
+              "path": "src/main/java/org/apache/commons/csv/CSVFormat.java",
+              "start": 1498
+            }
+          ],
+          "tokens": 168
+        },
+        {
+          "id": "c08b2df3242b832bd55764c53753b97d3ab07b49d1915d4516ab2435f3037de7",
+          "information": 299.6868,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 311,
+              "end": 360,
+              "marker_line": null,
+              "method": "parseEncapsulatedToken",
+              "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+              "start": 351
+            },
+            {
+              "declaration": 397,
+              "end": 424,
+              "marker_line": null,
+              "method": "parseSimpleToken",
+              "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+              "start": 415
+            }
+          ],
+          "tokens": 75
+        },
+        {
+          "id": "812160ef9e28db6d4960520ee5ad3b75c6e602b6acda3cc4c4ca2929d819e835",
+          "information": 215.0031,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 311,
+              "end": 359,
+              "marker_line": null,
+              "method": "parseEncapsulatedToken",
+              "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+              "start": 354
+            },
+            {
+              "declaration": 397,
+              "end": 423,
+              "marker_line": null,
+              "method": "parseSimpleToken",
+              "path": "src/main/java/org/apache/commons/csv/Lexer.java",
+              "start": 418
+            }
+          ],
+          "tokens": 55
+        }
+      ]
+    },
+    {
+      "arms": {
+        "coverage": {
+          "count": 335,
+          "match": null,
+          "order": "badc6dd4f4c7472830601bfd3fd17269650bc9a333165e8ae1935d50b56f9254",
+          "rank": null
+        },
+        "cursor": {
+          "count": 0,
+          "match": null,
+          "order": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rank": null
+        },
+        "information": {
+          "count": 211,
+          "match": null,
+          "order": "57aacbc3324ab5524cf1cf5d25d80306814e8f2d07f31a6254a540f28d29a992",
+          "rank": null
+        },
+        "length": {
+          "count": 335,
+          "match": null,
+          "order": "dd9c9b1bb3e8ced317b80fcd62ada3afc2f6c1bfc1f7daa2bf41469e1315f047",
+          "rank": null
+        },
+        "lexical_cursor": {
+          "count": 0,
+          "match": null,
+          "order": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rank": null
+        },
+        "markers": {
+          "count": 211,
+          "match": null,
+          "order": "4aeb83a56a608bec6e9ae68f1067727fa525611df02802be0fe190033ca01735",
+          "rank": null
+        },
+        "savings": {
+          "count": 211,
+          "match": null,
+          "order": "4aeb83a56a608bec6e9ae68f1067727fa525611df02802be0fe190033ca01735",
+          "rank": null
+        },
+        "statements": {
+          "count": 211,
+          "match": null,
+          "order": "ab1c2ec2820c65497ee9f0f72254bc6c4d62508f5205f4d5d102d93b94b79104",
+          "rank": null
+        },
+        "within": {
+          "count": 211,
+          "match": null,
+          "order": "c97c90cdea07f6dbc6ce17a3161e8b47f2a38a52d999281fdb87ce76cea14919",
+          "rank": null
+        }
+      },
+      "expected": [
+        {
+          "end": 1215,
+          "path": "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+          "sha256": "218b59d7d5ce22f7c1d9906ea17cd9cca5bdd43df93124d1935b829127349fc6",
+          "start": 1214
+        },
+        {
+          "end": 1350,
+          "path": "gson/src/main/java/com/google/gson/stream/JsonReader.java",
+          "sha256": "218b59d7d5ce22f7c1d9906ea17cd9cca5bdd43df93124d1935b829127349fc6",
+          "start": 1349
+        }
+      ],
+      "lexical_coverage": {
+        "source_states": {
+          "OBSERVED": 122
+        },
+        "token_limit_reached": 0,
+        "units": 817
+      },
+      "partition": "validation",
+      "project": "google/gson",
+      "seconds": {
+        "after": 0.5384590049998224,
+        "before": 0.5128690689998621,
+        "lexical": 0.8822325289984292
+      },
+      "snapshots": {
+        "after": {
+          "blocks": 2667,
+          "candidates": 210,
+          "files": 122,
+          "files_with_parse_errors": 0,
+          "methods": 1172,
+          "saturated_shapes": 5,
+          "source_manifest": "4dbd7da669242395bf40e71d9b18adc94aee1312e2c67e45da55546534254482"
+        },
+        "before": {
+          "blocks": 2665,
+          "candidates": 211,
+          "files": 122,
+          "files_with_parse_errors": 0,
+          "methods": 1161,
+          "saturated_shapes": 5,
+          "source_manifest": "c815f6ea56e9f486d7f3e933cb1b4abf9bd638eae991611891b10d7392fd9b8f"
+        }
+      },
+      "top": [
+        {
+          "id": "88bda5e3a9517b7e2516ef1e2843e9e4583847bc5623c9478550bcc13b27f12b",
+          "information": 1978.2939,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 75,
+              "end": 113,
+              "marker_line": null,
+              "method": "format",
+              "path": "extras/src/main/java/com/google/gson/typeadapters/UtcDateTypeAdapter.java",
+              "start": 76
+            },
+            {
+              "declaration": 91,
+              "end": 129,
+              "marker_line": null,
+              "method": "format",
+              "path": "gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java",
+              "start": 92
+            }
+          ],
+          "tokens": 387
+        },
+        {
+          "id": "16141a54fe75989d2d1d283dc47574485ca3d69ee4503a32ac6737aec0410461",
+          "information": 931.0,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 94,
+              "end": 119,
+              "marker_line": null,
+              "method": "timeBagOfPrimitivesReflectionStreaming",
+              "path": "metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java",
+              "start": 98
+            },
+            {
+              "declaration": 109,
+              "end": 137,
+              "marker_line": null,
+              "method": "timeCollectionsReflectionStreaming",
+              "path": "metrics/src/main/java/com/google/gson/metrics/CollectionsDeserializationBenchmark.java",
+              "start": 116
+            }
+          ],
+          "tokens": 204
+        },
+        {
+          "id": "d1f388f8373239b5daf220ad419b7c5258975dcc2c3ddb8da47a84c1f1f1e813",
+          "information": 798.0266,
+          "reason": "Repeated Java statements with consistent identifier substitution",
+          "review": "Compare receiver types, side effects and exceptions before extracting shared code.",
+          "sites": [
+            {
+              "declaration": 94,
+              "end": 117,
+              "marker_line": null,
+              "method": "timeBagOfPrimitivesReflectionStreaming",
+              "path": "metrics/src/main/java/com/google/gson/metrics/BagOfPrimitivesDeserializationBenchmark.java",
+              "start": 101
+            },
+            {
+              "declaration": 109,
+              "end": 135,
+              "marker_line": null,
+              "method": "timeCollectionsReflectionStreaming",
+              "path": "metrics/src/main/java/com/google/gson/metrics/CollectionsDeserializationBenchmark.java",
+              "start": 119
+            }
+          ],
+          "tokens": 174
+        }
+      ]
+    }
+  ],
+  "scores": {
+    "coverage": {
+      "hits": 1,
+      "mrr": 0.037037037037037035,
+      "n": 3,
+      "ndcg10": 0.10034333188799373,
+      "recall": {
+        "1": 0.0,
+        "10": 0.3333333333333333,
+        "25": 0.3333333333333333,
+        "5": 0.0
+      }
+    },
+    "cursor": {
+      "hits": 2,
+      "mrr": 0.6666666666666666,
+      "n": 3,
+      "ndcg10": 0.6666666666666666,
+      "recall": {
+        "1": 0.6666666666666666,
+        "10": 0.6666666666666666,
+        "25": 0.6666666666666666,
+        "5": 0.6666666666666666
+      }
+    },
+    "information": {
+      "hits": 2,
+      "mrr": 0.196969696969697,
+      "n": 3,
+      "ndcg10": 0.2103099178571525,
+      "recall": {
+        "1": 0.0,
+        "10": 0.3333333333333333,
+        "25": 0.6666666666666666,
+        "5": 0.3333333333333333
+      }
+    },
+    "length": {
+      "hits": 1,
+      "mrr": 0.3333333333333333,
+      "n": 3,
+      "ndcg10": 0.3333333333333333,
+      "recall": {
+        "1": 0.3333333333333333,
+        "10": 0.3333333333333333,
+        "25": 0.3333333333333333,
+        "5": 0.3333333333333333
+      }
+    },
+    "lexical_cursor": {
+      "hits": 1,
+      "mrr": 0.3333333333333333,
+      "n": 3,
+      "ndcg10": 0.3333333333333333,
+      "recall": {
+        "1": 0.3333333333333333,
+        "10": 0.3333333333333333,
+        "25": 0.3333333333333333,
+        "5": 0.3333333333333333
+      }
+    },
+    "markers": {
+      "hits": 2,
+      "mrr": 0.17777777777777778,
+      "n": 3,
+      "ndcg10": 0.2103099178571525,
+      "recall": {
+        "1": 0.0,
+        "10": 0.3333333333333333,
+        "25": 0.3333333333333333,
+        "5": 0.3333333333333333
+      }
+    },
+    "savings": {
+      "hits": 2,
+      "mrr": 0.18000000000000002,
+      "n": 3,
+      "ndcg10": 0.2103099178571525,
+      "recall": {
+        "1": 0.0,
+        "10": 0.3333333333333333,
+        "25": 0.6666666666666666,
+        "5": 0.3333333333333333
+      }
+    },
+    "statements": {
+      "hits": 2,
+      "mrr": 0.20370370370370372,
+      "n": 3,
+      "ndcg10": 0.31065324974514624,
+      "recall": {
+        "1": 0.0,
+        "10": 0.6666666666666666,
+        "25": 0.6666666666666666,
+        "5": 0.3333333333333333
+      }
+    },
+    "within": {
+      "hits": 2,
+      "mrr": 0.02619047619047619,
+      "n": 3,
+      "ndcg10": 0.0,
+      "recall": {
+        "1": 0.0,
+        "10": 0.0,
+        "25": 0.3333333333333333,
+        "5": 0.0
+      }
+    }
+  }
+}

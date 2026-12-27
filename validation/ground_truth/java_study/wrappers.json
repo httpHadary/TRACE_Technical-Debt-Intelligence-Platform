@@ -1,0 +1,407 @@
+[
+  {
+    "project": "apache/turbine-fulcrum-parser",
+    "before": "15c0ecb27d41647fdf8d289b3d73a89b62891a3b",
+    "after": "5d80f81da3ad4631fd392c30710533f70abe1fa6",
+    "partition": "development",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+        "before": 202,
+        "after": 206,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+        "before": 203,
+        "after": 207,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/test/org/apache/fulcrum/parser/BaseValueParserTest.java",
+        "before": 208,
+        "after": 212,
+        "wrapper": "Integer"
+      }
+    ]
+  },
+  {
+    "project": "jpcap/jpcap",
+    "before": "38af56d78aeba989a4242b7fd6d6d0a623fbc6b8",
+    "after": "7169d1176ccfe688c4670782699520571af4c4ef",
+    "partition": "validation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+        "before": 22,
+        "after": 22,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+        "before": 35,
+        "after": 35,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/ICMPMessage.java",
+        "before": 36,
+        "after": 36,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+        "before": 22,
+        "after": 22,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+        "before": 35,
+        "after": 35,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IGMPMessage.java",
+        "before": 36,
+        "after": 36,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+        "before": 22,
+        "after": 22,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+        "before": 27,
+        "after": 27,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IPPort.java",
+        "before": 38,
+        "after": 38,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+        "before": 22,
+        "after": 22,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+        "before": 35,
+        "after": 35,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "src/main/java/net/sourceforge/jpcap/net/IPProtocol.java",
+        "before": 36,
+        "after": 36,
+        "wrapper": "Integer"
+      }
+    ]
+  },
+  {
+    "project": "opencast/opencast",
+    "before": "3310721aad7a49cb6bb5386ba64cb540bd31d293",
+    "after": "d2e8c5e47372eeb219331f61d7120a4579e5d720",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "modules/asset-manager-api/src/test/java/org/opencastproject/assetmanager/api/test/ValueTest.java",
+        "before": 49,
+        "after": 49,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+        "before": 68,
+        "after": 68,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "modules/authorization-manager/src/test/java/org/opencastproject/authorization/xacml/manager/endpoint/JsonConvTest.java",
+        "before": 80,
+        "after": 80,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "modules/common/src/test/java/org/opencastproject/mediapackage/track/AdaptivePlaylistTest.java",
+        "before": 189,
+        "after": 189,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+        "before": 41,
+        "after": 41,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "modules/common/src/test/java/org/opencastproject/util/data/EitherTest.java",
+        "before": 62,
+        "after": 62,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+        "before": 123,
+        "after": 123,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/CompositeWorkflowOperationHandlerTest.java",
+        "before": 342,
+        "after": 342,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ConcatWorkflowOperationHandlerTest.java",
+        "before": 106,
+        "after": 106,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/DemuxWorkflowOperationHandlerTest.java",
+        "before": 103,
+        "after": 103,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/ImageToVideoWorkflowOperationHandlerTest.java",
+        "before": 102,
+        "after": 102,
+        "wrapper": "Long"
+      },
+      {
+        "path": "modules/composer-workflowoperation/src/test/java/org/opencastproject/workflow/handler/composer/MultiEncodeWorkflowOperationHandlerTest.java",
+        "before": 104,
+        "after": 104,
+        "wrapper": "Long"
+      }
+    ]
+  },
+  {
+    "project": "glazedlists/glazedlists",
+    "before": "c0dba31a61c2458ac272e5c67eb9df36ecd6b37c",
+    "after": "db2630efa572f4b45ae4757e1ad03b7f5886db3f",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/ListSelection.java",
+        "before": 674,
+        "after": 674,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+        "before": 252,
+        "after": 252,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/ThresholdList.java",
+        "before": 259,
+        "after": 259,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+        "before": 125,
+        "after": 125,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+        "before": 126,
+        "after": 126,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/Diff.java",
+        "before": 153,
+        "after": 153,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/gui/SortingState.java",
+        "before": 101,
+        "after": 101,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+        "before": 152,
+        "after": 152,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+        "before": 155,
+        "after": 155,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/main/java/ca/odell/glazedlists/impl/testing/ListConsistencyListener.java",
+        "before": 171,
+        "after": 171,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+        "before": 54,
+        "after": 54,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "core/src/test/java/ca/odell/glazedlists/CachingListTest.java",
+        "before": 60,
+        "after": 60,
+        "wrapper": "Integer"
+      }
+    ]
+  },
+  {
+    "project": "reisaraujo-miguel/jflap-ng",
+    "before": "b389b37738244c0cf4cb118ebd6e858c26700e17",
+    "after": "c1ff33bc59e0c6928e93b2afe82c366be32a01fd",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "grammar/parse/LRParseTable.java",
+        "before": 69,
+        "after": 69,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "grammar/parse/LRParseTable.java",
+        "before": 71,
+        "after": 71,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "grammar/parse/LRParser.java",
+        "before": 154,
+        "after": 154,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/HighlightTable.java",
+        "before": 88,
+        "after": 88,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/HighlightTable.java",
+        "before": 130,
+        "after": 130,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/HighlightTable.java",
+        "before": 150,
+        "after": 150,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/action/BatchMultipleSimulateAction.java",
+        "before": 529,
+        "after": 529,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/action/MultipleSimulateAction.java",
+        "before": 553,
+        "after": 553,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/grammar/convert/GrammarViewer.java",
+        "before": 64,
+        "after": 64,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/grammar/parse/FirstFollowModel.java",
+        "before": 202,
+        "after": 202,
+        "wrapper": "Character"
+      },
+      {
+        "path": "gui/grammar/parse/LRParseController.java",
+        "before": 359,
+        "after": 359,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "gui/grammar/parse/UnrestrictedTreePanel.java",
+        "before": 224,
+        "after": 224,
+        "wrapper": "Double"
+      }
+    ]
+  },
+  {
+    "project": "intive-FDV/DynamicJasper",
+    "before": "f23469b5c4547a0c1d391591b9db0e05bd020a24",
+    "after": "2f2ed2e1343e6f1534eb4fbbcb5640b9847977e2",
+    "partition": "evaluation",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "src/main/java/ar/com/fdvs/dj/domain/entities/columns/PercentageColumn.java",
+        "before": 23,
+        "after": 23,
+        "wrapper": "Double"
+      },
+      {
+        "path": "src/main/java/ar/com/fdvs/dj/domain/entities/columns/PercentageColumn.java",
+        "before": 33,
+        "after": 33,
+        "wrapper": "Double"
+      },
+      {
+        "path": "src/test/java/ar/com/fdvs/dj/test/CustomExpressionReportTest3.java",
+        "before": 218,
+        "after": 218,
+        "wrapper": "Boolean"
+      }
+    ]
+  },
+  {
+    "project": "HotswapProjects/HotswapAgent",
+    "before": "f4a4f52163cc66eb7f05de8c86e624b52e861edc",
+    "after": "56b668a911ee7946024a2163d0072f955cfc83a3",
+    "partition": "development",
+    "scope": "changed",
+    "sites": [
+      {
+        "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+        "before": 1597,
+        "after": 1597,
+        "wrapper": "Integer"
+      },
+      {
+        "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+        "before": 1604,
+        "after": 1604,
+        "wrapper": "Float"
+      },
+      {
+        "path": "plugin/hotswap-agent-proxy-plugin/src/main/java/org/hotswap/agent/plugin/proxy/java/ProxyGenerator.java",
+        "before": 1717,
+        "after": 1717,
+        "wrapper": "Short"
+      }
+    ]
+  }
+]
