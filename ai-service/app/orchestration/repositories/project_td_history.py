@@ -1,6 +1,7 @@
 """Extract one project measurement series from an origin-pinned TD Mart."""
 
 import csv
+from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
 import hashlib
@@ -9,6 +10,21 @@ from pathlib import Path
 import re
 
 COMPONENT_COLUMNS = ("sonar_sqale_index", "sonar_reliability_remediation_effort", "sonar_security_remediation_effort")
+
+
+@dataclass(frozen=True)
+class ProjectObservation:
+    revision: str
+    week: date
+    components: tuple[int | None, int | None, int | None]
+    fields: dict[str, str | None]
+
+    @property
+    def minutes(self) -> int | None:
+        maintainability, reliability, security = self.components
+        if maintainability is None or reliability is None or security is None:
+            return None
+        return maintainability + reliability + security
 
 
 def _minutes(raw):
@@ -38,10 +54,11 @@ def _measurement_domain(path):
     return project, f"td-mart-{fingerprint}"
 
 
-def pinned_project_history(mart_path: str, through: str, origin_sha: str):
+def pinned_project_history(mart_path: str, through: str, origin_sha: str) -> tuple[list[ProjectObservation], str]:
     """Return the scoped native rows and domain, with an unknown row at a missing origin."""
     path = Path(mart_path)
-    origin = (origin_sha, date.fromisoformat(through), (None, None, None))
+    through_day = date.fromisoformat(through)
+    origin = ProjectObservation(origin_sha, through_day, (None, None, None), {})
     measured = _measurement_domain(path)
     if measured is None:
         return [origin], "td-mart-unverified"
@@ -59,21 +76,23 @@ def pinned_project_history(mart_path: str, through: str, origin_sha: str):
                 week = date.fromisoformat(row["week"])
             except (KeyError, TypeError, ValueError):
                 return [origin], domain
-            if week > origin[1]:
+            if week > through_day:
                 continue
             if row.get("project_id") != project or not re.fullmatch(r"[0-9a-f]{40}", sha) or week in by_week:
                 return [origin], "td-mart-unverified"
-            by_week[week] = (sha, week, tuple(_minutes(row.get(key)) for key in COMPONENT_COLUMNS))
+            components = tuple(_minutes(row.get(key)) for key in COMPONENT_COLUMNS)
+            by_week[week] = ProjectObservation(sha, week, components, row)
 
     by_revision = {}
     for week, observation in sorted(by_week.items()):
-        sha, _, components = observation
+        sha = observation.revision
         if sha == origin_sha:
-            origin = (sha, origin[1], components)
+            origin = ProjectObservation(sha, through_day, observation.components, observation.fields)
             break
-        if week >= origin[1]:
+        if week >= through_day:
             # The final slot belongs to the exact pinned origin.
             break
-        if sha not in by_revision or (None in by_revision[sha][2] and None not in components):
+        previous = by_revision.get(sha)
+        if previous is None or (previous.minutes is None and observation.minutes is not None):
             by_revision[sha] = observation
-    return sorted(by_revision.values(), key=lambda row: row[1]) + [origin], domain
+    return sorted(by_revision.values(), key=lambda row: row.week) + [origin], domain

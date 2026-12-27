@@ -11,6 +11,8 @@ from pathlib import PurePosixPath
 
 import psycopg
 
+from .project_td_history import ProjectObservation
+
 
 def _connect():
     return psycopg.connect(
@@ -258,7 +260,8 @@ def _insert_metrics(cur, table, file_id, row, fields, source_columns=None):
 
 
 def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, through: str,
-                    *, chronos_observations: list[dict] | None = None, project_history=None):
+                    *, chronos_observations: list[dict] | None = None,
+                    project_history: tuple[list[ProjectObservation], str] | None = None):
     rows = _latest_file_rows(mart_path, through)
     with _connect() as conn, conn.cursor() as cur:
         for path, row in rows.items():
@@ -320,12 +323,12 @@ def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, throug
             )
         if project_history is not None:
             observations, domain = project_history
-            origin_sha, end, _ = observations[-1]
+            origin = observations[-1]
             cur.execute(
                 """SELECT commit_date FROM analyses
                    WHERE analysis_id=%s AND repository_id=%s AND lower(commit_sha)=%s
                    FOR NO KEY UPDATE""",
-                (analysis_id, repository_id, origin_sha),
+                (analysis_id, repository_id, origin.revision),
             )
             selected = cur.fetchone()
             if selected is None:
@@ -338,11 +341,11 @@ def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, throug
                     maintainability, reliability, security)
                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                 [
-                    (analysis_id, sha, index, week,
-                     current_time if sha == origin_sha and current_time and current_time.date() == end
-                     else datetime.combine(week, datetime.min.time(), tzinfo=timezone.utc),
-                     domain, *components)
-                    for index, (sha, week, components) in enumerate(observations)
+                    (analysis_id, row.revision, index, row.week,
+                     current_time if row.revision == origin.revision and current_time and current_time.date() == origin.week
+                     else datetime.combine(row.week, datetime.min.time(), tzinfo=timezone.utc),
+                     domain, *row.components)
+                    for index, row in enumerate(observations)
                 ],
             )
     return len(rows)

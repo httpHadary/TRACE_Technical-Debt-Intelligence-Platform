@@ -9,6 +9,9 @@ import re
 from datetime import date
 from pathlib import Path
 
+from app.orchestration.repositories.project_td_history import COMPONENT_COLUMNS as DEBT_COMPONENTS
+from app.orchestration.repositories.project_td_history import ProjectObservation
+
 from .router import CHRONOS_VARIANT, choose_method
 
 MIN_HISTORY = 12
@@ -17,9 +20,6 @@ FEATURES = (
     "sonar_ncloc", "sonar_complexity", "sonar_duplicated_blocks", "sonar_bugs",
     "sonar_code_smells", "ck_Ca", "ck_Ce",
     "git_commits_30d", "git_lines_churned_30d", "git_commits_90d", "git_lines_churned_90d",
-)
-DEBT_COMPONENTS = (
-    "sonar_sqale_index", "sonar_reliability_remediation_effort", "sonar_security_remediation_effort",
 )
 
 
@@ -41,8 +41,25 @@ def _measurement(raw):
     return value if math.isfinite(value) and 0 <= value <= 3.4e38 else None
 
 
+def _observation(sha, week, minutes, fields):
+    return {
+        "revision": sha,
+        "commit_date": fields.get("commit_date"),
+        "sample_week": week.isoformat(),
+        "minutes": minutes,
+        "features": {key: _measurement(fields.get(key)) for key in FEATURES},
+    }
+
+
+def chronos_project_observations(rows: list[ProjectObservation]) -> list[dict]:
+    """Add covariates to the canonical pinned stock and revision sequence."""
+    if rows[-1].minutes is None:
+        return []
+    return [_observation(row.revision, row.week, row.minutes, row.fields) for row in rows[-MAX_HISTORY:]]
+
+
 def read_project_observations(path: str, through: str, origin_sha: str) -> list[dict]:
-    """Keep the first sampling week per SHA, ending at the exact requested origin."""
+    """Read the combined export from legacy data-service runs without a pinned history."""
     through_day = date.fromisoformat(through)
     by_week = {}
     with Path(path).open(newline="", encoding="utf-8-sig") as stream:
@@ -69,13 +86,7 @@ def read_project_observations(path: str, through: str, origin_sha: str) -> list[
         if sha in observations:
             continue
         parts = [_measurement(row.get(key)) for key in DEBT_COMPONENTS]
-        observations[sha] = {
-            "revision": sha,
-            "commit_date": row.get("commit_date"),
-            "sample_week": week.isoformat(),
-            "minutes": sum(parts) if None not in parts else None,
-            "features": {key: _measurement(row.get(key)) for key in FEATURES},
-        }
+        observations[sha] = _observation(sha, week, sum(parts) if None not in parts else None, row)
         if sha == origin_sha.lower():
             return list(observations.values())[-MAX_HISTORY:]
     return []

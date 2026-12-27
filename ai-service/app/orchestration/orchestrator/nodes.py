@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from app.benchmarks.chronos_inputs import read_project_observations, shadow_enabled
+from app.benchmarks.chronos_inputs import chronos_project_observations, read_project_observations, shadow_enabled
 from app.orchestration.orchestrator.state import AnalysisState
 from app.orchestration.orchestrator.td_chronos import shadow_forecasts
 from app.orchestration.repositories.project_td_history import pinned_project_history
@@ -59,20 +59,17 @@ def collect_td_mart(state: AnalysisState):
         preprocessing_started = True
         observations = None
         project_history = None
-        project_origin_measured = True
         pinned_origin = result.get("originSha")
         if pinned_origin is not None:
             if pinned_origin != trigger["commitSha"].lower():
                 raise ValueError("TD Mart response identifies a different forecast origin")
             project_history = pinned_project_history(result["csvPath"], result["through"], pinned_origin)
-            project_rows, _ = project_history
-            _, _, origin_components = project_rows[-1]
-            project_origin_measured = None not in origin_components
         if shadow_enabled(trigger["repository"]):
-            if project_origin_measured:
+            if project_history is None:
                 observations = read_project_observations(result["csvPath"], result["through"], trigger["commitSha"])
             else:
-                observations = []
+                project_rows, _ = project_history
+                observations = chronos_project_observations(project_rows)
         count = persist_td_mart(analysis_id, trigger["repositoryId"],
                                 result["csvPath"], result["through"], chronos_observations=observations,
                                 project_history=project_history)
@@ -365,7 +362,8 @@ def calculate_td_forecast(state: AnalysisState):
         bundle = load_presentation(destination)
         forecasts = [dict(row) for row in bundle["forecasts"]
                      if row["repository_id"] == str(trigger["repositoryId"])]
-        shadow = shadow_forecasts(trigger)
+        project_history = bundle["history"] if "domain_id" in history[-1] else None
+        shadow = shadow_forecasts(trigger, project_history=project_history)
         for row in forecasts:
             row["model_version"] = "persistence-v1"
             if row["horizon_unit"] == "revision_step" and row["horizon"] in shadow:

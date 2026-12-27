@@ -56,5 +56,11 @@ uses the change in module `sqale_index` for its research labels. The integrated
 MVP obtains its forecasts through `forecasting_mvp.persistence_flow`.
 
 The [Chronos handoff](chronos/DATA_ENGINEER_HANDOFF.md) describes the opt-in
-Java-WebSocket shadow comparison. The integration serves the persistence forecast
-and records the research candidate separately.
+Java-WebSocket shadow comparison. On an origin-pinned run, persistence and
+Chronos use the same project rows, selected once from the TD Mart. Both use
+the same debt stock in minutes and the same revision IDs. Chronos adds the
+SonarQube, CK and Git covariates from those rows and uses up to the latest
+90 distinct revisions. Both inputs are stored in PostgreSQL within one
+collection transaction. Before inference, TRACE compares the Chronos revision
+and target sequences with the corresponding tail of the persistence history.
+A mismatch skips Chronos and the API continues to serve persistence.

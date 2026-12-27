@@ -48,13 +48,13 @@ def test_pinned_series_rejects_mixed_analyzer_profiles(tmp_path):
     manifest.write_text(json.dumps(value))
     rows, domain = pinned_project_history(mart, THROUGH, ORIGIN)
     assert domain == "td-mart-unverified"
-    assert [(sha, values) for sha, _, values in rows] == [(ORIGIN, (None, None, None))]
+    assert [(row.revision, row.components) for row in rows] == [(ORIGIN, (None, None, None))]
 
 
 def test_pinned_series_ignores_repeats_and_foreign_origin(tmp_path):
     path = fixture_mart(tmp_path, include_origin=False)
     rows, _ = pinned_project_history(path, THROUGH, ORIGIN)
-    assert [(sha, values) for sha, _, values in rows] == [
+    assert [(row.revision, row.components) for row in rows] == [
         (FIRST, (20, 0, 0)), (SECOND, (30, 0, 4)), (ORIGIN, (None, None, None)),
     ]
 

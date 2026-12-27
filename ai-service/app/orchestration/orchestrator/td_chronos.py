@@ -6,14 +6,14 @@ import os
 
 import psycopg
 
-from app.benchmarks.chronos_inputs import ChronosInputUnavailable, build_request, shadow_enabled
+from app.benchmarks.chronos_inputs import MAX_HISTORY, ChronosInputUnavailable, build_request, shadow_enabled
 from app.benchmarks.router import CHRONOS_VARIANT, ROUTING_POLICY_ID, choose_method, forecast_origin
 from app.orchestration.repositories.analysis_persistence import load_chronos_observations
 
 logger = logging.getLogger(__name__)
 
 
-def shadow_forecasts(trigger: dict) -> dict[int, dict]:
+def shadow_forecasts(trigger: dict, *, project_history: list[dict] | None = None) -> dict[int, dict]:
     repository = trigger["repository"]
     if not shadow_enabled(repository):
         return {}
@@ -33,6 +33,11 @@ def shadow_forecasts(trigger: dict) -> dict[int, dict]:
             raise ChronosInputUnavailable("CHRONOS_INPUTS_NOT_PERSISTED")
         observations, available_at = snapshot
         request, missing = build_request(observations, repository, trigger["commitSha"])
+        if project_history is not None:
+            expected = project_history[-MAX_HISTORY:]
+            if (request["history_shas"] != [row["revision"] for row in expected]
+                    or request["past_values"] != [row["stock_minutes"] for row in expected]):
+                raise ChronosInputUnavailable("CHRONOS_PROJECT_HISTORY_MISMATCH")
     except (ChronosInputUnavailable, psycopg.Error) as exc:
         if isinstance(exc, psycopg.Error):
             logger.exception("Could not read the Chronos shadow observations")
