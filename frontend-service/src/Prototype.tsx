@@ -18,6 +18,7 @@ import type { Risk } from "./data"
 import { summarizeReview } from "./patchReview"
 import type { HunkDecision } from "./diff"
 import { getCurrentUser, getRepositories, type CurrentUser, type GitHubRepository } from "./api/trackA"
+import { abortPendingApiRequests, isRequestAborted } from "./api/client"
 
 export type ReviewState = "Generation failed" | "Suggested" | "Reviewed" | "Changes requested" | "Approved" | "Applying" | "Verification" | "Rejected" | "Apply failed" | "Applied" | "Re-analysis" | "Re-analysis failed" | "Verified" | "Not improved"
 export type PlanState = "Not started" | "Planned" | "In progress" | "Ready for verification" | "Verified"
@@ -291,6 +292,7 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
         repositoryError: "",
       })
     } catch (failure) {
+      if (isRequestAborted(failure)) return
       if (signal?.aborted) return
       update({
         githubRepositories: [],
@@ -315,6 +317,7 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
   }, [store.authenticated, store.latestRun])
   useEffect(() => {
     const expire = () => {
+      abortPendingApiRequests()
       job.current?.abort()
       job.current = null
       try {
@@ -411,7 +414,7 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
         throw new Error("Live analysis is not configured. Connect the TRACE backend before starting an analysis; sample data was not used.")
       }
     } catch (failure) {
-      if (!controller.signal.aborted) recordRun(name, { ...run, status: "Failed", error: failure instanceof Error ? failure.message : "Analysis could not be completed. Retry." })
+      if (!controller.signal.aborted && !isRequestAborted(failure)) recordRun(name, { ...run, status: "Failed", error: failure instanceof Error ? failure.message : "Analysis could not be completed. Retry." })
     } finally {
       if (running.current.get(name) === controller) running.current.delete(name)
     }
@@ -525,6 +528,7 @@ export function PrototypeProvider({ children }: { children: ReactNode }) {
             })
         },
         logout: () => {
+          abortPendingApiRequests()
           job.current?.abort()
           job.current = null
           try {

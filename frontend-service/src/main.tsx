@@ -3,8 +3,18 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+const nonCanonicalLoopback =
+  import.meta.env.DEV &&
+  ['127.0.0.1', '[::1]'].includes(window.location.hostname)
+
+if (nonCanonicalLoopback) {
+  const canonicalUrl = new URL(window.location.href)
+  canonicalUrl.hostname = 'localhost'
+  window.location.replace(canonicalUrl.href)
+} else {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  )
+}

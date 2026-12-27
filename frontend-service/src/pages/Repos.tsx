@@ -1,4 +1,3 @@
-import AnalysisProgress from "../AnalysisProgress"
 import { getRepositoryData, repositoryCatalog } from "../catalog"
 import { useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router"
@@ -41,7 +40,8 @@ import {
 } from "../ui"
 import { Dialog, PrototypeNotice } from "../ui"
 import { usePrototype } from "../Prototype"
-import { hasServiceConnection, requestService } from "../integration"
+import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "../integration"
+import { isRequestAborted } from "../api/client"
 import { Overview } from "./Insight"
 import {
   getBranch,
@@ -263,11 +263,13 @@ function PrototypeRepositories() {
                     <Button
                       size="sm"
                       variant="secondary"
+                      disabled={!isAnalysisIntegrationAvailable}
+                      title="Analysis APIs are not integrated yet"
                       to={`/app/configure?repository=${r.name}`}
                     >
                       Configure analysis
                     </Button>
-                    <Button size="sm" variant="secondary" to={`/app/monitor?repository=${r.name}&run=1`}>
+                    <Button size="sm" variant="secondary" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to={`/app/monitor?repository=${r.name}&run=1`}>
                       <RefreshCw size={14} />{r.status === "Queued" ? "Analyze" : "Re-analyze"}
                     </Button>
                     <Button
@@ -330,6 +332,7 @@ export function Repositories() {
       const repositories = await getRepositories(value || undefined)
       update({ githubRepositories: repositories, repositoryError: "" })
     } catch (failure) {
+      if (isRequestAborted(failure)) return
       update({ githubRepositories: [], repositoryError: failure instanceof Error ? failure.message : "Repositories could not be loaded." })
     } finally {
       setLoading(false)
@@ -375,8 +378,30 @@ export function Repositories() {
       )}
       {loading ? (
         <Skeleton />
-      ) : visibleRepositories.length === 0 ? (
-        <Empty icon={<FolderGit2 size={24} />} title={query || owner ? "No repositories match" : "No accessible repositories"} desc={query || owner ? "Clear the search or choose another owner." : "Sign in with GitHub or review the account’s repository permissions."} cta={query || owner ? <Button size="sm" variant="secondary" onClick={() => { setQuery(""); void selectOwner("") }}>Clear filters</Button> : undefined} />
+      ) : store.repositoryError ? null : visibleRepositories.length === 0 ? (
+        <Empty
+          icon={<FolderGit2 size={24} />}
+          title={query || owner ? "No repositories match" : "No accessible repositories"}
+          desc={
+            query || owner
+              ? "Clear the search or choose another owner."
+              : "No repositories are visible to this GitHub account. Check repository permissions or organization authorization."
+          }
+          cta={
+            query || owner ? (
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setQuery("")
+                  void selectOwner("")
+                }}
+              >
+                Clear filters
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visibleRepositories.map((repository) => (
@@ -395,6 +420,8 @@ export function Repositories() {
               </div>
               <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-4">
                 <Button size="sm" variant="secondary" onClick={() => setSelected(repository)}>Browse details</Button>
+                <Button size="sm" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Configure Analysis</Button>
+                <Button size="sm" variant="tertiary" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Analysis</Button>
                 <a className="button button-tertiary !h-8 !px-3 text-xs" href={repository.htmlUrl} target="_blank" rel="noreferrer">Open GitHub</a>
               </div>
             </Card>
@@ -571,12 +598,14 @@ export function RepoDetail() {
             <Button
               size="md"
               variant="secondary"
+              disabled={!isAnalysisIntegrationAvailable}
+              title="Analysis APIs are not integrated yet"
               to={`/app/configure?repository=${r.name}`}
             >
               <Settings2 size={16} />
               Configure analysis
             </Button>
-            <Button size="md" to={`/app/monitor?repository=${r.name}&run=1`}>
+            <Button size="md" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet" to={`/app/monitor?repository=${r.name}&run=1`}>
               <RefreshCw size={16} />
               Re-analyze
             </Button>
@@ -810,7 +839,8 @@ export function Configure() {
         actions={
           <Button
             size="md"
-            disabled={scope === "Selected modules" && !selectedModules.length}
+            disabled={!isAnalysisIntegrationAvailable || (scope === "Selected modules" && !selectedModules.length)}
+            title="Analysis APIs are not integrated yet"
             onClick={() => {
               update({
                 analysis: {
@@ -832,6 +862,7 @@ export function Configure() {
           </Button>
         }
       />
+      {!isAnalysisIntegrationAvailable && <Info2>Analysis configuration is visible for review, but analysis APIs are not connected. Saving or running an analysis is disabled; no sample results are presented as live data.</Info2>}
       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
           <Card>
@@ -1033,18 +1064,8 @@ const stColor: Record<string, string> = {
   Skipped: "var(--fg-3)",
 }
 export function Monitor() {
-  const { store, startAnalysis } = usePrototype()
-  const [params, setParams] = useSearchParams()
-  useEffect(() => {
-    if (params.get("run") !== "1" || !store.analysis.target ||
-        (params.get("repository") && params.get("repository") !== store.analysis.target)) return
-    void startAnalysis(params.get("debt") ?? undefined)
-    const next = new URLSearchParams(params)
-    next.delete("run")
-    setParams(next, { replace: true })
-  }, [store.analysis.target, params.toString()])
   return <>
-    <PageHeader eyebrow="Repository analysis" title="Analysis progress" desc={`${store.analysis.target} · ${store.analysis.branch} · ${store.analysis.scope}`} />
-    <AnalysisProgress />
+    <PageHeader eyebrow="Repository analysis" title="Analysis" desc="Run and monitor technical debt analysis for an authorized repository." />
+    <Info2>Analysis APIs are not integrated yet. This feature is coming soon; TRACE will not submit an analysis or display sample results as live data.</Info2>
   </>
 }

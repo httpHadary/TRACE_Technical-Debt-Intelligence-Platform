@@ -28,17 +28,18 @@ docker compose up
 ## Authentication and CSRF
 
 - Start login with a top-level browser navigation to `GET /oauth2/authorization/github`. OAuth callback, client secret, authorized-client storage, and session creation remain server-side.
+- After the backend redirects to `FRONTEND_URL`, the frontend checks `GET /api/me`; a valid session opens `/app/repositories` and loads the authenticated account's GitHub repositories. Keep the browser on the configured `localhost` origin throughout the flow.
 - After returning to TRACE, load the nullable profile contract from `GET /api/me`. A `401` means there is no valid session; the UI does not retry it.
 - Send `credentials: "include"` on API requests. Never read, copy, or persist the session cookie or GitHub access token.
 - Before `POST`, `PUT`, `PATCH`, or `DELETE`, read the URL-decoded `XSRF-TOKEN` cookie and send its value as `X-XSRF-TOKEN`. If missing, fail safely instead of inventing a token. The initial authenticated `GET /api/me` causes Spring Security to issue the CSRF cookie.
-- Logout is `POST /logout`, not an `/api` route. It is credentialed and CSRF-protected; Spring may redirect to the frontend, so the client does not require a JSON response.
+- Logout is `POST /logout`, not an `/api` route. It is credentialed and CSRF-protected; the client refreshes a missing CSRF cookie, retries one rejected token, confirms the session ended through `GET /api/me` returning `401`, aborts pending API requests, and only then clears local state.
 
 ## Track A endpoints
 
 | Operation | Endpoint | Response/behavior |
 | --- | --- | --- |
 | Current user | `GET /api/me` | Nullable GitHub profile fields. |
-| Accessible repositories | `GET /api/repos` | JSON array; no frontend pagination. |
+| Accessible repositories | `GET /api/repos` | JSON array; no frontend pagination. Repository objects are normalized from GitHub's snake_case field names into the frontend camelCase model. |
 | Filter repositories | `GET /api/repos?owner={login}` | Owner login is URL-encoded. |
 | Organizations | `GET /api/orgs` | Use each organization `login` as the repository owner filter. |
 | Repository details | `GET /api/repos/{owner}/{repo}` | `{ repo, languages }`; language values are byte counts. |
@@ -50,6 +51,10 @@ docker compose up
 | Synchronize one | `POST /api/repos/{owner}/{repo}/sync` | Returns `repositoryId`, `fullName`, and `languages`. |
 
 Synchronization is explicit, never a side effect of browsing. Disable duplicate submissions while a sync is pending and show success only after the backend confirms it. There is no progress stream or polling job ID.
+
+## Analysis status
+
+The Analysis navigation entry and repository-level Analysis / Configure Analysis controls remain visible but disabled. The existing frontend prototype targets `/api/analysis/runs`, while the backend controller is rooted at `/api/analyses`; no live analysis workflow is enabled until the request and response contracts are reconciled. The UI does not fabricate completed runs or results.
 
 ## Errors and boundaries
 

@@ -16,6 +16,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Map;
@@ -389,7 +390,8 @@ public class AnalysisRepository {
         int totalPages = (int) Math.ceil((double) totalElements / size);
 
         return new AnalysisFilesView(
-                analysisId, page, size, totalElements, totalPages, sort, items
+                analysisId, page, size, totalElements, totalPages, sort,
+                withFileForecasts(analysisId, items)
         );
     }
 
@@ -667,7 +669,7 @@ public class AnalysisRepository {
 
         return Optional.of(new AnalysisFileDetailView(
                 result.analysisId(),
-                result.file(),
+                withFileForecasts(analysisId, List.of(result.file())).get(0),
                 result.gitDetails(),
                 result.sonarDetails(),
                 result.architectureDetails(),
@@ -979,39 +981,12 @@ public class AnalysisRepository {
                         horizon
                     """)
                         .param("analysisId", analysisId)
-                        .query((rs, rowNum) ->
-                                new AnalysisDebtTrendView.ForecastPointView(
-                                        rs.getString("horizon_unit"),
-                                        rs.getInt("horizon"),
-                                        nullableInt(rs, "endpoint_revision_index"),
-                                        instant(rs, "endpoint_utc"),
-                                        rs.getBigDecimal("predicted_td_minutes"),
-                                        rs.getBigDecimal("predicted_change_minutes"),
-                                        rs.getBigDecimal("interval_lower"),
-                                        rs.getBigDecimal("interval_upper"),
-                                        rs.getString("forecast_status"),
-                                        rs.getString("unavailable_reason"),
-                                        rs.getString("model_version")
-                                ))
+                        .query(this::forecastPoint)
                         .list();
 
         String historicalStatus = historicalPoints.size() >= 2
                 ? "AVAILABLE"
                 : "INSUFFICIENT_DATA";
-
-        long availableForecasts = forecastPoints.stream()
-                .filter(point -> "AVAILABLE".equals(point.status()))
-                .count();
-
-        String forecastStatus;
-
-        if (forecastPoints.isEmpty() || availableForecasts == 0) {
-            forecastStatus = "UNAVAILABLE";
-        } else if (availableForecasts == forecastPoints.size()) {
-            forecastStatus = "AVAILABLE";
-        } else {
-            forecastStatus = "PARTIAL";
-        }
 
         return Optional.of(new AnalysisDebtTrendView(
                 analysisId,
@@ -1021,11 +996,65 @@ public class AnalysisRepository {
                         historicalStatus,
                         historicalPoints
                 ),
-                new AnalysisDebtTrendView.ForecastView(
-                        forecastStatus,
-                        forecastPoints
-                )
+                forecastView(forecastPoints)
         ));
+    }
+
+    private List<AnalysisFilesView.FileView> withFileForecasts(
+            long analysisId, List<AnalysisFilesView.FileView> files) {
+        if (files.isEmpty()) {
+            return files;
+        }
+
+        Map<Long, List<AnalysisDebtTrendView.ForecastPointView>> pointsByFile = new HashMap<>();
+        var points = jdbc.sql("""
+                    SELECT analysis_file_id, horizon_unit, horizon, endpoint_revision_index,
+                           endpoint_utc, predicted_td_minutes, predicted_change_minutes,
+                           NULL::numeric AS interval_lower, NULL::numeric AS interval_upper,
+                           forecast_status, unavailable_reason, ai_model_version AS model_version
+                    FROM td_forecasts
+                    WHERE analysis_id = :analysisId
+                      AND analysis_file_id IN (:fileIds)
+                      AND horizon_unit IS NOT NULL
+                      AND ai_model_version = 'persistence-v1'
+                    ORDER BY analysis_file_id, horizon_unit, horizon
+                    """)
+                .param("analysisId", analysisId)
+                .param("fileIds", files.stream().map(AnalysisFilesView.FileView::fileId).toList())
+                .query((rs, rowNum) -> Map.entry(rs.getLong("analysis_file_id"), forecastPoint(rs, rowNum)))
+                .list();
+
+        for (var point : points) {
+            pointsByFile.computeIfAbsent(point.getKey(), ignored -> new ArrayList<>()).add(point.getValue());
+        }
+        return files.stream()
+                .map(file -> new AnalysisFilesView.FileView(
+                        file.fileId(), file.path(), file.fileName(), file.language(),
+                        file.risk(), file.remediation(), file.metrics(),
+                        forecastView(pointsByFile.getOrDefault(file.fileId(), List.of()))))
+                .toList();
+    }
+
+    private AnalysisDebtTrendView.ForecastPointView forecastPoint(ResultSet rs, int rowNum) throws SQLException {
+        return new AnalysisDebtTrendView.ForecastPointView(
+                rs.getString("horizon_unit"),
+                rs.getInt("horizon"),
+                nullableInt(rs, "endpoint_revision_index"),
+                instant(rs, "endpoint_utc"),
+                rs.getBigDecimal("predicted_td_minutes"),
+                rs.getBigDecimal("predicted_change_minutes"),
+                rs.getBigDecimal("interval_lower"),
+                rs.getBigDecimal("interval_upper"),
+                rs.getString("forecast_status"),
+                rs.getString("unavailable_reason"),
+                rs.getString("model_version"));
+    }
+
+    private AnalysisDebtTrendView.ForecastView forecastView(
+            List<AnalysisDebtTrendView.ForecastPointView> points) {
+        long available = points.stream().filter(point -> "AVAILABLE".equals(point.status())).count();
+        String status = available == 0 ? "UNAVAILABLE" : available == points.size() ? "AVAILABLE" : "PARTIAL";
+        return new AnalysisDebtTrendView.ForecastView(status, points);
     }
 
     private List<String> stringArray(ResultSet rs, String column) throws SQLException {

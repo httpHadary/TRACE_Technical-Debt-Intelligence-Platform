@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, ChevronDown, ChevronUp, FileCode2, GitPullRequest,
 import { Button, Card, CardTitle, PageHeader, RiskBadge, Priority, Select, Dialog, Info2, SearchBox, ErrorState, Stat, SrcList, Delta, useToast } from "./ui"
 import { usePrototype, type Proposal } from "./Prototype"
 import { useRepositoryData } from "./RepositoryData"
-import { hasServiceConnection, requestService } from "./integration"
+import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "./integration"
 import { prepareProposal } from "./repository"
 import { parseDiff } from "./codeDiff"
 import { applyFilePatch, needsOriginalSource, summarizeReview } from "./patchReview"
@@ -338,7 +338,7 @@ export default function RemediationWorkspace() {
       </Card>
       <Card><CardTitle title="Re-analysis & verification" q={verified ? `${proposal?.verification?.runId} · historical intervention verified` : "Merge first, then compare matched post-change evidence"} />
         {verified ? <div className="space-y-3"><div className="flex items-center gap-2 text-ok"><ShieldCheck size={18} />{current.file} · {proposal?.verification?.outcome}</div><SrcList list={current.src} /><Info2>{historical ? "The recorded dependency-boundary issue is no longer detected in this snapshot." : "Verification is based on matched post-change evidence, not on approval or application alone."}</Info2></div> : <div className="text-sm text-fg2">{run ? `Post-change analysis: ${run.status}` : merged ? "Re-analysis required before improvement can be verified." : "Waiting for the approved change to be merged through GitHub."}</div>}
-        <div className="mt-4 flex flex-wrap gap-2"><Button size="sm" disabled={!merged || !proposal?.mergeCommit || verified} to={`/app/monitor?run=1&debt=${current.id}`}>Re-analyze</Button><Button size="sm" variant="secondary" disabled={verified || !merged || !proposal?.mergeCommit || run?.commit !== proposal.mergeCommit || run?.status !== "Completed"} loading={busy === "verify"} onClick={() => void operation("verify")}>Verify improvement</Button><Button size="sm" variant="tertiary" to="/app/compare">Before / after comparison</Button></div>
+        <div className="mt-4 flex flex-wrap gap-2"><Button size="sm" disabled={!isAnalysisIntegrationAvailable || !merged || !proposal?.mergeCommit || verified} title="Analysis APIs are not integrated yet" to={`/app/monitor?run=1&debt=${current.id}`}>Re-analyze</Button><Button size="sm" variant="secondary" disabled={verified || !merged || !proposal?.mergeCommit || run?.commit !== proposal.mergeCommit || run?.status !== "Completed"} loading={busy === "verify"} onClick={() => void operation("verify")}>Verify improvement</Button><Button size="sm" variant="tertiary" to="/app/compare">Before / after comparison</Button></div>
         {verified && comparison && <div className="mt-4 space-y-3 border-t border-line pt-4">
           <Info2>{historical ? `${previous.id} → ${latest.id} · repository comparison; this is not sole attribution to one patch.` : `Matched post-change evidence · ${proposal?.verification?.runId}`}</Info2>
           {comparison.risk && <div className="flex flex-wrap items-center justify-between gap-3 text-sm"><span>Risk</span><span className="flex items-center gap-2"><RiskBadge risk={comparison.risk.before} />→<RiskBadge risk={comparison.risk.after} /></span></div>}
