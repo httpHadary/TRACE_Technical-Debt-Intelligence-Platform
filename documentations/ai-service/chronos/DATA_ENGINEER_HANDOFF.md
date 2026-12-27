@@ -14,6 +14,8 @@ Run a fresh analysis of a revision measured in the branch's TD Mart. The service
 
 The internal repository forecast endpoint returns the served persistence row, with a `shadow_forecast` object for revision steps 3 and 4 on the configured repository. That object includes the selected and actual models, context ID, checkpoint identity when available, reference minutes from the same native project series, and missing-feature counts. Native quantiles are uncalibrated. A missing origin, insufficient history, or an unavailable feature series skips inference with an explicit reason. Adapter failure and native quantile crossings return a labeled persistence fallback for the shadow comparison. Skip and fallback rows are excluded from native accuracy measurements. Compare eligible origins against later distinct measured revisions from the same analysis scope.
 
+The [candidate validation results](CANDIDATE_VALIDATION.md) cover Commons Validator, Commons Digester, and the historical Hive comparison.
+
 ## Input contract to implement
 
 Use an explicit observation table or equivalent typed request. Minimum fields:
