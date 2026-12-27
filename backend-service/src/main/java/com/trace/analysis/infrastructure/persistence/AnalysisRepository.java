@@ -885,29 +885,38 @@ public class AnalysisRepository {
         String branch = (String) analysisData[1];
         String commitSha = (String) analysisData[2];
 
-        // Load the current actual debt snapshot.
+        // Use the same measurement scope for the current snapshot, trend and forecast.
         var snapshot = jdbc.sql("""
-            SELECT
-                result->'technicalDebt'->>'totalTdMinutes' AS total_td_minutes,
-                created_at
+            SELECT maintainability::numeric + reliability + security AS total_td_minutes,
+                   recorded_at AS created_at
+            FROM analysis_project_td_history
+            WHERE analysis_id = :analysisId AND revision = lower(:commitSha)
+            UNION ALL
+            SELECT (result->'technicalDebt'->>'totalTdMinutes')::numeric AS total_td_minutes,
+                   created_at
             FROM analysis_final_assessments
             WHERE analysis_id = :analysisId
+              AND NOT EXISTS (SELECT 1 FROM analysis_project_td_history WHERE analysis_id = :analysisId)
             """)
                 .param("analysisId", analysisId)
+                .param("commitSha", commitSha)
                 .query((rs, rowNum) -> new AnalysisDebtTrendView.SnapshotView(
-                        rs.getString("total_td_minutes") == null
-                                ? null
-                                : new BigDecimal(rs.getString("total_td_minutes")),
+                        rs.getBigDecimal("total_td_minutes"),
                         instant(rs, "created_at"),
                         commitSha
                 ))
                 .optional();
 
-        // Load historical actual debt, one point per distinct commit.
         List<AnalysisDebtTrendView.HistoricalPointView> historicalPoints =
                 jdbc.sql("""
-                    
-                                WITH distinct_revisions AS (
+                    WITH native_history AS (
+                        SELECT analysis_id, revision AS commit_sha, observed_at AS commit_date,
+                               maintainability::numeric + reliability + security AS total_td_minutes,
+                               revision_index
+                        FROM analysis_project_td_history
+                        WHERE analysis_id = :analysisId
+                    ),
+                    distinct_revisions AS (
                         SELECT DISTINCT ON (a.commit_sha)
                             a.analysis_id,
                             a.commit_sha,
@@ -923,6 +932,7 @@ public class AnalysisRepository {
                           AND a.status = 'COMPLETED'
                           AND a.branch = :branch
                           AND a.commit_sha IS NOT NULL
+                          AND NOT EXISTS (SELECT 1 FROM native_history)
                           AND fa.result->'technicalDebt'->>'totalTdMinutes' IS NOT NULL
                           AND a.created_at <= (
                               SELECT selected.created_at
@@ -934,11 +944,11 @@ public class AnalysisRepository {
                             a.created_at DESC,
                             a.analysis_id DESC
                     )
-                    SELECT
-                        analysis_id,
-                        commit_sha,
-                        commit_date,
-                        total_td_minutes
+                    SELECT analysis_id, commit_sha, commit_date, total_td_minutes, revision_index
+                    FROM native_history
+                    WHERE total_td_minutes IS NOT NULL
+                    UNION ALL
+                    SELECT analysis_id, commit_sha, commit_date, total_td_minutes, NULL AS revision_index
                     FROM distinct_revisions
                     ORDER BY commit_date ASC NULLS LAST, analysis_id ASC
                     """)
@@ -951,7 +961,7 @@ public class AnalysisRepository {
                                         rs.getBigDecimal("total_td_minutes"),
                                         instant(rs, "commit_date"),
                                         rs.getString("commit_sha"),
-                                        null
+                                        rs.getObject("revision_index", Integer.class)
                                 ))
                         .list();
 

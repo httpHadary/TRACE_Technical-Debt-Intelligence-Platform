@@ -156,6 +156,41 @@ class DatabaseMigrationIntegrationTest {
         assertTrue(analysisRepository.findFileDetail(analysisId, fileB, userId + 1).isEmpty());
     }
 
+    @Test
+    void shouldReturnPinnedWeeklyDebtHistoryAndPreserveUnknownOrigin() {
+        long userId = jdbcTemplate.queryForObject("""
+                INSERT INTO users(github_id, github_username)
+                VALUES (9011, 'history-user') RETURNING user_id
+                """, Long.class);
+        long repositoryId = jdbcTemplate.queryForObject("""
+                INSERT INTO repositories(github_repository_id, owner_github_id, owner_github_username,
+                    owner_type, repo_name, full_name, repo_url, clone_url)
+                VALUES (9012, 9011, 'history-user', 'User', 'repo', 'history-user/repo', 'repo', 'repo')
+                RETURNING repository_id
+                """, Long.class);
+        String origin = "c".repeat(40);
+        long analysisId = jdbcTemplate.queryForObject("""
+                INSERT INTO analyses(repository_id, requested_by, branch, commit_sha, commit_date)
+                VALUES (?, ?, 'main', ?, '2026-12-08T12:00:00Z') RETURNING analysis_id
+                """, Long.class, repositoryId, userId, origin);
+        jdbcTemplate.update("""
+                INSERT INTO analysis_project_td_history(analysis_id, revision, revision_index,
+                    sampled_week, observed_at, domain_id, maintainability, reliability, security)
+                VALUES (?, ?, 0, '2026-11-24', '2026-11-24T00:00:00Z', 'test-profile', 10, 20, 0),
+                       (?, ?, 1, '2026-12-01', '2026-12-01T00:00:00Z', 'test-profile', 20, 20, 5),
+                       (?, ?, 2, '2026-12-08', '2026-12-08T12:00:00Z', 'test-profile', NULL, NULL, NULL)
+                """, analysisId, "a".repeat(40), analysisId, "b".repeat(40), analysisId, origin);
+        var trend = analysisRepository.findDebtTrend(analysisId, userId).orElseThrow();
+        assertEquals(origin, trend.currentSnapshot().revision());
+        assertNull(trend.currentSnapshot().value());
+        assertEquals("AVAILABLE", trend.historical().status());
+        assertEquals(java.util.List.of(new BigDecimal("30"), new BigDecimal("45")),
+                trend.historical().points().stream().map(point -> point.value()).toList());
+        assertEquals(java.util.List.of(0, 1),
+                trend.historical().points().stream().map(point -> point.revisionIndex()).toList());
+        assertTrue(analysisRepository.findDebtTrend(analysisId, userId + 1).isEmpty());
+    }
+
     private long insertFile(long analysisId, long repositoryId, String path) {
         return jdbcTemplate.queryForObject("""
                 INSERT INTO analysis_files(analysis_id, repository_id, path, file_name)

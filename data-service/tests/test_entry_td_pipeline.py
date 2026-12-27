@@ -11,8 +11,11 @@ def fake(code, res):
 
 def test_ok_returns_path(monkeypatch):
     monkeypatch.setattr(run_from_url, "main", fake(0, {"status": "OK", "mart_csv": "/m/x/mart_all_levels.csv"}))
-    assert entry.run_analysis("https://github.com/a/b", "main", weeks=52, end="2020-01-01") == "/m/x/mart_all_levels.csv"
+    origin = "a" * 40
+    assert entry.run_analysis("https://github.com/a/b", "main", weeks=52, end="2020-01-01",
+                              origin_sha=origin) == "/m/x/mart_all_levels.csv"
     assert fake.argv[:3] == ["https://github.com/a/b", "--branch", "main"] and "--weeks" in fake.argv and "--end" in fake.argv
+    assert fake.argv[fake.argv.index("--origin-sha") + 1] == origin
 
 
 @pytest.mark.parametrize("code,exc", [(2, entry.InvalidInput), (75, entry.Busy), (1, entry.AnalysisFailed)])

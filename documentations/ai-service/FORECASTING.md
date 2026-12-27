@@ -1,11 +1,29 @@
 # Forecasting boundary
 
-Persistence is the working default and only forecast method invoked by the MVP.
-`forecast_observations` accepts an explicit already-collected observation source,
-delegates to the existing `persistence_flow.derive`, and binds the latest origin
-to request repository/revision. No scan, database, training or model weights are
-needed. Existing v1 analyzer-component and v2/native accounting contracts remain
-supported, with their own profile/domain/scope evidence.
+Persistence supplies the integrated forecast. The standalone
+`forecast_observations` entry point accepts already-collected observations and
+binds the latest origin to the requested repository and revision through
+`persistence_flow.derive`. Its versioned contracts carry their own measurement
+domain and scope. The integrated orchestration path loads the stored observations
+from PostgreSQL.
+
+## History in an integrated analysis
+
+The TD Mart samples the requested commit's first-parent history on a weekly grid
+and scans the exact requested commit in the final slot. PostgreSQL stores the
+native project observations in `analysis_project_td_history`, scoped to the
+analysis and deduplicated by commit SHA. The forecast bundle and backend debt
+trend use this same series. Historical timestamps represent the sampled week,
+and the exact origin uses its commit timestamp when available on the expected
+UTC date. Repeated submissions remain separate analyses. The configured
+`TD_PIPELINE_WEEKS` window and successful scans determine coverage.
+
+Each series uses one identified SonarQube version and rules profile. Missing
+components stay unknown. A missing exact-origin scan or unverified profile
+produces an unavailable forecast. Separate runs and legacy file-derived totals
+are kept out of the native project series. Previously completed analyses retain
+their existing distinct-commit history. A fresh analysis collects the weekly
+series for an earlier commit.
 
 The integrated MVP requires `native_total_principal_minutes` as its forecast
 target. Total principal is the sum of maintainability, reliability and security
@@ -37,10 +55,12 @@ The [Milestone 1 module forecasting package](../../ai-service/app/prediction-mod
 uses the change in module `sqale_index` for its research labels. The integrated
 MVP obtains its forecasts through `forecasting_mvp.persistence_flow`.
 
-The [Chronos guides](chronos/README.md) preserve historical handoff/results, not
-production promotion. A separately approved local checkpoint/runtime is required
-for real inference. No checkpoint was downloaded or inference run in this change.
-The [benchmark router](benchmarks/ROUTING_POLICY.md) is available only by explicit
-`app.benchmarks.router` import and injected research adapters. It is not called by
-the MVP. Its narrow post-hoc repository/horizon rule is same-population research,
-not a protected future holdout or a general accuracy claim.
+The [Chronos handoff](chronos/DATA_ENGINEER_HANDOFF.md) describes the opt-in
+Java-WebSocket shadow comparison. On an origin-pinned run, persistence and
+Chronos use the same project rows, selected once from the TD Mart. Both use
+the same debt stock in minutes and the same revision IDs. Chronos adds the
+SonarQube, CK and Git covariates from those rows and uses up to the latest
+90 distinct revisions. Both inputs are stored in PostgreSQL within one
+collection transaction. Before inference, TRACE compares the Chronos revision
+and target sequences with the corresponding tail of the persistence history.
+A mismatch skips Chronos and the API continues to serve persistence.

@@ -1,5 +1,8 @@
 """Checks for run_from_url.py (no network, no SonarQube):   pytest test_run_from_url.py"""
+import os
 import re
+import subprocess
+from datetime import date
 
 import pytest
 
@@ -59,6 +62,35 @@ def test_dry_run_runs_nothing(capsys):
     out = capsys.readouterr().out
     assert code == 0 and "dry run" in out and "square_retrofit_trunk" in out
     assert "--pipeline-args=--limit 3" in out and "weekly, 8 weeks ending 2016-01-31" in out
+
+
+def test_dry_run_passes_pinned_origin_to_the_scanner(capsys):
+    sha = "a" * 40
+    assert r.main(["https://github.com/a/b", "--branch", "main", "--end", "2026-12-10",
+                   "--origin-sha", sha, "--dry-run"]) == 0
+    assert f"--pipeline-args=--origin-sha {sha}" in capsys.readouterr().out
+
+
+def test_weekly_history_is_pinned_to_the_requested_git_revision(tmp_path):
+    from td_pipeline import weekly_revision
+
+    def git(*args, **kwargs):
+        return subprocess.check_output(["git", "-C", str(tmp_path), *args], text=True, **kwargs).strip()
+
+    git("init", "-q", "-b", "main")
+    git("config", "user.name", "Forecast Test")
+    git("config", "user.email", "forecast@example.test")
+    revisions = []
+    for day in (1, 10, 11):
+        stamp = f"2026-12-{day:02d}T12:00:00Z"
+        git("-c", "commit.gpgsign=false", "commit", "--allow-empty", "-qm", stamp, "--date", stamp,
+            env={**os.environ, "GIT_COMMITTER_DATE": stamp})
+        revisions.append(git("rev-parse", "HEAD"))
+
+    assert weekly_revision(tmp_path, "main", date(2026, 12, 3), revisions[1], "2026-12-10") == revisions[0]
+    assert weekly_revision(tmp_path, "main", date(2026, 12, 10), revisions[1], "2026-12-10") == revisions[1]
+    assert weekly_revision(tmp_path, "main", date(2026, 12, 12), revisions[1], "2026-12-19") == revisions[1]
+    assert weekly_revision(tmp_path, "main", date(2026, 12, 12)) == revisions[2]
 
 
 @pytest.mark.parametrize("extra", [["--limit", "-1"], ["--end", "2015-13-45"], ["--since", "2015-13-45"], ["--since", "20151201"], ["--end", "20151201"], ["--weeks", "-1"],

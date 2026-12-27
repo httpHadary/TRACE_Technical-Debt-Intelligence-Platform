@@ -11,6 +11,8 @@ from pathlib import PurePosixPath
 
 import psycopg
 
+from .project_td_history import ProjectObservation
+
 
 def _connect():
     return psycopg.connect(
@@ -258,7 +260,8 @@ def _insert_metrics(cur, table, file_id, row, fields, source_columns=None):
 
 
 def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, through: str,
-                    *, chronos_observations: list[dict] | None = None):
+                    *, chronos_observations: list[dict] | None = None,
+                    project_history: tuple[list[ProjectObservation], str] | None = None):
     rows = _latest_file_rows(mart_path, through)
     with _connect() as conn, conn.cursor() as cur:
         for path, row in rows.items():
@@ -318,6 +321,33 @@ def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, throug
                    WHERE analysis_chronos_inputs.observations IS DISTINCT FROM EXCLUDED.observations""",
                 (analysis_id, json.dumps(chronos_observations, allow_nan=False)),
             )
+        if project_history is not None:
+            observations, domain = project_history
+            origin = observations[-1]
+            cur.execute(
+                """SELECT commit_date FROM analyses
+                   WHERE analysis_id=%s AND repository_id=%s AND lower(commit_sha)=%s
+                   FOR NO KEY UPDATE""",
+                (analysis_id, repository_id, origin.revision),
+            )
+            selected = cur.fetchone()
+            if selected is None:
+                raise ValueError("Pinned TD Mart origin does not match the selected analysis")
+            current_time = selected[0].astimezone(timezone.utc) if selected[0] is not None else None
+            cur.execute("DELETE FROM analysis_project_td_history WHERE analysis_id=%s", (analysis_id,))
+            cur.executemany(
+                """INSERT INTO analysis_project_td_history
+                   (analysis_id, revision, revision_index, sampled_week, observed_at, domain_id,
+                    maintainability, reliability, security)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                [
+                    (analysis_id, row.revision, index, row.week,
+                     current_time if row.revision == origin.revision and current_time and current_time.date() == origin.week
+                     else datetime.combine(row.week, datetime.min.time(), tzinfo=timezone.utc),
+                     domain, *row.components)
+                    for index, row in enumerate(observations)
+                ],
+            )
     return len(rows)
 
 
@@ -332,8 +362,22 @@ def load_chronos_observations(analysis_id: int):
 
 
 def load_project_td_history(analysis_id: int, repository_id: int, branch: str):
-    """Read complete per-analysis project totals from the TD findings view."""
+    """Read the pinned project series, or the legacy distinct-analysis history."""
     with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT h.revision, h.observed_at, h.domain_id, h.maintainability, h.reliability, h.security
+               FROM analysis_project_td_history h JOIN analyses a USING (analysis_id)
+               WHERE a.analysis_id=%s AND a.repository_id=%s AND a.branch=%s
+               ORDER BY h.revision_index""",
+            (analysis_id, repository_id, branch),
+        )
+        project_rows = cur.fetchall()
+        if project_rows:
+            return [
+                {"analysis_id": analysis_id, "revision": sha, "commit_date": observed_at, "domain_id": domain,
+                 "components": {"maintainability": maintainability, "reliability": reliability, "security": security}}
+                for sha, observed_at, domain, maintainability, reliability, security in project_rows
+            ]
         cur.execute(
             """SELECT a.analysis_id, a.commit_sha, a.commit_date,
                       SUM(v.sqale_index), SUM(v.reliability_remediation_effort),
@@ -602,6 +646,16 @@ def persist_td_forecasts(analysis_id: int, repository_id: int, forecasts: list[d
     """Persist repository forecasts and the corresponding file persistence baselines."""
     file_forecast_count = 0
     with _connect() as conn, conn.cursor() as cur:
+        if forecasts:
+            cur.execute(
+                "SELECT analysis_id FROM analyses WHERE analysis_id=%s FOR NO KEY UPDATE", (analysis_id,),
+            )
+            cur.execute(
+                """DELETE FROM repository_td_forecasts
+                   WHERE analysis_id=%s AND repository_id=%s AND target=%s
+                     AND NOT (forecast_key = ANY(%s))""",
+                (analysis_id, repository_id, forecasts[0]["target"], [row["forecast_id"] for row in forecasts]),
+            )
         for forecast in forecasts:
             cur.execute(
                 """INSERT INTO repository_td_forecasts
