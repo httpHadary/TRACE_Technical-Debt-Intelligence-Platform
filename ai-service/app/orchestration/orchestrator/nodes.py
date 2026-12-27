@@ -1,7 +1,6 @@
 """LangGraph nodes for collection and persistence phases."""
 
 import hashlib
-import importlib
 import logging
 import json
 import os
@@ -13,7 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from app.benchmarks.chronos_inputs import read_project_observations, shadow_enabled
 from app.orchestration.orchestrator.state import AnalysisState
+from app.orchestration.orchestrator.td_chronos import shadow_forecasts
 from app.orchestration.repositories.analysis_persistence import (
     analysis_completed,
     load_project_td_history,
@@ -55,8 +56,11 @@ def collect_td_mart(state: AnalysisState):
         result = _data_service_post("/internal/pipelines/td-mart", trigger)
         stage_started(analysis_id, "DATA_PREPROCESSING")
         preprocessing_started = True
+        observations = None
+        if shadow_enabled(trigger["repository"]):
+            observations = read_project_observations(result["csvPath"], result["through"], trigger["commitSha"])
         count = persist_td_mart(analysis_id, trigger["repositoryId"],
-                                result["csvPath"], result["through"])
+                                result["csvPath"], result["through"], chronos_observations=observations)
         stage_completed(analysis_id, "REPO_MINING")
         stage_completed(analysis_id, "DATA_GATHERING")
         stage_completed(analysis_id, "DATA_PREPROCESSING")
@@ -342,39 +346,16 @@ def calculate_td_forecast(state: AnalysisState):
         bundle = load_presentation(destination)
         forecasts = [dict(row) for row in bundle["forecasts"]
                      if row["repository_id"] == str(trigger["repositoryId"])]
-        latest_stock = forecasts[0]["origin_stock_minutes"] if forecasts else None
-        routed = {}
-        if latest_stock is not None:
-            repository_slug = trigger["repository"].split("/", 1)[-1].lower().replace("_", "-")
-            request = {"repository_id": repository_slug,
-                       "past_values": [row["stock_minutes"] for row in bundle["history"]
-                                       if row["repository_id"] == str(trigger["repositoryId"])]}
-            adapter = None
-            factory_path = os.getenv("TD_CHRONOS_ADAPTER_FACTORY", "").strip()
-            if factory_path:
-                try:
-                    module_name, factory_name = factory_path.split(":", 1)
-                    adapter = getattr(importlib.import_module(module_name), factory_name)()
-                except Exception:
-                    logger.exception("Could not initialize configured Chronos adapter factory")
-            from app.benchmarks.router import forecast_origin
-            routed = forecast_origin(request, (3, 4, 12), chronos_adapter=adapter)
+        shadow = shadow_forecasts(trigger)
         for row in forecasts:
             row["model_version"] = "persistence-v1"
-            if row["horizon_unit"] == "revision_step" and row["horizon"] in routed:
-                choice = routed[row["horizon"]]
-                row["model"] = choice.method
-                row["model_version"] = choice.method + "-v1"
-                row["prediction_minutes"] = choice.prediction
-                row["predicted_change_minutes"] = choice.signed_delta
-                row["routing_policy_id"] = choice.policy_id
-                row["routing_status"] = choice.status
-                row["fallback_reason"] = choice.fallback_reason
+            if row["horizon_unit"] == "revision_step" and row["horizon"] in shadow:
+                row["shadow_forecast"] = shadow[row["horizon"]]
         persisted, file_forecast_count = persist_td_forecasts(
             analysis_id, trigger["repositoryId"], forecasts, "persistence-v1", manifest["bundle_id"])
         stage_completed(analysis_id, stage)
         return {"td_prediction": {
-            "status": "COMPLETED", "model": "router", "currentAccuracy": "UNVALIDATED",
+            "status": "COMPLETED", "model": "persistence", "currentAccuracy": "UNVALIDATED",
             "bundleId": manifest["bundle_id"], "forecastCount": len(forecasts),
             "persistedForecasts": persisted,
             "persistedFileForecasts": file_forecast_count,

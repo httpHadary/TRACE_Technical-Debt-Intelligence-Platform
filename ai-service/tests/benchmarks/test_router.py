@@ -57,7 +57,41 @@ class RouterTests(unittest.TestCase):
         result = forecast_one(self.request('Java-WebSocket'), 3, object(), fake_forecast)
         self.assertEqual(result.method, 'persistence')
         self.assertEqual(result.status, 'ROUTER_PERSISTENCE_FALLBACK')
-        self.assertIn('synthetic failure', result.fallback_reason)
+        self.assertEqual(result.fallback_reason, 'CHRONOS_INFERENCE_FAILED')
+        self.assertEqual(result.selected_method, CHRONOS_VARIANT)
+
+    def test_adapter_reported_fallback_identifies_actual_model(self):
+        outputs = [
+            {'horizon_revision_steps': step, 'status': 'PERSISTENCE_FALLBACK'}
+            for step in (3, 4, 12)
+        ]
+        fake_forecast = Mock(return_value=(outputs, {'native_crossing': True}))
+        result = forecast_origin(self.request('Java-WebSocket'), (3, 4, 12), object(), fake_forecast)
+        for step in (3, 4):
+            prediction = result[step]
+            self.assertEqual(prediction.selected_method, CHRONOS_VARIANT)
+            self.assertEqual(prediction.method, 'persistence')
+            self.assertEqual(prediction.prediction, 12.0)
+            self.assertEqual(prediction.status, 'ROUTER_PERSISTENCE_FALLBACK')
+            self.assertEqual(prediction.fallback_reason, 'CHRONOS_QUANTILE_CROSSING')
+            self.assertIsNone(prediction.interval_lower)
+        self.assertEqual(result[12].status, 'BASELINE')
+
+    def test_missing_adapter_uses_explicit_fallback_without_inference(self):
+        forecast = Mock()
+        result = forecast_one(self.request('Java-WebSocket'), 3, chronos_forecast_fn=forecast)
+        self.assertEqual(result.method, 'persistence')
+        self.assertEqual(result.selected_method, CHRONOS_VARIANT)
+        self.assertEqual(result.fallback_reason, 'CHRONOS_ADAPTER_UNAVAILABLE')
+        forecast.assert_not_called()
+
+    def test_malformed_chronos_metadata_falls_back(self):
+        valid = dict(horizon_revision_steps=3, prediction=20., raw_prediction=20., signed_delta=8., status='SUCCESS')
+        for outputs in ([dict(valid, status='UNKNOWN')], [dict(valid, q10=21., q90=22.)], [valid, valid]):
+            result = forecast_one(self.request('Java-WebSocket'), 3, object(),
+                                  Mock(return_value=(outputs, {})))
+            self.assertEqual(result.fallback_reason, 'CHRONOS_INVALID_OUTPUT')
+            self.assertEqual(result.method, 'persistence')
 
     def test_policy_id_is_present(self):
         result = forecast_one(self.request(), 12)

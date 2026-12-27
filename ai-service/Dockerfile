@@ -6,21 +6,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /srv/ai-service
-COPY requirements.txt ./requirements.txt
-# Install CPU-only PyTorch to avoid downloading CUDA/NVIDIA dependencies.
+COPY requirements.txt requirements-chronos-cpu-lock.txt ./
+ARG TD_CHRONOS_BUILD=false
+# The optional Chronos runtime pins CPU PyTorch and the benchmark adapter dependencies.
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install \
-        --timeout=1000 \
-        --retries=10 \
-        --index-url https://download.pytorch.org/whl/cpu \
-        torch
-RUN sed '/^[[:space:]]*torch[[:space:]]*$/d' requirements.txt > /tmp/runtime-requirements.txt \
-    && python -m pip install \
-        --no-cache-dir \
-        --force-reinstall \
-        --timeout=1000 \
-        --retries=10 \
-        -r /tmp/runtime-requirements.txt
+    if [ "$TD_CHRONOS_BUILD" = "true" ]; then \
+        python -m pip install --timeout=1000 --retries=10 \
+            -r requirements-chronos-cpu-lock.txt -r requirements.txt; \
+    else \
+        python -m pip install --timeout=1000 --retries=10 \
+            --index-url https://download.pytorch.org/whl/cpu torch \
+        && sed '/^[[:space:]]*torch[[:space:]]*$/d' requirements.txt > /tmp/runtime-requirements.txt \
+        && python -m pip install --force-reinstall --timeout=1000 --retries=10 \
+            -r /tmp/runtime-requirements.txt; \
+    fi
 COPY . .
 
 RUN useradd --create-home --uid 10001 appuser \

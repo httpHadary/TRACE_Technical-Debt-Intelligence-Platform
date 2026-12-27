@@ -6,6 +6,14 @@ Build the Chronos-2 adapter and data path as the selected **research/development
 
 The historical E2 total-principal study concerns project-level SonarQube estimated remediation stock in minutes. It is not actual engineering labor, every form of technical debt, or a direct forecast of remediation completion.
 
+## Run the Java-WebSocket shadow comparison
+
+Set `TD_CHRONOS_BUILD=true`, `TD_CHRONOS_SHADOW_REPOSITORY` to the full owner/Java-WebSocket name, and `TD_CHRONOS_MODEL_HOST_DIR` to a read-only checkpoint directory. Rebuild the AI service and apply database migration V8. The adapter checks the local `amazon/chronos-2` configuration and safetensors against revision `29ec3766d36d6f73f0696f85560a422f50e8498c`. The application pulls no weights at runtime.
+
+Run a fresh analysis of a revision measured in the branch's TD Mart. The service records up to 90 distinct native project observations from that run, ending at the exact requested revision. Each row supplies the SonarQube debt components and project-level covariates. The Git windows use commits available at each source snapshot. The database records when the assembled context became available to TRACE. Previously completed analyses need a new collection run to supply this context.
+
+The internal repository forecast endpoint returns the served persistence row, with a `shadow_forecast` object for revision steps 3 and 4 on the configured repository. That object includes the selected and actual models, context ID, checkpoint identity when available, reference minutes from the same native project series, and missing-feature counts. Native quantiles are uncalibrated. A missing origin, insufficient history, or an unavailable feature series skips inference with an explicit reason. Adapter failure and native quantile crossings return a labeled persistence fallback for the shadow comparison. Skip and fallback rows are excluded from native accuracy measurements. Compare eligible origins against later distinct measured revisions from the same analysis scope.
+
 ## Input contract to implement
 
 Use an explicit observation table or equivalent typed request. Minimum fields:

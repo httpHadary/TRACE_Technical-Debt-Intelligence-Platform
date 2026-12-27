@@ -257,7 +257,8 @@ def _insert_metrics(cur, table, file_id, row, fields, source_columns=None):
     )
 
 
-def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, through: str):
+def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, through: str,
+                    *, chronos_observations: list[dict] | None = None):
     rows = _latest_file_rows(mart_path, through)
     with _connect() as conn, conn.cursor() as cur:
         for path, row in rows.items():
@@ -308,7 +309,26 @@ def persist_td_mart(analysis_id: int, repository_id: int, mart_path: str, throug
              WHERE f.analysis_id=%s ON CONFLICT (analysis_id) DO UPDATE SET
              total_files_analyzed=EXCLUDED.total_files_analyzed,total_td_minutes=EXCLUDED.total_td_minutes,
              project_ncloc=EXCLUDED.project_ncloc,calculated_at=now()""", (analysis_id, analysis_id))
+        if chronos_observations is not None:
+            cur.execute(
+                """INSERT INTO analysis_chronos_inputs (analysis_id, observations)
+                   VALUES (%s,%s::jsonb)
+                   ON CONFLICT (analysis_id) DO UPDATE
+                   SET observations=EXCLUDED.observations, available_at=EXCLUDED.available_at
+                   WHERE analysis_chronos_inputs.observations IS DISTINCT FROM EXCLUDED.observations""",
+                (analysis_id, json.dumps(chronos_observations, allow_nan=False)),
+            )
     return len(rows)
+
+
+def load_chronos_observations(analysis_id: int):
+    with _connect() as conn, conn.cursor() as cur:
+        cur.execute(
+            """SELECT observations, available_at FROM analysis_chronos_inputs
+               WHERE analysis_id=%s AND available_at <= statement_timestamp()""",
+            (analysis_id,),
+        )
+        return cur.fetchone()
 
 
 def load_project_td_history(analysis_id: int, repository_id: int, branch: str):
