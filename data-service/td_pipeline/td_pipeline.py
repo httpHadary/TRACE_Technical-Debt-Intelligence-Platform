@@ -70,6 +70,17 @@ def main_branch(repo):
     return "HEAD"
 
 
+def weekly_revision(repo, branch, week, origin_sha=None, end=None):
+    if origin_sha and week.isoformat() == end:
+        return origin_sha
+    cutoff = f"{week} 00:00" if origin_sha is None else f"{week} 00:00:00 +0000"
+    return subprocess.run(
+        ["git", "-C", repo, "rev-list", "-n", "1", "--first-parent",
+         f"--before={cutoff}", origin_sha or branch],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip()
+
+
 def commit_plan(repo, branch, since=None):
     """EVERY commit on the first-parent line of `branch`, oldest first -> [(label, sha)].
     label = commit time in UTC 'YYYY-MM-DD HH:MM:SS', pushed forward to be at least 60 s after the
@@ -628,6 +639,7 @@ def main():
     ap.add_argument("--reset", action="store_true",
                     help="delete the SonarQube project and start again")
     ap.add_argument("--branch", default=None, help="branch to analyse (main, master, trunk ...)")
+    ap.add_argument("--origin-sha", help="Pin the final weekly snapshot and its ancestry")
     ap.add_argument("--all-commits", action="store_true",
                     help="one snapshot per commit (first-parent line of the branch), first to last")
     ap.add_argument("--since", default=None, help="with --all-commits: skip commits before YYYY-MM-DD")
@@ -637,6 +649,9 @@ def main():
         sys.exit(f"invalid --branch {a.branch!r}")
     if a.all_commits and a.plan_csv:
         sys.exit("--all-commits and --plan-csv cannot be used together")
+    if a.origin_sha and (not re.fullmatch(r"[0-9a-f]{40}", a.origin_sha) or not a.end
+                         or a.all_commits or a.plan_csv or a.dates_from):
+        sys.exit("--origin-sha requires a full lowercase SHA and a weekly plan with --end")
     if a.since and not a.all_commits:
         sys.exit("--since needs --all-commits")
     if a.since and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.since):
@@ -680,6 +695,10 @@ def main():
     else:
         branch = main_branch(repo)
     log("branch:", branch)
+    if a.origin_sha and subprocess.run(
+        ["git", "-C", repo, "merge-base", "--is-ancestor", a.origin_sha, branch], capture_output=True,
+    ).returncode:
+        sys.exit(f"requested origin {a.origin_sha} is not in the history of {branch}")
     if a.plan_csv or a.all_commits:
         weeks = []
     elif a.dates_from:
@@ -702,8 +721,7 @@ def main():
         if a.limit:
             plan = plan[:a.limit]
     for w in weeks:
-        sha = sh(f"git rev-list -n 1 --first-parent --before='{w} 00:00' {branch}",
-                 repo).stdout.strip()
+        sha = weekly_revision(repo, branch, w, a.origin_sha, a.end)
         if sha:
             plan.append((w, sha))
     bad = [(w, s) for w, s in plan if not re.fullmatch(r"[0-9a-f]{40}", str(s))]

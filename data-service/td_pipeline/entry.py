@@ -37,7 +37,7 @@ def _result_from_output(text):
     """Read the final JSON result emitted by run_from_url, ignoring progress logs."""
     lines = text.splitlines()
     for start in range(len(lines) - 1, -1, -1):
-        if lines[start].strip() != "{":
+        if not lines[start].lstrip().startswith("{"):
             continue
         try:
             result = json.loads("\n".join(lines[start:]))
@@ -49,7 +49,7 @@ def _result_from_output(text):
 
 
 def run_analysis(url, branch, weeks=150, end=None, since=None, *, limit=0, force=False, update=False, out_dir=None,
-                 work=None, repo_marts=None, sonar=None, min_built_share=None, min_free_gb=15):
+                 work=None, repo_marts=None, sonar=None, min_built_share=None, min_free_gb=15, origin_sha=None):
     """Run the pipeline on `branch` (one commit per week) and return the path of mart_all_levels.csv.
 
     weeks  number of weekly snapshots (default 150, like the paper; 0 = the whole history)
@@ -62,6 +62,8 @@ def run_analysis(url, branch, weeks=150, end=None, since=None, *, limit=0, force
         argv += ["--since", str(since)]
     elif end:
         argv += ["--end", str(end)]
+    if origin_sha:
+        argv += ["--origin-sha", origin_sha]
     if limit:
         argv += ["--limit", str(limit)]
     if min_free_gb is not None:

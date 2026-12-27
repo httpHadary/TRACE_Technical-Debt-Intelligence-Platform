@@ -58,6 +58,7 @@ def _run_td_mart(request: PipelineRequest):
             request.branch,
             weeks=int(os.getenv("TD_PIPELINE_WEEKS", "150")),
             end=selected_commit_date,
+            origin_sha=request.commitSha.lower(),
             out_dir=str(td_output),
             work=str(work),
             repo_marts=str(marts),
@@ -73,7 +74,8 @@ def _run_td_mart(request: PipelineRequest):
             "error": str(exc)[:1000],
         }) from exc
 
-    return {"status": "COMPLETED", "csvPath": mart_path, "through": selected_commit_date}
+    return {"status": "COMPLETED", "csvPath": mart_path, "through": selected_commit_date,
+            "originSha": request.commitSha.lower()}
 
 
 def _run_codecharta(request: PipelineRequest):

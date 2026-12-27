@@ -215,6 +215,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("url", help="https://github.com/<owner>/<repo>")
     ap.add_argument("--branch", required=True, help="branch to analyse (main, master, trunk, ...)")
+    ap.add_argument("--origin-sha", help="End the weekly plan at this exact source revision")
     ap.add_argument("--update", action="store_true", help="add the weeks since the last run")
     ap.add_argument("--force", action="store_true", help="delete the earlier run and start again")
     ap.add_argument("--weeks", type=int, default=150, help="number of weekly snapshots (0 = whole history)")
@@ -241,6 +242,8 @@ def main(argv=None):
     try:
         owner, repo = parse_url(a.url)
         branch = check_branch(a.branch)
+        if a.origin_sha and (not re.fullmatch(r"[0-9a-f]{40}", a.origin_sha) or not a.end or a.since or a.update):
+            raise InputError("--origin-sha requires a full lowercase Git SHA and an explicit --end")
         if a.limit < 0:
             raise InputError("--limit must be 0 or more")
         if a.weeks < 0:
@@ -263,10 +266,16 @@ def main(argv=None):
         return 2
     git_url = f"https://github.com/{owner}/{repo}.git"
     name, key = make_ids(owner, repo, branch)
+    if a.origin_sha:
+        # The cached scan and Sonar project must identify the pinned revision.
+        run_scope = hashlib.sha256(out_dir.encode()).hexdigest()[:12]
+        name, key = f"{name}_{a.origin_sha}", f"{key}:{a.origin_sha}:{run_scope}"
     out = os.path.join(out_dir, f"{name}_final")
     clone = os.path.join(work, key.replace(":", "_").replace("/", "_"))   # same rule as run_repos.py
     status_file = os.path.join(out_dir, "repos_status.csv")
     extra = ["--limit", str(a.limit)] if a.limit else []
+    if a.origin_sha:
+        extra += ["--origin-sha", a.origin_sha]
     cmd = [sys.executable, os.path.join(HERE, "run_repos.py"), "<one-row csv>", "--only", name, "--redo",
            "--no-mart", "--work", work, "--out-dir", out_dir, "--zenodo", zenodo,
            "--repo-marts", repo_marts, "--sonar", a.sonar, "--min-weeks-share", str(a.min_built_share),

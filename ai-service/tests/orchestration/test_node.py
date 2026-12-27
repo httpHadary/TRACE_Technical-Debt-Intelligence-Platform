@@ -71,6 +71,8 @@ def test_file_persistence_forecasts_use_each_files_measured_debt(tmp_path, monke
                         '2026-12-01T12:00:00Z',0,'revision_step',3,3,25,25,0,'AVAILABLE','{}')""",
                 ("a"*64, "b"*64, "a"*40))
             conn.execute((migrations / "V7__file_td_forecast_horizons.sql").read_text())
+            conn.execute((migrations / "V8__chronos_project_observations.sql").read_text())
+            conn.execute((migrations / "V9__analysis_project_td_history.sql").read_text())
 
         state = {"trigger": {"analysisId": 2, "repositoryId": 1, "repository": "fixture/project",
                              "branch": "main", "commitSha": "b"*40}}
