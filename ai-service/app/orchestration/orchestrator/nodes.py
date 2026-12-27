@@ -176,16 +176,55 @@ def _commit_time(repo_path: Path, commit_sha: str) -> str:
     return committed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _format_satd_reason(result: dict, *, persisted: int | None = None) -> str:
+    """Build a concise, diagnostic skip reason for non-AVAILABLE SATD results."""
+    status = result.get("status", "UNKNOWN")
+    parts = []
+    for err in result.get("errors", []):
+        code = str(err.get("code", "UNKNOWN"))
+        if err.get("failed_files") is not None:
+            parts.append(f"{code}: {err['failed_files']} file(s) failed")
+        elif err.get("type"):
+            parts.append(f"{code}: {err['type']}")
+        else:
+            parts.append(code)
+    detail = "; ".join(sorted(set(parts)))
+    if not detail and result.get("reason"):
+        detail = str(result["reason"])
+    message = f"SATD detection returned {status}"
+    if detail:
+        message += f" ({detail})"
+    if persisted is not None:
+        message += f"; persisted {persisted} partial SATD comment(s)"
+    return message
+
+
 def detect_satd(state: AnalysisState):
     trigger = state["trigger"]
     analysis_id = trigger["analysisId"]
     stage = "SATD_DETECTION"
     model_path = Path(os.getenv("SATD_MODEL_PATH", "/models/satd"))
     model_version = os.getenv("SATD_MODEL_VERSION", "codebert-satd-multiclass-v1")
-    if not (model_path.is_dir() and (model_path / "config.json").is_file()
-            and any((model_path / name).is_file()
-                    for name in ("model.safetensors", "pytorch_model.bin"))):
-        reason = f"Local SATD model assets are unavailable at {model_path}."
+    hf_model_id = os.getenv(
+        "SATD_HF_MODEL_ID", "ahmedamirahmed/codebert-satd-multiclass"
+    ).strip()
+    hf_subfolder = os.getenv(
+        "SATD_HF_SUBFOLDER", "codebert_cppsatd_multiclass"
+    ).strip()
+    hf_revision = os.getenv("SATD_HF_REVISION", "").strip() or None
+
+    has_local_model = (
+        model_path.is_dir()
+        and (model_path / "config.json").is_file()
+        and (model_path / "tokenizer_config.json").is_file()
+        and any((model_path / name).is_file()
+                for name in ("model.safetensors", "pytorch_model.bin"))
+    )
+    if not has_local_model and not hf_model_id:
+        reason = (
+            f"Local SATD model assets are unavailable at {model_path} "
+            "and SATD_HF_MODEL_ID is not configured."
+        )
         stage_skipped(analysis_id, stage, reason)
         return {"satd": {"status": "NOT_CONFIGURED", "reason": reason,
                           "persistedComments": 0}}
@@ -201,14 +240,33 @@ def detect_satd(state: AnalysisState):
             repo_path, repository_id=str(trigger["repositoryId"]),
             commit_sha=trigger["commitSha"],
             snapshot_time_utc=_commit_time(repo_path, trigger["commitSha"]),
-            model_path=str(model_path), model_version=model_version,
+            model_path=str(model_path) if has_local_model else None,
+            model_version=model_version,
+            hf_model_id=None if has_local_model else hf_model_id,
+            hf_subfolder=None if has_local_model else hf_subfolder,
+            hf_revision=None if has_local_model else hf_revision,
         )
-        if result.get("status") != "AVAILABLE":
-            raise RuntimeError(f"SATD detection returned {result.get('status', 'UNKNOWN')}")
-        count = persist_satd(analysis_id, trigger["repositoryId"],
-                             result.get("evidence", []), model_version)
-        stage_completed(analysis_id, stage)
-        return {"satd": {**result, "persistedComments": count}}
+        status = result.get("status", "UNKNOWN")
+        if status == "AVAILABLE":
+            count = persist_satd(analysis_id, trigger["repositoryId"],
+                                 result.get("evidence", []), model_version)
+            stage_completed(analysis_id, stage)
+            return {"satd": {**result, "persistedComments": count}}
+        if status == "PARTIAL":
+            # Keep valid classified comments while marking the stage SKIPPED
+            # so incomplete evidence never aborts the rest of the analysis.
+            count = persist_satd(analysis_id, trigger["repositoryId"],
+                                 result.get("evidence", []), model_version)
+            reason = _format_satd_reason(result, persisted=count)
+            logger.warning("Analysis %s SATD degraded: %s", analysis_id, reason)
+            stage_skipped(analysis_id, stage, reason)
+            return {"satd": {**result, "persistedComments": count}}
+        if status in ("UNAVAILABLE", "NOT_CONFIGURED"):
+            reason = _format_satd_reason(result)
+            logger.warning("Analysis %s SATD skipped: %s", analysis_id, reason)
+            stage_skipped(analysis_id, stage, reason)
+            return {"satd": {**result, "persistedComments": 0}}
+        raise RuntimeError(f"SATD detection returned unexpected status {status}")
     except Exception as exc:
         stage_failed(analysis_id, stage, str(exc))
         raise
