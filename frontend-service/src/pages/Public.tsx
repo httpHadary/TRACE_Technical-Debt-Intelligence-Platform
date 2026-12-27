@@ -185,7 +185,7 @@ const navigate = useNavigate()
                 <Github size={20} />
                 Continue with GitHub
               </Button>
-              <Button size="lg" variant="secondary" to="/app/overview">
+              <Button size="lg" variant="secondary" to="/guide">
                 <ArrowRight size={18} />
                 See how it works
               </Button>

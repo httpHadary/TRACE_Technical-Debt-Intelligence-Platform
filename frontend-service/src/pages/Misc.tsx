@@ -321,8 +321,8 @@ export function ProductGuide() {
         <Card>
           <CardTitle title="What you can explore" />
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" to="/app/overview">
-              Repository overview
+            <Button size="sm" variant="secondary" to="/app/history">
+              Analysis history
             </Button>
             <Button size="sm" variant="secondary" to="/app/outlook">
               Trend-based forecast

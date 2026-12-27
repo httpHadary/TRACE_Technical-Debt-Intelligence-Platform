@@ -42,7 +42,8 @@ import { Dialog, PrototypeNotice } from "../ui"
 import { usePrototype } from "../Prototype"
 import { hasServiceConnection, isAnalysisIntegrationAvailable, requestService } from "../integration"
 import { isRequestAborted } from "../api/client"
-import { Overview } from "./Insight"
+import CreateAnalysisDialog from "../CreateAnalysisDialog"
+import AnalysisProgress from "../AnalysisProgress"
 import {
   getBranch,
   getBranches,
@@ -309,6 +310,7 @@ export function Repositories() {
   const [syncing, setSyncing] = useState(false)
   const [syncMessage, setSyncMessage] = useState("")
   const [selected, setSelected] = useState<GitHubRepository | null>(null)
+  const [analysisRepository, setAnalysisRepository] = useState<GitHubRepository | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -365,7 +367,7 @@ export function Repositories() {
         eyebrow="Workspace"
         title="Repositories"
         desc="GitHub repositories available to your authenticated account. Analysis results appear only after an analysis is integrated and completed."
-        actions={<Button size="md" loading={syncing} disabled={syncing} onClick={syncAll}><RefreshCw size={16} />Synchronize all</Button>}
+        actions={<><Button size="md" variant="secondary" to="/app/history">Analysis history</Button><Button size="md" loading={syncing} disabled={syncing} onClick={syncAll}><RefreshCw size={16} />Synchronize all</Button></>}
       />
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <SearchBox value={query} onChange={setQuery} placeholder="Search repositories" />
@@ -420,7 +422,8 @@ export function Repositories() {
               </div>
               <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-4">
                 <Button size="sm" variant="secondary" onClick={() => setSelected(repository)}>Browse details</Button>
-                <Button size="sm" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Configure Analysis</Button>
+                <Button size="sm" variant="tertiary" to={`/app/history?repo=${encodeURIComponent(repository.fullName)}`}>Analysis history</Button>
+                <Button size="sm" onClick={() => setAnalysisRepository(repository)}>Create analysis</Button>
                 <Button size="sm" variant="tertiary" disabled={!isAnalysisIntegrationAvailable} title="Analysis APIs are not integrated yet">Analysis</Button>
                 <a className="button button-tertiary !h-8 !px-3 text-xs" href={repository.htmlUrl} target="_blank" rel="noreferrer">Open GitHub</a>
               </div>
@@ -429,6 +432,7 @@ export function Repositories() {
         </div>
       )}
       {selected && <GitHubRepositoryDetails repository={selected} onClose={() => setSelected(null)} onSynced={async () => { await refreshRepositories() }} />}
+      {analysisRepository && <CreateAnalysisDialog repository={analysisRepository} onClose={() => setAnalysisRepository(null)} />}
     </>
   )
 }
@@ -581,7 +585,6 @@ export function RepoDetail() {
         }
       />
     )
-  if (repositoryCatalog[r.name]) return <Overview />
   return (
     <>
       <PageHeader
@@ -1065,7 +1068,7 @@ const stColor: Record<string, string> = {
 }
 export function Monitor() {
   return <>
-    <PageHeader eyebrow="Repository analysis" title="Analysis" desc="Run and monitor technical debt analysis for an authorized repository." />
-    <Info2>Analysis APIs are not integrated yet. This feature is coming soon; TRACE will not submit an analysis or display sample results as live data.</Info2>
+    <PageHeader eyebrow="Repository analysis" title="Analysis progress" desc="Monitor the selected analysis and its stages." />
+    <AnalysisProgress />
   </>
 }

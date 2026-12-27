@@ -1,6 +1,6 @@
 import { useRepositoryData } from "../RepositoryData"
-import { useMemo, useState } from "react"
-import { Link, useNavigate, useParams, useSearchParams } from "react-router"
+import { useEffect, useState } from "react"
+import { Link, useParams, useSearchParams } from "react-router"
 import {
   Sparkles,
   GitCompare,
@@ -16,6 +16,9 @@ import { RemediationWorkspace } from "../Intelligence"
 import { PrototypeNotice } from "../ui"
 import { usePrototype, type Proposal } from "../Prototype"
 import { OutlookPanel } from "../Intelligence"
+import { getAnalyses, getRepositoryAnalyses, type AnalysisPage } from "../api/analysis"
+import { selectAnalysis, useSelectedAnalysisId } from "../selectedAnalysis"
+import { UnavailableFeature } from "../LiveResultViews"
 import {
   Button,
   Card,
@@ -29,7 +32,7 @@ import {
   Delta,
   Tabs,
   SearchBox,
-  Select,
+  ErrorState,
   Stat,
   KindTag,
   Priority,
@@ -293,192 +296,97 @@ function lifecycleSummary(proposal: Proposal) {
   return `Revision ${proposal.revision} · from ${proposal.snapshot} · decision: ${decision} · ${apply} · ${analysis} · ${result}`
 }
 
-function SnapshotHistory() {
-  const { repository, snapshots, text } = useRepositoryData()
+function SnapshotHistory({ repository }: { repository: string | null }) {
+  const selectedId = useSelectedAnalysisId()
+  const [page, setPage] = useState(0)
+  const [pageSize, setPageSize] = useState(20)
+  const [data, setData] = useState<AnalysisPage | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+  const [revision, setRevision] = useState(0)
 
-  const { store } = usePrototype()
-  const nav = useNavigate()
-  const [sel, setSel] = useState(text("AN-042"))
-  const [q, setQ] = useState("")
-  const [st, setSt] = useState("All")
-  const [src, setSrc] = useState("All")
-  const [sort, setSort] = useState("Newest")
-  const list = useMemo(() => {
-    let l = [...snapshots].filter(
-      (s) =>
-        (s.id + s.commit).toLowerCase().includes(q.toLowerCase()) &&
-        (st === "All" || s.status === st) &&
-        (src === "All" || s.src.includes(src as "Sonar")),
-    )
-    l.sort((a, b) =>
-      sort === "Newest"
-        ? b.id.localeCompare(a.id)
-        : sort === "Oldest"
-          ? a.id.localeCompare(b.id)
-          : sort === "Debt count"
-            ? b.debt - a.debt
-            : 0,
-    )
-    return l
-  }, [q, st, src, sort])
-  const cur = snapshots.find((s) => s.id === sel) ?? snapshots[3]
-  return (
-    <>
-      <div className="mb-6" />
-      <Card className="mb-4">
-        <div className="eyebrow mb-3">Timeline</div>
-        <div className="relative flex items-start justify-between overflow-x-auto px-4 pb-1 pt-2">
-          <div className="absolute left-8 right-8 top-[19px] h-px bg-linestrong" />
-          {snapshots.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => setSel(s.id)}
-              aria-pressed={sel === s.id}
-              className="relative z-10 flex min-w-[90px] flex-col items-center gap-1 transition-transform hover:-translate-y-0.5"
-            >
-              <span
-                className={cx(
-                  "h-5 w-5 rounded-full border-2 transition-all",
-                  sel === s.id
-                    ? "scale-125 border-[#bfa8df] bg-[#906cc3] shadow-[0_0_14px_#906cc3]"
-                    : "border-linestrong bg-bg",
-                )}
-              />
-              <span className="mono text-[11px] font-semibold">#{s.id}</span>
-              <span className="text-[10px] text-fg3">{s.date}</span>
-            </button>
-          ))}
-        </div>
-        <div
-          key={cur.id}
-          className="fade-up mt-4 grid gap-4 rounded-2xl border border-line bg-deep p-4 md:grid-cols-5"
-        >
-          <Stat
-            label="Commit"
-            value={<span className="mono text-base">{cur.commit}</span>}
-            sub={`${cur.date} · ${cur.dur}`}
-          />
-          <Stat label="Debt" value={cur.debt} />
-          <Stat label="High risk" value={cur.high} />
-          <Stat label="Cycles" value={cur.cycles} />
-          <Stat label="Effort" value={`${cur.effort}h`} />
-          <div className="md:col-span-5 flex flex-wrap items-center justify-between gap-2">
-            <SrcList list={cur.src} />
-            <Button size="sm" to={`/app/history/${cur.id}`}>
-              Open snapshot
-              <ArrowRight size={14} />
-            </Button>
-          </div>
-        </div>
-      </Card>
-      {store.runs.some((run) => run.id.startsWith("RUN-")) && (
-        <Card className="mb-4">
-          <CardTitle
-            title="Recent analysis runs"
-            q={text("Configuration and outcome · source snapshot AN-042")}
-          />
-          {store.runs
-            .filter((run) => run.id.startsWith("RUN-"))
-            .map((run) => (
-              <CardTitle
-                key={run.id}
-                title={`${run.id} · ${run.status}`}
-                q={`${run.branch} · ${run.scope} · ${run.when}`}
-                right={
-                  <Button size="sm" variant="secondary" to="/app/monitor">
-                    View analysis
-                  </Button>
-                }
-              />
-            ))}
-        </Card>
-      )}
-      <div className="mb-4 flex flex-wrap items-end gap-2">
-        <SearchBox
-          value={q}
-          onChange={setQ}
-          placeholder="Search ID or commit"
-        />
-        <Select
-          label="Status"
-          value={st}
-          onChange={setSt}
-          options={["All", "Completed", "Partially Completed", "Failed"]}
-        />
-        <Select
-          label="Source"
-          value={src}
-          onChange={setSrc}
-          options={["All", "Sonar", "Git", "Arch", "SATD"]}
-        />
-        <Select
-          label="Sort"
-          value={sort}
-          onChange={setSort}
-          options={["Newest", "Oldest", "Debt count"]}
-        />
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError("")
+    setData(null)
+    const request = repository ? getRepositoryAnalyses(repository, page, pageSize, controller.signal) : getAnalyses(page, pageSize, controller.signal)
+    request.then((result) => {
+      if (controller.signal.aborted) return
+      if (result.totalPages > 0 && page >= result.totalPages) {
+        setPage(result.totalPages - 1)
+        return
+      }
+      setData(result)
+    }).catch((failure: unknown) => {
+      if (!controller.signal.aborted)
+        setError(failure instanceof Error ? failure.message : "Analysis history could not be loaded.")
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [page, pageSize, revision, repository])
+
+  return <div className="space-y-4">
+    <Card>
+      <CardTitle title="Analyses" q={repository ? `Repository: ${repository}` : "All repositories, newest first"} right={
+        <Button size="sm" variant="secondary" disabled={loading} onClick={() => setRevision((value) => value + 1)}>Refresh</Button>
+      } />
+      {selectedId !== null && <Info2>Selected analysis · #{selectedId}</Info2>}
+      {repository && <Button size="sm" variant="tertiary" to="/app/history">All analysis history</Button>}
+    </Card>
+    {loading ? <div role="status" className="text-sm text-fg2">Loading analysis history…</div> : error ? (
+      <ErrorState title="Analysis history unavailable" desc={error} actions={
+        <Button size="sm" onClick={() => setRevision((value) => value + 1)}>Retry</Button>
+      } />
+    ) : !data?.items.length ? (
+      <Empty icon={<RotateCcw size={22} />} title="No analyses yet" desc="Create an analysis from Repositories to see it here."
+        cta={<Button size="sm" to="/app/repositories">Open repositories</Button>} />
+    ) : <div className="s1 overflow-x-auto">
+      <table className="tbl min-w-[760px]">
+        <thead><tr><th>Analysis</th><th>Repository</th><th>Branch · commit</th><th>Created</th><th>Status</th><th>Selection</th></tr></thead>
+        <tbody>{data.items.map((analysis) => <tr key={analysis.id}>
+          <td className="mono font-semibold text-accent">#{analysis.id}</td>
+          <td className="mono text-xs">{analysis.repository}</td>
+          <td className="mono text-xs">{analysis.branch} · <span title={analysis.commitSha}>{analysis.commitSha?.slice(0, 12) ?? "Unavailable"}</span></td>
+          <td className="text-xs text-fg2">{analysis.createdAt ? new Date(analysis.createdAt).toLocaleString() : "Unavailable"}</td>
+          <td><span className="rounded-full border border-line px-2 py-1 text-xs font-semibold">{analysis.status}</span>
+            {analysis.status === "FAILED" && <p className="mt-2 max-w-xs text-xs text-med">
+              {analysis.errorMessage ?? "The backend did not provide a failure reason."}
+            </p>}
+          </td>
+          <td><div className="flex flex-wrap items-center gap-2">
+            {selectedId === analysis.id ? <span className="text-xs font-semibold text-accent">Selected</span> :
+              <Button size="sm" variant="secondary" onClick={() => selectAnalysis(analysis.id)}>Select</Button>}
+            <Button size="sm" variant="tertiary" to="/app/monitor" onClick={() => selectAnalysis(analysis.id)}>Progress</Button>
+          </div></td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
+    {!loading && !error && data && data.totalPages > 0 && <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className="text-xs text-fg3">Page {data.page + 1} of {data.totalPages} · {data.totalElements} analyses</span>
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-2 text-xs text-fg3">Per page
+          <select className="input !h-9 !w-auto" value={pageSize} onChange={(event) => {
+            setPage(0)
+            setPageSize(Number(event.target.value))
+          }}>
+            {[1, 5, 10, 20].map((size) => <option key={size} value={size}>{size}</option>)}
+          </select>
+        </label>
+        <Button size="sm" variant="secondary" disabled={page === 0} onClick={() => setPage((value) => value - 1)}>Previous</Button>
+        <Button size="sm" variant="secondary" disabled={page + 1 >= data.totalPages} onClick={() => setPage((value) => value + 1)}>Next</Button>
       </div>
-      {list.length === 0 ? (
-        <Empty
-          icon={<RotateCcw size={22} />}
-          title="No snapshots match"
-          desc="Change the filters or run a new analysis"
-        />
-      ) : (
-        <div className="s1 overflow-x-auto">
-          <table className="tbl min-w-[1000px]">
-            <thead>
-              <tr>
-                <th>Analysis</th>
-                <th>Branch · commit</th>
-                <th>Date</th>
-                <th>Sources</th>
-                <th>Status</th>
-                <th>Debt</th>
-                <th>High</th>
-                <th>Cycles</th>
-                <th>Effort</th>
-                <th>Duration</th>
-                <th>Marks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((s, i) => (
-                <tr
-                  tabIndex={0}
-                  onKeyDown={(event) => {
-                    if (
-                      event.target === event.currentTarget &&
-                      event.key === "Enter"
-                    )
-                      event.currentTarget.click()
-                  }}
-                  key={s.id}
-                  onClick={() => nav(`/app/history/${s.id}`)}
-                >
-                  <td className="mono font-semibold text-accent">#{s.id}</td>
-                  <td className="mono text-xs">{repository.branch} · {s.commit}</td>
-                  <td className="text-xs">{s.date}, 2026</td>
-                  <td>
-                    <SrcList list={s.src} />
-                  </td>
-                  <td>
-                    <AnBadge s={s.status} />
-                  </td>
-                  <td className="mono">{s.debt}</td>
-                  <td className="mono">{s.high}</td>
-                  <td className="mono">{s.cycles}</td>
-                  <td className="mono">{s.effort}h</td>
-                  <td className="mono text-xs text-fg3">{s.dur}</td>
-                  <td className="text-[11px] text-fg3">Archived record</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </>
-  )
+    </div>}
+    {!loading && !error && data?.items.filter((item) => item.id === selectedId).map((item) => <Card key={item.id}>
+      <CardTitle title={`Selected analysis #${item.id}`} q={item.repository} />
+      <div className="grid gap-3 text-sm md:grid-cols-3">
+        <div><div className="eyebrow">Status</div>{item.status}</div>
+        <div><div className="eyebrow">Current stage</div>{item.currentStage ?? "Unavailable"}</div>
+        <div><div className="eyebrow">Branch</div>{item.branch}</div>
+      </div>
+      {item.errorMessage && <p className="mt-3 text-sm text-med">{item.errorMessage}</p>}
+      <Info2>Open Progress to follow stage updates automatically.</Info2>
+    </Card>)}
+  </div>
 }
 
 export function SnapshotDetail() {
@@ -1093,8 +1001,9 @@ const historyViews = {
 type HistoryView = keyof typeof historyViews
 export function History() {
   const [params, setParams] = useSearchParams()
+  const repository = params.get("repo")
   const view =
-    (Object.keys(historyViews) as HistoryView[]).find(
+    repository ? "Snapshots" : (Object.keys(historyViews) as HistoryView[]).find(
       (key) => historyViews[key] === params.get("view"),
     ) ?? "Snapshots"
   return (
@@ -1103,7 +1012,7 @@ export function History() {
         eyebrow="Evidence archive"
         title="Analysis history"
         desc="Every analysis is an immutable record of repository evidence and assessment"
-        actions={
+        actions={!repository && (
           <Tabs
             items={Object.keys(historyViews) as HistoryView[]}
             value={view}
@@ -1114,15 +1023,15 @@ export function History() {
               )
             }
           />
-        }
+        )}
       />
       {view === "Snapshots" ? (
-        <SnapshotHistory />
-      ) : view === "AI Analysis" ? (
-        <AiHistory />
-      ) : (
-        <Activity />
-      )}
+        <SnapshotHistory key={repository ?? "all"} repository={repository} />
+        ) : view === "AI Analysis" ? (
+          <UnavailableFeature title="AI analysis history unavailable">Archived AI analyses are outside the current analysis API.</UnavailableFeature>
+        ) : (
+          <UnavailableFeature title="Activity log unavailable">The analysis API does not provide an activity log.</UnavailableFeature>
+        )}
     </>
   )
 }
