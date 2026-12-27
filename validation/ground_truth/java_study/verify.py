@@ -11,7 +11,10 @@ from ..harness import digest, file_digest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-RECOVERED = "ai-service/app/file_risk/java_migrations.py"
+REVIEWED_DELTAS = {
+    "ai-service/app/file_risk/java_migrations.py": "recovery.patch",
+    "ai-service/app/satd/satd_service.py": "satd-upstream.patch",
+}
 # The original freeze is retained. These two helpers ship with their Java arms only.
 JAVA_ONLY_ADAPTATIONS = {
     "ai-service/app/file_risk/actionable.py",
@@ -44,21 +47,23 @@ def checksums(manifest):
 def verify_seals():
     initial = checksums(HERE / "initial.sha256")
     current = checksums(HERE / "seal.sha256")
+    adapted = JAVA_ONLY_ADAPTATIONS | REVIEWED_DELTAS.keys()
     for path, expected in current.items():
         if file_digest(ROOT / path) != expected:
             raise ValueError("Changed study input or evidence " + path)
     for path, expected in initial.items():
-        if path not in JAVA_ONLY_ADAPTATIONS | {RECOVERED} and current.get(path) != expected:
+        if path not in adapted and current.get(path) != expected:
             raise ValueError("Unexpected protocol change " + path)
-    if not JAVA_ONLY_ADAPTATIONS <= current.keys():
-        raise ValueError("Missing Java-only baseline helpers")
+    if not adapted <= current.keys():
+        raise ValueError("Missing adapted study inputs")
     with TemporaryDirectory() as tmp:
-        prior = Path(tmp) / RECOVERED
-        prior.parent.mkdir(parents=True)
-        prior.write_bytes((ROOT / RECOVERED).read_bytes())
-        subprocess.run(["git", "apply", "--reverse", str(HERE / "recovery.patch")], cwd=tmp, check=True)
-        if file_digest(prior) != initial[RECOVERED]:
-            raise ValueError("Recovery patch does not explain the change")
+        for path, patch in REVIEWED_DELTAS.items():
+            prior = Path(tmp) / path
+            prior.parent.mkdir(parents=True, exist_ok=True)
+            prior.write_bytes((ROOT / path).read_bytes())
+            subprocess.run(["git", "apply", "--reverse", str(HERE / patch)], cwd=tmp, check=True)
+            if file_digest(prior) != initial[path]:
+                raise ValueError(f"{patch} does not restore the frozen input {path}")
     return {Path(p).name for p in current if (ROOT / p).parent == HERE / "evidence"}
 
 

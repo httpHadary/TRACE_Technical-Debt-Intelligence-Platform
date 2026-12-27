@@ -88,7 +88,9 @@ python -m validation.ground_truth.java_study.verify --compare /tmp/trace-java-fo
 
 The manual `replay` input in the Java validation workflow adds the public Java panels and archives their outputs for inspection. It excludes the large forecast replay. Run the separate CPU recipe for that panel.
 
-The offline CI job checks contracts, source isolation, immutable evidence, the historical prediction digest and the reversible compiler recovery delta. It does not download or retrain the large panels. `verify --compare` accepts a nonempty subset of recognized result filenames, rejects the archive itself, and requires exact normalized JSON equality except wall times and process memory. Inspect the count to establish coverage. The complete study has 19 receipts including forecasts. The archived results are now exposed. Use new projects or future windows for any new selection decision. Version a changed detector and run it beside this baseline. Do not refresh reference scores in place.
+The offline CI job checks contracts, source isolation, immutable evidence, the historical prediction digest and the reversible deltas for compiler recovery and upstream SATD integration. The SATD delta records the Git invocation change from `66f0ee5`. The Java admissions panel imports only the SATD rules, which are identical to the original freeze.
+
+The offline job does not download or retrain the large panels. `verify --compare` accepts a nonempty subset of recognized result filenames, rejects the archive itself, and requires exact normalized JSON equality except wall times and process memory. Inspect the count to establish coverage. The complete study has 19 receipts including forecasts. The archived results are now exposed. Use new projects or future windows for any new selection decision. Version a changed detector and run it beside this baseline. Do not refresh reference scores in place.
 
 ## Java-only packaging
 

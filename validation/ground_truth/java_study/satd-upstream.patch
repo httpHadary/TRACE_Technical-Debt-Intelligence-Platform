@@ -1,0 +1,11 @@
+diff --git a/ai-service/app/satd/satd_service.py b/ai-service/app/satd/satd_service.py
+index 0cb14a6..75932fd 100644
+--- a/ai-service/app/satd/satd_service.py
++++ b/ai-service/app/satd/satd_service.py
+@@ -76,4 +76,5 @@ class ModelAdapter:
+ def _git(repo, *args, binary=False):
++    repo = Path(repo).resolve()
+     completed = subprocess.run(
+-        ["git", "-C", str(repo), *args],
++        ["git", "-c", f"safe.directory={repo}", "-C", str(repo), *args],
+         check=False,
