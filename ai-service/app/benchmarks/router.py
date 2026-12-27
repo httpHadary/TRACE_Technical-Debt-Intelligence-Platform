@@ -6,6 +6,7 @@ It never computes the non-selected neural alternative.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 import math
 from typing import Any
 
@@ -13,6 +14,7 @@ from typing import Any
 ROUTING_POLICY_ID = 'java-websocket-h3-h4-chronos-quality-activity-v1'
 CHRONOS_VARIANT = 'chronos_quality_activity'
 HORIZON_INDEX = {3: 0, 4: 1, 12: 2}
+logger = logging.getLogger(__name__)
 
 
 def _finite_number(value: Any, *, nonnegative: bool = False) -> float:
@@ -45,6 +47,15 @@ class RoutedForecast:
     status: str
     policy_id: str = ROUTING_POLICY_ID
     fallback_reason: str | None = None
+    selected_method: str = 'persistence'
+    interval_lower: float | None = None
+    interval_upper: float | None = None
+
+
+def _persistence_fallback(current: float, reason: str) -> RoutedForecast:
+    return RoutedForecast('persistence', current, current, 0.0,
+                          'ROUTER_PERSISTENCE_FALLBACK', fallback_reason=reason,
+                          selected_method=CHRONOS_VARIANT)
 
 
 def forecast_one(request: dict[str, Any], horizon_revision_steps: int, chronos_adapter: Any = None,
@@ -76,25 +87,42 @@ def forecast_origin(request: dict[str, Any], horizons: tuple[int, ...], chronos_
     if not neural_horizons:
         return result
     if chronos_adapter is None:
-        for horizon in neural_horizons:
-            result[horizon] = RoutedForecast(
-                'persistence', current, current, 0.0, 'ROUTER_PERSISTENCE_FALLBACK',
-                fallback_reason='CHRONOS_ADAPTER_UNAVAILABLE',
-            )
+        result.update(dict.fromkeys(neural_horizons, _persistence_fallback(current, 'CHRONOS_ADAPTER_UNAVAILABLE')))
         return result
     try:
         if chronos_forecast_fn is None:
             from td360_chronos2_principal.model import forecast as chronos_forecast_fn
         outputs, _ = chronos_forecast_fn(chronos_adapter, request, CHRONOS_VARIANT)
+    except Exception:
+        logger.exception('Selected Chronos inference failed')
+        result.update(dict.fromkeys(neural_horizons, _persistence_fallback(current, 'CHRONOS_INFERENCE_FAILED')))
+        return result
+    try:
         by_horizon = {output['horizon_revision_steps']: output for output in outputs}
+        if len(by_horizon) != len(outputs):
+            raise ValueError('Duplicate Chronos forecast horizon')
+        forecasts = {}
         for horizon in neural_horizons:
             output = by_horizon[horizon]
-            result[horizon] = RoutedForecast(CHRONOS_VARIANT, _finite_number(output['prediction'], nonnegative=True),
-                                             _finite_number(output['raw_prediction']), _finite_number(output['signed_delta']),
-                                             output['status'])
-    except Exception as exc:
-        for horizon in neural_horizons:
-            result[horizon] = RoutedForecast('persistence', current, current, 0.0,
-                                             'ROUTER_PERSISTENCE_FALLBACK',
-                                             fallback_reason=f'{type(exc).__name__}: {exc}')
+            if output['status'] == 'PERSISTENCE_FALLBACK':
+                forecasts[horizon] = _persistence_fallback(current, 'CHRONOS_QUANTILE_CROSSING')
+                continue
+            if output['status'] != 'SUCCESS':
+                raise ValueError('Unknown Chronos result status')
+            prediction = _finite_number(output['prediction'], nonnegative=True)
+            lower, upper = output.get('q10'), output.get('q90')
+            if lower is not None or upper is not None:
+                lower = _finite_number(lower, nonnegative=True)
+                upper = _finite_number(upper, nonnegative=True)
+                if not lower <= prediction <= upper:
+                    raise ValueError('Invalid Chronos prediction interval')
+            forecasts[horizon] = RoutedForecast(
+                CHRONOS_VARIANT, prediction, _finite_number(output['raw_prediction']),
+                _finite_number(output['signed_delta']), 'SUCCESS', selected_method=CHRONOS_VARIANT,
+                interval_lower=lower, interval_upper=upper,
+            )
+        result.update(forecasts)
+    except (KeyError, TypeError, ValueError):
+        logger.exception('Selected Chronos output failed validation')
+        result.update(dict.fromkeys(neural_horizons, _persistence_fallback(current, 'CHRONOS_INVALID_OUTPUT')))
     return result

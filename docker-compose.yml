@@ -119,6 +119,8 @@ services:
     image: trace-ai-service:local
     build:
       context: ./ai-service
+      args:
+        TD_CHRONOS_BUILD: "${TD_CHRONOS_BUILD:-false}"
     restart: unless-stopped
     depends_on:
       database-init:
@@ -144,6 +146,8 @@ services:
       SATD_MODEL_VERSION: ${SATD_MODEL_VERSION:-codebert-satd-multiclass-v1}
       FILE_RISK_REGISTRY: /var/lib/trace/file-risk
       TD_FORECAST_REGISTRY: /var/lib/trace/td-forecasts
+      TD_CHRONOS_SHADOW_REPOSITORY: ${TD_CHRONOS_SHADOW_REPOSITORY:-}
+      TD_CHRONOS_MODEL_PATH: /models/chronos
       TD_CHRONOS_ADAPTER_FACTORY: ${TD_CHRONOS_ADAPTER_FACTORY:-}
       FILE_RISK_EXPERIMENTAL_AI: ${FILE_RISK_EXPERIMENTAL_AI:-false}
       FILE_RISK_MODEL_ID: ${FILE_RISK_MODEL_ID:-}
@@ -154,6 +158,7 @@ services:
     volumes:
       - data_pipeline_results:/data:ro
       - ${SATD_MODEL_HOST_DIR:-./.models/satd}:/models/satd:ro
+      - ${TD_CHRONOS_MODEL_HOST_DIR:-./.models/chronos}:/models/chronos:ro
       - ${FILE_RISK_MODEL_HOST_DIR:-./.models/file-risk}:/models/file-risk:ro
       - file_risk_artifacts:/var/lib/trace/file-risk
       - td_forecast_artifacts:/var/lib/trace/td-forecasts
