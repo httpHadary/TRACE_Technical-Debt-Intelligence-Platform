@@ -388,7 +388,7 @@ def _binding(source, repository_id, revision):
 
 def build_bundle(repo, revision, out, sonar_measures=None, sonar_issues=None,
                  model_id=None, model_revision=None, max_methods=200, experimental_ai=False,
-                 local_model_path=None, actionable=False):
+                 local_model_path=None, repository_id=None, *, actionable=False):
     """Build a new immutable bundle; no scans, downloads or model fitting."""
     from .tesoro import TesoroInference
     from . import actionable as source_review
