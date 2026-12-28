@@ -133,7 +133,7 @@ services:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"
       TMPDIR: /tmp
-      HF_HOME: /tmp/huggingface
+      HF_HOME: /var/lib/trace/huggingface
       TORCH_HOME: /tmp/torch
       DB_HOST: postgres
       DB_PORT: "5432"
@@ -144,6 +144,9 @@ services:
       TRACE_DATA_ROOT: /data
       SATD_MODEL_PATH: ${SATD_MODEL_PATH:-/models/satd}
       SATD_MODEL_VERSION: ${SATD_MODEL_VERSION:-codebert-satd-multiclass-v1}
+      SATD_HF_MODEL_ID: ${SATD_HF_MODEL_ID:-ahmedamirahmed/codebert-satd-multiclass}
+      SATD_HF_SUBFOLDER: ${SATD_HF_SUBFOLDER:-codebert_cppsatd_multiclass}
+      SATD_HF_REVISION: ${SATD_HF_REVISION:-}
       FILE_RISK_REGISTRY: /var/lib/trace/file-risk
       TD_FORECAST_REGISTRY: /var/lib/trace/td-forecasts
       TD_CHRONOS_SHADOW_REPOSITORY: ${TD_CHRONOS_SHADOW_REPOSITORY:-}
@@ -162,6 +165,7 @@ services:
       - ${FILE_RISK_MODEL_HOST_DIR:-./.models/file-risk}:/models/file-risk:ro
       - file_risk_artifacts:/var/lib/trace/file-risk
       - td_forecast_artifacts:/var/lib/trace/td-forecasts
+      - satd_model_cache:/var/lib/trace/huggingface
     networks:
       - application-network
       - data-network
@@ -330,3 +334,4 @@ volumes:
   sonarqube_logs:
   file_risk_artifacts:
   td_forecast_artifacts:
+  satd_model_cache:

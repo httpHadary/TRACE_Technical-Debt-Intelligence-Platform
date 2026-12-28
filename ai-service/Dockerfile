@@ -23,7 +23,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 COPY . .
 
 RUN useradd --create-home --uid 10001 appuser \
-    && mkdir -p /var/lib/trace/file-risk /var/lib/trace/td-forecasts \
+    && mkdir -p /var/lib/trace/file-risk /var/lib/trace/td-forecasts /var/lib/trace/huggingface \
     && chown -R appuser:appuser /var/lib/trace
 USER 10001:10001
 ENV HOME=/home/appuser \
